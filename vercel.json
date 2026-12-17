@@ -1,0 +1,111 @@
+{
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(img|snd)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/ping",
+      "schedule": "17 12 * * *"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/privacidade",
+      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/privacidade",
+      "permanent": false
+    },
+    {
+      "source": "/privacidade.html",
+      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/privacidade.html",
+      "permanent": false
+    },
+    {
+      "source": "/termos",
+      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/termos",
+      "permanent": false
+    },
+    {
+      "source": "/termos.html",
+      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/termos.html",
+      "permanent": false
+    },
+    {
+      "source": "/redefinir",
+      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/redefinir",
+      "permanent": false
+    },
+    {
+      "source": "/redefinir.html",
+      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/redefinir.html",
+      "permanent": false
+    },
+    {
+      "source": "/teste",
+      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/teste",
+      "permanent": false
+    },
+    {
+      "source": "/teste.html",
+      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/teste.html",
+      "permanent": false
+    },
+    {
+      "source": "/app/prancheta-teste.apk",
+      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/app/prancheta-teste.apk",
+      "permanent": false
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+/* sketch 173 (14/dez): Loja refeita (Marcel: "loja tá MUITO fraca, disposição, design, área de compras, muita cara de AI").
+   Organizada como loja de jogo mobile, em três abas:
+   - Destaques: vitrine da semana grande com contagem, grátis de hoje (pacote e passe), ofertas do dia com desconto e
+     contagem até meia-noite, kits, evento da semana e atalho do Vestiário.
+   - Coleção: categorias em blocos com imagem e quanto você tem; dentro, a grade de itens com filtros recolhidos.
+   - Moedas: pacotes em cartões (com selo "Mais vendido" e "Melhor valor"), Premium em destaque, extrato e anúncios.
+   Preço sempre num botão com a moeda desenhada. */
+const LJOFF173=25;
+function cn173(n,big){return `<span class="cn173${big?" b":""}"><i></i>${n}</span>`}
+function ljOffers173(){const d=String(ljDay());let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))>>>0;
+  const P=LJC.filter(x=>x.p&&!x.ev&&!x.prem&&!x.pass&&!x.old&&!x.mk&&(x.r||0)>=1),out=[],v=vitrine();
+  for(let i=0;i<P.length*3&&out.length<3;i++){const x=P[(h+i*7919)%P.length];if(v&&x.id===v.id)continue;if(!out.includes(x)&&(i>=P.length*2||!out.some(o=>o.k===x.k)))out.push(x)}return out}
+const ofPr173=it=>Math.max(5,Math.round(it.p*(100-LJOFF173)/100/5)*5);
+function untilMid173(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const h=Math.floor((m-n)/36e5),mi=Math.floor((m-n)%36e5/6e4);return h?`${h}h ${mi}min`:`${mi}min`}
+function vtLeft173(){const dw=(new Date(ljDay()+"T12:00:00Z").getUTCDay()+6)%7;return Math.max(1,7-dw)}
+function ljBuyOf173(id){const it=ljItem(id),L=ljLoad();if(!it||!ljOffers173().some(x=>x.id===id))return ljBuy(id);if(ljOwn(id))return "Você já tem.";const pr=ofPr173(it);
+  if(L.mo<pr)return "Faltam "+(pr-L.mo)+" moedas.";L.mo-=pr;L.own.push(id);if(!NOEQ.has(it.k))L.eq[it.k]=id;L.log.unshift([Date.now(),-pr,"oferta do dia: "+it.n]);ljSave();return ""}
+function ljTop173(L){return `<div class="top"><h2>Loja</h2><button class="ljCoin" data-act="ljSec" data-v="mo"><i></i><b>${L.mo}</b><span>+</span></button><button class="back" data-act="ljBack">Voltar</button></div>
+ <div class="lsTabs" role="tablist">${[["dest","Destaques"],["col","Coleção"],["mo","Moedas"]].map(([k,t])=>`<button role="tab" data-act="ljSec" data-v="${k}" aria-selected="${(lj.sec||"dest")===k}">${t}</button>`).join("")}</div>
+ ${lj.msg?`<p class="small planst fb">${esc(lj.msg)}</p>`:""}`}
+function ljDest173(L){const v=vitrine(),P=psSt(),nv=psNivel(),ev=evtCur(),E=evtState(),evIt=ljItem(ev.it),O=ljOffers173();let h="";
+  if(v){const r=ljRar(v),own=ljOwn(v.id),pr=vtPreco(v);h+=`<div class="lsHero" style="--rc:${r[1]}"><div class="lsHT"><span class="lsK">Vitrine da semana</span>${rarB(v)}</div>
+   <button class="lsHI" data-act="ljVer" data-v="${v.id}">${itImg(v,"lg")}</button>
+   <div class="lsHB"><div><b>${esc(v.n)}</b><small>${esc(LJK[v.k])} · acaba em ${pl(vtLeft173(),"dia","dias")}</small></div>
+   ${own?`<span class="lsOwn">Já é seu</span>`:`<button class="lsBuy${L.mo<pr?" no":""}" data-act="ljBuyV" data-v="${v.id}">${cn173(pr,1)}<s>${v.p}</s></button>`}</div></div>`}
+  const pk=ljPackOk();
+  h+=`<div class="lsSec"><b>Grátis</b></div><div class="lsFree">
+   <button class="lsF${pk?" on":""}" data-act="${pk?"ljPack":"ljSec"}"${pk?"":` data-v="dest"`}>${ART15.has("loja-pecas")?spr("loja-pecas",4,4,4,"lsFI"):`<span class="lsFI"></span>`}<b>Pacote do dia</b><small>${pk?"Pronto pra abrir":"Volta amanhã"}</small>${pk?`<em>Abrir</em>`:""}</button>
+   <button class="lsF" data-act="psOpen">${ART15.has("passe")?`<span class="lsFI ps" style="background-image:url(${A15("passe")})"></span>`:`<span class="lsFI"></span>`}<b>Passe</b><small>Nível ${nv} de ${PSN}</small><span class="prog"><i style="width:${(nv/PSN*100).toFixed(1)}%"></i></span></button></div>`;
+  if(O.length)h+=`<div class="lsSec"><b>Ofertas do dia</b><small>−${LJOFF173}% · acaba em ${untilMid173()}</small></div><div class="lsOf">${O.map(it=>{const own=ljOwn(it.id),r=ljRar(it),pr=ofPr173(it);
+   return `<div class="lsO" style="--rc:${r[1]}"><button class="lsOI" data-act="ljVer" data-v="${it.id}">${itImg(it)}<span class="lsPct">−${LJOFF173}%</span></button><b>${esc(it.n)}</b><small>${esc(LJK[it.k])}</small>${own?`<span class="lsOwn s">Já é seu</span>`:`<button class="lsBuy s${L.mo<pr?" no":""}" data-act="ljOf" data-v="${it.id}">${cn173(pr)}<s>${it.p}</s></button>`}</div>`}).join("")}</div>`;
+  h+=`<div class="lsSec"><b>Kits</b><small>−30% no conjunto</small></div><div class="lsKits">${KITS.map(K=>{const f=kitFalta(K),pr=kitPreco(K);return `<div class="lsKit"><div class="kitI">${K.it.map(id=>itImg(ljItem(id))).join("")}</div><b>${esc(K.n)}</b><small>${esc(kitQ(K))}</small>${f.length?`<button class="lsBuy s${L.mo<pr?" no":""}" data-act="ljKit" data-v="${K.id}">${cn173(pr)}</button>`:`<span class="lsOwn s">Completo</span>`}</div>`}).join("")}</div>`;
+  h+=`<div class="lsEv"><div class="lsEvI">${evIt?itImg(evIt):""}</div><div class="lsEvT"><small>Evento da semana · ${pl(evtLeft(),"dia","dias")}</small><b>${esc(ev.n)}</b><span class="small">${esc(ev.d)}</span><div class="prog"><i style="width:${Math.min(100,E.n/ev.g*100)}%"></i></div><small>${E.done?"Completo! O prêmio já está na sua coleção.":`${E.n} de ${ev.g} · prêmio: ${esc(evIt?evIt.n:"")} e ${EVMO} moedas`}</small></div></div>`;
+  h+=`<button class="lsRow" data-act="vestOpen">${ART15.has("vestiario")?`<span class="lsRI" style="background-image:url(${A15("vestiario")})"></span>`:""}<span><b>Vestiário</b><small>Suas camisas e títulos na parede</small></span><em>›</em></button>`;
+  return h}
+function ljCol173(L,prev){let h=`<div class="lsCats">${LJORD.map(k=>{const S=ljShop(k),n=S.filter(x=>ljOwn(x.id)).length,eq=L.eq[k]&&ljItem(L.eq[k]),it=eq||S.find(x=>ljOwn(x.id))||S[0];
+   return `<button class="lsCat" data-act="ljTab" data-v="${k}" aria-pressed="${lj.tab===k}">${it?itImg(it):""}<b>${esc(LJK[k])}</b><small>${n} de ${S.length}</small></button>`}).join("")}</div>`;
+  const m=prev.match(/<div class="card"><h3>(?:<span[^>]*><\/span>)?Itens<\/h3>/),a=m?m.index:-1,b=prev.indexOf('<button class="card vestC"');
+  if(a>=0&&b>a){let it=prev.slice(a,b).replace(/<h3>(<span[^>]*><\/span>)?Itens<\/h3>/,`<h3>${esc(LJK[lj.tab]||"Itens")}</h3>`);h+=`<div class="lsCol">${it}</div>`}
+  return h}
+function ljMo173(L,prev){const best=2500;let h=`<div class="lsSec"><b>Pacotes de moedas</b><small>Quantidade fixa. Nada sorteado.</small></div><div class="lsPk">${LJPK.map((x,i)=>`<button class="lsP${x[0]===400?" pop":""}${x[0]===best?" best":""}" data-act="pay" data-v="mo${x[0]}">${x[0]===400?`<span class="lsTag">Mais vendido</span>`:x[0]===best?`<span class="lsTag">Melhor valor</span>`:""}${ART15.has("loja-pecas")?spr("loja-pecas",Math.min(3,i),4,4,"lsPI"):""}<b>${cn173(x[0],1)}</b><em>${LJBRL[x[0]]||""}</em></button>`).join("")}</div>
+  <p class="small muted" style="margin:6px 2px 14px">Aqui é teste: nada é cobrado.</p>`;
+  h+=`<div class="lsPrem${L.prem?" on":""}"><div class="lsPremT"><span class="lsK">Premium</span><b>${L.prem?"Ativo na sua conta":"Jogue sem anúncio obrigatório"}</b></div><ul><li>Sem anúncio obrigatório</li><li>Pacote do dia em dobro</li><li>Trilha Premium do Passe</li><li>Moldura e sons exclusivos</li></ul>
+   ${L.prem?`<button class="btn alt" data-act="payUndo">Desligar o Premium (só no teste)</button>`:`<button class="btn" data-act="pay" data-v="prem">Ativar por ${LJBRL.prem} · compra única</button>`}</div>`;
+  const D=prev.match(/<details class="card"><summary><b>(Anúncios no teste|Extrato de moedas)<\/b><\/summary>[\s\S]*?<\/details>/g);if(D)h+=D.join("");return h}
+{const _l=V.loja;V.loja=function(){const prev=_l.apply(this,arguments);try{const L=ljLoad(),s=lj.sec||"dest";
+  return ljTop173(L)+`<div class="ls173 s-${s}">`+(s==="col"?ljCol173(L,prev):s==="mo"?ljMo173(L,prev):ljDest173(L))+`</div>`}catch(e){logE(e);return prev}}}
+{const _ca=clubAct;clubAct=function(a,v,b){
+  if(a==="ljSec"){lj.sec=v;lj.msg="";render();if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo(0,0);return true}
+  if(a==="ljMoedas"){lj.sec="mo";render();return true}
+  if(a==="ljOf"){const e=ljBuyOf173(v);lj.msg=e||ljItem(v).n+" é seu. "+(ljItem(v).k==="kit"?"Já está no Vestiário.":"Já está em uso.");render();return true}
+  if(a==="ljTab"){lj.sec="col";setTimeout(()=>{try{const c=document.querySelector(".lsCol");if(c&&c.scrollIntoView)c.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}},60)}
+  return _ca.apply(this,arguments)}}
+try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=
+ '.lsTabs{display:flex;background:#16211B;border:1px solid #24332A;border-radius:14px;padding:4px;gap:4px;margin:0 0 14px}.lsTabs button{flex:1;border:0;background:none;color:#9FA89F;font:inherit;font-weight:800;padding:10px 4px;border-radius:10px;min-height:42px}.lsTabs button[aria-selected="true"]{background:#F2EFE4;color:#0E1712}'+
+ '.cn173{display:inline-flex;align-items:center;gap:5px;font-weight:900}.cn173 i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE89A,#E0A91E 60%,#B07C10);box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.25),0 0 0 1.5px #8A5F0A;flex:none}.cn173.b i{width:20px;height:20px}'+
+ '.lsHero{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,color-mix(in srgb,var(--rc) 45%,#16211B) 0%,#121D17 70%);border:1px solid color-mix(in srgb,var(--rc) 55%,#24332A);padding:14px;margin:0 0 18px}'+
+ '.lsHT{display:flex;justify-content:space-between;align-items:center}.lsK{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#F2EFE4;opacity:.85}'+
+ '.lsHI{display:flex;justify-content:center;align-items:center;width:100%;background:none;border:0;padding:6px 0 4px;min-height:190px}.lsHI .itI{filter:drop-shadow(0 12px 22px rgba(0,0,0,.45));transform:scale(1.05)}'+
+ '.lsHB{display:flex;justify-content:space-between;align-items:center;gap:10px}.lsHB > div{display:flex;flex-direction:column;gap:2px;min-width:0}.lsHB b{font-size:1.25rem;font-stretch:80%;font-weight:900;line-height:1.1}.lsHB small{color:#C9D3CC;font-size:.8rem}'+
+ '.lsBuy{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#FFD84D,#F2C230 55%,#D9A71A);color:#16261D;border:0;border-radius:14px;padding:10px 16px;font:inherit;font-size:1.05rem;box-shadow:0 3px 0 #9C7410,0 8px 18px rgba(242,194,48,.18);white-space:nowrap;min-height:46px}'+
+ '.lsBuy s{opacity:.55;font-weight:600;font-size:.85em}.lsBuy.s{padding:7px 10px;font-size:.88rem;min-height:36px;border-radius:11px;box-shadow:0 2px 0 #9C7410}.lsBuy.no{filter:saturate(.35) brightness(.8)}.lsBuy:active{transform:translateY(2px);box-shadow:0 1px 0 #9C7410}'+
+ '.lsOwn{background:#24332A;color:#5FD38E;font-weight:800;border-radius:12px;padding:8px 12px;font-size:.9rem}.lsOwn.s{font-size:.78rem;padding:6px 8px;display:inline-block}'+
+ '.lsSec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:4px 2px 10px}.lsSec b{font-size:1.15rem;font-stretch:80%;font-weight:900}.lsSec small{color:#F2C230;font-weight:700;font-size:.8rem}'+
+ '.lsFree{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}.lsF{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:#16211B;border:1px solid #24332A;border-radius:18px;padding:12px;color:#F2EFE4;font:inherit;min-height:150px;overflow:hidden}'+
+ '.lsF.on{border-color:#F2C230;background:radial-gradient(90% 70% at 80% 0%,rgba(242,194,48,.22),#16211B 70%)}.lsFI{width:72px;height:62px;border-radius:12px;background-size:cover;background-position:center;margin:0 0 6px}.lsFI.ps{width:100%;height:62px}'+
+ '.lsF small{color:#9FA89F;font-size:.78rem}.lsF em{position:absolute;right:10px;top:10px;font-style:normal;background:#F2C230;color:#16261D;font-weight:900;font-size:.75rem;border-radius:99px;padding:3px 9px}.lsF .prog{display:block;width:100%;height:6px;background:#24332A;border-radius:9px;overflow:hidden;margin-top:4px}.lsF .prog i{display:block;height:100%;background:#F2C230}'+
+ '.lsOf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px}.lsO{display:flex;flex-direction:column;align-items:center;gap:3px;background:#16211B;border:1px solid color-mix(in srgb,var(--rc) 45%,#24332A);border-radius:16px;padding:8px 6px 10px;text-align:center}'+
+ '.lsOI{position:relative;width:100%;background:radial-gradient(80% 70% at 50% 45%,color-mix(in srgb,var(--rc) 30%,transparent),transparent 70%);border:0;border-radius:12px;padding:8px 0;display:flex;justify-content:center}.lsPct{position:absolute;top:2px;left:2px;background:#E0702A;color:#fff;font-weight:900;font-size:.7rem;border-radius:8px;padding:2px 6px}'+
+ '.lsO b{font-size:.8rem;line-height:1.15;min-height:2.3em;display:flex;align-items:center}.lsO small{color:#9FA89F;font-size:.7rem;margin-bottom:4px}'+
+ '.lsKits{display:flex;gap:10px;overflow-x:auto;margin:0 -14px 18px;padding:0 14px 4px;scrollbar-width:none;scroll-snap-type:x proximity}.lsKits::-webkit-scrollbar{display:none}.lsKit{flex:0 0 72%;scroll-snap-align:start;background:linear-gradient(160deg,#1C2B22,#121D17);border:1px solid #2E4236;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}'+
+ '.lsKit .kitI{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;margin:0 0 6px}.lsKit b{font-size:1.05rem}.lsKit small{color:#9FA89F;font-size:.76rem;margin-bottom:6px}'+
+ '.lsEv{display:flex;gap:12px;align-items:center;background:#16211B;border:1px solid #24332A;border-radius:18px;padding:12px;margin:0 0 12px}.lsEvI{flex:none;width:72px;display:flex;justify-content:center}.lsEvT{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.lsEvT small{color:#9FA89F;font-size:.76rem}.lsEvT .prog{height:6px;background:#24332A;border-radius:9px;overflow:hidden;margin:4px 0}.lsEvT .prog i{display:block;height:100%;background:#3DBE74}'+
+ '.lsRow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#16211B;border:1px solid #24332A;border-radius:16px;padding:10px;color:#F2EFE4;font:inherit;margin:0 0 12px}.lsRI{width:64px;height:48px;border-radius:10px;background-size:cover;background-position:center;flex:none}.lsRow span{display:flex;flex-direction:column;flex:1}.lsRow small{color:#9FA89F;font-size:.78rem}.lsRow em{font-style:normal;color:#9FA89F;font-size:1.4rem}'+
+ '.lsCats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}.lsCat{display:flex;flex-direction:column;align-items:center;gap:2px;background:#16211B;border:1px solid #24332A;border-radius:14px;padding:8px 4px;color:#F2EFE4;font:inherit;text-align:center;min-height:96px;overflow:hidden}'+
+ '.lsCat .itI{transform:scale(.8);margin:-4px 0}.lsCat b{font-size:.72rem;line-height:1.1}.lsCat small{color:#9FA89F;font-size:.66rem}.lsCat[aria-pressed="true"]{border-color:#F2C230;box-shadow:inset 0 0 0 1px #F2C230;background:rgba(242,194,48,.08)}'+
+ '.lsCol .ljTabs{display:none!important}'+
+ '.lsPk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lsP{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:#16211B;border:1px solid #24332A;border-radius:18px;padding:14px 8px 12px;color:#F2EFE4;font:inherit;min-height:160px;justify-content:flex-end}'+
+ '.lsP.pop{border-color:#F2C230}.lsP.best{border-color:#3DBE74;background:radial-gradient(90% 60% at 50% 20%,rgba(61,190,116,.18),#16211B 70%)}.lsPI{width:92px;height:80px;background-size:400% 400%}.lsP b{font-size:1.2rem}.lsP em{font-style:normal;background:#F2C230;color:#16261D;font-weight:900;border-radius:10px;padding:6px 12px;font-size:.9rem}'+
+ '.lsTag{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:#F2C230;color:#16261D;font-weight:900;font-size:.68rem;padding:3px 9px;border-radius:0 0 9px 9px;white-space:nowrap}.lsP.best .lsTag{background:#3DBE74;color:#0E1712}'+
+ '.lsPrem{border-radius:20px;padding:16px;margin:4px 0 14px;background:linear-gradient(150deg,#2A2310 0%,#16211B 60%);border:1px solid #6B5518}.lsPrem.on{border-color:#3DBE74}.lsPremT{display:flex;flex-direction:column;gap:4px;margin:0 0 8px}.lsPremT .lsK{color:#F2C230}.lsPremT b{font-size:1.2rem;font-stretch:80%;font-weight:900}'+
+ '.lsPrem ul{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.lsPrem li{font-size:.82rem;color:#C9D3CC;padding-left:18px;position:relative}.lsPrem li::before{content:"";position:absolute;left:2px;top:.35em;width:8px;height:5px;border-left:2px solid #F2C230;border-bottom:2px solid #F2C230;transform:rotate(-45deg)}.lsPrem .btn{width:100%}';
+ document.head.appendChild(st)}}catch(e){}

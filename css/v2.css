@@ -1,0 +1,77 @@
+/* ===== v2 (14/dez): um visual só. Escuro em todas as telas, amarelo só pra ação principal,
+   sem barra lateral amarela nos cards, títulos sem caixa alta, menos peso em tudo. ===== */
+:root,:root[data-theme="dark"],body,body.nv{
+  --bg:#0E1712;--ink:#EEF2EC;--muted:#A9B7AC;--card:#16211B;--card2:#1B2A22;--line:#24332A;
+  --yellow:#F2C230;--green:#3DBE74;--red:#E0702A;--dark:#0B130E;color-scheme:dark}
+body,body.nv{background:#0E1712;background-image:none;color:var(--ink)}
+.card,body.nv .card{background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink)}
+body.nv .card.main,body.nv .card.w,body.nv .card.l{background:var(--card)}
+.main,.aux,.planst{border-left:0!important}
+.planst{border-radius:12px}
+body.nv h2,body.nv h3,h2,h3{text-transform:none;letter-spacing:0;font-stretch:72%;font-weight:800}
+body.nv h3{font-size:1.25rem}
+.nvH,body.nv .nvH{text-transform:uppercase;font-size:.78rem!important;letter-spacing:.12em;font-stretch:100%!important;font-weight:600!important;color:var(--muted);margin:18px 2px 8px}
+.chip,body.nv .chip{background:var(--card2);border:1px solid #2E4236;color:var(--ink);border-radius:999px;min-height:38px}
+.chip[aria-pressed="true"],body.nv .chip[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#0E1712}
+.btn,body.nv .btn{border-radius:14px;font-weight:700}
+.btn.alt,body.nv .btn.alt{background:transparent;color:var(--ink);border:1px solid #2E4236}
+.kv{border-color:var(--line)}
+.muted,.small.muted{color:var(--muted)}
+/* tutorial e auxiliar: nada de cartão creme */
+.card.tut,.card.tu2,.tu2Tour{background:#142A1E!important;border:1px solid #2E4A38!important;color:var(--ink)!important}
+.card.tut p,.card.tu2 p,.tu2Tour p{color:var(--ink)}
+/* ruído fixo fora */
+.card.saveC,.nvOld{display:none!important}
+/* ---------- Início ---------- */
+.v2Top{display:flex;align-items:center;gap:12px;margin:4px 0 10px}
+.v2Top .v2N{flex:1;min-width:0}
+.v2Top .v2N b{display:block;font-stretch:80%;font-weight:800;font-size:1.15rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v2Top .v2N small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.v2Ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}
+.v2St{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.v2St>*{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left;color:var(--ink);font:inherit}
+.v2St b{display:block;font-stretch:72%;font-weight:800;font-size:1.35rem;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v2St small{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
+.v2St .g{color:var(--green)}.v2St .r{color:var(--red)}
+.v2Hero{background:var(--card);border:1px solid #2E4236;border-radius:20px;overflow:hidden;margin:0 0 6px}
+.v2Hero .mup{margin:0;border-radius:0}
+.v2Hero .v2HI{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.v2Form{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.v2Form i{font-style:normal;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem}
+.v2Form i.v{background:#1F5C3A;color:#CFF2DC}.v2Form i.e{background:#3A4A40;color:#D3DDD5}.v2Form i.d{background:#5C2E1C;color:#F6D3C2}
+.v2Form b{color:var(--ink)}
+.v2Hero details{border-top:1px solid var(--line);padding-top:8px}
+.v2Hero details summary{font-size:.85rem;color:var(--muted);cursor:pointer;min-height:32px;display:flex;align-items:center}
+.v2Hero details .card{margin:8px 0 0;background:var(--card2)}
+.v2More{display:block;width:100%;min-height:40px;background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;text-align:left;padding:4px 2px}
+.v2Ax{display:flex;gap:10px;align-items:center;background:#142A1E;border:1px solid #23402F;border-radius:14px;padding:10px 12px;margin-top:12px}
+.v2Ax .tsp{flex:none}
+.v2Ax p{margin:0;font-size:.88rem;line-height:1.4;flex:1}
+.v2Ax .btn{min-height:38px;padding:6px 12px;font-size:.82rem;flex:none}
+body.nv .card.axC.v2Hide,.v2Hide{display:none!important}
+.v2Tip{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.v2Tip p{margin:0;font-size:.86rem;line-height:1.4;flex:1}
+.v2Tip .row{margin:0}
+.dly.dlyL{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.dly.dlyL p{margin:0}
+.dly.dlyL .btn{min-height:38px;padding:6px 16px}
+.v2Ax .btn{width:auto;margin:0}
+details.axD.card summary,details.v2Wk summary,.v2DrL summary{font-size:.92rem!important;font-stretch:100%!important;font-weight:600!important;text-transform:none!important;display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+details.axD.card summary *{font-size:inherit!important;font-stretch:100%!important}
+details.v2Wk summary .muted{margin-left:auto;font-weight:400}
+details.v2Wk .wkS{margin:8px 0 0}
+.wkS .nvNd,.wkS .nvNd.ok,.wkS .nvNd.warn,.wkS .nvNd.urg{border-left:0!important;background:var(--card2)!important}
+.wkS .nvNd.warn b,.wkS .nvNd.warn span{color:#F4B79A}
+.drwB{background:var(--card)!important;border:1px solid #2E4236!important;color:var(--ink)!important}
+.drwT{color:var(--yellow)!important}
+.v2DrL summary{justify-content:center;color:var(--muted)}
+.v2TipC{padding:12px 14px!important}
+.v2TipC h3{font-size:1.05rem!important;margin:2px 0 4px!important}
+.v2TipC small{color:var(--yellow)}
+.nvNd{border-left:0!important}
+.nvNd.y,.nvNd.g,.nvNd.r{border:1px solid #2E4236!important}
+.nvNd.r{background:#2A1A14!important}
+details.card>summary b,details.card.fold>summary b{font-size:1.02rem!important;font-stretch:85%!important;font-weight:800!important;letter-spacing:0!important;text-transform:none!important}
+details.card>summary small,details.card.fold>summary small{font-size:.78rem!important;font-stretch:100%!important;color:var(--muted)}
+.ban,.bnr{border-radius:16px}
+[data-act="vibT"],body.nv [data-act="vibT"]{background:transparent!important;color:var(--muted)!important;border:1px solid #2E4236!important;min-height:36px;font-weight:500!important;width:auto!important}
