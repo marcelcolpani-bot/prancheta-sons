@@ -25,6 +25,7 @@ var M221={n:0};
   "{O_op} {v:vendeu|venderam} caro. Jogo de copa é sempre assim.":"{O_op} {v:vendeu|venderam} caro. Mata-mata é sempre assim.",
   "Eliminado com {agg} no agregado.":"Eliminado por {pl} no agregado. O que deu errado no confronto?",
   "{ipl} na ida. Onde o time errou?":"Derrota por {ipl} na ida. Onde o time errou?",
+  "Com jogo de copa daqui a pouco, como fica o rodízio?":"Com jogo de mata-mata daqui a pouco, como fica o rodízio?",
   "Tem copa no meio da semana. Vai poupar titulares?":"Tem jogo de mata-mata no meio da semana. Vai poupar titulares?",
   "Derrota por {pl} e adeus à copa.":"Derrota por {pl} e adeus {ao_comp}. Como você explica?",
   "Fim da linha na copa. Dói mais em jogo único?":"Fim da linha {no_comp}. Dói mais em jogo único?",
@@ -48,7 +49,7 @@ var M221={n:0};
    const est=/Estadual/i.test(lb),nac=/Copa Nacional/i.test(lb);c.comp=est?"o Estadual":nac?"a Copa Nacional":"a copa";c.ao_comp=est?"ao Estadual":nac?"à Copa Nacional":"à copa";c.no_comp=est?"no Estadual":nac?"na Copa Nacional":"na copa";c.do_comp=est?"do Estadual":nac?"da Copa Nacional":"da copa";
    c.final=/\bfinal\b/i.test(lb)&&!/semi|quartas|oitavas/i.test(lb)&&(!M.leg||M.leg===2);
    c.won=M&&M.leg===2&&M.agg?!!M.win:M&&M.win===true;c.lost=M&&M.leg===2&&M.agg?M.win===false:M&&M.win===false;
-   const T=S&&S.season;if(T&&T.cal){let nx=null;for(let k=(T.step||0)+1;k<T.cal.length;k++){const e=T.cal[k];if(e&&(e.type==="liga"||(T.ko&&T.ko[e.type])||e.type==="copa")){nx=e;break}}c.midweek=!!(nx&&nx.type!=="liga"&&c.league!==false)}}catch(e){}return c};
+   const T=S&&S.season;if(T&&T.cal){let nx=null;for(let k=(T.step||0)+1;k<T.cal.length;k++){const e=T.cal[k];if(e&&(e.type==="liga"||(T.ko&&T.ko[e.type]&&T.ko[e.type].alive)||(e.type==="copa"&&T.cup&&T.cup.alive))){nx=e;break}}c.midweek=!!(nx&&nx.type!=="liga"&&c.league!==false)}}catch(e){}return c};
  const _f=cvF;cvF=function(s,c){s=String(s);if(c)s=s.replace(/\{comp\}/g,c.comp||"a copa").replace(/\{ao_comp\}/g,c.ao_comp||"à copa").replace(/\{no_comp\}/g,c.no_comp||"na copa").replace(/\{do_comp\}/g,c.do_comp||"da copa");return _f.call(this,s,c)};
  /* pênaltis: passou x caiu */
  ["k_pen","v_pens"].forEach(id=>{const q=Q(id);if(!q)return;const w0=q.w;q.w=c=>c.won?w0(c):0;

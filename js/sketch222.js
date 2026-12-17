@@ -15,13 +15,13 @@ var M222={};
  function hub(app){if(typeof htab!=="undefined"&&htab!=="jogo")return;const draw=app.querySelector('[data-act="drawOk"]');
   if(draw){draw.classList.remove("g1o");[...app.children].forEach(c=>{if(c.contains(draw)||KEEP.some(k=>c.classList&&c.classList.contains(k)))return;c.classList.add("w218")});return}
   const ms=app.querySelector(":scope > .ms220"),bdc=app.querySelector(":scope > .bdC");if(ms&&bdc&&ms.nextElementSibling!==bdc)ms.after(bdc);
-  if(!app.querySelector(".more222")){const items=[app.querySelector(":scope > .axD"),app.querySelector(":scope > .scS")].filter(Boolean);if(items.length){const d=document.createElement("details");d.className="card more222";d.innerHTML="<summary>Mais da semana <small class=\"muted\">auxiliar e scouting</small></summary>";items[0].before(d);items.forEach(i=>{i.classList.remove("card");d.appendChild(i)})}}}
+  if(!app.querySelector(".more222")){const items=[app.querySelector(":scope > .v2Ax"),app.querySelector(":scope > .axD"),app.querySelector(":scope > .scS")].filter(Boolean);if(items.length){const d=document.createElement("details");d.className="card more222";d.innerHTML="<summary>Mais da semana <small class=\"muted\">dicas do auxiliar e scouting</small></summary>";items[0].before(d);items.forEach(i=>{i.classList.remove("card");d.appendChild(i)})}}}
  /* ---------- súmula ---------- */
- function sum(app){app.querySelectorAll("button").forEach(b=>{if(/^Compartilhar o resultado/.test(b.textContent.trim()))b.classList.add("sh222")})}
+ function sum(app){app.querySelectorAll("button").forEach(b=>{if(/^Compartilhar o resultado/.test(b.textContent.trim())){b.classList.add("sh222");["background","background-image","box-shadow","border"].forEach(k=>b.style.setProperty(k,k==="background"?"transparent":"none","important"));const p=b.parentElement;if(p&&p!==app&&p.querySelectorAll("button,a").length===1)p.classList.add("shp222")}})}
  /* ---------- Início ---------- */
  function home(app){app.querySelectorAll("p").forEach(p=>{if(/Nome provisório/.test(p.textContent))p.textContent=p.textContent.replace(/Nome provisório\.\s*/,"")});
   if(!app.querySelector(".mais222")){const nov=app.querySelector(":scope > .v2Nov"),tut=[...app.querySelectorAll(":scope > button.chip")].find(b=>/Rever as dicas/.test(b.textContent));
-   if(nov&&tut){const d=document.createElement("details");d.className="card mais222";d.innerHTML="<summary>Mais</summary>";nov.before(d);nov.classList.remove("card");d.appendChild(nov);d.appendChild(tut)}}}
+   if(nov&&tut){const d=document.createElement("details");d.className="card mais222";d.innerHTML="<summary>Mais</summary>";nov.before(d);nov.classList.remove("card");d.appendChild(nov);d.appendChild(tut)}}const m=app.querySelector(":scope > .mais222"),ft=[...app.querySelectorAll(":scope > p")].pop();if(m&&ft&&m.nextElementSibling!==ft)ft.before(m)}
  const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(!has())return r;const app=document.getElementById("app");if(!app||!app.querySelector||!app.classList)return r;const s=typeof scr!=="undefined"?scr:"";
    if(s==="hub")hub(app);if(s==="sumula")sum(app);if(s==="home")home(app)}catch(e){logE(e)}return r};
  /* ---------- meta antes do 1º jogo ---------- */
@@ -43,5 +43,6 @@ var M222={};
  html body #app .drwL .drwP{animation-duration:.25s!important}html body #app .drwL .drwP:nth-child(n+2){animation-delay:.35s!important}html body #app .drwL .drwP:nth-child(n+6){animation-delay:.5s!important}html body #app .drwMe{animation-delay:.25s!important}
  html body #app .more222 > summary,html body #app .mais222 > summary{cursor:pointer;font-weight:800}html body #app .more222 > *:not(summary){margin-top:8px}
  html body #app button.sh222{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;color:inherit!important;opacity:.7;text-decoration:underline;font-size:14px!important;min-height:36px!important}
+ html body #app .shp222{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
  .tq211 .tqAr{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}`;document.head.appendChild(st)}}catch(e){}
 })();

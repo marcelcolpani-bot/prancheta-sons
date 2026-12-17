@@ -27,7 +27,7 @@ var M219={};
  /* ---------- partida ---------- */
  function match(app){if(app.querySelector(".v2DecB"))app.querySelectorAll(".sugP").forEach(c=>c.classList.add("w218"))}
  /* ---------- súmula ---------- */
- function sum(app){app.querySelectorAll(".card.main").forEach(c=>{if(c.dataset.s219)return;if(/^Principal motivo|motivo/i.test(c.textContent)){c.dataset.s219=1;c.innerHTML=c.innerHTML.replace(/\s*\((?=[^()]*\d)[^()]*\)/g,"")}})}
+ function sum(app){app.querySelectorAll(".card.main").forEach(c=>{if(c.dataset.s219)return;if(/Principal motivo|motivo|O que decidiu/i.test(c.textContent)){c.dataset.s219=1;c.innerHTML=c.innerHTML.replace(/\s*\((?=[^()]*\d)[^()]*\)/g,"")}})}
  const CVL=[[/^Grupo \+$/,"o grupo gosta"],[/^Grupo −$|^Grupo -$/,"o grupo não gosta"],[/^Moral \+$/,"o time se anima"],[/^Moral −$|^Moral -$/,"o time sente"],[/^Sensível sente$/,"quem é sensível pode se abater"],[/^Grupo focado$/,"o grupo fica focado"],[/^Credibilidade \+(\d+)$/,"você ganha credibilidade (+$1)"],[/^Credibilidade [−-](\d+)$/,"você perde credibilidade (−$1)"],[/^Torcida \+$/,"a torcida gosta"],[/^Torcida [−-]$/,"a torcida não gosta"],[/^Rival \+$/,"esquenta o rival"]];
  function cv(app){const c=app.querySelector("#cv181");if(!c)return;c.querySelectorAll(".cvA em i").forEach(i=>{const t=i.textContent.trim();for(const [re,to] of CVL){if(re.test(t)){i.textContent=t.replace(re,to);break}}});
   const e=c.querySelector(".cvEnd");if(e)e.classList.add("cvEnd219")}
@@ -39,7 +39,7 @@ var M219={};
  /* a primeira tela já foi desenhada antes destes sketches carregarem: desenha de novo */
  try{if(has()){const re=()=>{try{if(typeof scr!=="undefined"&&scr==="home")render()}catch(e){}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",re);else setTimeout(re,0)}}catch(e){}
  try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=`
- html body .ljToast{bottom:auto!important;top:calc(env(safe-area-inset-top,0px) + 14px)!important}
+ html body .ljToast{bottom:auto!important;top:calc(env(safe-area-inset-top,0px) + 116px)!important}
  html body #app .ach219{display:block;margin:12px auto 4px;background:transparent;border:0;color:inherit;opacity:.6;text-decoration:underline;font-size:13px}
  html body #app .cv181,html body #app .cv181 *,html body .tq211,html body .tq211 *,html body .ft214,html body .ft214 *{font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
  html body #app .cv181 .cvEnd219{display:block;width:100%;margin-top:12px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);text-decoration:none;color:inherit;font-weight:700;font-size:14px}`;document.head.appendChild(st)}}catch(e){}
