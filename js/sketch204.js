@@ -19,8 +19,8 @@ var M204={};
  const PF={amb:"Ambicioso",pao:"Pão-duro",pac:"Paciente",vai:"Vaidoso",for:"Formador",tor:"Torcedor"},PFK=Object.keys(PF);
  const PFD={amb:"quer título e vaga",pao:"olha caixa e folha",pac:"pensa no projeto de longo prazo",vai:"gosta de jogo grande, manchete e estrela",for:"quer garoto da base jogando e sendo vendido",tor:"vive o humor da arquibancada"};
  /* valor de cada pedido pra cada perfil */
- const VAL={amb:{verba:0.6,meta:-0.8,estr:0.2,prazo:-0.4},pao:{verba:-0.7,meta:0.2,estr:-0.4,prazo:0.3},pac:{verba:-0.3,meta:0.2,estr:0.1,prazo:0.6},
-  vai:{verba:0.3,meta:-0.4,estr:0.6,prazo:-0.2},for:{verba:-0.2,meta:0,estr:0.4,prazo:0.3},tor:{verba:0.3,meta:-0.3,estr:0.2,prazo:0}};
+ const VAL={amb:{verba:0.6,meta:-0.8,estr:0.2,prazo:-0.4},pao:{verba:-0.7,meta:0.2,estr:-0.4,prazo:0.3},pac:{verba:-0.3,meta:0.2,estr:0.1,prazo:0.5},
+  vai:{verba:0.3,meta:-0.4,estr:0.6,prazo:-0.2},for:{verba:-0.2,meta:0,estr:0.3,prazo:0.25},tor:{verba:0.3,meta:-0.3,estr:0.2,prazo:0}};
  const REQN={verba:"Pedir verba pra janela",meta:"Pedir uma meta mais baixa",estr:"Pedir investimento na estrutura",prazo:"Pedir paciência (mais prazo)"};
  const hsh=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
  const presName=(car,k)=>{try{return typeof rvName==="function"?rvName({n:car.me,pl:(carClub(car)||{}).pl},"pres",k||0):"o presidente"}catch(e){return "o presidente"}};

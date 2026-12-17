@@ -213,7 +213,7 @@ const isGrp=(T,ev)=>!!(ev&&(ev.type==="cont"||ev.type==="pra")&&T.ko&&T.ko[ev.ty
 function contGroup(S,T,M,ev){const car=S.car,tp=ev.type,cn=KN[tp][0],K=T.ko[tp],G=K.grp,tb=G.tb,add=(a,b,ga,gb)=>{const x=tb[a.n],y=tb[b.n];x.gf+=ga;x.ga+=gb;y.gf+=gb;y.ga+=ga;if(ga>gb)x.pts+=3;else if(gb>ga)y.pts+=3;else{x.pts++;y.pts++}};
   const opp=G.teams[ev.stage+1],rest=G.teams.filter((e,i)=>i>0&&i!==ev.stage+1);
   add(G.teams[0],opp,M.gf,M.ga);const ga=pois(GL*1.3*Math.exp((rest[0].r-rest[1].r)/14)),gb=pois(GL*1.3*Math.exp((rest[1].r-rest[0].r)/14));add(rest[0],rest[1],ga,gb);
-  T.last.push(cn+", grupo: Seu time "+M.gf+" x "+M.ga+" "+opp.n);T.last.push(cn+", grupo: "+rest[0].n+" "+ga+" x "+gb+" "+rest[1].n);
+  T.last.push(cn+", grupo: "+((typeof S!=="undefined"&&S&&S.car&&S.car.me)?S.car.me:"Seu time")+" "+M.gf+" x "+M.ga+" "+opp.n);T.last.push(cn+", grupo: "+rest[0].n+" "+ga+" x "+gb+" "+rest[1].n);
   let pz=M.gf>M.ga?koPrize(car,tp,ev.stage):M.gf===M.ga?koPrize(car,tp,ev.stage)*.4:0;K.opp=null;
   if(ev.stage===2){const q=grpRank(K).slice(0,2),inq=q.some(e=>e.n===car.me),nz=()=>(Math.random()+Math.random()-1)*5;
     const br=shuf(q.concat(K.og.flatMap(g=>g.map(e=>[e,e.r+nz()]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0])))),i=br.findIndex(e=>e.n===q[0].n),j=br.findIndex(e=>e.n===q[1].n);
@@ -221,7 +221,7 @@ function contGroup(S,T,M,ev){const car=S.car,tp=ev.type,cn=KN[tp][0],K=T.ko[tp],
     K.br=br;G.done=true;if(inq){pz+=koPrize(car,tp,0)*2;T.last.push("Você passou da fase de grupos da "+cn+".")}else{K.alive=false;T.last.push("Você ficou na fase de grupos da "+cn+".")}}
   if(pz){car.cash+=pz;car.fin=car.fin||{};car.fin.cp=(car.fin.cp||0)+pz;T.last.push("Premiação: "+money(pz)+".")}}
 function koApply(S,T,M,ev){if(isGrp(T,ev)){contGroup(S,T,M,ev);return}const car=S.car,K=T.ko[ev.type],inf=KN[ev.type],won=!!M.win;
-  T.last.push(inf[0]+", "+inf[1][ev.stage]+": Seu time "+M.gf+" x "+M.ga+" "+M.opp.name+(M.pens?" (pênaltis "+M.pens+")":""));
+  T.last.push(inf[0]+", "+inf[1][ev.stage]+": "+((typeof S!=="undefined"&&S&&S.car&&S.car.me)?S.car.me:"Seu time")+" "+M.gf+" x "+M.ga+" "+M.opp.name+(M.pens?" (pênaltis "+M.pens+")":""));
   if(won){const pz=koPrize(car,ev.type,ev.stage);car.cash+=pz;car.fin=car.fin||{};car.fin.cp=(car.fin.cp||0)+pz;T.last.push("Premiação por passar de fase: "+money(pz)+".")}else K.alive=false;
   grpCupPre(S,T,ev);if(typeof grpMundPre==="function")grpMundPre(S,T,ev);koAdvance(K,car.me,won);grpCupPost(S,T,ev);if(typeof grpMundPost==="function")grpMundPost(S,T,ev,M);K.opp=null;
   if(K.won){K.alive=false;T.last.push("Você é campeão: "+inf[0]+"!");

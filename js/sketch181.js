@@ -360,7 +360,7 @@ function cvEff(S,M,Q,k,dry){
   const mor=(ps,fn)=>{if(!dry)ps.forEach(p=>{p.moral=clamp((p.moral||0)+fn(p),-5,5)})};
   if(mv==="assumir"){g+=0.3;cr+=2;chips.push("Grupo +","Credibilidade +2");out.push("o grupo viu você chamar a responsabilidade")}
   if(mv==="proteger"){mor(tg,p=>{const t=perfOf(p);return (t==="Sensível"?0.5:t==="Chinelinho"?-0.05:0.3)*kk});chips.push("Moral "+nmD+" +");out.push(nm+" sentiu o apoio");if(c.res==="l"&&c.d<=-3){f-=0.005;chips.push("Torcida −")}}
-  if(mv==="valorizar"){const bad=c.res==="l"&&cvFair(S,M,a,pp,c)&&(Q.id||"").charAt(0)!=="q";mor(tg,p=>{const t=perfOf(p);return (t==="Vaidoso"?0.4:t==="Sensível"?0.35:t==="Chinelinho"?-0.05:0.25)*kk});
+  if(mv==="valorizar"){const bad=c.res==="l"&&cvFair(S,M,a,pp,c)&&(Q.id||"").charAt(0)!=="q"&&!/^(k_pen|v_pen)/.test(Q.id||"");mor(tg,p=>{const t=perfOf(p);return (t==="Vaidoso"?0.4:t==="Sensível"?0.35:t==="Chinelinho"?-0.05:0.25)*kk});
     if(bad){cr-=2;chips.push("Moral +","Soa vazio: credibilidade −2");out.push("elogio depois de atuação ruim soou vazio")}else{cr+=1;chips.push("Moral +","Credibilidade +1");out.push(nm+" se sentiu valorizado")}}
   if(mv==="cobrar"){const fair=A.fair||cvFair(S,M,a,pp,c);mor(tg,p=>{const t=perfOf(p);return (t==="Sensível"?-0.6:["Casca grossa","Chinelinho","Líder"].includes(t)?0.2:t==="Vaidoso"?-0.3:t==="Esquentado"?-0.1:-0.3)+(fair?0:-0.2)});
     if(!dry)tg.forEach(p=>{if(perfOf(p)==="Esquentado")p.pil=Math.max(p.pil||0,1)});

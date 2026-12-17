@@ -115,7 +115,7 @@
    T.last=[];Sx.car.played=(Sx.car.played||0)+1;try{oppGoals(M)}catch(e){}
    const inf=KN[ev.type],v=voltaOf(T,T.step);if(v)v.l1={gf:M.gf,ga:M.ga,opp:M.opp?M.opp.name:""};
    ev.my=[M.gf,M.ga,M.opp?M.opp.name:"",0];
-   T.last.push(inf[0]+", "+inf[1][ev.stage]+", ida: Seu time "+M.gf+" x "+M.ga+" "+(M.opp?M.opp.name:"")+". A volta é "+(v&&isHome(Sx,v)?"em casa":"fora")+".");
+   T.last.push(inf[0]+", "+inf[1][ev.stage]+", ida: "+((typeof S!=="undefined"&&S&&S.car&&S.car.me)?S.car.me:"Seu time")+" "+M.gf+" x "+M.ga+" "+(M.opp?M.opp.name:"")+". A volta é "+(v&&isHome(Sx,v)?"em casa":"fora")+".");
    gate(Sx,T,home,ev);T.step++;return}
   const r=_sa.apply(this,arguments);
   try{if(ev&&ev.leg===2&&M&&M.agg){const pre=KN[ev.type][0]+", "+KN[ev.type][1][ev.stage]+":";
