@@ -11,7 +11,7 @@ var M215={};
  function oneLight(app){const all=[...app.querySelectorAll(".btn")].filter(b=>!b.classList.contains("alt")&&!b.classList.contains("ghost")&&!b.closest(".tq211,.ft214,.modal,.sheet,[role=dialog]")&&b.offsetParent!==null);
   all.forEach(b=>b.classList.remove("g1o"));if(all.length<2)return;
   const dock=all.find(b=>b.closest(".dock"));const keep=dock||all[0];all.forEach(b=>{if(b!==keep&&!b.closest(".dock"))b.classList.add("g1o")})}
- function home(app){if(app.dataset.h215===String(app.childElementCount)+":"+(app.firstElementChild&&app.firstElementChild.className))return;
+ function home(app){if(!app.dataset)return;if(app.dataset.h215===String(app.childElementCount)+":"+(app.firstElementChild&&app.firstElementChild.className))return;
   const q=s=>app.querySelector(":scope > "+s),hero=q(".heroArt"),first=q(".tu2Ofe"),main=q(".v2Main"),ch=q(".chHome"),pv=q(".pvC"),nov=q(".v2Nov");
   if(main){const anchor=first||hero;if(anchor&&anchor.nextElementSibling!==main)anchor.after(main);
    if(ch&&main.nextElementSibling!==ch)main.after(ch);if(pv&&ch&&ch.nextElementSibling!==pv)ch.after(pv);if(nov&&pv&&pv.nextElementSibling!==nov)pv.after(nov)}

@@ -23,7 +23,7 @@ function v2Inicio(root){if(!S||!S.car||!S.season||htab!=="jogo"||scr!=="hub")ret
   const oRow=oName&&T.tab.find(r=>r.name===oName),myRow=T.tab.find(r=>r.me);
   const fm=f=>(f||[]).slice(-5).map(v=>`<i class="${v>0?"v":v<0?"d":"e"}">${v>0?"V":v<0?"D":"E"}</i>`).join("");
   let plan="";try{const h=oRow&&oRow.team&&oRow.team.hist;if(h){const k=Object.keys(h).sort((a,b)=>h[b]-h[a])[0];if(k&&PLANS[k])plan=PLANS[k][0]}}catch(e){}
-  const info=[];if(myRow&&(myRow.fm||[]).length)info.push(`Você ${fm(myRow.fm)}`);if(oRow&&(oRow.fm||[]).length)info.push(`Eles ${fm(oRow.fm)}`);if(plan)info.push(`eles jogam no <b>${esc(plan)}</b>`);
+  const info=[];if(myRow&&(myRow.fm||[]).length)info.push(`Você ${fm(myRow.fm)}`);if(oRow&&(oRow.fm||[]).length)info.push(`Eles ${fm(oRow.fm)}`);if(plan)info.push(`plano deles: <b>${esc(plan.toLowerCase())}</b>`);
   hero.appendChild(mup);
   const hi=v2El(`<div class="v2HI">${info.length?`<div class="v2Form">${info.join(" · ")}</div>`:""}</div>`);
   const wkC=q(".card.wkC");if(wkC){const sk=wkC.querySelector('[data-act="wkSkip"]');const t=wkC.querySelector(".wkT b");if(t)hi.insertBefore(v2El(`<p class="small muted" style="margin:0">Pré-temporada · ${esc(t.textContent.toLowerCase())}. A janela anda a cada semana.</p>`),hi.firstChild);if(sk){sk.className="btn alt";sk.style.flex="";hi.appendChild(sk)}wkC.remove()}

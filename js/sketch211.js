@@ -102,7 +102,8 @@ var M211={};
  /* ---------- cena ---------- */
  function nm(s){return esc((s.p.short||s.p.name||"").split(" ")[0])}
  function svg211(c){const g=c.geo,H=holderOf(c),others=[{s:c.sh,x:g.h.x,y:g.h.y,i:-1}].concat(g.T.map((t,i)=>Object.assign({i},t))).filter(o=>o.i!==g.hold);
-  const pl=(o,cls,d)=>`<g class="tp ${cls}" style="animation-delay:${d}s"><circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="2.6"/>${o.s?`<text x="${o.x.toFixed(1)}" y="${(o.y+5.6).toFixed(1)}">${nm(o.s)}</text>`:""}</g>`;
+  const ALL=[{x:H.x,y:H.y}].concat(others,g.D);const up=o=>ALL.some(q=>q!==o&&Math.abs(q.x-o.x)<9&&q.y>o.y&&q.y-o.y<7);
+  const pl=(o,cls,d)=>`<g class="tp ${cls}" style="animation-delay:${d}s"><circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="2.6"/>${o.s?`<text x="${o.x.toFixed(1)}" y="${(up(o)?o.y-3.8:o.y+5.6).toFixed(1)}">${nm(o.s)}</text>`:""}</g>`;
   return `<svg id="tq211" viewBox="6 -16 88 68" preserveAspectRatio="xMidYMid meet">
    <defs><linearGradient id="tqG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5c37"/><stop offset="1" stop-color="#123a24"/></linearGradient>
    <radialGradient id="tqL" cx="${(H.x).toFixed(1)}%" cy="${((H.y+16)/68*100).toFixed(1)}%" r="45%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -124,10 +125,12 @@ var M211={};
    <circle cx="${H.x.toFixed(1)}" cy="${(H.y-3).toFixed(1)}" r="1.6" fill="#fff" filter="url(#tqGlow)" opacity=".8"/>
    <circle id="tqBall" cx="${H.x.toFixed(1)}" cy="${(H.y-3).toFixed(1)}" r="1.15" fill="#fff"/>
   </svg>`}
+ function hintN(){try{return +(localStorage.getItem("elastico-tqh")||0)}catch(e){return 9}}
+ function hintUp(){try{localStorage.setItem("elastico-tqh",String(hintN()+1))}catch(e){}}
  function ovH(){const c=M.tqC,H=holderOf(c),g=c.geo;
-  return `<div class="tq211" id="tqOv"><div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">Lance!</b><span class="tqSub">${esc(H.s.p.name)} com a bola${g.passes?" · "+g.passes+(g.passes>1?" passes":" passe"):""}</span></div>
+  return `<div class="tq211" id="tqOv"><div class="tqSc"><span>${esc(typeof S!=="undefined"&&S&&S.car&&S.car.me?S.car.me:"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div><div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">Lance!</b><span class="tqSub">${esc(H.s.p.name)} com a bola${g.passes?" · "+g.passes+(g.passes>1?" passes":" passe"):""}</span></div>
    <div class="tqPitch">${svg211(c)}<div class="tqLbl" id="tqLbl"></div><div class="tqRes" id="tqRes"></div></div>
-   <p class="tqHint">Arraste até o <b>gol</b> pra chutar (perto da linha: colocado; no fundo da rede: forte)${g.passes<2?" ou até um <b>companheiro</b> pra passar":""}. Solte pra executar.</p>
+   <p class="tqHint">${hintN()<2?`Arraste até o <b>gol</b> pra chutar (perto da linha: colocado; no fundo da rede: forte)${g.passes<2?" ou até um <b>companheiro</b> pra passar":""}. Solte pra executar.`:`Arraste até o gol ou até um companheiro e solte.`}</p>
    <button class="tqAuto" data-act="tqGo" data-v="auto">Deixar no automático</button></div>`}
  if(typeof V!=="undefined"&&V.match){const _vm=V.match;V.match=function(){let h=_vm.apply(this,arguments);try{if(M&&M.paused==="tq"&&M.tqC&&M.tqC.geo)h+=ovH()}catch(e){logE(e)}return h}}
  /* ---------- toque ---------- */
@@ -162,7 +165,10 @@ var M211={};
   if(!inside)return {res:"fora",xg:c.xgCur,roll:1,k:0};
   const edge=Math.min(a.x0-GX0,GX1-a.x0),pl=cl(Math.abs(a.x0-kx)/7,0,1),pw=a.pw;
   const pWide=edge<1.5?(1.5-edge)/1.5*0.5*(1.15-f):0,pOver=pw>0.85?(pw-0.85)/0.15*0.55*(1.15-f):0;
-  const k=cl(0.8+0.45*pl*(pw<0.3?0.55:1)*(0.85+0.3*Math.min(pw,0.85)),0.8,1.25),xg=cl(c.xgCur*k,0.02,0.9);
+  /* goleiro lê o canto: três chutes seguidos no mesmo lado e ele já sai pra lá */
+  const side=a.x0<50?"e":"d",hist=(M&&M.tqSide)||[],read=hist.length>=2&&hist.slice(-2).every(x=>x===side);if(M){M.tqSide=hist.concat([side]).slice(-3)}
+  const plR=read?pl*0.35:pl;
+  const k=cl(0.8+0.45*plR*(pw<0.3?0.55:1)*(0.85+0.3*Math.min(pw,0.85)),0.8,1.25),base=c.xg||c.xgCur,xg=cl(base*cl((c.xgCur/base)*k,0.8,1.25),0.02,0.9);/* teto total do lance: passe + chute nunca passam de -20% a +25% */
   if(Math.random()<pWide)return {res:"trave",xg,roll:1,k};if(Math.random()<pOver)return {res:"cima",xg,roll:1,k};
   const roll=Math.random();return {res:roll<xg?"gol":"defesa",xg,roll,k}}
  function segD(p,a,b){const vx=b.x-a.x,vy=b.y-a.y,L=vx*vx+vy*vy||1,t=cl(((p.x-a.x)*vx+(p.y-a.y)*vy)/L,0,1);return Math.hypot(a.x+t*vx-p.x,a.y+t*vy-p.y)}
@@ -193,10 +199,10 @@ var M211={};
   setTimeout(()=>close211(c,res,o),res==="gol"?650:1100)}
  /* aplica no motor e devolve o jogo */
  function close211(c,res,o){try{return close211x(c,res,o)}catch(e){try{logE(e)}catch(x){}try{if(M&&M.tqC===c){M.tqC=null;M.paused=M.tqNext||null;M.tqNext=null;if(typeof loop==="function")loop()}}catch(x){}}}
- function close211x(c,res,o){const Mx=M;if(!Mx||Mx.tqC!==c)return;const H=holderOf(c),nm0=H.s.p.name;
+ function close211x(c,res,o){if(!c.hc){c.hc=1;hintUp()}const Mx=M;if(!Mx||Mx.tqC!==c)return;const H=holderOf(c),nm0=H.s.p.name;
   Mx.sgf=Mx.gf;Mx.sga=Mx.ga;const gn=Mx.goals.length,e0=(Mx.ev=Mx.ev||[]).length;
   if(res==="cortado"){Mx.log.unshift({m:c.m,t:"Lance: o passe de "+nm0+" foi cortado"})}
-  else if(res==="auto"){tqTail(c.A,c.D,c.pa,c.pd,Mx,true,c.m,c.r,c.sp,c.tk,H.s,c.xgCur,c.gk,c.K,c.crO,undefined)}
+  else if(res==="auto"){const base=c.xg||c.xgCur;tqTail(c.A,c.D,c.pa,c.pd,Mx,true,c.m,c.r,c.sp,c.tk,H.s,cl(base*cl(c.xgCur/base,0.8,1.25),0.02,0.9),c.gk,c.K,c.crO,undefined)}
   else{const r=c.out;tqTail(c.A,c.D,c.pa,c.pd,Mx,true,c.m,c.r,c.sp,c.tk,H.s,r.xg,c.gk,c.K,c.crO,r.roll);
    if(res==="defesa"&&!(r.xg>0.24))Mx.log.unshift({m:c.m,t:"Lance: defesa do goleiro no chute de "+nm0});
    if(res==="fora"||res==="cima"||res==="trave")Mx.log.unshift({m:c.m,t:"Lance: "+nm0+(res==="fora"?" mandou pra fora":res==="cima"?" isolou por cima":" acertou a trave")});
@@ -210,9 +216,12 @@ var M211={};
    clearTimeout(timer);timer=setTimeout(()=>{try{fx=null;Mx.sgf=Mx.gf;Mx.sga=Mx.ga}catch(x){}after()},fast?400:(typeof rmOn==="function"&&rmOn()?1800:3000))}
   else if(q.length&&typeof playFx==="function")playFx(q,after);else{try{if(typeof fx!=="undefined")fx=null}catch(e){}after()}}
  /* simulação sem tela (testes e calibragem): mira boa, mira ruim ou automático */
- M211.sim=function(X,mode){const c=X.tqC;if(!c)return null;if(!c.sh||!c.sh.p){X.tqC=null;X.paused=X.tqNext||null;return null}if(!c.geo)c.geo=geo211(c);if(c.xgCur==null)c.xgCur=c.xg;const H=holderOf(c);let out={res:"auto",k:1};
+ M211.sim=function(X,mode){const c0=X.tqC;if(c0&&mode==="pass"){if(!c0.geo)c0.geo=geo211(c0);if(c0.xgCur==null)c0.xgCur=c0.xg;const g=c0.geo,H=holderOf(c0);let bi=-1,bv=0;g.T.forEach((t,i)=>{const v=af(t)/af(H);if(v>bv){bv=v;bi=i}});
+   if(bi>=0&&bv>1){const P=passCalc(c0,{i:bi});if(P.cut){X.tqC=null;X.paused=X.tqNext||null;(X.tqR=X.tqR||[]).push({res:"cortado",k:0.8});return {res:"cortado"}}
+    const nw=P.R0,f0=((H.s.p.a||{}).FIN||60),f1=((nw.s.p.a||{}).FIN||60);c0.xgCur=cl(c0.xgCur*cl(Math.pow(af(nw)/af(H),0.7),0.6,1.6)*Math.pow(f1/f0,0.8),0.03,0.85);c0.crO=H.s;g.hold=bi;g.passes++}mode="best"}
+  const c=X.tqC;if(!c)return null;if(!c.sh||!c.sh.p){X.tqC=null;X.paused=X.tqNext||null;return null}if(!c.geo)c.geo=geo211(c);if(c.xgCur==null)c.xgCur=c.xg;const H=holderOf(c);let out={res:"auto",k:1};
   if(mode==="auto")tqTail(c.A,c.D,c.pa,c.pd,X,true,c.m,c.r,c.sp,c.tk,H.s,c.xgCur,c.gk,c.K,c.crO,undefined);
-  else{const kx=c.geo.k.x,a=mode==="best"?{x0:kx<50?GX1-1.6:GX0+1.6,pw:0.7}:{x0:kx,pw:0.2};const r=shotCalc(c,a);tqTail(c.A,c.D,c.pa,c.pd,X,true,c.m,c.r,c.sp,c.tk,H.s,r.xg,c.gk,c.K,c.crO,r.roll);out=r;(X.tqR=X.tqR||[]).push({res:r.res,k:r.k,m:c.m})}
+  else{const kx=c.geo.k.x,last=(X.tqSide||[]).slice(-1)[0],far=kx<50?GX1-1.6:GX0+1.6,alt=last==="d"?GX0+1.6:last==="e"?GX1-1.6:far,a=mode==="best"?{x0:(Math.abs(alt-kx)>=4?alt:far),pw:0.7}:{x0:kx,pw:0.2};/* mira boa troca de canto (o goleiro lê quem repete) */const r=shotCalc(c,a);tqTail(c.A,c.D,c.pa,c.pd,X,true,c.m,c.r,c.sp,c.tk,H.s,r.xg,c.gk,c.K,c.crO,r.roll);out=r;(X.tqR=X.tqR||[]).push({res:r.res,k:r.k,m:c.m})}
   X.tqC=null;X.paused=X.tqNext||null;X.tqNext=null;return out};
 
  M211.close=close211;
@@ -223,6 +232,7 @@ var M211={};
  try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=`
  .tq211{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 14px calc(18px + env(safe-area-inset-bottom));
   background:radial-gradient(120% 80% at 50% 45%,rgba(6,20,12,.97),rgba(2,6,4,.99));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:tqFade .25s ease-out both}
+ .tq211 .tqSc{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;opacity:.85;max-width:430px;width:100%}.tq211 .tqSc span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tq211 .tqSc span:first-child{text-align:right}.tq211 .tqSc b{font-size:18px;color:#fff}
  .tq211 .tqHd{text-align:center;animation:tqPop .45s cubic-bezier(.2,.9,.3,1.35) both}
  .tq211 .tqMin{display:inline-block;font-size:12px;opacity:.6;letter-spacing:.08em;margin-right:6px}
  .tq211 .tqTit{font-size:30px;letter-spacing:.02em;color:#F2C94C;text-shadow:0 0 18px rgba(242,201,76,.45)}

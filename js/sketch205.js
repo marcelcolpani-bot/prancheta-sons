@@ -83,10 +83,11 @@ var M205={};
   const D=diffOf(S,oppStr(O.slots),M.home,row),out=outOf(O);
   return `<div class="card rpC"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Relatório do jogo</h3><div style="text-align:right">${dots(D.lv)}<br><small>${D.txt}</small></div></div>
    <p class="small" style="margin:8px 0 0">${M.home===true?"Em casa":M.home===false?"Fora de casa":"Campo neutro"}${pos?` · eles estão em ${pos}º com ${row.pts} pontos`:""}</p>
+   <p class="small" style="margin:6px 0 0"><b>${esc(axName(S))}:</b> ${esc(advice(S,O))}</p>
+   <details class="rp218"><summary class="small">Escalação provável${out.length?", "+out.length+(out.length>1?" desfalques":" desfalque"):""}${S.trn?" e treino":""}</summary>
    <p class="small" style="margin:6px 0 0"><b>Escalação provável deles</b> (${esc(O.form||"")}): ${lineup(O)||"sem informação"}</p>
    <p class="small" style="margin:6px 0 0"><b>Fora do jogo deles:</b> ${out.length?out.map(esc).join(", "):"ninguém"}</p>
-   <p class="small" style="margin:6px 0 0"><b>${esc(axName(S))}:</b> ${esc(advice(S,O))}</p>
-   ${S.trn?`<p class="small" style="margin:6px 0 0"><b>Treino da semana:</b> ${esc(S.trn)}</p>`:""}
+   ${S.trn?`<p class="small" style="margin:6px 0 0"><b>Treino da semana:</b> ${esc(S.trn)}</p>`:""}</details>
    <div style="margin-top:8px">${tqSetH()}</div></div>`}
  if(typeof V!=="undefined"&&V.pre){const _vp=V.pre;V.pre=function(){let h=_vp.apply(this,arguments);try{if(typeof ptab!=="undefined"&&ptab==="adv"&&S&&S.car&&S.mode!=="duel"&&M&&M.opp){const c=reportH(S,M),i=h.indexOf('<div class="card');h=i>=0?h.slice(0,i)+c+h.slice(i):h+c}}catch(e){logE(e)}return h}}
  /* ---------- 4. termômetro da torcida ---------- */
