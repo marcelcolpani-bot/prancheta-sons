@@ -107,7 +107,7 @@ var M204={};
  /* ---------- reuniões ---------- */
  function openMt(S,k,early){const car=S.car,B=bd(car),y=car.year,mt=B.mt[y]=B.mt[y]||{};if(mt[k])return;mt[k]="open";
   B.cur={k,y,left:B.conf>=60?2:1,log:[],early:!!early,pend:null,used:{},at:car.played||0};
-  if(k==="pre"){B.verba=Math.max(0,(car.cash||0)*0.6);B.teto=payroll(S)*1.15;B.vy=y;B.spent=0;B.over=0;B.overT=0}
+  if(k==="pre"){B.verba=Math.max(0,(car.cash||0)*0.6);B.cash0=car.cash||0;B.teto=payroll(S)*1.15;B.vy=y;B.spent=0;B.over=0;B.overT=0}
   if(k==="mid"){try{const G=B.goals.filter(g=>g.y===y),ok=G.filter(g=>prog(S,g).ok).length,pos=standing(S.season).findIndex(r=>r.me)+1;B.cur.log.push("Balanço da metade do ano: "+ok+" de "+G.length+" metas no caminho, "+pos+"º na liga, caixa de "+money(car.cash||0)+".");if(B.later&&B.later.y===y)B.cur.log.push("\"Você me pediu "+REQN[B.later.k].replace(/^Pedir /,"")+" na pré-temporada. "+(B.conf-B.later.c0>=10?"Desde então você mostrou resultado.":"Ainda não vi o resultado que eu esperava.")+"\"")}catch(e){}}
   const P=B.pres.n,br=B.hist.filter(h=>y-h.y<=2&&!h.ok).length,kp=B.hist.filter(h=>y-h.y<=2&&h.ok).length;
   if(B.conf<45)B.cur.log.push("Ele abre cobrando: \""+(B.conf<25?"Eu não vou esconder: a sua situação aqui está difícil.":"Eu esperava mais.")+"\"");
@@ -263,12 +263,14 @@ var M204={};
  /* verba da janela e teto da folha valem de verdade */
  const _cb=carBuy;carBuy=function(S,src,id){const car=S.car,B=car&&!car.ol&&!car.ch?bd(car):null,y=car&&car.year;
   try{if(B&&B.semref===y&&src!=="free"&&typeof winInfo==="function"&&winInfo(S).open)return "Você combinou com o presidente: sem reforço nesta janela.";
-   if(B&&B.verba!=null&&B.vy===y&&src!=="free"){const it=mkList(S,src).find(x=>x.p.id===id);if(it&&B.verba>0&&(B.spent||0)+it.price>B.verba*2.5&&B.conf<70)return "O presidente vetou: isso passa de 2,5 vezes a verba da janela ("+money(B.verba)+"). Com confiança 70 ou mais ele libera."}}catch(e){}
+   if(B&&B.verba!=null&&B.vy===y&&src!=="free"){const it=mkList(S,src).find(x=>x.p.id===id);if(it&&B.verba>0&&B.conf<70){const inc=vendasJan(car,B),lim=B.verba*2.5+inc;if((B.spent||0)+it.price>lim)return "O presidente vetou: com essa compra a janela passa de "+money(lim)+" (2,5 vezes a verba de "+money(B.verba)+(inc>0?" mais "+money(inc)+" que entrou de vendas":"")+"). Venda alguém, negocie mais barato ou suba a confiança pra 70."}}}catch(e){}
   const c0=car?car.cash:0,n0=car?squad(S).length:0,r=_cb.apply(this,arguments);
   try{if(B&&squad(S).length>n0){const gasto=Math.max(0,c0-car.cash);B.spent=(B.spent||0)+gasto;
-    if(B.verba!=null&&B.vy===y&&B.spent>B.verba&&!B.over){B.over=1;setConf(S,B.conf-3);bdNote(car,"O presidente "+B.pres.n+" reclamou: \"Passou da verba que combinamos.\" (confiança −3)")}
+    if(B.verba!=null&&B.vy===y&&B.spent>B.verba+vendasJan(car,B)&&!B.over){B.over=1;setConf(S,B.conf-3);bdNote(car,"O presidente "+B.pres.n+" reclamou: \"Passou da verba que combinamos.\" (confiança −3)")}
     if(B.teto&&B.vy===y&&payroll(S)>B.teto&&!B.overT){B.overT=1;setConf(S,B.conf-3);bdNote(car,"O presidente "+B.pres.n+": \"A folha passou do teto.\" (confiança −3)")}}}catch(e){}
   return r};
+ /* dinheiro que entrou desde a reunião (vendas, prêmios) volta pra verba: vendeu, pode reinvestir */
+ function vendasJan(car,B){const c0=B.cash0!=null?B.cash0:(B.verba||0)/0.6;return Math.max(0,(car.cash||0)+(B.spent||0)-c0)}
  function bdNote(car,t){try{bibNews(car,t)}catch(e){}try{if(typeof fmsg!=="undefined")fmsg=(fmsg?fmsg+" ":"")+t}catch(e){}}
  /* recado do presidente pelo perfil */
  function msgP(S,M){const car=S.car,B=bd(car),pf=B.pres.pf,pl=car.played||0;if(B.msgAt&&pl-B.msgAt<4)return;let t=null;const P=B.pres.n,win=M.gf>M.ga,lose=M.gf<M.ga;
@@ -288,7 +290,7 @@ var M204={};
   return `<p class="small" style="margin:8px 0 2px"><b>Objetivos do ano</b></p>`+G.map(g=>{const p=prog(S,g),st=g.done===1?"✔":g.done===-1?"✘":p.ok?"no caminho":"abaixo";return `<div class="kv small">${g.prom?"<b>Promessa:</b> ":""}${esc(g.txt.replace(/^Promessa: /,""))} · <span class="muted">${esc(p.now)} · ${st}</span></div>`}).join("")}
  function mtH(S){const car=S.car,B=bd(car),C=B.cur;if(!C)return "";const ttl=C.k==="pre"?"Reunião de pré-temporada":C.early?"Reunião antecipada com a diretoria":"Reunião do meio do ano";
   const btn=(k,lb,v)=>`<button class="chip" data-act="bdAsk" data-v="${k}${v?":p":""}"${C.used[k]||C.left<=0?" disabled":""}>${lb}</button>`;
-  const verbaTxt=C.k==="pre"?`<p class="small" style="margin:6px 0 0">Verba pra janela: ${money(B.verba||0)} (passou disso, ele reclama; passou de 2,5 vezes, ele veta, a não ser que a confiança esteja em 70 ou mais). Teto da folha: ${money(B.teto||payroll(S)*1.15)} por ano.</p>`:"";
+  const verbaTxt=C.k==="pre"?`<p class="small" style="margin:6px 0 0">Verba pra janela: ${money(B.verba||0)}, mais o que entrar de vendas (passou disso, ele reclama; passou de 2,5 vezes, ele veta, a não ser que a confiança esteja em 70 ou mais). Teto da folha: ${money(B.teto||payroll(S)*1.15)} por ano.</p>`:"";
   return `<div class="card main bdC"><h3 style="margin:0 0 6px">${ttl}</h3>${headH(car)}${verbaTxt}${goalsH(S)}
    ${C.log.length?`<div style="margin-top:8px">${C.log.map(t=>`<p class="small" style="margin:4px 0">${esc(t)}</p>`).join("")}</div>`:""}
    ${C.pend?`<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button class="chip" data-act="bdAns" data-v="ok">Aceitar o preço</button><button class="chip" data-act="bdAns" data-v="half">Contraproposta: metade, sem condição</button><button class="chip" data-act="bdAns" data-v="no">Deixar pra lá</button></div>`
