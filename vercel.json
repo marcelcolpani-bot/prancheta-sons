@@ -60,52 +60,5 @@
       "path": "/api/ping",
       "schedule": "17 12 * * *"
     }
-  ],
-  "redirects": [
-    {
-      "source": "/privacidade",
-      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/privacidade",
-      "permanent": false
-    },
-    {
-      "source": "/privacidade.html",
-      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/privacidade.html",
-      "permanent": false
-    },
-    {
-      "source": "/termos",
-      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/termos",
-      "permanent": false
-    },
-    {
-      "source": "/termos.html",
-      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/termos.html",
-      "permanent": false
-    },
-    {
-      "source": "/redefinir",
-      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/redefinir",
-      "permanent": false
-    },
-    {
-      "source": "/redefinir.html",
-      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/redefinir.html",
-      "permanent": false
-    },
-    {
-      "source": "/teste",
-      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/teste",
-      "permanent": false
-    },
-    {
-      "source": "/teste.html",
-      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/teste.html",
-      "permanent": false
-    },
-    {
-      "source": "/app/prancheta-teste.apk",
-      "destination": "https://prancheta-kizukai-67xtdf1be-marcelcolpani-bot.vercel.app/app/prancheta-teste.apk",
-      "permanent": false
-    }
   ]
 }

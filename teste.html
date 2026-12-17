@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Prancheta · checklist do teste</title>
+<style>
+:root{--bg:#12211A;--card:#1A2E24;--ln:#3B5446;--tx:#F3EBD3;--mu:#B9B39E;--ou:#E8B931;--ok:#5FBF7A;--es:#E8B931;--qb:#E06A5A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 120px}
+h1{margin:0 0 4px;font-size:1.6rem}h2{font-size:1.1rem;margin:28px 0 8px;color:var(--ou)}
+p.s{color:var(--mu);margin:0 0 16px}
+.it{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:8px 0}
+.it b{display:block}.it small{color:var(--mu);display:block;margin-top:2px}
+.bt{display:flex;gap:6px;margin-top:10px}.bt button{flex:1;font:inherit;font-weight:700;font-size:.9rem;padding:9px 4px;border-radius:9px;border:2px solid var(--ln);background:transparent;color:var(--tx)}
+.bt button.on[data-v=ok]{background:var(--ok);border-color:var(--ok);color:#0C1712}.bt button.on[data-v=es]{background:var(--es);border-color:var(--es);color:#0C1712}.bt button.on[data-v=qb]{background:var(--qb);border-color:var(--qb);color:#0C1712}
+input,textarea,select{width:100%;font:inherit;padding:10px;border-radius:9px;border:2px solid var(--ln);background:#0C1712;color:var(--tx);margin-top:8px}
+textarea{min-height:44px;resize:vertical}label{display:block;margin:10px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0C1712ee;border-top:1px solid var(--ln);padding:10px 16px}
+.bar div{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar button{flex:1;font:inherit;font-weight:800;padding:13px;border-radius:12px;border:0;background:var(--ou);color:#12211A}
+.bar span{color:var(--mu);font-size:.85rem;min-width:84px}
+a{color:#F6D77A}
+</style></head><body><main>
+<h1>Checklist do teste</h1>
+<p class="s">Prancheta · Kizukai Studios. Joga no celular, segue na ordem e marca cada item. Uma nota curta ajuda muito. No fim, toca em <b>Copiar relatório</b> e cola no WhatsApp do Mau. O que você marcar fica salvo neste aparelho.</p>
+<label>Seu nome<input id="nome" autocomplete="name"></label>
+<label>Aparelho<select id="ap"><option value="">Escolha</option><option>Android, app</option><option>Android, navegador</option><option>iPhone, navegador</option><option>Computador</option></select></label>
+<div id="lista"></div>
+<h2>8 · As 3 perguntas que mais importam</h2>
+<label>1. Você jogaria de novo amanhã, sem ninguém pedir?<select id="q1"><option value="">Escolha</option><option>Sim</option><option>Talvez</option><option>Não</option></select></label>
+<label>2. De 0 a 10, indicaria pra um amigo que gosta de futebol?<select id="q2"><option value="">Escolha</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+<label>3. Em que momento você pensou em fechar o jogo?<textarea id="q3"></textarea></label>
+<label>O que mais gostou?<textarea id="gostou"></textarea></label>
+<label>O que mais irritou?<textarea id="irritou"></textarea></label>
+<p class="s">Abrir o jogo: <a href="/">prancheta-kizukai.vercel.app</a> · App Android: <a href="/app/">baixar</a></p>
+</main>
+<div class="bar"><div><span id="cnt">0 de 0</span><button id="cp" type="button">Copiar relatório</button></div></div>
+<script>
+const SEC=[
+["1 · Antes de começar",[
+ ["Abrir o jogo","Pelo link, pelo app ou pela tela de início do celular."],
+ ["Criar conta e entrar","Ficou claro? Quanto tempo levou?"],
+ ["Esqueci a senha","Na tela de entrar, toque em Esqueci a senha. Chegou o e-mail? Se aparecer aviso pra falar com a Kizukai, marque Estranho."],
+ ["Som","A música e os efeitos ajudam ou cansam?"]]],
+["2 · Boas-vindas",[
+ ["As 3 telas de abertura","Se leem rápido? Deu vontade de jogar ou de pular?"],
+ ["Tela 3, Seu álbum de craques","As 3 cartas aparecem centralizadas, inteiras e com o nome completo?"]]],
+["3 · Taça de Pré-Temporada",[
+ ["Escolher o plano","As pistas do adversário ajudam ou confundem?"],
+ ["Jogo 2, reagir ou manter","Ficou claro o aviso dos 25' e o efeito no intervalo?"],
+ ["Jogo 3, vestiário e fôlego","Falar com um jogador e decidir a troca aos 70' fez sentido?"],
+ ["Final ou 3º lugar, sem dicas","Você se sentiu pronto?"],
+ ["Tempo total da Taça","A meta é até uns 14 minutos. Anote quanto levou."]]],
+["4 · Carreira (Série D)",[
+ ["Começo","Escolher clube e técnico. Algo confuso?"],
+ ["Central do clube","Avisos, Scouting sugere e Raio-X da crise."],
+ ["Pré-jogo e jogo","Escalar o melhor time e Trocar pra X."],
+ ["Fechar no meio","Feche depois do intervalo e abra de novo. Tem que voltar do intervalo, com o placar."],
+ ["Negociação","Incluir jogador seu na troca, comprar 70% ou 50% dos direitos, leilão com outro clube."],
+ ["Ficha do jogador","Nota média, assistências, em alta ou em baixa, prêmios, direitos e quer sair."],
+ ["Jogador que quer sair","Se um titular joga pouco, aparece proposta? Fez sentido?"],
+ ["Gala de fim de ano","Bola de Ouro com 3 finalistas, Revelar o vencedor e prêmios por região e liga."]]],
+["5 · Progresso salvo",[
+ ["Abrir no dia seguinte","Está tudo lá?"],
+ ["Outro aparelho ou navegador","Entre com a mesma conta. A carreira aparece?"],
+ ["Sair e entrar de novo","Nada se perde?"]]],
+["6 · Online, duelos e loja (com bots)",[
+ ["Campeonato online","Fundar o clube, horário combinado e plano pré-programado."],
+ ["Liga de ranking","Duelar, espera da fila, pontos e faixas."],
+ ["Conquistas, loja, Passe e Desafio diário","Dá pra entender sem explicação?"]]],
+["7 · Olhar geral",[
+ ["Texto","Algum texto pequeno ou difícil de ler?"],
+ ["Botões","Algum botão pequeno ou que não responde?"],
+ ["Telas","Alguma tela em que você ficou perdido?"],
+ ["Velocidade","Alguma coisa lenta ou travando?"]]]];
+const K="prancheta-checklist-v1";let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const L=document.getElementById("lista");let n=0;
+SEC.forEach(([t,its],si)=>{const h=document.createElement("h2");h.textContent=t;L.appendChild(h);
+ its.forEach(([a,b],ii)=>{const id=si+"_"+ii;n++;const d=document.createElement("div");d.className="it";
+  d.innerHTML='<b></b><small></small><div class="bt"><button type="button" data-v="ok">OK</button><button type="button" data-v="es">Estranho</button><button type="button" data-v="qb">Quebrou</button></div><textarea placeholder="Nota (opcional)"></textarea>';
+  d.querySelector("b").textContent=a;d.querySelector("small").textContent=b;
+  const ta=d.querySelector("textarea"),bs=[...d.querySelectorAll(".bt button")];const cur=st[id]||{};ta.value=cur.n||"";
+  const pint=()=>bs.forEach(x=>x.classList.toggle("on",(st[id]||{}).v===x.dataset.v));pint();
+  bs.forEach(x=>x.addEventListener("click",()=>{st[id]=Object.assign(st[id]||{},{v:(st[id]||{}).v===x.dataset.v?"":x.dataset.v});pint();sv();conta()}));
+  ta.addEventListener("input",()=>{st[id]=Object.assign(st[id]||{},{n:ta.value});sv()});
+  L.appendChild(d)})});
+["nome","ap","q1","q2","q3","gostou","irritou"].forEach(k=>{const e=document.getElementById(k);e.value=(st.f||{})[k]||"";e.addEventListener("input",()=>{st.f=Object.assign(st.f||{},{[k]:e.value});sv()});e.addEventListener("change",()=>{st.f=Object.assign(st.f||{},{[k]:e.value});sv()})});
+function conta(){let c=0;SEC.forEach((s,si)=>s[1].forEach((x,ii)=>{if((st[si+"_"+ii]||{}).v)c++}));document.getElementById("cnt").textContent=c+" de "+n}conta();
+const NM={ok:"OK",es:"Estranho",qb:"Quebrou"};
+document.getElementById("cp").addEventListener("click",async()=>{const f=st.f||{};let o=["Prancheta · relatório de teste","Nome: "+(f.nome||"?")+" · Aparelho: "+(f.ap||"?"),"Data: "+new Date().toLocaleDateString("pt-BR"),""];
+ const prob=[];SEC.forEach(([t,its],si)=>{o.push("*"+t+"*");its.forEach(([a],ii)=>{const s=st[si+"_"+ii]||{};const v=s.v?NM[s.v]:"não testado";o.push("- "+a+": "+v+(s.n?" ("+s.n.trim()+")":""));if(s.v==="qb"||s.v==="es")prob.push((s.v==="qb"?"QUEBROU ":"Estranho ")+a)});o.push("")});
+ o.push("*As 3 perguntas*","1. Jogaria de novo amanhã: "+(f.q1||"?"),"2. Indicaria (0 a 10): "+(f.q2||"?"),"3. Pensou em fechar quando: "+(f.q3||"?"),"Mais gostou: "+(f.gostou||"?"),"Mais irritou: "+(f.irritou||"?"));
+ if(prob.length)o.splice(4,0,"Resumo dos problemas: "+prob.join("; "),"");
+ const txt=o.join("\n");const b=document.getElementById("cp");
+ try{await navigator.clipboard.writeText(txt);b.textContent="Copiado! Cola no WhatsApp do Mau"}catch(e){const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");b.textContent="Copiado! Cola no WhatsApp do Mau"}catch(_){b.textContent="Não deu pra copiar"}t.remove()}
+ setTimeout(()=>b.textContent="Copiar relatório",2500)});
+</script></body></html>

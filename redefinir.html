@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Prancheta · nova senha</title>
+<style>body{margin:0;background:#12211A;color:#F3EBD3;font:16px/1.5 system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}.bx{width:100%;max-width:360px}h1{margin:0 0 8px}input{width:100%;box-sizing:border-box;font:inherit;padding:12px;border-radius:10px;border:2px solid #3B5446;background:#0C1712;color:#F3EBD3;margin-top:6px}button{width:100%;font:inherit;font-weight:800;padding:13px;border-radius:12px;border:0;margin-top:14px;background:#E8B931;color:#12211A}.m{margin-top:12px;color:#F6D77A;min-height:1.2em}a{color:#F6D77A}</style></head>
+<body><form class="bx"><h1>Nova senha</h1><p>Escolha uma senha nova pra sua conta da Prancheta.</p>
+<label>Senha nova (mínimo 6 caracteres)<input id="p1" type="password" minlength="6" autocomplete="new-password" required></label>
+<label>Repita a senha<input id="p2" type="password" minlength="6" autocomplete="new-password" required></label>
+<button type="submit">Salvar e jogar</button><div class="m" role="status"></div></form>
+<script src="js/kz-config.js"></script>
+<script>
+(function(){const C=window.KZ_CFG,base=C.url.replace(/\/+$/,""),m=document.querySelector(".m");
+const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search);
+const err=h.get("error_description")||q.get("error_description");
+let tk=h.get("access_token"),rt=h.get("refresh_token");
+if(err){m.textContent="O link não vale mais ("+err+"). Peça outro em Esqueci a senha.";}
+else if(!tk){m.textContent="Abra esta página pelo link que chegou no seu e-mail.";}
+document.querySelector("form").addEventListener("submit",async ev=>{ev.preventDefault();const a=p1.value,b=p2.value;
+  if(a.length<6){m.textContent="Use pelo menos 6 caracteres.";return}if(a!==b){m.textContent="As duas senhas não estão iguais.";return}
+  if(!tk){m.textContent="Abra esta página pelo link que chegou no seu e-mail.";return}
+  m.textContent="Salvando...";
+  try{const r=await fetch(base+"/auth/v1/user",{method:"PUT",headers:{"apikey":C.key,"Authorization":"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify({password:a})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.message||("erro "+r.status));
+    const exp=Math.floor(Date.now()/1000)+(+h.get("expires_in")||3600);
+    localStorage.setItem("kz-sessao",JSON.stringify({access_token:tk,refresh_token:rt,expires_at:exp,user:{id:j.id,email:j.email}}));
+    m.textContent="Senha trocada. Abrindo o jogo...";setTimeout(()=>location.replace("/"),900)}
+  catch(e){m.textContent=/same/i.test(e.message)?"Essa já é a sua senha atual. Escolha outra.":"Não deu: "+e.message}});
+})();
+</script></body></html>
