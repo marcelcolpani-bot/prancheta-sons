@@ -69,7 +69,7 @@ var M204={};
   G.push({id:"liga",k:"liga",txt:"Terminar a liga em "+(car.goal||8)+"º ou melhor",v:car.goal||8,w:2});
   if(pf==="amb")G.push({id:"copa",k:"copa",txt:"Chegar às quartas da Copa Nacional",v:3,w:1});
   else if(pf!=="pac")G.push({id:"copa",k:"copa",txt:"Chegar às oitavas da Copa Nacional",v:2,w:1});
-  if(pf==="pao")G.push({id:"cx",k:"cx",txt:"Terminar o ano com o caixa no mínimo 90% do começo",w:1});
+  if(pf==="pao"){const c0=car.cash0!=null?car.cash0:(car.cash||0);G.push({id:"cx",k:"cx",txt:"Terminar o ano com pelo menos "+money(c0*0.9)+" em caixa (90% dos "+money(c0)+" do começo)",w:1})}
   if(pf==="for")G.push({id:"base",k:"base",txt:"Garotos de até 21 anos somarem 20 jogos",v:20,w:1});
   if(pf==="vai")G.push({id:"big",k:"big",txt:"Vencer 2 jogos grandes",v:2,w:1});
   if(pf==="tor")G.push({id:"tor",k:"tor",txt:"Torcida terminar o ano maior do que começou",w:1});
@@ -79,7 +79,7 @@ var M204={};
  function prog(S,g){const car=S.car,T=S.season,B=bd(car);
   if(g.k==="liga"){const pos=standing(T).findIndex(r=>r.me)+1;return {now:pos+"º",ok:pos<=g.v}}
   if(g.k==="copa"){const st=(T.cal||[]).filter(e=>e.type==="nac"&&e.my).reduce((a,e)=>Math.max(a,e.stage),-1),alive=T.ko&&T.ko.nac&&T.ko.nac.alive;const reach=alive?st+1:st;return {now:reach>=0?KN.nac[1][Math.min(reach,5)]:"ainda não jogou",ok:reach>=g.v}}
-  if(g.k==="cx")return {now:money(car.cash||0),ok:(car.cash||0)>=(car.cash0||0)*0.9};
+  if(g.k==="cx")return {now:money(car.cash||0)+" de "+money((car.cash0||0)*0.9)+" necessários",ok:(car.cash||0)>=(car.cash0||0)*0.9};
   if(g.k==="base"){const n=squad(S).filter(p=>(p.age||25)<=21).reduce((a,p)=>a+Math.max(0,(p.gp||0)-(p.gp0||0)),0);return {now:n+" jogos",ok:n>=g.v}}
   if(g.k==="big"){const n=B.bigW&&B.bigW.y===car.year?B.bigW.n:0;return {now:n+" vitória"+(n===1?"":"s"),ok:n>=g.v}}
   if(g.k==="tor"){const f=(carClub(car)||{}).fans||1;return {now:Math.round(f*100)+"%",ok:f>=(B.fans0||f)}}
