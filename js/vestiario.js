@@ -190,7 +190,7 @@ function penCapB(S,p){const c=typeof capOn==="function"?capOn(S):null;if(!c)retu
 const POLP=0.012,POLT=["o juiz não deu um pênalti claro a nosso favor","o juiz anulou um gol nosso num impedimento duvidoso","o juiz deu falta num lance limpo e o contra-ataque nosso morreu"];
 {const _card=card;card=function(T,s,M,isUs,m,direct){const was=s.p;_card(T,s,M,isUs,m,direct);
   if(isUs&&!M._capCard&&typeof capOn==="function"&&T.cap!=null){const c=capOn(T);if(c&&c!==was&&perfOf(c)==="Esquentado"&&Math.random()<0.2){const cs=T.slots.find(z=>z.p===c);if(cs){M._capCard=1;M.log.unshift({m,c:"bad",t:"Capitão "+c.name+" reclamou demais do cartão e também foi advertido"});_card(T,cs,M,true,m,false);M._capCard=0}}}}}
-{const _st=stepTick;stepTick=function(S,M){_st(S,M);if(M.pol||M.done||M.tick<3||M.tick>16||Math.random()>POLP*5)return;
+{const _st=stepTick;stepTick=function(S,M){_st(S,M);if(M.pol||M.done||M.tick<3||M.tick>16||Math.random()>POLP*1.2)return;
   const c=capOn(S);if(!c)return;const t=perfOf(c),txt=pick(POLT),m=M.min;M.pol={t:txt,cap:c.name,tr:t};
   if(t==="Líder"){act(S).forEach(z=>{z.p.moral=clamp((z.p.moral||0)+0.2,-5,5)});M.pol.r="lider";M.log.unshift({m,t:"Polêmica: "+txt+". O capitão "+c.name+" conversou com o árbitro e segurou o time"})}
   else if(t==="Esquentado"){M.pol.r="esq";M.log.unshift({m,c:"bad",t:"Polêmica: "+txt+". O capitão "+c.name+" partiu pra cima do árbitro"});const cs=S.slots.find(z=>z.p===c);if(cs&&Math.random()<0.5)card(S,cs,M,true,m,false);else c.pil=Math.max(c.pil||0,1)}
