@@ -25,6 +25,6 @@ var M212={};
  .btn,.chip,.nvNd,button{transition:transform .18s cubic-bezier(.2,.9,.3,1.5),filter .15s}
  .btn:active,.chip:active,.nvNd:active,button:active{transform:scale(.96);transition-duration:.06s;filter:brightness(.92)}
  /* uma luz por tela: na parada, a sugestão do auxiliar vira contorno dourado; o único botão cheio é "Voltar para o jogo" */
- .v2DecB .btn:not(.alt){background:transparent!important;color:#F2C94C!important;border:1.5px solid rgba(242,201,76,.7)!important;box-shadow:none!important}
+ html body #app .v2DecB .btn:not(.alt){background:transparent!important;color:#F2C94C!important;border:1.5px solid rgba(242,201,76,.7)!important;box-shadow:none!important}
  @media (prefers-reduced-motion:reduce){#app.scrIn *,.scPop{animation:none!important}.btn,.chip,button{transition:none}}`;document.head.appendChild(st)}}catch(e){}
 })();

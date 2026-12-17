@@ -28,7 +28,7 @@ var M205={};
   const out=squad(S).filter(p=>p.unav>0&&S.slots.some(z=>z.p===p)).length;d+=out*1.2;
   const lv=d<=-6?1:d<=-2?2:d<2?3:d<6?4:5;return {lv,d,txt:DL[lv-1]}}
  function dots(lv){return `<span class="dfD" aria-label="Dificuldade ${lv} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=lv?"on l"+lv:""}"></i>`).join("")}</span>`}
- function nextH(S){const car=S.car,T=S.season;if(!T||!T.tab)return "";let nx=null;try{nx=nextOf139(T,car.me)}catch(e){}if(!nx||!nx.o)return "";
+ function nextH(S){const car=S.car,T=S.season;if(!T||!T.tab)return "";try{const e0=T.cal&&T.cal[T.step];if(e0&&e0.type!=="liga")return ""}catch(e){}/* sketch 216: o próximo jogo de verdade não é da liga (o card grande já mostra): nada de dois "próximos jogos" */let nx=null;try{nx=nextOf139(T,car.me)}catch(e){}if(!nx||!nx.o)return "";
   const D=diffOf(S,rowStr(nx.o),nx.home,nx.o);
   return `<div class="card dfC"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div><small class="muted">Próximo jogo da liga</small><br><b>${esc(nx.o.name)}</b> <span class="small muted">${nx.home?"em casa":"fora"}</span></div><div style="text-align:right">${dots(D.lv)}<br><small>${D.txt}</small></div></div></div>`}
  M205.diffOf=diffOf;
