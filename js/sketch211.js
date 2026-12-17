@@ -96,7 +96,10 @@ var M211={};
   T.forEach((t,i)=>{[h].concat(T.slice(0,i)).forEach(o=>{const dx=t.x-o.x,dy=t.y-o.y,dd=Math.hypot(dx,dy);if(dd<13){const k=(13-dd)/(dd||1),ux=Math.abs(dx)<1?(o.x<50?1:-1):dx;t.x=cl(t.x+ux*k*1.2,16,84);t.y=cl(t.y+dy*k*0.6,8,40)}})});
   const D=[{x:h.x*0.65+50*0.35+R2(-2,2),y:h.y*0.55},{x:(T[0]?T[0].x:40)+R2(-3,3)*1+(T[0]&&T[0].x<50?3:-3),y:(T[0]?T[0].y:14)-R2(2,4)},{x:50+R2(-6,6),y:R2(7,10)}];
   const ours=[h].concat(T);D.forEach(d=>{for(let it=0;it<6;it++){ours.forEach(o=>{const dx=d.x-o.x,dy=d.y-o.y,dd=Math.hypot(dx,dy);if(dd<5.5){const k=(5.5-dd)/(dd||1);d.x+=dx*k||1.5;d.y+=dy*k}})}d.x=cl(d.x,12,88);d.y=cl(d.y,4,48)});
-  return {h,T,D,k:{x:50+(h.x-50)*0.12,y:2},hold:-1,passes:0}}
+  if(r==="lado"&&T.length){/* sketch 225: cruzamento de verdade, da linha de fundo */h.x=50+side*R2(29,33);h.y=R2(4,9);
+   T[0].x=50-side*R2(0,6);T[0].y=R2(7,11);if(T[1]){T[1].x=50+side*R2(5,10);T[1].y=R2(13,18)}
+   D.length=0;D.push({x:h.x-side*R2(3,5),y:h.y+R2(3,5)},{x:T[0].x+R2(-2,2),y:T[0].y-R2(2,3)},{x:(T[1]?T[1].x:50)+R2(-2,2),y:(T[1]?T[1].y:15)-R2(2,3)})}
+  return {h,T,D,k:{x:50+(h.x-50)*(r==="lado"?0.18:0.12),y:2},hold:-1,passes:0,cross:r==="lado"}}
  M211.geo=geo211;
  function holderOf(c){const g=c.geo;return g.hold<0?{s:c.sh,x:g.h.x,y:g.h.y}:g.T[g.hold]}
  /* ---------- cena ---------- */
@@ -128,14 +131,15 @@ var M211={};
  function hintN(){try{return +(localStorage.getItem("elastico-tqh")||0)}catch(e){return 9}}
  function hintUp(){try{localStorage.setItem("elastico-tqh",String(hintN()+1))}catch(e){}}
  function ovH(){const c=M.tqC,H=holderOf(c),g=c.geo;
-  return `<div class="tq211" id="tqOv"><div class="tqSc"><span>${esc(typeof S!=="undefined"&&S&&S.car&&S.car.me?S.car.me:"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div><div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">Lance!</b><span class="tqSub">${esc(H.s.p.name)} com a bola${g.passes?" · "+g.passes+(g.passes>1?" passes":" passe"):""}</span></div>
+  return `<div class="tq211${c.fresh?" fr":""}" id="tqOv"><div class="tqSc"><span>${esc(typeof S!=="undefined"&&S&&S.car&&S.car.me?S.car.me:"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div><div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">${g.passes?"Lance!":({lado:"Cruzamento!",contra:"Contra-ataque!",longa:"Bola longa!",roubada:"Roubada!"}[c.r]||"Lance!")}</b><span class="tqSub">${esc(H.s.p.name)} ${g.cross&&!g.passes?"na linha de fundo":"com a bola"}${g.passes?" · "+g.passes+(g.passes>1?" passes":" passe"):""}</span></div>
    <div class="tqPitch">${svg211(c)}<div class="tqLbl" id="tqLbl"></div><div class="tqRes" id="tqRes"></div></div>
-   <p class="tqHint">${hintN()<2?`Arraste até o <b>gol</b> pra chutar (perto da linha: colocado; no fundo da rede: forte)${g.passes<2?" ou até um <b>companheiro</b> pra passar":""}. Solte pra executar.`:`Arraste até o gol ou até um companheiro e solte.`}</p>
+   <p class="tqHint">${g.cross&&!g.passes?`Arraste até um ponto da <b>área</b> pra cruzar. Quem estiver perto cabeceia ou chuta de primeira.`:c.fresh?`De primeira! Chute logo, antes do goleiro se ajeitar.`:hintN()<2?`Arraste até o <b>gol</b> pra chutar (perto da linha: colocado; no fundo da rede: forte)${g.passes<2?" ou até um <b>companheiro</b> pra passar":""}. Solte pra executar.`:`Arraste até o gol ou até um companheiro e solte.`}</p>
    <button class="tqAuto" data-act="tqGo" data-v="auto">Deixar no automático</button></div>`}
  if(typeof V!=="undefined"&&V.match){const _vm=V.match;V.match=function(){let h=_vm.apply(this,arguments);try{if(M&&M.paused==="tq"&&M.tqC&&M.tqC.geo)h+=ovH()}catch(e){logE(e)}return h}}
  /* ---------- toque ---------- */
  function pt(svg,e){const P=svg.createSVGPoint();P.x=e.clientX;P.y=e.clientY;const m=svg.getScreenCTM();return m?P.matrixTransform(m.inverse()):{x:0,y:0}}
  function readAim(c,T){const g=c.geo,H=holderOf(c);
+  if(g.cross&&!g.passes&&T.y>1.2&&T.x>=18&&T.x<=82&&T.y<=24)return {k:"cross",T};
   if(T.y<=1.2){const dy=H.y-T.y,x0=dy>0.5?H.x+(T.x-H.x)*(H.y-0)/dy:T.x,pw=cl(-T.y/13,0,1);return {k:"shot",x0,pw,T}}
   if(g.passes<2){let best=null,bd=9;g.T.forEach((t,i)=>{if(i===g.hold)return;const d=Math.hypot(t.x-T.x,t.y-T.y);if(d<bd){bd=d;best=i}});
    if(g.hold>=0&&Math.hypot(g.h.x-T.x,g.h.y-T.y)<bd){best=-2;bd=Math.hypot(g.h.x-T.x,g.h.y-T.y)}
@@ -144,6 +148,7 @@ var M211={};
  function mateAt(c,i){const g=c.geo;return i===-2?{s:c.sh,x:g.h.x,y:g.h.y}:g.T[i]}
  function lblFor(c,a){if(a.k==="shot"){const inside=a.x0>=GX0&&a.x0<=GX1;if(!inside)return ["Fora do gol","bad"];
    const kx=c.geo.k.x,side=a.x0<kx?"no canto esquerdo":"no canto direito",far=Math.abs(a.x0-kx)>4.5;return [(a.pw>0.85?"Bomba ":a.pw<0.3?"Chute fraco ":a.pw<0.6?"Chute colocado ":"Chute firme ")+(far?side:"em cima do goleiro"),a.pw>0.85?"warn":far?"good":"warn"]}
+  if(a.k==="cross"){let bi=-1,bd=9;c.geo.T.forEach((t,i)=>{const d=Math.hypot(t.x-a.T.x,t.y-a.T.y);if(d<bd){bd=d;bi=i}});return bi>=0?["Cruzamento pra "+(c.geo.T[bi].s.p.short||c.geo.T[bi].s.p.name),"good"]:["Cruzamento sem ninguém por perto","warn"]}
   if(a.k==="pass")return ["Passe pra "+(mateAt(c,a.i).s.p.short||mateAt(c,a.i).s.p.name),"good"];return ["Solte no gol ou num companheiro",""]}
  function mount(){const ov=document.getElementById("tqOv"),svg=document.getElementById("tq211");if(!ov||!svg||svg.dataset.on)return;svg.dataset.on=1;const c=M.tqC;if(!c)return;
   if(!c.amb){c.amb=1;try{if(typeof crowdSet==="function")crowdSet(.55,.5)}catch(e){}try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
@@ -161,7 +166,9 @@ var M211={};
  const eo=t=>1-Math.pow(1-t,3);
  function anim(dur,fn,done){if(typeof requestAnimationFrame!=="function"){fn(1);done();return}const t0=performance.now();const f=now=>{const t=cl((now-t0)/dur,0,1);fn(t);if(t<1)requestAnimationFrame(f);else done()};requestAnimationFrame(f)}
  function sndKick(strong){try{if(typeof sndOn!=="undefined"&&sndOn&&typeof ac==="function"&&ac()){const t=AC.currentTime;hit(t,{f:strong?170:130,f2:55,d:.13,g:strong?.32:.22});hit(t,{nz:1,f:2400,d:.04,g:.06})}}catch(e){}}
- function shotCalc(c,a){const H=holderOf(c),f=((H.s.p.a||{}).FIN||60)/100,kx=c.geo.k.x,inside=a.x0>=GX0&&a.x0<=GX1;
+ function shotCalc(c,a){const H=holderOf(c),fresh=c.fresh&&(typeof performance!=="undefined"?performance.now():Date.now())-c.fresh<1500,hd=fresh&&c.head,f=((H.s.p.a||{})[hd?"AER":"FIN"]||60)/100,kx=fresh&&c.kOld!=null?c.kOld:c.geo.k.x;
+  if(fresh){a=Object.assign({},a,{x0:a.x0+(Math.random()-0.5)*2*2.2*(1.1-f)});if(hd)a.pw=0.6}/* de primeira: goleiro ainda fora de posição, mas a mira treme mais; cabeceio usa o jogo aéreo */
+  const inside=a.x0>=GX0&&a.x0<=GX1;
   if(!inside)return {res:"fora",xg:c.xgCur,roll:1,k:0};
   const edge=Math.min(a.x0-GX0,GX1-a.x0),pl=cl(Math.abs(a.x0-kx)/7,0,1),pw=a.pw;
   const pWide=edge<1.5?(1.5-edge)/1.5*0.5*(1.15-f):0,pOver=pw>0.85?(pw-0.85)/0.15*0.55*(1.15-f):0;
@@ -174,8 +181,17 @@ var M211={};
  function segD(p,a,b){const vx=b.x-a.x,vy=b.y-a.y,L=vx*vx+vy*vy||1,t=cl(((p.x-a.x)*vx+(p.y-a.y)*vy)/L,0,1);return Math.hypot(a.x+t*vx-p.x,a.y+t*vy-p.y)}
  function passCalc(c,a){const H=holderOf(c),R0=mateAt(c,a.i),pas=((H.s.p.a||{}).PAS||60)/100;let p=0.04;
   c.geo.D.forEach(d=>{const dd=segD(d,H,R0);p=Math.max(p,dd<2.5?0.7:dd<5?0.3:0.04)});p*=(1.25-pas);if(Math.hypot(R0.x-H.x,R0.y-H.y)>35)p+=0.08;return {cut:Math.random()<cl(p,0.02,0.85),R0,H}}
+ function fresh(c,kNew){const now=typeof performance!=="undefined"?performance.now():Date.now();c.fresh=now;c.kOld=c.geo.k.x;const kn=kNew!=null?kNew:50+(holderOf(c).x-50)*0.12;
+  setTimeout(()=>{try{if(M&&M.tqC===c&&!c.busy&&c.fresh===now){c.geo.k.x=kn;c.fresh=0;render()}}catch(e){}},1500)}
  function exec(c,a){c.busy=true;const svg=document.getElementById("tq211"),ball=svg&&svg.querySelector("#tqBall"),kp=svg&&svg.querySelector("#tqK"),H=holderOf(c);
   const bx=+ball.getAttribute("cx"),by=+ball.getAttribute("cy");
+  if(a.k==="cross"){const g=c.geo;let bi=-1,bd=9;g.T.forEach((t,i)=>{const d=Math.hypot(t.x-a.T.x,t.y-a.T.y);if(d<bd){bd=d;bi=i}});
+   let dd=99;g.D.forEach(d=>{dd=Math.min(dd,Math.hypot(d.x-a.T.x,d.y-a.T.y))});const R0=bi>=0?g.T[bi]:null,aer=R0?((R0.s.p.a||{}).AER||60):0,cr=((H.s.p.a||{}).PAS||60);
+   const pCut=bi<0?1:cl(0.12+(dd<4?0.3:dd<7?0.12:0)+bd/9*0.2-(aer-60)/220-(cr-60)/300,0.05,0.75),cut=Math.random()<pCut;sndKick(false);
+   anim(620,t=>{const e=eo(t);ball.setAttribute("cx",bx+(a.T.x-bx)*e);ball.setAttribute("cy",by+(a.T.y-3-by)*e);ball.setAttribute("r",(1.15+Math.sin(Math.PI*t)*1.3).toFixed(2))},()=>{ball.setAttribute("r",1.15);
+    if(cut){result(c,"cortado",{who:H.s,cross:1});return}
+    const nw=R0;nw.x=a.T.x;nw.y=a.T.y;c.xgCur=cl(c.xgCur*cl(Math.pow(af(nw)/Math.max(0.05,af(H)),0.5),0.8,1.5)*Math.pow(aer/((H.s.p.a||{}).FIN||60),0.5),0.03,0.85);c.crO=H.s;g.hold=bi;g.passes++;
+    c.head=a.T.y<=13;fresh(c);c.busy=false;render()});return}
   if(a.k==="pass"){const P=passCalc(c,a);sndKick(false);try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}
    const end=P.cut?(()=>{let best=c.geo.D[0],bd=99;c.geo.D.forEach(d=>{const dd=segD(d,P.H,P.R0);if(dd<bd){bd=dd;best=d}});return {x:best.x,y:best.y-2}})():{x:P.R0.x,y:P.R0.y-3};
    anim(P.cut?330:420,t=>{const e=eo(t);ball.setAttribute("cx",bx+(end.x-bx)*e);ball.setAttribute("cy",by+(end.y-by)*e)},()=>{
@@ -183,7 +199,7 @@ var M211={};
     const old=H,nw=P.R0,f0=((old.s.p.a||{}).FIN||60),f1=((nw.s.p.a||{}).FIN||60);
     c.xgCur=cl(c.xgCur*cl(Math.pow(af(nw)/af(old),0.7),0.6,1.6)*Math.pow(f1/f0,0.8),0.03,0.85);c.crO=old.s;
     if(a.i===-2)c.geo.hold=-1;else{c.geo.hold=a.i}c.geo.passes++;
-    const D=c.geo.D;let ni=0,nd=99;D.forEach((d,i)=>{const dd=Math.hypot(d.x-nw.x,d.y-nw.y);if(dd<nd){nd=dd;ni=i}});{const dx=nw.x-D[ni].x,dy=nw.y-2-D[ni].y,dd=Math.hypot(dx,dy);if(dd>5){D[ni].x+=dx*(1-5/dd)*0.5;D[ni].y+=dy*(1-5/dd)*0.5}}c.geo.k.x=50+(nw.x-50)*0.12;
+    const D=c.geo.D;let ni=0,nd=99;D.forEach((d,i)=>{const dd=Math.hypot(d.x-nw.x,d.y-nw.y);if(dd<nd){nd=dd;ni=i}});{const dx=nw.x-D[ni].x,dy=nw.y-2-D[ni].y,dd=Math.hypot(dx,dy);if(dd>5){D[ni].x+=dx*(1-5/dd)*0.5;D[ni].y+=dy*(1-5/dd)*0.5}}c.head=false;fresh(c,50+(nw.x-50)*0.12);
     c.busy=false;render()});return}
   const r=shotCalc(c,a);c.out=r;sndKick(a.pw>0.6);try{navigator.vibrate&&navigator.vibrate(a.pw>0.85?35:20)}catch(e){}
   const tx=r.res==="fora"?a.x0+(a.x0<50?-4:4):r.res==="trave"?(a.x0<50?GX0:GX1):a.x0,ty=r.res==="cima"?-15:r.res==="defesa"?1:r.res==="gol"?-4.5:r.res==="trave"?0:-8;
@@ -193,7 +209,7 @@ var M211={};
     if(r.res==="gol"){const n=svg.querySelector("#tqGoal");n&&n.classList.add("hit");try{const t=AC&&AC.currentTime;if(t!=null&&sndOn)hit(t,{nz:1,f:700,d:.35,g:.12})}catch(e){}}
     if(r.res==="trave"){try{if(sndOn&&ac()){const t=AC.currentTime;hit(t,{w:"triangle",f:1900,d:.5,g:.09})}}catch(e){}}
     result(c,r.res,{who:H.s})})}
- const RTX={gol:["GOL!","g"],defesa:["Defesa do goleiro","n"],fora:["Pra fora","b"],cima:["Por cima","b"],trave:["Na trave!","b"],cortado:["Cortaram o passe","b"]};
+ const RTX={gol:["GOL!","g"],defesa:["Defesa do goleiro","n"],fora:["Pra fora","b"],cima:["Por cima","b"],trave:["Na trave!","b"],cortado:["A zaga cortou","b"]};
  function result(c,res,o){const el=document.getElementById("tqRes");if(el){el.textContent=RTX[res][0];el.className="tqRes on "+RTX[res][1]}
   if(res!=="gol"){try{if(typeof sfxUuuh==="function")sfxUuuh(true)}catch(e){}}
   setTimeout(()=>close211(c,res,o),res==="gol"?650:1100)}
@@ -244,6 +260,7 @@ var M211={};
  .tq211 .tp.us circle{fill:#dfe9e4}.tq211 .tp.us.off{opacity:.45}.tq211 .tp.hold circle{fill:#fff}
  .tq211 .tp.th circle{fill:#b8473f}.tq211 .tp.gk rect{fill:#e08b3a;stroke:rgba(0,0,0,.5);stroke-width:.4}
  .tq211 .tp text{font-size:3.1px;fill:#fff;fill-opacity:.82;text-anchor:middle;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:.5}
+ .tq211.fr .tqRing{stroke:#8fe3a8;animation:tqFr 1.5s linear both}@keyframes tqFr{from{opacity:1;transform:scale(1.9)}to{opacity:.2;transform:scale(.8)}}
  .tq211 .tqRing{transform-box:fill-box;transform-origin:center;animation:tqRing 1.2s ease-out infinite}
  .tq211 #tqGoal.hit{animation:tqNet .5s ease-out}
  .tq211 .tqLbl{position:absolute;left:50%;top:10px;transform:translateX(-50%) translateY(-6px);opacity:0;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);font-size:13px;font-weight:700;white-space:nowrap;transition:opacity .15s,transform .2s cubic-bezier(.2,.9,.3,1.3)}
