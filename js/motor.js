@@ -329,7 +329,7 @@ function oppAI(S,M){if((S.car||S.mode==="duel")&&typeof oppAI2==="function")retu
    Difícil: 3, logo depois das paradas (30', 50' e 75'); na parada o olheiro só dá uma pista do que vem (OPIS).
    Cada mudança escolhe a melhor resposta: contra o plano que está dando certo pra você, fechar a jogada por onde você
    mais cria, ou mudar a formação pelo placar. Troca por cansaço segue à parte. Copa e Temporada usam o oppAI antigo. */
-const OPT=[[9],[5,9],[6,10,15]],OPH=[[],[],[5,9,14]];
+const OPT=[[9],[5,9],[6,10,15]],OPH=[[5],[7],[5,9,14]];/* sketch 224: fácil e médio também ganham 1 pista do olheiro antes da mudança do intervalo */
 const OPIS={plan:{pressao:"o auxiliar deles está mandando o time subir a marcação",retranca:"o técnico deles pede o time mais recuado, esperando o contra-ataque",posse:"o técnico deles pede calma e toque curto pros meias",area:"o técnico deles chamou os mais altos e apontou para a área",equil:"o técnico deles pede o time mais equilibrado, sem se expor"},
   fix:{contra:"os laterais deles foram chamados no banco: estão preocupados com o seu contra-ataque",lado:"o técnico deles conversa com os laterais, olhando para os seus pontas",dentro:"os volantes deles foram chamados: o seu meio está incomodando",longa:"os zagueiros deles combinam alguma coisa sobre a bola longa",roubada:"o goleiro deles recebeu instrução para sair jogando de outro jeito",parada:"eles estão ensaiando a marcação na bola parada"},
   atk:"um atacante deles está aquecendo, e o técnico gesticula para o time ir para cima",def:"um zagueiro deles está aquecendo, e o técnico pede o time mais fechado","ment+":"o técnico deles gesticula para o time subir e ir para cima","ment-":"o técnico deles pede o time mais recuado, segurando o resultado"};
@@ -349,7 +349,7 @@ function oppAI2(S,M){const O=M.opp,t=M.tick,d=M.ga-M.gf,DL=S.car?S.car.dif||0:(S
   if(DL&&t===1&&S.mode!=="duel"){const mine=planOf(S.ins,S,true);if(mine&&O.cp!==mine&&!COUNTER[mine].includes(O.plan)&&Math.random()<(DL>1?0.6:0.35)){O.cp=mine;O.plan=pick((c=>c.length?c:COUNTER[mine])(COUNTER[mine].filter(k=>planFits(k,O.form))));O.ins=planIns(O.plan);setRoles(O);O.fixed=[]}}
   if(OPH[DL].includes(t)){const c=oppPick(S,M);M.oppNx=c;const h=c.k==="plan"?OPIS.plan[c.v]:c.k==="fix"?OPIS.fix[c.v]:OPIS[c.k];
     M.log.unshift({m:M.min,c:"opp",t:"Olheiro: "+(h||"o técnico deles está anotando alguma coisa, vem mudança por aí")+"."})}
-  if(OPT[DL].includes(t)){const c=DL>1&&M.oppNx?M.oppNx:oppPick(S,M);M.oppNx=null;oppDo(S,M,c)}
+  if(OPT[DL].includes(t)){const c=M.oppNx?M.oppNx:oppPick(S,M);M.oppNx=null;oppDo(S,M,c)}
   if(t===14){if(d<0){O.ins.ment=1;O.ins.linha=Math.max(O.ins.linha,0)}else if(d>0){O.ins.ment=-1;O.ins.linha=-1}}
   if((t===9||t===12||t===15||t===16)&&O.subs<4){
     const tired=act(O).filter(s=>s.pos!=="GOL"&&s.p.sta<(t===9?55:66)).sort((a,b)=>a.p.sta-b.p.sta)[0];
