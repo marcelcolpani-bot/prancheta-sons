@@ -162,7 +162,7 @@ function pitchKits(){const cnt={};S.slots.forEach(z=>{if(z.p)cnt[z.p.country]=(c
   return [us,th]}
 const ppos={};
 function pitchH(){
-  const b=fx?[fx.ev.us?(fx.ph==="res"&&fx.ev.goal?98:89):(fx.ph==="res"&&fx.ev.goal?2:11),50]:(M.ball||[50,50]),bx=b[0];
+  const fy=e=>{if(e.y223==null){const h=String(e.how||"");e.y223=/lado|cruz|escanteio/.test(h)?(Math.random()<.5?20:80):/contra/.test(h)?(35+Math.random()*30):(42+Math.random()*16)}return e.y223};const b=fx?[fx.ev.us?(fx.ph==="res"&&fx.ev.goal?98:89):(fx.ph==="res"&&fx.ev.goal?2:11),fx.ph==="res"&&fx.ev.goal?50:fy(fx.ev)]:(M.ball||[50,50]),bx=b[0];/* sketch 223: a bola vai pro lado da jogada */
   const kits=pitchKits();
   const dots=(T,us)=>{const L=FORMS[T.form],n=L.length,kit=us?kits[0]:kits[1];let h="";
     L.forEach((ln,li)=>{const dep=(n-1-li)/(n-1),sl=T.slots.filter(z=>z.line===li);
