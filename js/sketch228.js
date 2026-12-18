@@ -14,8 +14,18 @@ const PFREG={Brasil:"BR",Argentina:"RP",Uruguai:"RP",Chile:"RP",
   "Nigéria":"AF","Camarões":"AF",Gana:"AF",Senegal:"AF","Costa do Marfim":"AF",Togo:"AF",Angola:"AF","África do Sul":"AF",Zaire:"AF","Mali":"AF",
   "Japão":"AS","Coreia do Sul":"AS","Coreia do Norte":"AS",China:"AS"};
 const PFNEAR={RP:["AN","IB","BR"],AN:["RP","MX","BR"],MX:["AN","US","BR"],US:["NE","AF","BR"],IB:["IT","RP","FR"],IT:["IB","FR","RP"],FR:["NE","AF","IB"],NE:["FR","EE","US"],EE:["NE","IT","TR"],TR:["NA","EE","IT"],NA:["TR","FR","IB"],AF:["FR","BR","US"],AS:["US","BR"],BR:["RP","AF"]};
+/* mistura: a maioria do país tem a cara da região, mas sempre sobra espaço pra diáspora e imigração
+   (França com muitos descendentes de africanos e magrebinos, Inglaterra/Alemanha/Holanda variadas, nissei no Brasil etc.).
+   Sorteio fixo por jogador (hash do id); região sem rosto pronto não entra na roleta. */
+const PFMIX={BR:{BR:84,AF:6,IB:3,IT:3,AS:2,NE:2},RP:{RP:80,IT:8,IB:8,AN:4},AN:{AN:84,RP:5,AF:6,IB:5},MX:{MX:85,US:5,AN:5,IB:5},
+ US:{US:70,AF:10,MX:10,NE:5,AS:5},IB:{IB:80,AF:6,RP:5,BR:5,NA:4},IT:{IT:84,AF:6,RP:4,BR:3,EE:3},FR:{FR:58,AF:22,NA:15,IB:5},
+ NE:{NE:70,AF:12,NA:5,EE:5,TR:5,AS:3},EE:{EE:88,NE:5,AF:3,TR:4},TR:{TR:85,NA:5,EE:5,NE:5},NA:{NA:85,FR:5,AF:10},AF:{AF:92,NA:4,FR:4},AS:{AS:92,US:4,BR:4}};
+function pfRegOf(p){const base=PFREG[pNat(p)]||"BR",M=PFMIX[base];if(!M||typeof PFIDX==="undefined")return base;
+  const ok=Object.keys(M).filter(r=>PFIDX[r]&&PFIDX[r].length);if(!ok.includes(base))return base;
+  const tot=ok.reduce((a,r)=>a+M[r],0),roll=((((p.id||0)+13)*2246822519)>>>0)%1000/1000*tot;let acc=0;
+  for(const r of ok){acc+=M[r];if(roll<acc)return r}return base}
 function pfPool(reg){if(typeof PFIDX==="undefined")return null;const tryR=[reg,...(PFNEAR[reg]||[]),"BR"];let out=[];for(const r of tryR){if(PFIDX[r]&&PFIDX[r].length)out=out.concat(PFIDX[r].filter(x=>!out.includes(x)));if(out.length>=40)break}return out.length?out:null}
-function faceIdOf(p){const reg=PFREG[pNat(p)]||"BR",pool=pfPool(reg);if(!pool)return null;
+function faceIdOf(p){const reg=pfRegOf(p),pool=pfPool(reg);if(!pool)return null;
   if(typeof p.pf==='string'&&/^[A-Z]{2}\d{2}$/.test(p.pf)){if(!p.fz)p.fz=p.pf;delete p.pf}if(typeof p.fc==='string'&&/^[A-Z]{2}\d{2}$/.test(p.fc)){if(!p.fz)p.fz=p.fc;delete p.fc}
   if(p.fz&&p.fz.slice(0,2)===reg&&pool.includes(p.fz))return p.fz;
   if(p.fz&&pool.includes(p.fz)&&(!PFIDX[reg]||!PFIDX[reg].length))return p.fz;
