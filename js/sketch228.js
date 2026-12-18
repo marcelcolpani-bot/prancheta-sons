@@ -1,5 +1,5 @@
 /* sketch 228 (18/dez): Playbook FC · rostos novos (3D sóbrio, por região de aparência).
-   - Cada jogador ganha uma pessoa da região dele (p.fc), fixa pra sempre; a fase (jovem, auge, veterano) segue a idade.
+   - Cada jogador ganha uma pessoa da região dele (p.fz; p.fc é do rosto antigo), fixa pra sempre; a fase (jovem, auge, veterano) segue a idade.
    - Camisa branca do rosto recebe a cor do clube por máscara (img/pf/m), sem pintar pele nem fundo.
    - Enquanto a região não tem rostos, usa a região mais próxima; se nada, cai no rosto antigo. */
 const PFREG={Brasil:"BR",Argentina:"RP",Uruguai:"RP",Chile:"RP",
@@ -14,14 +14,14 @@ const PFREG={Brasil:"BR",Argentina:"RP",Uruguai:"RP",Chile:"RP",
   "Nigéria":"AF","Camarões":"AF",Gana:"AF",Senegal:"AF","Costa do Marfim":"AF",Togo:"AF",Angola:"AF","África do Sul":"AF",Zaire:"AF","Mali":"AF",
   "Japão":"AS","Coreia do Sul":"AS","Coreia do Norte":"AS",China:"AS"};
 const PFNEAR={RP:["AN","IB","BR"],AN:["RP","MX","BR"],MX:["AN","US","BR"],US:["NE","AF","BR"],IB:["IT","RP","FR"],IT:["IB","FR","RP"],FR:["NE","AF","IB"],NE:["FR","EE","US"],EE:["NE","IT","TR"],TR:["NA","EE","IT"],NA:["TR","FR","IB"],AF:["FR","BR","US"],AS:["US","BR"],BR:["RP","AF"]};
-function pfPool(reg){if(typeof PFIDX==="undefined")return null;const tryR=[reg,...(PFNEAR[reg]||[]),"BR"];for(const r of tryR)if(PFIDX[r]&&PFIDX[r].length)return PFIDX[r];return null}
+function pfPool(reg){if(typeof PFIDX==="undefined")return null;const tryR=[reg,...(PFNEAR[reg]||[]),"BR"];let out=[];for(const r of tryR){if(PFIDX[r]&&PFIDX[r].length)out=out.concat(PFIDX[r].filter(x=>!out.includes(x)));if(out.length>=40)break}return out.length?out:null}
 function faceIdOf(p){const reg=PFREG[pNat(p)]||"BR",pool=pfPool(reg);if(!pool)return null;
-  if(typeof p.pf==='string'&&/^[A-Z]{2}\d{2}$/.test(p.pf)){if(!p.fc)p.fc=p.pf;delete p.pf}
-  if(p.fc&&p.fc.slice(0,2)===reg&&pool.includes(p.fc))return p.fc;
-  if(p.fc&&pool.includes(p.fc))return p.fc;
+  if(typeof p.pf==='string'&&/^[A-Z]{2}\d{2}$/.test(p.pf)){if(!p.fz)p.fz=p.pf;delete p.pf}if(typeof p.fc==='string'&&/^[A-Z]{2}\d{2}$/.test(p.fc)){if(!p.fz)p.fz=p.fc;delete p.fc}
+  if(p.fz&&p.fz.slice(0,2)===reg&&pool.includes(p.fz))return p.fz;
+  if(p.fz&&pool.includes(p.fz)&&(!PFIDX[reg]||!PFIDX[reg].length))return p.fz;
   const h=(((p.id||0)+7)*2654435761)>>>0;let id=pool[h%pool.length];
   try{const S2=typeof S!=="undefined"?S:null;if(S2&&S2.slots){const grp=[...S2.slots.map(z=>z.p),...(S2.bench||[]),...(S2.res||[]),...((S2.offer&&S2.offer.players)||[])].filter(Boolean);
-    if(grp.includes(p)){const used=new Set(grp.filter(q=>q!==p&&q.fc).map(q=>q.fc));for(let k=1;k<=pool.length&&used.has(id);k++)id=pool[(h+k)%pool.length];p.fc=id}}}catch(e){}
+    if(grp.includes(p)){const used=new Set(grp.filter(q=>q!==p&&q.fz).map(q=>q.fz));for(let k=1;k<=pool.length&&used.has(id);k++)id=pool[(h+k)%pool.length];p.fz=id}}}catch(e){}
   return id}
 function pfKit(p){try{if(S&&S.car&&typeof squad==="function"&&squad(S).includes(p))return kitOf(S.car)[0];if(p.kit)return p.kit;if(p.team&&typeof teamCol==="function"){const c=teamCol(p.team,null);if(c)return c[0]}}catch(e){}return "#3A4654"}
 {const _fo=faceOf;faceOf=function(p){try{const id=faceIdOf(p);if(id){const a=p.age||27,ph=a<=22?"j":a<=30?"a":"v",n=id+"-"+ph;
@@ -37,4 +37,4 @@ if(typeof skinOf==="function"&&typeof PFSKIN!=="undefined"){const _sk=skinOf;ski
 
 /* correção 18/dez: o campo p.pf e a função pfOf já eram do perfil do jogador (economia.js). O rosto agora mora em p.fc;
    saves que ficaram com o id do rosto em p.pf são limpos aqui e o perfil volta a ser calculado normalmente. */
-if(typeof pfOf==="function"){const _po=pfOf;pfOf=function(p){if(p&&typeof p.pf==="string"&&/^[A-Z]{2}\d{2}$/.test(p.pf)){if(!p.fc)p.fc=p.pf;delete p.pf}return _po.apply(this,arguments)}}
+if(typeof pfOf==="function"){const _po=pfOf;pfOf=function(p){if(p&&typeof p.pf==="string"&&/^[A-Z]{2}\d{2}$/.test(p.pf)){if(!p.fz)p.fz=p.pf;delete p.pf}return _po.apply(this,arguments)}}
