@@ -12,23 +12,28 @@ function css(){if(document.getElementById("cine236"))return;const s=document.cre
 .cine .cnTx span{display:block;font:600 1rem/1.35 "Space Grotesk",system-ui;color:#E9EEF3;text-shadow:0 2px 10px rgba(0,0,0,.8);animation:cineT .5s .75s ease-out both}
 .cine .cnSk{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;padding:7px 14px;border-radius:999px;border:1px solid rgba(46,230,196,.6);background:rgba(11,14,19,.6);color:#E9EEF3;font:700 .8rem "JetBrains Mono",monospace;letter-spacing:.08em}
 .cine::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,7,10,.85));pointer-events:none;z-index:1}
+.cine .cnImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:cineK 4.2s ease-out both}
+.cine .cnSw{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(159,216,255,.22) 48%,rgba(46,230,196,.12) 52%,transparent 60%);animation:cineSw 2.2s .3s ease-in-out both;pointer-events:none;z-index:1}
+.cine .cnPt{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,rgba(46,230,196,.9),transparent),radial-gradient(1.5px 1.5px at 70% 60%,rgba(255,255,255,.8),transparent),radial-gradient(2px 2px at 40% 80%,rgba(46,230,196,.7),transparent),radial-gradient(1.5px 1.5px at 85% 20%,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 10% 70%,rgba(159,216,255,.8),transparent);background-size:220px 260px;animation:cinePt 4s linear both;pointer-events:none;z-index:1}
+@keyframes cineK{from{transform:scale(1.14) translateY(2%)}to{transform:scale(1.02) translateY(0)}}@keyframes cineSw{from{transform:translateX(-60%)}to{transform:translateX(60%)}}@keyframes cinePt{from{background-position:0 0;opacity:0}20%{opacity:1}to{background-position:0 -260px;opacity:.6}}
 @keyframes cineZ{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes cineIn{from{opacity:0}to{opacity:1}}@keyframes cineT{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}@keyframes cineL{from{width:0}to{width:96px}}
 `;document.head.appendChild(s)}
 function next(){if(on||!Q.length)return;on=true;css();const c=Q.shift(),el=document.createElement("div");el.className="cine";el.setAttribute("role","dialog");el.setAttribute("aria-label",c.t);
-  el.innerHTML=`<video src="img/cine/${c.v}.mp4" poster="img/cine/${c.v}.jpg" autoplay muted playsinline loop preload="auto"></video><button class="cnSk" type="button">PULAR</button><div class="cnTx"><b>${c.t}</b><i></i><span>${c.s||""}</span></div>`;
+  const isImg=/\.webp$/.test(c.v);el.innerHTML=(isImg?`<img class="cnImg" src="img/cine/${c.v}" alt=""><i class="cnSw"></i><i class="cnPt"></i>`:`<video src="img/cine/${c.v}.mp4" poster="img/cine/${c.v}.jpg" autoplay muted playsinline loop preload="auto"></video>`)+`<button class="cnSk" type="button">PULAR</button><div class="cnTx"><b>${c.t}</b><i></i><span>${c.s||""}</span></div>`;
   let done=false;const close=()=>{if(done)return;done=true;el.style.transition="opacity .3s";el.style.opacity="0";setTimeout(()=>{el.remove();on=false;next()},300)};
-  const v=el.querySelector("video");v.addEventListener("error",()=>setTimeout(close,2500));setTimeout(close,3800);
+  const v=el.querySelector("video");v&&v.addEventListener("error",()=>setTimeout(close,2500));setTimeout(close,3800);
   el.querySelector(".cnSk").addEventListener("click",e=>{e.stopPropagation();close()});
-  document.body.appendChild(el);try{const p=v.play();p&&p.catch&&p.catch(()=>{})}catch(e){}
+  document.body.appendChild(el);try{if(v){const p=v.play();p&&p.catch&&p.catch(()=>{})}}catch(e){}
   try{if(typeof sfxInaug==="function"&&c.snd)sfxInaug()}catch(e){}}
 window.pbCine=function(v,t,s,opt){try{if(typeof rmOn==="function"&&rmOn())return;if(typeof navigator!=="undefined"&&navigator.webdriver)return;Q.push({v,t,s,snd:opt&&opt.snd});next()}catch(e){}};
 const seen=k=>{try{const K="pbCine1",o=JSON.parse(localStorage.getItem(K)||"{}");if(o[k])return true;o[k]=1;const ks=Object.keys(o);if(ks.length>300)delete o[ks[0]];localStorage.setItem(K,JSON.stringify(o));return false}catch(e){return false}};
 /* 1) pacote do dia na loja */
-if(typeof clubAct==="function"){const _ca=clubAct;clubAct=function(a){const r=_ca.apply(this,arguments);try{if((a==="ljPack"||a==="ljPack2")&&typeof lj!=="undefined"&&lj&&lj.msg&&!/já foi aberto/.test(lj.msg))pbCine("pacote","PACOTE ABERTO",lj.msg.replace(/!.*$/,"!"))}catch(e){}return r}}
+if(typeof clubAct==="function"){const _ca=clubAct;clubAct=function(a,v){let had=null;try{if(a==="ljBuy"&&v&&typeof ljOwn==="function")had=ljOwn(v)}catch(e){}const r=_ca.apply(this,arguments);try{if(a==="ljBuy"&&v&&had===false&&ljOwn(v)){let n="";try{n=ljItem(v).n}catch(e){}pbCine("compra.webp","NOVO NA COLEÇÃO",n?esc(n)+" é seu":"item adicionado à sua coleção")}}catch(e){}try{if((a==="ljPack"||a==="ljPack2")&&typeof lj!=="undefined"&&lj&&lj.msg&&!/já foi aberto/.test(lj.msg))pbCine("pacote","PACOTE ABERTO",lj.msg.replace(/!.*$/,"!"))}catch(e){}return r}}
 /* 2,3,4) olhando a tela depois de cada render */
 const _r=render;render=function(){const r=_r.apply(this,arguments);try{
   if(typeof scr!=="undefined"&&scr==="draft"&&typeof S!=="undefined"&&S&&S.offer&&S.offer.players&&typeof cardTier==="function"){
     const L=S.offer.players.find(p=>cardTier(p)==="lenda");if(L&&!seen("rv"+L.id+"|"+(S.car?S.car.year:0)))pbCine("reveal","LENDA",esc(L.name)+" apareceu no sorteio")}
+  if(typeof scr!=="undefined"&&scr==="janela"&&S&&S.car&&S.car.win){const w=S.car.win,pk=w.packs&&w.packs[w.i];if(pk&&pk.k==="base"&&pk.pl&&pk.pl.length&&!seen("jb"+(S.car.me||"")+"|"+S.car.year)){const b=pk.pl.slice().sort((x,y)=>(y.pot||y.ovr)-(x.pot||x.ovr))[0];pbCine("base.webp","JOIA DA BASE",esc(b.name)+", "+b.age+" anos, pode chegar a "+(b.pot||b.ovr))}}
   if(typeof scr!=="undefined"&&scr==="cfim"&&S&&S.car&&S.car.end){const e=S.car.end,k=(S.car.me||"")+"|"+e.y;
     const champ=e.pos===1||e.cup||e.kc||e.km;
     if((champ||e.up)&&!seen("tt"+k))pbCine("titulo",champ?"CAMPEÃO!":"ACESSO!",champ&&e.up?"título e acesso conquistados":champ?(e.pos===1?"campeão da liga":"taça conquistada"):"subiu de divisão",{snd:1});
