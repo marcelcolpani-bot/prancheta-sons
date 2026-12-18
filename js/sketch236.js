@@ -18,8 +18,12 @@ function css(){if(document.getElementById("cine236"))return;const s=document.cre
 .cine .cnIn{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:cineInr .7s .4s cubic-bezier(.2,1.3,.4,1) both}
 .cine .cnIn.it{left:30%;right:30%;top:22%;height:34%}
 .cine .cnIn .itI{width:100%!important;height:100%!important;filter:drop-shadow(0 0 18px rgba(46,230,196,.6))}
-.cine .cnIn.br{left:26%;right:26%;top:30%;height:30%;flex-direction:column;font:800 clamp(2.4rem,13vw,3.6rem)/.95 "Space Grotesk",system-ui;color:#E9EEF3;letter-spacing:.02em;text-shadow:0 0 22px rgba(46,230,196,.7)}
-.cine .cnIn.br small{font:700 1rem "JetBrains Mono",monospace;letter-spacing:.4em;color:#2EE6C4;margin-top:8px}
+.cine .cnIn.br{left:20%;right:20%;top:31%;height:30%;flex-direction:column;gap:2px}
+.cine .cnIn.br::before{content:"";position:absolute;inset:-18% -8%;background:radial-gradient(closest-side,rgba(4,8,12,.78),rgba(4,8,12,.45) 55%,transparent);z-index:-1;filter:blur(6px)}
+.cine .cnIn.br .lgW{font:800 clamp(2.6rem,14vw,3.9rem)/.9 "Space Grotesk",system-ui;letter-spacing:-.01em;background:linear-gradient(180deg,#FFFFFF 0%,#EAF8FF 45%,#9FD8FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(46,230,196,.55)) drop-shadow(0 0 2px rgba(46,230,196,.9))}
+.cine .cnIn.br .lgF{display:flex;align-items:center;gap:10px;font:700 clamp(1rem,4.6vw,1.3rem) "JetBrains Mono",monospace;letter-spacing:.5em;padding-left:.5em;color:#2EE6C4;text-shadow:0 0 10px rgba(46,230,196,.8),0 1px 0 #000;margin-top:6px}
+.cine .cnIn.br .lgF::before,.cine .cnIn.br .lgF::after{content:"";width:28px;height:2px;background:linear-gradient(90deg,transparent,#2EE6C4);box-shadow:0 0 8px #2EE6C4}
+.cine .cnIn.br .lgF::after{transform:scaleX(-1)}
 @keyframes cineInr{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 @keyframes cineK{from{transform:scale(1.14) translateY(2%)}to{transform:scale(1.02) translateY(0)}}@keyframes cineSw{from{transform:translateX(-60%)}to{transform:translateX(60%)}}@keyframes cinePt{from{background-position:0 0;opacity:0}20%{opacity:1}to{background-position:0 -260px;opacity:.6}}
 @keyframes cineZ{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes cineIn{from{opacity:0}to{opacity:1}}@keyframes cineT{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}@keyframes cineL{from{width:0}to{width:96px}}
@@ -34,7 +38,7 @@ function next(){if(on||!Q.length)return;on=true;css();const c=Q.shift(),el=docum
 window.pbCine=function(v,t,s,opt){try{if(typeof rmOn==="function"&&rmOn())return;if(typeof navigator!=="undefined"&&navigator.webdriver)return;Q.push({v,t,s,snd:opt&&opt.snd,inner:opt&&opt.inner});next()}catch(e){}};
 const seen=k=>{try{const K="pbCine1",o=JSON.parse(localStorage.getItem(K)||"{}");if(o[k])return true;o[k]=1;const ks=Object.keys(o);if(ks.length>300)delete o[ks[0]];localStorage.setItem(K,JSON.stringify(o));return false}catch(e){return false}};
 /* abertura: escudo de vidro com a marca, uma vez por sessão */
-try{if(!sessionStorage.getItem("pbAb")){sessionStorage.setItem("pbAb","1");setTimeout(()=>pbCine("abertura.webp","","",{inner:"ELÁSTICO<small>FC</small>"}),400)}}catch(e){}
+try{if(!sessionStorage.getItem("pbAb")){sessionStorage.setItem("pbAb","1");setTimeout(()=>pbCine("abertura.webp","","",{inner:'<span class="lgW">ELÁSTICO</span><span class="lgF">FC</span>'}),400)}}catch(e){}
 /* 1) pacote do dia na loja */
 if(typeof clubAct==="function"){const _ca=clubAct;clubAct=function(a,v){let had=null;try{if(a==="ljBuy"&&v&&typeof ljOwn==="function")had=ljOwn(v)}catch(e){}const r=_ca.apply(this,arguments);try{if(a==="ljBuy"&&v&&had===false&&ljOwn(v)){let n="";try{n=ljItem(v).n}catch(e){}let inner="";try{inner=`<div class="cnIn it">${itImg(ljItem(v),"lg")}</div>`.replace(/^<div class="cnIn it">|<\/div>$/g,"")}catch(e){}pbCine("compra.webp","NOVO NA COLEÇÃO",n?esc(n)+" é seu":"item adicionado à sua coleção",{inner})}}catch(e){}try{if((a==="ljPack"||a==="ljPack2")&&typeof lj!=="undefined"&&lj&&lj.msg&&!/já foi aberto/.test(lj.msg))pbCine("pacote","PACOTE ABERTO",lj.msg.replace(/!.*$/,"!"))}catch(e){}return r}}
 /* 2,3,4) olhando a tela depois de cada render */
