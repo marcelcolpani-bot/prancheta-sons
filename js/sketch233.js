@@ -1,7 +1,7 @@
 /* sketch 233 (18/dez): maquetes novas do complexo. As peças novas têm a base do prédio a ~28% da altura,
    contando de baixo; o encaixe antigo (87px fixos) deixava tudo torto. Aqui cada peça ancora pelo centro da base. */
 (function(){if(typeof CPXH==="undefined")return;Object.keys(CPXH).forEach(k=>{CPXH[k]=400})})();
-(function(){if(typeof CPX==="undefined")return;const P={estadio:[50,52,58],sede:[24,40,35],ct:[76,40,35],base:[26,69,35],clinica:[74,69,35]};CPX.forEach(r=>{const v=P[r[0]];if(v){r[3]=v[0];r[4]=v[1];r[5]=v[2]}})})();
+(function(){if(typeof CPX==="undefined")return;const P={estadio:[50,50,52],sede:[22,41,31],ct:[78,41,31],base:[24,71,31],clinica:[76,71,31]};CPX.forEach(r=>{const v=P[r[0]];if(v){r[3]=v[0];r[4]=v[1];r[5]=v[2]}})})();
 /* a maquete vira a peça principal da aba Clube: sobe pro topo, ocupa a largura e ganha luz de vitrine */
 (function(){if(typeof render!=="function"||typeof document==="undefined"||typeof document.createElement!=="function")return;
  const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof htab!=="undefined"&&htab==="car"){const c=document.getElementById("cpx");

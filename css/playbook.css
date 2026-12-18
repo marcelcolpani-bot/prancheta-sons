@@ -119,3 +119,15 @@ html body #app.v2Home2 .heroArt img,html body #app .heroArt img{object-position:
 @keyframes pbHurt{50%{box-shadow:0 0 0 7px rgba(255,107,107,.15),0 0 24px rgba(255,107,107,.9)}}
 @media (prefers-reduced-motion: reduce){.board .mag.hurt .dot{animation:none}}
 .cpxC .cpx{margin-top:34px!important}
+/* vitrine: substitui a moldura barroca por caixa de vidro no estilo da mesa de comando */
+.qd{--qa:#8C98A6}.qd1{--qa:#9FD8FF}.qd2{--qa:#2EE6C4}.qd3{--qa:#E6C36A}
+html body .qd .qdF{display:none!important}
+html body .qd:not(.qdV) .qdI{border:1px solid color-mix(in srgb,var(--qa) 55%,transparent)!important;border-radius:14px!important;
+ background:radial-gradient(70% 45% at 50% 0%,color-mix(in srgb,var(--qa) 28%,transparent),transparent 70%),linear-gradient(180deg,#151C26 0%,#0B0E13 78%,#10161F 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 4px rgba(11,14,19,.65),inset 0 0 0 5px color-mix(in srgb,var(--qa) 22%,transparent),0 0 22px color-mix(in srgb,var(--qa) 22%,transparent),0 10px 24px rgba(0,0,0,.55)!important;overflow:hidden}
+html body .qd:not(.qdV) .qdI::before{content:"";position:absolute;left:12%;right:12%;bottom:9%;height:7%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--qa) 40%,transparent),transparent);filter:blur(2px);z-index:0}
+html body .qd:not(.qdV) .qdI::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 38%,rgba(255,255,255,.07) 42%,transparent 50%);pointer-events:none;z-index:2}
+html body .qd:not(.qdV) .qdI>*{position:relative;z-index:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.vZq .qd:not(.qdV) .qdI{border-radius:20px!important}
+.vZq .qd .qdP{margin-top:-18px!important;font-family:"JetBrains Mono",monospace;letter-spacing:.04em;border-color:color-mix(in srgb,var(--qa) 60%,transparent)!important}
+.vZ .vZbg{background:rgba(6,8,11,.9)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
