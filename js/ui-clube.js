@@ -7,7 +7,7 @@
 /* ---------- plano de jogo em lousa, com setas que mudam a cada instrução ---------- */
 let PBN=0;
 function planBoard(){if(!S||!S.slots||!FORMS[S.form])return "";
-  const ins=curIns()||{},L=FORMS[S.form],n=L.length,id="pb"+(PBN++),C="#F2EFE4",Y="#F2C230";
+  const ins=curIns()||{},L=FORMS[S.form],n=L.length,id="pb"+(PBN++),C="#E9EEF3",Y="#2EE6C4";
   const v=k=>Math.round(ins[k]||0);
   const pos=[];L.forEach((ln,li)=>{const sl=S.slots.map((z,i)=>[z,i]).filter(x=>x[0].line===li);
     sl.forEach(([z,i],k)=>{let y=li===n-1?118:22+li*(92/(n-1));if(li<n-1){y-=v("ment")*4;if(ln.includes("ZAG"))y-=v("linha")*7}
@@ -75,20 +75,20 @@ function timeAct(a,i){if(scr!=="hub"||htab!=="elenco")return false;
 
 /* ---------- camisa: padrão + cores ---------- */
 const KITP=["Lisa","Listras","Faixa","Metade","Horizontal"];
-const KPAL=["#F2EFE4","#16181A","#C8382B","#7A1F2B","#1F8A4C","#0E5C30","#2B4C9B","#7DB7E8","#F2C230","#E8792B","#6B3FA0","#8A8F96"];
+const KPAL=["#E9EEF3","#16181A","#C8382B","#7A1F2B","#1F8A4C","#0E5C30","#2B4C9B","#7DB7E8","#2EE6C4","#E8792B","#6B3FA0","#8A8F96"];
 let SHN=0;
 function shirtSvg(c){const a=c[0],b=c[1]||c[0],p=c[2]||0,id="sh"+(SHN++),body="M6.5 2.2 2 5.3l2.2 4 2.3-1.1V18h7V8.2l2.3 1.1 2.2-4-4.5-3.1c-.7 1.6-2 2.4-3.5 2.4s-2.8-.8-3.5-2.4z";
   const pat=p===1?`<path d="M7.6 2v17M10 2v17M12.4 2v17" stroke="${b}" stroke-width="1.15"/>`:p===2?`<path d="M3 4 17 18" stroke="${b}" stroke-width="3.2"/>`:p===3?`<rect x="10" y="0" width="10" height="20" fill="${b}"/>`:p===4?`<path d="M2 9h16M2 12.5h16M2 16h16" stroke="${b}" stroke-width="1.5"/>`:"";
-  return `<svg viewBox="0 0 20 20" aria-hidden="true">${pat?`<defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs>`:""}<path d="${body}" fill="${a}"/>${pat?`<g clip-path="url(#${id})">${pat}</g>`:""}<path d="${body}" fill="none" stroke="#16261D" stroke-width="1.3" stroke-linejoin="round"/><path d="M2 5.3l2.2 4 2.3-1.1V4.6z M18 5.3l-2.2 4-2.3-1.1V4.6z" fill="${p===3?a:b}" stroke="#16261D" stroke-width="1.1" stroke-linejoin="round"/></svg>`}
-function kitOf(car){if(car&&car.kit&&car.kit.c)return [car.kit.c[0],car.kit.c[1],car.kit.p||0];const c=COL[car&&car.me]||["#F2C230","#16261D"];return [c[0],c[1]||c[0],0]}
+  return `<svg viewBox="0 0 20 20" aria-hidden="true">${pat?`<defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs>`:""}<path d="${body}" fill="${a}"/>${pat?`<g clip-path="url(#${id})">${pat}</g>`:""}<path d="${body}" fill="none" stroke="#181E26" stroke-width="1.3" stroke-linejoin="round"/><path d="M2 5.3l2.2 4 2.3-1.1V4.6z M18 5.3l-2.2 4-2.3-1.1V4.6z" fill="${p===3?a:b}" stroke="#181E26" stroke-width="1.1" stroke-linejoin="round"/></svg>`}
+function kitOf(car){if(car&&car.kit&&car.kit.c)return [car.kit.c[0],car.kit.c[1],car.kit.p||0];const c=COL[car&&car.me]||["#2EE6C4","#181E26"];return [c[0],c[1]||c[0],0]}
 function pitchKits(){const cnt={};S.slots.forEach(z=>{if(z.p)cnt[z.p.country]=(cnt[z.p.country]||0)+1});
   const mine=S.car?S.car.me:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
-  const us=S.car?kitOf(S.car):teamCol(mine,["#F2C230","#16261D"]);let th=teamCol(M&&M.opp?(M.opp.key||M.opp.name):"",["#F2EFE4","#16261D"]);
-  if(colDist(us[0],th[0])<90){const alt=[th[1],th[0]];th=colDist(us[0],alt[0])>=90?alt:colDist(us[0],"#F2EFE4")>=90?["#F2EFE4",th[0]]:["#16261D",th[0]]}
+  const us=S.car?kitOf(S.car):teamCol(mine,["#2EE6C4","#181E26"]);let th=teamCol(M&&M.opp?(M.opp.key||M.opp.name):"",["#E9EEF3","#181E26"]);
+  if(colDist(us[0],th[0])<90){const alt=[th[1],th[0]];th=colDist(us[0],alt[0])>=90?alt:colDist(us[0],"#E9EEF3")>=90?["#E9EEF3",th[0]]:["#181E26",th[0]]}
   return [us,th]}
 const kitOpen=S=>!!(S&&S.car&&S.season&&S.season.step===0);
-function kitOpts(car){const c=COL[car.me]||["#F2C230","#16261D"],a=c[0],b=c[1]||c[0],h=hsh(car.me+"|"+car.year);
-  const acc=[b,"#F2C230","#F2EFE4","#16181A"].find(x=>colDist(x,a)>90&&colDist(x,b)>60)||"#F2C230";
+function kitOpts(car){const c=COL[car.me]||["#2EE6C4","#181E26"],a=c[0],b=c[1]||c[0],h=hsh(car.me+"|"+car.year);
+  const acc=[b,"#2EE6C4","#E9EEF3","#16181A"].find(x=>colDist(x,a)>90&&colDist(x,b)>60)||"#2EE6C4";
   return [[a,b,1+h%4],[b,a,0],[a,acc,1+(h>>>3)%4]]}
 let KE=null; // rascunho do editor de camisa
 function kitCardH(car){const cur=kitOf(car),open=kitOpen(S),sw=c=>`<span class="kitS">${shirtSvg(c)}</span>`;
@@ -106,7 +106,7 @@ function kitCardH(car){const cur=kitOf(car),open=kitOpen(S),sw=c=>`<span class="
 const ESCX={};
 function custApply(car){if(!car||!car.cz)return;const z=car.cz;if(z.c)COL[car.me]=z.c.slice();ESCX[car.me]={f:z.f,sy:z.sy,pt:z.pt}}
 /* escH: versão única em ui-escudo.js (sketch 89) */
-function czCur(car){const n=car.me,h=hsh(n),X=CLX[n],c=COL[n]||["#F2C230","#16261D"],z=car.cz||{};
+function czCur(car){const n=car.me,h=hsh(n),X=CLX[n],c=COL[n]||["#2EE6C4","#181E26"],z=car.cz||{};
   return {f:z.f||1+(h>>>3)%8,sy:z.sy||(X&&X.sy)||((h>>>7)%2+1)+"-"+(1+(h>>>9)%16),pt:z.pt!=null?z.pt:(h>>>13)%4,c:z.c||[c[0],c[1]||c[0]],nn:z.nn||""}}
 let CZT="esc";
 function custCardH(car){if(!isOwner(car))return `<details class="card fold"><summary><b><img class="kIc" src="img/i12/personalizar.webp" alt="">Personalizar o clube</b> <span class="muted small">só para o dono</span></summary><p class="small muted" style="margin:8px 0 0">Nome, escudo e cores do clube mudam quando você for dono dele. Camisa nova e rosto do técnico já dá pra escolher.</p></details>`;

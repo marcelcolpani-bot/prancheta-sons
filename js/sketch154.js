@@ -22,7 +22,7 @@ shS134=function(){M.shP=M.shP||{};const key=shKey134(),u=M.shP[key],best=shBest(
   return `<div class="shS shS2"><div class="shT"><b>Grito</b><span>${head}</span></div>${last}<div class="shG2">${SHK.map(btn).join("")}</div></div>`};
 try{if(typeof document!=="undefined"&&document.head){const st=document.createElement("style");st.textContent=
  ".shS2 .shG2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}.shS2 .shG2 .shG:last-child{grid-column:1/-1}"+
- ".shG{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 10px;min-height:56px;border-radius:12px;border:1px solid #2E4236;background:#1B2A22;color:var(--ink,#EEF2EC);font:inherit}"+
- ".shG b{font-size:.9rem}.shG b i{font-style:normal;font-size:.68rem;font-weight:700;background:#F2C230;color:#0E1712;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:1px}"+
- ".shG small{font-size:.74rem;line-height:1.3;color:#A9B7AC}.shG.best{border-color:#F2C230}.shG[aria-pressed=\"true\"]{background:#F2C230;color:#0E1712}.shG[aria-pressed=\"true\"] small{color:#2B3A30}"+
- ".shG:disabled{opacity:.55}.shG[aria-pressed=\"true\"]:disabled{opacity:1}.shLast{margin:6px 0 0;color:#A9B7AC}";document.head.appendChild(st)}}catch(e){}
+ ".shG{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 10px;min-height:56px;border-radius:12px;border:1px solid #2C3845;background:#19222D;color:var(--ink,#E9EEF3);font:inherit}"+
+ ".shG b{font-size:.9rem}.shG b i{font-style:normal;font-size:.68rem;font-weight:700;background:#2EE6C4;color:#0B0E13;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:1px}"+
+ ".shG small{font-size:.74rem;line-height:1.3;color:#8E9AA7}.shG.best{border-color:#2EE6C4}.shG[aria-pressed=\"true\"]{background:#2EE6C4;color:#0B0E13}.shG[aria-pressed=\"true\"] small{color:#2B313A}"+
+ ".shG:disabled{opacity:.55}.shG[aria-pressed=\"true\"]:disabled{opacity:1}.shLast{margin:6px 0 0;color:#8E9AA7}";document.head.appendChild(st)}}catch(e){}

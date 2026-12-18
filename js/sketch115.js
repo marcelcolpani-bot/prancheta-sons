@@ -8,21 +8,21 @@
    - Camisa da temporada desenhada como a da loja. */
 try{if(typeof document!=="undefined"){const st=document.createElement("style");st.textContent=
  ".cpD{border-radius:14px;margin:0 0 8px}.cpD>summary{list-style:none;cursor:pointer}.cpD>summary::-webkit-details-marker{display:none}"+
- ".cpD>summary .cpI{margin:0;position:relative;width:100%;box-sizing:border-box}.cpD>summary .cpI:after{content:'';position:absolute;right:14px;top:18px;width:9px;height:9px;border-right:2px solid #F2C230;border-bottom:2px solid #F2C230;transform:rotate(45deg)}"+
- ".cpD[open]>summary .cpI{border-color:#F2C230}.cpD[open]>summary .cpI:after{transform:rotate(-135deg);top:22px}"+
+ ".cpD>summary .cpI{margin:0;position:relative;width:100%;box-sizing:border-box}.cpD>summary .cpI:after{content:'';position:absolute;right:14px;top:18px;width:9px;height:9px;border-right:2px solid #2EE6C4;border-bottom:2px solid #2EE6C4;transform:rotate(45deg)}"+
+ ".cpD[open]>summary .cpI{border-color:#2EE6C4}.cpD[open]>summary .cpI:after{transform:rotate(-135deg);top:22px}"+
  ".cpA{padding:6px 4px 2px 12px}.cpA .stD{margin:0}.cpx img.cpB{cursor:pointer}"+
- ".tecX .tecXH{display:flex;gap:12px;align-items:center}.tecX .tecXH img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #F2C230;background:#E9E4D4}"+
+ ".tecX .tecXH{display:flex;gap:12px;align-items:center}.tecX .tecXH img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #2EE6C4;background:#E9E4D4}"+
  ".tecX .tecXH b{display:block;font-size:1.15rem}.tecXc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px}"+
- ".tecXc div{background:rgba(255,255,255,.05);border-radius:10px;padding:8px}.tecXc small{display:block;color:#9FA89F;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}.tecXc b{font-size:1rem}"+
+ ".tecXc div{background:rgba(255,255,255,.05);border-radius:10px;padding:8px}.tecXc small{display:block;color:#8E9AA7;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}.tecXc b{font-size:1rem}"+
  ".tecX details.fold{margin-top:8px}"+
  ".cgL{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px;font-size:.78rem;color:#C9C4B4}.cgL i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}"+
- ".cgM{margin:0 0 14px}.cgMn{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#F2C230;font-size:.8rem;margin:0 0 6px}"+
+ ".cgM{margin:0 0 14px}.cgMn{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#2EE6C4;font-size:.8rem;margin:0 0 6px}"+
  ".cgG{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cgH{font-size:.62rem;color:#7F887F;text-align:center;padding-bottom:2px}"+
  ".cgD{min-height:42px;border-radius:7px;background:rgba(255,255,255,.035);padding:3px 3px 2px;display:flex;flex-direction:column;justify-content:space-between;font-size:.66rem;color:#8E978E}"+
  ".cgD.x{background:transparent}.cgD.sel{background:rgba(159,215,182,.24)}.cgD.past{opacity:.55}"+
- ".cgD i{font-style:normal;font-weight:800;font-size:.62rem;color:#10180F;border-radius:4px;text-align:center;padding:2px 0;line-height:1.1}"+
- ".cgD.now{outline:2px solid #F2C230;outline-offset:-1px;color:#F2EFE4}.cgD b{font-size:.6rem;color:#F2EFE4;text-align:center;font-weight:700}"+
- ".cgNx{background:rgba(242,194,48,.1);border:1px solid rgba(242,194,48,.35);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:.9rem}"+
+ ".cgD i{font-style:normal;font-weight:800;font-size:.62rem;color:#0F1318;border-radius:4px;text-align:center;padding:2px 0;line-height:1.1}"+
+ ".cgD.now{outline:2px solid #2EE6C4;outline-offset:-1px;color:#E9EEF3}.cgD b{font-size:.6rem;color:#E9EEF3;text-align:center;font-weight:700}"+
+ ".cgNx{background:rgba(46,230,196,.1);border:1px solid rgba(46,230,196,.35);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:.9rem}"+
  ".kitHw.kitImg{background-size:contain;background-repeat:no-repeat;background-position:center;position:relative}"+
  ".kitHw.kitImg .kitSp{position:absolute;left:24%;right:24%;top:55%;text-align:center;overflow:hidden;white-space:nowrap;font-size:12px!important;font-family:Archivo,sans-serif;font-weight:900;font-stretch:70%;letter-spacing:.5px;font-size:15px}"+
  ".kitB .kitIm,.kitE .kitIm{display:block;width:64px;height:64px;margin:0 auto;background-size:contain;background-repeat:no-repeat;background-position:center}";
@@ -35,7 +35,7 @@ function kitArt(c){if(typeof shirtBase!=="function")return null;const u=shirtBas
   if(!u&&!kitWait){kitWait=true;setTimeout(()=>{kitWait=false;try{if(scr==="hub")render()}catch(e){}},700)}return u||null}
 function k115Kit(R,car){const card=R.querySelector(".kitC");if(!card)return;
   const hw=card.querySelector(".kitHw"),cur=kitOf(car);
-  if(hw){const u=kitArt(cur);if(u){const sp=car.spon?String(car.spon.n).replace(/\s*\(.*\)\s*/,""):"";const ink=colDist(cur[0],"#16181A")<160?"#F2EFE4":"#16181A";
+  if(hw){const u=kitArt(cur);if(u){const sp=car.spon?String(car.spon.n).replace(/\s*\(.*\)\s*/,""):"";const ink=colDist(cur[0],"#16181A")<160?"#E9EEF3":"#16181A";
     const svg=hw.querySelector("svg.kitBig");if(svg){const box=document.createElement("div");box.style.cssText="width:100%;aspect-ratio:200/222";svg.replaceWith(box)}
     hw.classList.add("kitImg");hw.style.backgroundImage=`url(${u})`;if(sp){const t=document.createElement("span");t.className="kitSp";t.style.color=ink;t.textContent=sp.toUpperCase();hw.appendChild(t)}}}
   try{const ops=kitOpts(car);[...card.querySelectorAll(".kitO .kitB")].forEach((b,i)=>{const o=ops[i];if(!o)return;const u=kitArt(o);if(!u)return;const s=b.querySelector("svg");if(!s)return;

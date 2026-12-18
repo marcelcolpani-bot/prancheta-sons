@@ -16,7 +16,7 @@ function itImg(it,g){g=g||"sm";const k=it.k,cl="itI itI-"+g;
   if(k==="mos"&&ART15.has("mosaicos"))return spr("mosaicos",it.i,4,3,cl+" itWide");
   if((k==="tec"||k==="nar")&&ART15.has("loja-pecas"))return spr("loja-pecas",it.i,4,4,cl);
   if(k==="som")return `<span class="${cl}">${typeof somCapaH==="function"?somCapaH({"som-natal":0,"som-carna":1,"som-eletro":2,"som-orq":3}[it.id]||0):""}</span>`;
-  if(k==="bola")return `<span class="${cl} itRound bolaF" style="--b1:${["#FFFFFF","#8A5A2B","#D4AF37","#E8F21D","#2A1B5C","#FF6A2E","#BFE6F5","#111111","#E5484D","#3B4A2F","#FFFFFF","#5B2A86","#B3202A","#D8DCE0","#2F80ED","#F28C28"][it.i||0]}"></span>`;
+  if(k==="bola")return `<span class="${cl} itRound bolaF" style="--b1:${["#FFFFFF","#8A5A2B","#D4AF37","#E8F21D","#2A1B5C","#FF6A2E","#BFE6F5","#111111","#E5484D","#303C4A","#FFFFFF","#5B2A86","#B3202A","#D8DCE0","#2F80ED","#F28C28"][it.i||0]}"></span>`;
   if(k==="mos"||k==="tec"||k==="nar")return `<span class="${cl} itPh">${k==="mos"?icoH(3):k==="nar"?icoH(0):icoH(14)}</span>`;
   return `<span class="${cl} itOld">${swH(it)}</span>`}
 const LJD={ace:"Acelera a sua Carreira, sempre com limite por temporada. Nos modos contra outros técnicos (Liga de amigos, Duelo, Desafio diário, ranking e Campeonato online) nada disso vale: lá é só o time.",escs:"Símbolo novo pro meio do escudo do seu clube. Libera em Personalizar o clube, na Carreira, quando você for o dono.",escf:"Forma nova pro escudo do seu clube. Libera em Personalizar o clube, na Carreira, quando você for o dono.",escp:"Desenho novo pro fundo do escudo do seu clube. Libera em Personalizar o clube, na Carreira, quando você for o dono.",kit:"Camisa do seu time no campo e quadro no Vestiário.",esc:"Ornamento em volta do escudo do seu clube em todo lugar: tabela, mercado, duelo e liga de amigos.",
@@ -24,7 +24,7 @@ const LJD={ace:"Acelera a sua Carreira, sempre com limite por temporada. Nos mod
  bola:"A bola que rola no campinho durante todas as suas partidas.",mos:"O mosaico que a sua torcida levanta antes dos jogos grandes em casa.",
  tec:"A roupa do seu técnico no cartão do técnico e na beira do campo.",nar:"Um narrador grita o gol do seu time. Baixa uns 150 KB quando você compra.",som:"Troca a música do menu, da central e do gol."};
 /* prévia de forma/desenho de escudo com as cores do seu clube */
-function escPv(f,pt,px,sq){const S2=typeof S!=="undefined"?S:null,car=S2&&S2.car,z=car&&typeof czCur==="function"?czCur(car):{f:1,pt:0,sy:"1-1",c:["#F2C230","#16261D"]};
+function escPv(f,pt,px,sq){const S2=typeof S!=="undefined"?S:null,car=S2&&S2.car,z=car&&typeof czCur==="function"?czCur(car):{f:1,pt:0,sy:"1-1",c:["#2EE6C4","#181E26"]};
   const q=(sq||z.sy).split("-");return escDraw(f||z.f,pt!=null?pt:z.pt,+q[0],+q[1],z.c[0],z.c[1],px,"big")}
 const NOEQ=new Set(["escf","escp","escs"]);
 lj.f=lj.f||"todos";
@@ -214,7 +214,7 @@ onlineH=function(){const d=dlLoad(),T=dlTab(d),w=T.reduce((a,t)=>a+t.w,0),n=T.re
   if(a==="ljBuy"&&scr==="ljVer")go("ljVer");
   return r}}
 /* ---- bola do jogo no campinho, mosaico antes do jogo em casa, roupa do técnico ---- */
-const BOLAC=["#FFFFFF","#8A5A2B","#D4AF37","#E8F21D","#2A1B5C","#FF6A2E","#BFE6F5","#111111","#E5484D","#3B4A2F","#FFFFFF","#5B2A86","#B3202A","#D8DCE0","#2F80ED","#F28C28"];
+const BOLAC=["#FFFFFF","#8A5A2B","#D4AF37","#E8F21D","#2A1B5C","#FF6A2E","#BFE6F5","#111111","#E5484D","#303C4A","#FFFFFF","#5B2A86","#B3202A","#D8DCE0","#2F80ED","#F28C28"];
 function bolaPost(h){const b=ljEq("bola");if(!b||typeof h!=="string"||h.indexOf('class="ball"')<0)return h;
   const st=ART15.has("bolas")?`background-image:url(${A15("bolas")});background-size:400% 400%;background-position:${artPos(b.i,4,4)};width:14px;height:14px;border:0`:`background:${BOLAC[b.i||0]}`;
   return h.replace(/class="ball"( style="([^"]*)")?/g,(m,a,st0)=>`class="ball bk" style="${(st0||"")};${st}"`)}

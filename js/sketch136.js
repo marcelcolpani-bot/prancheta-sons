@@ -4,7 +4,7 @@
    - Insatisfeito não negocia agora: prefere decidir no fim do ano.
    - No Planejador, cada contrato acabando tem um botão "Renovar" que abre a ficha dele. */
 try{if(typeof document!=="undefined"&&document.createElement&&document.head){const st=document.createElement("style");st.textContent=
- ".renE{margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--yellow);background:rgba(242,194,48,.08)}.renE h4{margin:0 0 4px;font-size:1rem}"+
+ ".renE{margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--yellow);background:rgba(46,230,196,.08)}.renE h4{margin:0 0 4px;font-size:1rem}"+
  ".renE .row{gap:6px;margin-top:8px}.renE .chip{flex:1 1 0}.plnP .renB{margin-top:4px;padding:4px 10px;min-height:0;font-size:.74rem}";document.head.appendChild(st)}}catch(e){}
 
 const REY136={};

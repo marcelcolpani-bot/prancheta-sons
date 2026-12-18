@@ -4,8 +4,8 @@
 try{if(typeof document!=="undefined"&&document.createElement&&document.head){const st=document.createElement("style");st.textContent=
  ".cpK{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:6px 0 4px;scrollbar-width:none}.cpK::-webkit-scrollbar{display:none}.cpK .chip{flex:0 0 auto;white-space:nowrap}"+
  ".cpPr{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 8px;align-items:center;font-size:.86rem;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}"+
- ".cpPr .h{text-align:right}.cpPr b.x{text-align:center;color:#9FA89F;font-weight:600;min-width:36px}.cpPr.me{color:#F2C230;font-weight:700}.cpPr .w{font-weight:800}.cpPr .l{color:#9FA89F;text-decoration:line-through}"+
- ".cpSt{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#9FA89F;margin:12px 0 2px}";document.head.appendChild(st)}}catch(e){}
+ ".cpPr .h{text-align:right}.cpPr b.x{text-align:center;color:#8E9AA7;font-weight:600;min-width:36px}.cpPr.me{color:#2EE6C4;font-weight:700}.cpPr .w{font-weight:800}.cpPr .l{color:#8E9AA7;text-decoration:line-through}"+
+ ".cpSt{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#8E9AA7;margin:12px 0 2px}";document.head.appendChild(st)}}catch(e){}
 
 let CP143="liga";
 /* guarda cada fase: confrontos e quem passou */

@@ -8,16 +8,16 @@
 try{if(typeof document!=="undefined"){const st=document.createElement("style");st.textContent=
  ".hdStrip{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}"+
  ".hdStrip button,.hdStrip span{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 10px;font-size:.82rem;color:#E9E4D4;white-space:nowrap}"+
- ".hdStrip small{color:#9FA89F;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}.hdStrip b{font-weight:700}.hdStrip b.pos{color:#6FD39A}.hdStrip b.neg{color:#E2786B}"+
+ ".hdStrip small{color:#8E9AA7;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}.hdStrip b{font-weight:700}.hdStrip b.pos{color:#6FD39A}.hdStrip b.neg{color:#E2786B}"+
  ".evL .pill.wkP{cursor:pointer}"+
  ".tick{overflow:hidden;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin:12px 0;padding:8px 0;position:relative}"+
- ".tick small{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;padding:0 10px;background:#1B2A20;z-index:1;color:#F2C230;font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}"+
+ ".tick small{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;padding:0 10px;background:#1B222A;z-index:1;color:#2EE6C4;font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}"+
  ".tick .tkR{display:inline-block;white-space:nowrap;padding-left:100%;animation:tkM 60s linear infinite;font-size:.85rem;color:#D8D3C4}"+
- ".tick .tkR i{font-style:normal;color:#F2C230;margin:0 12px}"+
+ ".tick .tkR i{font-style:normal;color:#2EE6C4;margin:0 12px}"+
  "@keyframes tkM{from{transform:translateX(0)}to{transform:translateX(-100%)}}"+
  "@media (prefers-reduced-motion:reduce){.tick .tkR{animation:none;padding-left:90px;white-space:normal}}"+
  ".dlyL{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px!important}.dlyL p{margin:0}.dlyL .btn{width:auto;padding:8px 14px;margin:0;font-size:.95rem}"+
- ".resL h3{font-size:.8rem;letter-spacing:.08em;color:#9FA89F;margin:0 0 4px}";document.head.appendChild(st)}}catch(e){}
+ ".resL h3{font-size:.8rem;letter-spacing:.08em;color:#8E9AA7;margin:0 0 4px}";document.head.appendChild(st)}}catch(e){}
 
 const h114Card=(root,title)=>[...root.querySelectorAll(".card")].find(c=>{const t=c.querySelector("h3,.banr");return t&&t.textContent.trim().toLowerCase().startsWith(title)});
 function h114Jogo(S,h){if(typeof document==="undefined")return h;const tp=document.createElement("template");tp.innerHTML=h;const R=tp.content;

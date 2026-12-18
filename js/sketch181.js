@@ -425,22 +425,22 @@ function cvHead(S,M,C){if(C.cut&&!C.log.length)return "Técnico deixa a sala de 
 
 /* ---------- tela ---------- */
 try{if(typeof document!=="undefined"&&document.createElement&&document.head){const st=document.createElement("style");st.textContent=
- ".cv181{position:relative;overflow:hidden;padding:0!important;border:1px solid rgba(242,194,48,.35)!important;background:linear-gradient(180deg,#0F1B2E,#0A1322)!important;box-shadow:0 10px 30px rgba(0,0,0,.45)}"+
- ".cv181 .cvWall{height:26px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 120px,rgba(242,194,48,.06) 120px 240px);display:flex;align-items:center;overflow:hidden;white-space:nowrap;font:800 .62rem/1 system-ui;letter-spacing:.22em;color:rgba(255,255,255,.28);text-transform:uppercase}"+
- ".cv181 .cvTop{display:flex;align-items:center;gap:10px;padding:12px 14px 8px}.cv181 .cvMic{width:38px;height:38px;border-radius:50%;background:#F2C230;color:#111;display:grid;place-items:center;font-size:1.2rem;flex:none;box-shadow:0 0 0 4px rgba(242,194,48,.18)}"+
+ ".cv181{position:relative;overflow:hidden;padding:0!important;border:1px solid rgba(46,230,196,.35)!important;background:linear-gradient(180deg,#0F1B2E,#0A1322)!important;box-shadow:0 10px 30px rgba(0,0,0,.45)}"+
+ ".cv181 .cvWall{height:26px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 120px,rgba(46,230,196,.06) 120px 240px);display:flex;align-items:center;overflow:hidden;white-space:nowrap;font:800 .62rem/1 system-ui;letter-spacing:.22em;color:rgba(255,255,255,.28);text-transform:uppercase}"+
+ ".cv181 .cvTop{display:flex;align-items:center;gap:10px;padding:12px 14px 8px}.cv181 .cvMic{width:38px;height:38px;border-radius:50%;background:#2EE6C4;color:#111;display:grid;place-items:center;font-size:1.2rem;flex:none;box-shadow:0 0 0 4px rgba(46,230,196,.18)}"+
  ".cv181 .cvTop b{display:block;font-size:1.05rem;letter-spacing:.02em}.cv181 .cvTop small{color:#9FB0C8;font-size:.76rem}.cv181 .cvBody{padding:4px 14px 14px}"+
  ".cv181 .cvJ{display:flex;align-items:center;gap:8px;margin:10px 0 6px}.cv181 .cvAv{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 .7rem/1 system-ui;color:#fff;flex:none}"+
  ".cv181 .cvAv.r{background:#C0392B}.cv181 .cvAv.b{background:#1E8449}.cv181 .cvAv.g{background:#7D3C98}.cv181 .cvJ span{font-size:.78rem;color:#C9D4E3}.cv181 .cvJ span i{font-style:normal;color:#7F8EA3}"+
  ".cv181 .cvQ{background:#1B2A42;border-radius:4px 16px 16px 16px;padding:11px 13px;font-size:1rem;font-weight:700;line-height:1.35;color:#F4F1E6}"+
  ".cv181 .cvAs{display:flex;flex-direction:column;gap:8px;margin-top:10px}.cv181 .cvA{display:block;width:100%;text-align:left;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:16px 4px 16px 16px;padding:10px 12px;color:#EDEAE0;cursor:pointer}"+
- ".cv181 .cvA:active{transform:scale(.99)}.cv181 .cvA small{display:block;color:#F2C230;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.64rem;margin-bottom:4px}"+
+ ".cv181 .cvA:active{transform:scale(.99)}.cv181 .cvA small{display:block;color:#2EE6C4;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.64rem;margin-bottom:4px}"+
  ".cv181 .cvA span{display:block;font-size:.93rem;line-height:1.38}.cv181 .cvA em{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;font-style:normal}.cv181 .cvA em i{font-style:normal;font-size:.68rem;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.07);color:#B5C2D4}"+
  ".cv181 .cvLog{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}.cv181 .cvLq{font-size:.82rem;color:#B9C4D3;background:rgba(255,255,255,.04);border-radius:4px 12px 12px 12px;padding:7px 10px}"+
- ".cv181 .cvLa{align-self:flex-end;max-width:92%;font-size:.84rem;color:#111;background:#F2C230;border-radius:12px 4px 12px 12px;padding:7px 10px;font-weight:600}.cv181 .cvLr{font-size:.74rem;color:#8FA3BD;margin:0 2px 6px}"+
+ ".cv181 .cvLa{align-self:flex-end;max-width:92%;font-size:.84rem;color:#111;background:#2EE6C4;border-radius:12px 4px 12px 12px;padding:7px 10px;font-weight:600}.cv181 .cvLr{font-size:.74rem;color:#8FA3BD;margin:0 2px 6px}"+
  ".cv181 .cvEnd{display:block;margin:12px auto 0;background:none;border:0;color:#8FA3BD;text-decoration:underline;font-size:.8rem;cursor:pointer}"+
  ".cv181 .cvHl{margin-top:10px;background:#F4F1E6;color:#111;border-radius:6px;padding:10px 12px}.cv181 .cvHl small{display:block;font:800 .62rem/1.2 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#C0392B;margin-bottom:4px}.cv181 .cvHl b{font-size:1rem;line-height:1.25}"+
- ".cvBan{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:10px 14px;border-radius:14px;border:1px solid rgba(242,194,48,.5);background:linear-gradient(90deg,rgba(242,194,48,.22),rgba(242,194,48,.06));color:#F4F1E6;font-weight:800;text-align:left;cursor:pointer;animation:cvP 1.8s ease-in-out infinite}"+
- ".cvBan span{flex:1}.cvBan small{color:#F2C230;font-weight:800}@keyframes cvP{0%,100%{box-shadow:0 0 0 0 rgba(242,194,48,.0)}50%{box-shadow:0 0 0 6px rgba(242,194,48,.15)}}";
+ ".cvBan{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:10px 14px;border-radius:14px;border:1px solid rgba(46,230,196,.5);background:linear-gradient(90deg,rgba(46,230,196,.22),rgba(46,230,196,.06));color:#F4F1E6;font-weight:800;text-align:left;cursor:pointer;animation:cvP 1.8s ease-in-out infinite}"+
+ ".cvBan span{flex:1}.cvBan small{color:#2EE6C4;font-weight:800}@keyframes cvP{0%,100%{box-shadow:0 0 0 0 rgba(46,230,196,.0)}50%{box-shadow:0 0 0 6px rgba(46,230,196,.15)}}";
  document.head.appendChild(st)}}catch(e){}
 
 function cvCard(S,M){const C=M.cv;if(!C)return "";const o=prCred(S),J=k=>CVJ[k]||CVJ.r;
@@ -450,7 +450,7 @@ function cvCard(S,M){const C=M.cv;if(!C)return "";const o=prCred(S),J=k=>CVJ[k]|
     return `<button class="cvA" data-act="cvA" data-v="${k}" data-m="${A.m}"><small>${esc((CVMV[A.m]||[A.m])[0])}</small><span>"${esc(cvAText(S,M,Q,k))}"</span><em>${e.chips.map(t=>`<i>${esc(t)}</i>`).join("")}</em></button>`}).join("")+`</div><button class="cvEnd" data-act="cvEnd">Encerrar a coletiva</button>`}}
   else cur=`<div class="cvHl"><small>Manchete de amanhã</small><b>${esc(C.hl||"")}</b></div>`;
   const tot=C.done?C.log.length:Math.min(CVN,Math.max(C.qs.length,C.log.length+1));
-  return `<div class="card cv181" id="cv181"><div class="cvWall">${"Elástico FC · Sala de imprensa · ".repeat(6)}</div><div class="cvTop"><div class="cvMic">🎙</div><div><b>Sala de imprensa</b><small>${C.done?"Coletiva encerrada":"Pergunta "+(C.log.length+1)+(C.log.length+1>CVN?"":" de "+CVN)}${" · credibilidade "+Math.round(o.cred)}</small></div></div><div class="cvBody">${C.log.length?`<div class="cvLog">${log}</div>`:""}${cur}</div></div>`}
+  return `<div class="card cv181" id="cv181"><div class="cvWall">${"Playbook FC · Sala de imprensa · ".repeat(6)}</div><div class="cvTop"><div class="cvMic">🎙</div><div><b>Sala de imprensa</b><small>${C.done?"Coletiva encerrada":"Pergunta "+(C.log.length+1)+(C.log.length+1>CVN?"":" de "+CVN)}${" · credibilidade "+Math.round(o.cred)}</small></div></div><div class="cvBody">${C.log.length?`<div class="cvLog">${log}</div>`:""}${cur}</div></div>`}
 
 /* prH: a súmula passa a mostrar a coletiva nova. Auxiliar na coletiva (sketch117) segue o caminho antigo. */
 {const _ph=prH;prH=function(){try{if(typeof M==="undefined"||!M||!PRON)return "";const car=S&&S.car;if(car&&car.dlg&&car.dlg.pr)return _ph.apply(this,arguments);

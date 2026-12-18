@@ -35,7 +35,7 @@ let SHB=0;
 function kitBigSvg(c,spon){const a=c[0],b=c[1]||c[0],p=c[2]||0,id="kb"+(SHB++);
   const body="M70 18 C78 30 92 34 100 34 C108 34 122 30 130 18 L168 34 L196 78 L166 96 L156 86 L156 210 C130 216 70 216 44 210 L44 86 L34 96 L4 78 L32 34 Z";
   const pat=p===1?[60,80,100,120,140].map(x=>`<rect x="${x-5}" y="0" width="10" height="230" fill="${b}"/>`).join(""):p===2?`<path d="M20 20 L190 220" stroke="${b}" stroke-width="34"/>`:p===3?`<rect x="100" y="0" width="110" height="230" fill="${b}"/>`:p===4?[96,128,160,192].map(y=>`<rect x="0" y="${y-8}" width="210" height="16" fill="${b}"/>`).join(""):"";
-  const sl=p===3?a:b,ink=colDist(a,"#16181A")<160?"#F2EFE4":"#16181A";
+  const sl=p===3?a:b,ink=colDist(a,"#16181A")<160?"#E9EEF3":"#16181A";
   return `<svg viewBox="0 0 200 222" class="kitBig" aria-hidden="true"><defs><clipPath id="${id}c"><path d="${body}"/></clipPath>
   <linearGradient id="${id}l" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
   <linearGradient id="${id}v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
@@ -45,7 +45,7 @@ function kitBigSvg(c,spon){const a=c[0],b=c[1]||c[0],p=c[2]||0,id="kb"+(SHB++);
    <path d="M60 60 C70 120 64 170 70 214 M140 60 C130 120 136 170 130 214" stroke="#000" stroke-opacity=".08" stroke-width="6" fill="none"/>
    <rect width="210" height="230" fill="url(#${id}t)"/><rect width="210" height="230" fill="url(#${id}l)"/><rect width="210" height="230" fill="url(#${id}v)"/></g>
   <path d="M70 18 C78 30 92 34 100 34 C108 34 122 30 130 18 C122 40 110 46 100 46 C90 46 78 40 70 18 Z" fill="${b===a?ink:b}"/>
-  <path d="${body}" fill="none" stroke="#0B110E" stroke-width="3" stroke-linejoin="round"/>
+  <path d="${body}" fill="none" stroke="#090C10" stroke-width="3" stroke-linejoin="round"/>
   ${spon?`<text x="100" y="146" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-stretch="70%" font-size="${spon.length>11?13:16}" fill="${ink}" opacity=".92" letter-spacing=".5">${esc(spon.toUpperCase())}</text>`:""}</svg>`}
 function kitHeroH(car){const c=kitOf(car);let crest="";try{crest=escH(car.me,30,"kitCr")}catch(e){}
   return `<div class="kitHero"><div class="kitHw">${kitBigSvg(c,car.spon&&String(car.spon.n).replace(/\s*\(.*\)\s*/,""))}${crest?`<span class="kitHc">${crest}</span>`:""}</div><div class="kitHt"><small>Camisa oficial</small><b>${esc(car.me)}</b><span class="muted small">${KITP[c[2]]||""}${car.spon?" · patrocínio "+esc(String(car.spon.n).replace(/\s*\(.*\)\s*/,"")):""}</span></div></div>`}

@@ -7,7 +7,7 @@ rmApply();
 const hsh=s=>{let h=2166136261;s=String(s||"");for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 
 /* escudo montado por código: forma (8) + símbolo (32) + cores do clube + padrão. Seleção usa a bandeira dentro do escudo. */
-const ESCPAL=[["#1F5A3A","#F2C230"],["#C8382B","#F2EFE4"],["#2B4C9B","#F2EFE4"],["#16261D","#F2C230"],["#7A1F2B","#F2C230"],["#E8772E","#16261D"],["#F2EFE4","#1F5A3A"],["#5B3A8C","#F2EFE4"]];
+const ESCPAL=[["#1F5A3A","#2EE6C4"],["#C8382B","#E9EEF3"],["#2B4C9B","#E9EEF3"],["#181E26","#2EE6C4"],["#7A1F2B","#2EE6C4"],["#E8772E","#181E26"],["#E9EEF3","#1F5A3A"],["#5B3A8C","#E9EEF3"]];
 /* desenho do escudo: 0 a 3 grátis, 4 a 11 vendidos na loja (sketch 81) */
 /* escBg: versão única em ui-escudo.js (sketch 89) */
 /* escH: versão única em ui-escudo.js (sketch 89) */
@@ -30,7 +30,7 @@ function fxShake(us){if(rmOn()||!$.classList)return;$.classList.remove("shake","
 /* confete: canvas por cima, some sozinho */
 function confete(n,cols){if(rmOn()||!document.createElement||!document.body)return;const cv=document.createElement("canvas"),W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1);
   cv.className="confete";cv.width=W*dpr;cv.height=H*dpr;document.body.appendChild(cv);const g=cv.getContext("2d");g.scale(dpr,dpr);
-  const C=cols||["#F2C230","#F2EFE4","#C8382B","#1F5A3A","#2E8B57"],P=Array.from({length:n||90},()=>({x:W*(.2+Math.random()*.6),y:H*.35+Math.random()*40,vx:(Math.random()-.5)*9,vy:-6-Math.random()*9,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:5+Math.random()*6,h:8+Math.random()*8,c:C[(Math.random()*C.length)|0]}));
+  const C=cols||["#2EE6C4","#E9EEF3","#C8382B","#1F5A3A","#2E8B57"],P=Array.from({length:n||90},()=>({x:W*(.2+Math.random()*.6),y:H*.35+Math.random()*40,vx:(Math.random()-.5)*9,vy:-6-Math.random()*9,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:5+Math.random()*6,h:8+Math.random()*8,c:C[(Math.random()*C.length)|0]}));
   const t0=performance.now();const st=t=>{const k=(t-t0)/1900;g.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.globalAlpha=Math.max(0,1-k*k);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));g.restore()});if(k<1)requestAnimationFrame(st);else cv.remove()};requestAnimationFrame(st)}
 /* card grande: inclina com o dedo (ou o mouse) */
 if($.addEventListener){$.addEventListener("pointermove",e=>{if(rmOn())return;const el=e.target.closest&&e.target.closest(".fig.img");if(!el)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -58,9 +58,9 @@ function replayH(e,h){const how=e.how||"",j=k=>((h>>>k)%17)-8,G=[194,65];let P;
   else if(/contra/.test(how))P=[[28,60+j(2)],[96,50+j(4)],[152,82],[176,66]];else if(/longa/.test(how))P=[[24,38+j(2)],[150,48+j(3)],[173,60]];else P=[[148,30+j(2)],[166,50],[176,60]];
   const pts=e.us?P.concat([G]):P.map(([x,y])=>[200-x,y]).concat([[6,65]]),seg=[];for(let i=0;i<pts.length-1;i++)seg.push([pts[i],pts[i+1]]);
   const dur=0.45;
-  return `<div class="replay"><small>Replay do lance</small><svg viewBox="0 0 200 130" aria-hidden="true"><defs><filter id="giz"><feTurbulence baseFrequency=".9" numOctaves="2" seed="${h%50}"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#F2EFE4"/></marker></defs>
+  return `<div class="replay"><small>Replay do lance</small><svg viewBox="0 0 200 130" aria-hidden="true"><defs><filter id="giz"><feTurbulence baseFrequency=".9" numOctaves="2" seed="${h%50}"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#E9EEF3"/></marker></defs>
  <g fill="none" stroke="rgba(242,239,228,.45)" stroke-width="1"><rect x="3" y="3" width="194" height="124"/><line x1="100" y1="3" x2="100" y2="127"/><circle cx="100" cy="65" r="16"/><rect x="3" y="35" width="26" height="60"/><rect x="171" y="35" width="26" height="60"/><rect x="197" y="55" width="3" height="20"/><rect x="0" y="55" width="3" height="20"/></g>
- <g filter="url(#giz)" stroke="#F2EFE4" fill="none" stroke-linecap="round" stroke-width="2.2">${seg.map((s,i)=>`<path pathLength="1" d="M${s[0][0]} ${s[0][1]}L${s[1][0]} ${s[1][1]}" class="rl${i===seg.length-1?" sh":""}" style="animation-delay:${(i*dur).toFixed(2)}s;animation-duration:${dur}s"${i===seg.length-1?' marker-end="url(#ar)"':""}/>`).join("")}</g>
+ <g filter="url(#giz)" stroke="#E9EEF3" fill="none" stroke-linecap="round" stroke-width="2.2">${seg.map((s,i)=>`<path pathLength="1" d="M${s[0][0]} ${s[0][1]}L${s[1][0]} ${s[1][1]}" class="rl${i===seg.length-1?" sh":""}" style="animation-delay:${(i*dur).toFixed(2)}s;animation-duration:${dur}s"${i===seg.length-1?' marker-end="url(#ar)"':""}/>`).join("")}</g>
  ${pts.slice(0,-1).map(([x,y],i)=>`<text x="${x}" y="${y+4}" class="rx" style="animation-delay:${(i*dur).toFixed(2)}s">${e.us?"O":"X"}</text>`).join("")}</svg></div>`}
 /* ícones das abas, desenhados em código no traço do jogo (contorno tinta, miolo giz, um acento amarelo). Troca pela Leva 10 quando chegar. */
 const IK='stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"',IA="var(--yellow)";
@@ -89,7 +89,7 @@ const tabIc=k=>TABIC[k]?`<svg class="tIc" viewBox="0 0 24 24" aria-hidden="true"
 /* sketch 52: ícones desenhados da Leva 10 nas abas da central (os outros seguem com o desenho em código) */
 const TABIMG={jogo:"abas-1-1",tab:"abas-1-2",elenco:"abas-2-2",time:"abas-1-4",car:"abas-1-5",merc:"abas-1-6",tro:"abas-1-7",grp:"abas-1-8",copa:"abas-2-1",res:"abas-2-4",jog:"abas-2-2"};
 const tabIc2=(act,k)=>act==="htab"&&TABIMG[k]?`<img class="tIc img" src="img/i10/${TABIMG[k]}.webp" alt="">`:tabIc(k);
-const banH=(img,t,s)=>`<div class="banr" style="background-image:linear-gradient(90deg,rgba(18,33,26,.92),rgba(18,33,26,.35) 70%,transparent),url(img/i10/${img}.webp)"><b>${t}</b>${s?`<small>${s}</small>`:""}</div>`;
+const banH=(img,t,s)=>`<div class="banr" style="background-image:linear-gradient(90deg,rgba(21,26,33,.92),rgba(21,26,33,.35) 70%,transparent),url(img/i10/${img}.webp)"><b>${t}</b>${s?`<small>${s}</small>`:""}</div>`;
 
 /* ---- trilha (Suno, sketch 52): uma faixa por momento, troca com fade. A torcida da partida segue no ui-base. ---- */
 const TRK={menu:"menu",central:"central",mercado:"mercado",prejogo:"prejogo",titulo:"titulo",derrota:"derrota"};

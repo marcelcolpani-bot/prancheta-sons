@@ -8,7 +8,7 @@
 
 /* ---------- 1. status ---------- */
 const STI={les:['#E2786B','Lesão','<path d="M12 5 V19 M5 12 H19" stroke-width="3.2"/>'],sus:['#E2786B','Suspenso','<rect x="8" y="4" width="9" height="15" rx="1.5" fill="currentColor" stroke="none" transform="rotate(8 12 12)"/>'],
-  can:['#F2C230','Cansado','<rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11 V14"/><rect x="5" y="10" width="4" height="5" fill="currentColor" stroke="none"/>'],
+  can:['#2EE6C4','Cansado','<rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11 V14"/><rect x="5" y="10" width="4" height="5" fill="currentColor" stroke="none"/>'],
   sai:['#E2786B','Quer sair','<path d="M14 5 H19 V19 H14 M4 12 H14 M10 8 L14 12 L10 16"/>'],emp:['#9FD7B6','Emprestado','<path d="M4 9 H18 L15 6 M20 15 H6 L9 18"/>'],
   pro:['#6FD39A','Promessa','<path d="M12 4 L14.4 9 L20 9.6 L15.8 13.3 L17 19 L12 16 L7 19 L8.2 13.3 L4 9.6 L9.6 9 Z" fill="currentColor" stroke="none"/>'],
   ctr:['#C9D1CB','Contrato acaba este ano','<circle cx="12" cy="12" r="8"/><path d="M12 7 V12 L15 14"/>']};

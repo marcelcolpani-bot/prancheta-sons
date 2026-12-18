@@ -30,6 +30,6 @@ function v2Help(root){if(scr!=="hub")return;root.querySelectorAll(".card p.small
 try{if(typeof document!=="undefined"&&document.head){const st=document.createElement("style");st.textContent=
  "#app .v2Off,#app .card.v2Off,#app .card.main.v2Off,.v2Off{display:none!important}.v2Seg{display:flex;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px;margin:10px 0 4px;overflow-x:auto;scrollbar-width:none}"+
  ".v2Seg button{flex:1 0 auto;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:.88rem;white-space:nowrap}"+
- ".v2Seg button[aria-selected=\"true\"]{background:#2E4236;color:var(--ink);font-weight:700}"+
+ ".v2Seg button[aria-selected=\"true\"]{background:#2C3845;color:var(--ink);font-weight:700}"+
  ".v2HelpB{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--muted);font:inherit;font-size:.82rem;text-decoration:underline;min-height:32px;padding:0;margin:2px 0}";
  document.head.appendChild(st)}}catch(e){}

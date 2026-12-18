@@ -15,7 +15,7 @@ Object.assign(KN,{est:["Campeonato Estadual",["oitavas","quartas","semifinal","f
 /* ---------- clubes do resto do mundo (não dá pra dirigir, mas jogam o Mundial e o Supermundial) ---------- */
 const WCX=[["Azul do Kanto","JP",80],["Vermelho de Kansai","JP",78],["Grená do Rio Han","JP",77],["Dourado do Rio Pérola","JP",76],["Verde-Ouro da Costa Leste","EN",75],
  ["Vermelho do Nilo","AF",79],["Verde do Delta","AF",75],["Laranja da Lagoa","AF",76],["Leões do Cabo Verde Alto","AF",74],["Vermelho das Rochosas","EN",74],["Rubro do Vale Central","HS",75],["Branco do Atlas Alto","AF",77]];
-WCX.forEach(([n,pl])=>{if(typeof COL!=="undefined"&&!COL[n])COL[n]=/Azul/.test(n)?["#2B4C9B","#F2EFE4"]:/Verde/.test(n)?["#1F8A4C","#F2C230"]:/Dourado|Laranja/.test(n)?["#F2C230","#16181A"]:/Branco/.test(n)?["#F2EFE4","#C8382B"]:["#C8382B","#F2EFE4"]});
+WCX.forEach(([n,pl])=>{if(typeof COL!=="undefined"&&!COL[n])COL[n]=/Azul/.test(n)?["#2B4C9B","#E9EEF3"]:/Verde/.test(n)?["#1F8A4C","#2EE6C4"]:/Dourado|Laranja/.test(n)?["#2EE6C4","#16181A"]:/Branco/.test(n)?["#E9EEF3","#C8382B"]:["#C8382B","#E9EEF3"]});
 
 /* ---------- campos ---------- */
 const meE=car=>({n:car.me,r:0,pl:"CR"});
@@ -70,7 +70,7 @@ carCal=function(S){const car=S.car,T=S.season,lg=T.cal.filter(e=>e.type==="liga"
   est.forEach((e,k)=>{e.t=addD(F.d0,-7*(2*(est.length-k))-7).getTime();e.wk=-1});
   pre.filter(e=>e.type==="sup").forEach(e=>{e.t=addD(F.d0,-7).getTime();e.wk=-1});
   const lastL=T.cal.filter(e=>e.type==="liga").slice(-1)[0],sm=T.cal.filter(e=>e.type==="smund");sm.forEach((e,k)=>{e.t=addD(new Date(lastL.t),10+7*k).getTime();e.wk=(lastL.wk||0)+2+k})}catch(e){logE(e)}}}
-Object.assign(CALC,{est:["#C9A0F2","Estadual"],sup:["#F2EFE4","Supercopa"],pra:["#B8C2CC","Prata"],smund:["#FF9F43","Supermundial"],cont:["#7DB7E8","Copa Elite"]});
+Object.assign(CALC,{est:["#C9A0F2","Estadual"],sup:["#E9EEF3","Supercopa"],pra:["#B8C2CC","Prata"],smund:["#FF9F43","Supermundial"],cont:["#7DB7E8","Copa Elite"]});
 /* pré-temporada: com estadual, ela acontece durante o estadual (o mercado anda junto) */
 
 /* ---------- campeões do ano: registro pras outras telas ---------- */

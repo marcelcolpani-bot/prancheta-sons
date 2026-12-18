@@ -8,7 +8,7 @@ const ESCNF=40,ESCNS=7;
 function escBg(pt,c1,c2){return pt===1?`repeating-linear-gradient(90deg,${c1} 0 18%,${c2} 18% 30%)`:pt===2?`linear-gradient(135deg,${c1} 50%,${c2} 50%)`:pt===3?`linear-gradient(180deg,${c1} 0 34%,${c2} 34% 50%,${c1} 50%)`:c1}
 function escDraw(f,pt,sy,si,c1,c2,w,cls,title){
   const nf=f>8,fp=nf?((f-9)/31*100).toFixed(3):((f-1)/7*100).toFixed(2),mk=nf?"formasM":"formas",ms=nf?"3200% 100%":"800% 100%",
-    sc=pt?(colDist(c1,"#F2EFE4")>110?"#F2EFE4":"#16261D"):c2,
+    sc=pt?(colDist(c1,"#E9EEF3")>110?"#E9EEF3":"#181E26"):c2,
     pat=pt>=4?`<i class="eP" style="background:${c2};-webkit-mask-image:url(img/esc/fundos.webp);mask-image:url(img/esc/fundos.webp);-webkit-mask-size:1600% 100%;mask-size:1600% 100%;-webkit-mask-position:${((pt-4)/15*100).toFixed(3)}% 0;mask-position:${((pt-4)/15*100).toFixed(3)}% 0"></i>`:"",
     s2=sy>2,ss=s2?"simbolos2":"simbolos",sz=s2?"1600% 500%":"1600% 200%",spy=s2?((sy-3)/4*100):((sy-1)*100),
     I=nf&&ESCIN[f-9],ins=I?`inset:${I[0]}% ${I[1]}% ${I[2]}% ${I[3]}%;`:"";
@@ -16,7 +16,7 @@ function escDraw(f,pt,sy,si,c1,c2,w,cls,title){
 function escH(nm,px,cls){const n=String(nm||"").replace(/ \d+$/,""),w=px||28;
   if(FLAGD[n])return `<span class="esc fl${cls?" "+cls:""}" style="--w:${w}px" title="${esc(n)}">${flagSvg(n)}</span>`;
   const h=hsh(n),c=COL[n]?[COL[n][0],COL[n][1]||COL[n][0]]:ESCPAL[h%ESCPAL.length];let c1=c[0],c2=c[1];
-  if(colDist(c1,c2)<70)c2=colDist(c1,"#F2EFE4")>110?"#F2EFE4":"#16261D";
+  if(colDist(c1,c2)<70)c2=colDist(c1,"#E9EEF3")>110?"#E9EEF3":"#181E26";
   const X=CLX[n],Q=ESCX[n]||{},sym=Q.sy?Q.sy.split("-"):X&&X.sy?X.sy.split("-"):null,f=Math.min(ESCNF,Q.f||1+(h>>>3)%8),sy=sym?+sym[0]:(h>>>7)%2+1,si=sym?+sym[1]:1+(h>>>9)%16,pt=Math.min(19,Q.pt!=null?Q.pt:(h>>>13)%4);
   return escDraw(f,pt,sy,si,c1,c2,w,cls,n+(X&&X.ap?", "+X.ap:""))}
 /* tile do editor: mostra a peça no escudo atual */

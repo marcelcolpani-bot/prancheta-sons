@@ -6,10 +6,10 @@
      chave e campeão no fim do ano. Se você treina o Brasil, a campanha do Brasil é a sua.
    As duas guardam os campeões de cada ano. */
 try{if(typeof document!=="undefined"&&document.createElement&&document.head){const st=document.createElement("style");st.textContent=
- ".wcG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.wcG>div{min-width:0}.wcG>div{background:rgba(255,255,255,.03);border-radius:8px;padding:6px 8px}.wcG h4{margin:0 0 4px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#9FA89F}"+
- ".wcR{display:flex;gap:6px;font-size:.8rem;line-height:1.5}.wcR span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wcR b{min-width:16px;text-align:right}.wcR.q span{font-weight:700}.wcR.me{color:#F2C230}"+
- ".wcCh{display:flex;align-items:center;gap:10px;background:rgba(242,194,48,.1);border:1px solid rgba(242,194,48,.4);border-radius:10px;padding:10px 12px;margin:4px 0 10px}.wcCh b{color:#F2C230;font-size:1.05rem}"+
- ".wcCt{color:#9FA89F;font-size:.72rem}";document.head.appendChild(st)}}catch(e){}
+ ".wcG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.wcG>div{min-width:0}.wcG>div{background:rgba(255,255,255,.03);border-radius:8px;padding:6px 8px}.wcG h4{margin:0 0 4px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#8E9AA7}"+
+ ".wcR{display:flex;gap:6px;font-size:.8rem;line-height:1.5}.wcR span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wcR b{min-width:16px;text-align:right}.wcR.q span{font-weight:700}.wcR.me{color:#2EE6C4}"+
+ ".wcCh{display:flex;align-items:center;gap:10px;background:rgba(46,230,196,.1);border:1px solid rgba(46,230,196,.4);border-radius:10px;padding:10px 12px;margin:4px 0 10px}.wcCh b{color:#2EE6C4;font-size:1.05rem}"+
+ ".wcCt{color:#8E9AA7;font-size:.72rem}";document.head.appendChild(st)}}catch(e){}
 
 const rng146=s=>{let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const hs146=t=>{let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h};

@@ -3,7 +3,7 @@
    O efeito continua vindo do tom, do alvo e do fecho (conferido com os fatos), como antes. As últimas 40 falas usadas não voltam. */
 try{if(typeof document!=="undefined"){const st=document.createElement("style");st.textContent=
  ".prCs{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}.prC{position:relative;display:block;text-align:left;padding:10px 40px 10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);cursor:pointer}"+
- ".prC[aria-pressed=true]{border-color:#F2C230;background:rgba(242,194,48,.12)}.prC small{display:block;color:#F2C230;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.68rem;margin-bottom:3px}"+
+ ".prC[aria-pressed=true]{border-color:#2EE6C4;background:rgba(46,230,196,.12)}.prC small{display:block;color:#2EE6C4;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.68rem;margin-bottom:3px}"+
  ".prC span{font-size:.92rem;line-height:1.35}.prC .prO{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.2);color:#E9E4D4;font-size:1rem;line-height:28px;text-align:center;cursor:pointer}"+
  ".prFx{display:flex!important;flex-direction:column;gap:6px;margin:2px 0 8px}.prFx .chip{white-space:normal;text-align:left;font-size:.86rem;width:100%;padding:8px 12px}.prSay{margin:6px 0 10px;font-size:.92rem}";document.head.appendChild(st)}}catch(e){}
 

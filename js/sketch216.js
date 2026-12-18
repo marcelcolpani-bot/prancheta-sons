@@ -13,5 +13,5 @@ var M216={open:{}};
  function craque(app){if(typeof M==="undefined"||!M)return;if(M.gf>M.ga)return;app.querySelectorAll("h3").forEach(h=>{if(h.textContent.trim()==="Craque do jogo")h.textContent="Melhor do seu time"})}
  const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document==="undefined"||!document.getElementById)return r;const app=document.getElementById("app");if(!app||!app.querySelectorAll||!document.createElement)return r;
    const s=typeof scr!=="undefined"?scr:"";if(s==="hub")bdFold(app);if(s==="sumula")craque(app)}catch(e){logE(e)}return r};
- try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=`html body #app .bd216b{display:block;width:100%;margin-top:10px;min-height:44px;border-radius:12px;border:1.5px solid rgba(242,201,76,.7);background:transparent;color:#F2C94C;font-weight:800}`;document.head.appendChild(st)}}catch(e){}
+ try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=`html body #app .bd216b{display:block;width:100%;margin-top:10px;min-height:44px;border-radius:12px;border:1.5px solid rgba(46,230,196,.7);background:transparent;color:#2EE6C4;font-weight:800}`;document.head.appendChild(st)}}catch(e){}
 })();

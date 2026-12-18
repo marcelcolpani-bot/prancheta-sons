@@ -96,7 +96,7 @@ const GO0=go;
 {const _ca=clubAct;clubAct=function(a,v,b){if(ljAct(a,v,b))return true;return _ca(a,v,b)}}
 {const _cta=cta;cta=function(){if(S&&S.mode==="duel"&&S.dlDia)return `<button class="btn" data-act="diaEnd">Fechar o desafio</button>`;return _cta()}}
 {const _f=fig;fig=function(p,o){o=o||{};const m=ljEq("mold");if(m&&myPl(p))o=Object.assign({},o,{cls:((o.cls||"")+" cz-"+m.id).trim()});return _f(p,o)}}
-{const _pk=pitchKits;pitchKits=function(){const r=_pk(),k=ljEq("kit");if(k&&!(S&&S.mode==="nat")){r[0]=k.c.slice();if(typeof colDist==="function"&&colDist(r[0][0],r[1][0])<90)r[1]=colDist(r[0][0],"#F2EFE4")>=90?["#F2EFE4",r[1][0]]:["#16261D",r[1][0]]}return r}}
+{const _pk=pitchKits;pitchKits=function(){const r=_pk(),k=ljEq("kit");if(k&&!(S&&S.mode==="nat")){r[0]=k.c.slice();if(typeof colDist==="function"&&colDist(r[0][0],r[1][0])<90)r[1]=colDist(r[0][0],"#E9EEF3")>=90?["#E9EEF3",r[1][0]]:["#181E26",r[1][0]]}return r}}
 {const _e=escH;escH=function(nm,px,cls){const h=_e(nm,px,cls),e=ljEq("esc");return e&&nm&&nm===myClub()?`<span class="ezR ez-${e.id}" style="--ezs:${px||28}px">${h}</span>`:h}}
 {const _c=confete;confete=function(n,cols){const c=ljEq("com");if(c&&n===70&&c.txt&&!rmOn())comBanner(c.txt);return _c(n,c?c.c:cols)}}
 function ljToast(t){try{if(!document.createElement||!document.body)return;const d=document.createElement("div");d.className="ljToast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>{d.remove()},3200)}catch(e){logE(e)}}

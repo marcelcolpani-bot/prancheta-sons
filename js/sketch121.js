@@ -9,12 +9,12 @@ const ED_PAGO=false,ED_PRECO=50;
 /* ---------- camisas 2 e 3 ---------- */
 const KITOF0=kitOf,KOPT0=kitOpts;let K3ON=false;
 function kitsOf(car){const k1=KITOF0(car);car.kits=car.kits||[];const o=KOPT0(car);
-  const dflt=[[k1[1],k1[0],0],[o[2][2]&&colDist(o[2][0],k1[0])>90?o[2][0]:"#F2EFE4",k1[0],(k1[2]+2)%5]];
+  const dflt=[[k1[1],k1[0],0],[o[2][2]&&colDist(o[2][0],k1[0])>90?o[2][0]:"#E9EEF3",k1[0],(k1[2]+2)%5]];
   for(let j=0;j<2;j++)if(!car.kits[j]||!car.kits[j].c)car.kits[j]={c:[dflt[j][0],dflt[j][1]],p:dflt[j][2]};
   return [k1,[car.kits[0].c[0],car.kits[0].c[1],car.kits[0].p],[car.kits[1].c[0],car.kits[1].c[1],car.kits[1].p]]}
 function kitAlts(car,j){const k=kitsOf(car),a=k[0][0],b=k[0][1],h=hsh(car.me+"|"+car.year+"|"+j);
-  const acc=["#F2EFE4","#16181A","#F2C230","#2B4C9B","#C8382B","#1F8A4C","#7DB7E8"].filter(x=>colDist(x,a)>90);
-  return j===1?[[b,a,0],[acc[0]||"#F2EFE4",a,1+h%4],[acc[1]||"#16181A",b,0]]:[[acc[2]||"#F2C230",a,0],[acc[3]||"#2B4C9B",acc[0]||"#F2EFE4",1+(h>>>3)%4],["#16181A",acc[2]||"#F2C230",3]]}
+  const acc=["#E9EEF3","#16181A","#2EE6C4","#2B4C9B","#C8382B","#1F8A4C","#7DB7E8"].filter(x=>colDist(x,a)>90);
+  return j===1?[[b,a,0],[acc[0]||"#E9EEF3",a,1+h%4],[acc[1]||"#16181A",b,0]]:[[acc[2]||"#2EE6C4",a,0],[acc[3]||"#2B4C9B",acc[0]||"#E9EEF3",1+(h>>>3)%4],["#16181A",acc[2]||"#2EE6C4",3]]}
 let K2E=null,K2T=1;
 function kit2CardH(car){if(!car||car.ol)return "";const K=kitsOf(car),open=kitOpen(S),sw=c=>`<span class="kitS">${shirtSvg(c)}</span>`;
   const tab=`<div class="tabs sm">${[[1,"Segunda"],[2,"Terceira"]].map(([j,t])=>`<button data-act="k2T" data-v="${j}" aria-selected="${K2T===j}">${t}</button>`).join("")}</div>`;
@@ -28,7 +28,7 @@ function kit2CardH(car){if(!car||car.ol)return "";const K=kitsOf(car),open=kitOp
    <div class="lb">Cor principal</div><div class="pal">${KPAL.map(x=>`<button class="pc${e.c[0]===x?" on":""}" style="background:${x}" data-act="k2E" data-k="c0" data-v="${x}" aria-label="cor"></button>`).join("")}</div>
    <div class="lb">Segunda cor</div><div class="pal">${KPAL.map(x=>`<button class="pc${e.c[1]===x?" on":""}" style="background:${x}" data-act="k2E" data-k="c1" data-v="${x}" aria-label="cor"></button>`).join("")}</div>
    <button class="btn alt" data-act="k2Save" style="margin-top:10px">Usar esta camisa</button></div></div></details></div>`}
-{const _pk=pitchKits;pitchKits=function(){const r=_pk.apply(this,arguments);try{if(!S||!S.car||S.car.ol||typeof M==="undefined"||!M||!M.opp||M.done)return r;const car=S.car,K=kitsOf(car),opp=teamCol(M&&M.opp?(M.opp.key||M.opp.name):"",["#F2EFE4","#16261D"]);
+{const _pk=pitchKits;pitchKits=function(){const r=_pk.apply(this,arguments);try{if(!S||!S.car||S.car.ol||typeof M==="undefined"||!M||!M.opp||M.done)return r;const car=S.car,K=kitsOf(car),opp=teamCol(M&&M.opp?(M.opp.key||M.opp.name):"",["#E9EEF3","#181E26"]);
     let home=true;try{home=isHome(S,seasonEvent(S.season,S))}catch(e){}
     const order=home?[0,1,2]:[1,0,2],pickK=order.map(j=>K[j]).find(k=>colDist(k[0],opp[0])>=90);if(!pickK)return r;
     return [pickK,colDist(pickK[0],opp[0])>=90?opp:r[1]]}catch(e){logE(e)}return r}}

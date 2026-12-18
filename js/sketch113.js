@@ -3,9 +3,9 @@
    - Tira o aviso "Fora do próximo jogo" repetido: o "Precisa de você" já mostra os desfalques.
    - "O que o vestiário achou" em uma linha só, com os nomes juntos. */
 try{if(typeof document!=="undefined"){const st=document.createElement("style");st.textContent=
- ".clubH.hd .cM{background:rgba(8,18,12,.78);padding:6px 12px 7px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.35)}"+
+ ".clubH.hd .cM{background:rgba(11,14,18,.78);padding:6px 12px 7px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.35)}"+
  ".clubH.hd .cM small{color:#E9E4D4;opacity:1}"+
- ".clubH.hd .cM b{color:#FFD23F;text-shadow:0 1px 3px rgba(0,0,0,.9)}"+
+ ".clubH.hd .cM b{color:#2EE6C4;text-shadow:0 1px 3px rgba(0,0,0,.9)}"+
  ".vrH1{margin:0;line-height:1.45}";document.head.appendChild(st)}}catch(e){}
 /* aviso de desfalque repetido */
 {const _ha=hubAvisos;hubAvisos=function(S){let h=_ha.apply(this,arguments);if(!h)return h;

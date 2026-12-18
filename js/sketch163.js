@@ -15,12 +15,12 @@ function retroH(S){const R=retroData(S);if(!R)return "";const f1=x=>String(Math.
    <button class="btn" data-act="shareRetro" style="margin-top:12px">Compartilhar a temporada</button></div>`}
 /* imagem 9:16 */
 function shareImg(lines,title,sub,big,name){if(typeof document==="undefined"||!document.createElement)return;const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");if(!x)return;
-  x.fillStyle="#0E1712";x.fillRect(0,0,W,H);x.fillStyle="#16211B";x.fillRect(60,260,W-120,H-520);x.strokeStyle="#2E4236";x.lineWidth=4;x.strokeRect(60,260,W-120,H-520);
-  x.fillStyle="#F2C230";x.fillRect(60,260,W-120,14);
-  const ff='"Archivo",system-ui,sans-serif';x.textAlign="center";x.fillStyle="#A9B7AC";x.font="600 44px "+ff;x.fillText(sub,W/2,200);
-  x.fillStyle="#EEF2EC";x.font="900 76px "+ff;wrapT(x,title,W/2,400,W-200,86);
-  x.fillStyle="#F2C230";x.font="900 260px "+ff;x.fillText(big,W/2,780);
-  x.textAlign="left";let y=930;lines.forEach(([k,v])=>{x.fillStyle="#A9B7AC";x.font="500 44px "+ff;x.fillText(k,120,y);x.fillStyle="#EEF2EC";x.font="800 52px "+ff;wrapT(x,v,120,y+64,W-240,60,"left");y+=170});
+  x.fillStyle="#0B0E13";x.fillRect(0,0,W,H);x.fillStyle="#141B24";x.fillRect(60,260,W-120,H-520);x.strokeStyle="#2C3845";x.lineWidth=4;x.strokeRect(60,260,W-120,H-520);
+  x.fillStyle="#2EE6C4";x.fillRect(60,260,W-120,14);
+  const ff='"Archivo",system-ui,sans-serif';x.textAlign="center";x.fillStyle="#8E9AA7";x.font="600 44px "+ff;x.fillText(sub,W/2,200);
+  x.fillStyle="#E9EEF3";x.font="900 76px "+ff;wrapT(x,title,W/2,400,W-200,86);
+  x.fillStyle="#2EE6C4";x.font="900 260px "+ff;x.fillText(big,W/2,780);
+  x.textAlign="left";let y=930;lines.forEach(([k,v])=>{x.fillStyle="#8E9AA7";x.font="500 44px "+ff;x.fillText(k,120,y);x.fillStyle="#E9EEF3";x.font="800 52px "+ff;wrapT(x,v,120,y+64,W-240,60,"left");y+=170});
   x.textAlign="center";x.fillStyle="#6F8175";x.font="600 40px "+ff;x.fillText("Prancheta",W/2,H-120);
   c.toBlob(b=>{if(!b)return;const file=typeof File!=="undefined"?new File([b],name+".png",{type:"image/png"}):null;
     try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:title}).catch(()=>{});return}}catch(e){}

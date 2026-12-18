@@ -63,7 +63,7 @@ function weekCardH(S){const car=S.car,T=S.season,p=preOf(car,T),b=!p&&brkOf(car,
   return _c.apply(this,arguments)}}
 
 /* ---------- tela de calendário ---------- */
-const CALC={liga:["#F2C230","Liga"],nac:["#6FD39A","Copa Nacional"],cont:["#7DB7E8","Continental"],mund:["#E2786B","Mundial"],copa:["#6FD39A","Copa"]};
+const CALC={liga:["#2EE6C4","Liga"],nac:["#6FD39A","Copa Nacional"],cont:["#7DB7E8","Continental"],mund:["#E2786B","Mundial"],copa:["#6FD39A","Copa"]};
 function calScrH(S){const car=S.car,T=S.season;if(!T||!T.cal)return "";if(T.cal.some(e=>!e.t))calDates(S);
   const me=car.me,by={};T.cal.forEach((e,i)=>{if(!e.t)return;const d=new Date(e.t),k=d.getUTCFullYear()*12+d.getUTCMonth();(by[k]=by[k]||[]).push([e,i])});
   const ks=Object.keys(by).map(Number).sort((a,b)=>a-b);

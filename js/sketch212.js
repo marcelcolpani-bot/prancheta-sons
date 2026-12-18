@@ -21,10 +21,10 @@ var M212={};
  #app.scrIn .card:nth-of-type(2){animation-delay:.05s}#app.scrIn .card:nth-of-type(3){animation-delay:.1s}#app.scrIn .card:nth-of-type(4){animation-delay:.15s}#app.scrIn .card:nth-of-type(n+5){animation-delay:.2s}
  @keyframes dIn{0%{opacity:0;transform:translateY(10px) scale(.985)}100%{opacity:1;transform:none}}
  .scPop{display:inline-block;animation:scPop .6s cubic-bezier(.2,.9,.3,1.6) both}
- @keyframes scPop{0%{transform:scale(1);filter:brightness(1)}25%{transform:scale(1.38);filter:brightness(1.6) drop-shadow(0 0 10px rgba(242,201,76,.7))}100%{transform:scale(1);filter:brightness(1)}}
+ @keyframes scPop{0%{transform:scale(1);filter:brightness(1)}25%{transform:scale(1.38);filter:brightness(1.6) drop-shadow(0 0 10px rgba(46,230,196,.7))}100%{transform:scale(1);filter:brightness(1)}}
  .btn,.chip,.nvNd,button{transition:transform .18s cubic-bezier(.2,.9,.3,1.5),filter .15s}
  .btn:active,.chip:active,.nvNd:active,button:active{transform:scale(.96);transition-duration:.06s;filter:brightness(.92)}
  /* uma luz por tela: na parada, a sugestão do auxiliar vira contorno dourado; o único botão cheio é "Voltar para o jogo" */
- html body #app .v2DecB .btn:not(.alt){background:transparent!important;color:#F2C94C!important;border:1.5px solid rgba(242,201,76,.7)!important;box-shadow:none!important}
+ html body #app .v2DecB .btn:not(.alt){background:transparent!important;color:#2EE6C4!important;border:1.5px solid rgba(46,230,196,.7)!important;box-shadow:none!important}
  @media (prefers-reduced-motion:reduce){#app.scrIn *,.scPop{animation:none!important}.btn,.chip,button{transition:none}}`;document.head.appendChild(st)}}catch(e){}
 })();

@@ -7,13 +7,13 @@
       recolhidas com resumo, abrem ao tocar e continuam abertas enquanto você mexe. */
 try{if(typeof document!=="undefined"&&document.createElement&&document.head){const st=document.createElement("style");st.textContent=
  ".mag .dot{position:relative}"+
- ".hbB{position:absolute;top:-6px;right:-8px;min-width:15px;height:15px;padding:0 3px;border-radius:999px;background:#F2C230;color:#16261D;font:800 9px/15px Archivo,sans-serif;font-style:normal;border:1.5px solid #16261D;box-sizing:border-box;text-align:center}"+
+ ".hbB{position:absolute;top:-6px;right:-8px;min-width:15px;height:15px;padding:0 3px;border-radius:999px;background:#2EE6C4;color:#181E26;font:800 9px/15px Archivo,sans-serif;font-style:normal;border:1.5px solid #181E26;box-sizing:border-box;text-align:center}"+
  ".cmp .hbB{top:-5px;right:-6px;min-width:13px;height:13px;line-height:12px;font-size:8px}"+
  ".mag.fit134g .dot{border:3px solid #2faa62!important}.mag.fit134b .dot{border:3px solid #e0702a!important}"+
- ".bdLg{margin:8px 2px 0;font-size:.72rem;color:#9FA89F;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}"+
+ ".bdLg{margin:8px 2px 0;font-size:.72rem;color:#8E9AA7;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}"+
  ".bdLg span{display:inline-flex;align-items:center;gap:5px}.bdLg .hbB{position:static}"+
- ".bdLg i.lgG,.bdLg i.lgB{display:inline-block;width:11px;height:11px;border-radius:50%;background:#F2EFE4}.bdLg i.lgG{border:3px solid #2faa62}.bdLg i.lgB{border:3px solid #e0702a}"+
- ".pz.hb{border-color:#F2C230}"+
+ ".bdLg i.lgG,.bdLg i.lgB{display:inline-block;width:11px;height:11px;border-radius:50%;background:#E9EEF3}.bdLg i.lgG{border:3px solid #2faa62}.bdLg i.lgB{border:3px solid #e0702a}"+
+ ".pz.hb{border-color:#2EE6C4}"+
  ".shS{margin:8px 0;padding:8px 10px 10px;border-radius:12px;background:var(--card);border:2px solid var(--line)}"+
  ".shS .shT{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem;color:var(--muted);margin-bottom:6px}.shS .shT b{color:var(--ink);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}"+
  ".shS .shB{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}"+

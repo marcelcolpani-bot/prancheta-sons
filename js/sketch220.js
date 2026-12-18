@@ -12,7 +12,7 @@ var M220={};
  if(typeof V!=="undefined"&&V.hub){const _h=V.hub;V.hub=function(){let h=_h.apply(this,arguments);try{if(typeof htab!=="undefined"&&htab==="jogo"&&S&&S.car){const c=strip(S);if(c){const k=h.indexOf('<div class="card');h=k>=0?h.slice(0,k)+c+h.slice(k):c+h}}}catch(e){logE(e)}return h}}
  M220.strip=strip;
  try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=`
- html body #app .ms220{display:block;width:100%;text-align:left;margin:0 0 12px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(90deg,rgba(242,201,76,.10),rgba(242,201,76,.02));color:inherit;font:inherit}
+ html body #app .ms220{display:block;width:100%;text-align:left;margin:0 0 12px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(90deg,rgba(46,230,196,.10),rgba(46,230,196,.02));color:inherit;font:inherit}
  html body #app .pitch .pd{transition:left .55s cubic-bezier(.3,.1,.2,1),top .55s cubic-bezier(.3,.1,.2,1)!important}
  html body #app .pitch .ball{transition:left .5s cubic-bezier(.2,.7,.2,1),top .5s cubic-bezier(.2,.7,.2,1)!important}
  html body #app .pitch .pd > svg{animation:pd220 1.9s ease-in-out infinite alternate}

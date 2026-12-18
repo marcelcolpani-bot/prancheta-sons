@@ -19,7 +19,7 @@ function bvArte(i){const X=bvXI();
   if(i===1){let t="";try{t=tecSp(3,1,"bvTec",1)}catch(e){}return `<div class="bvTecW">${t}<div class="bvCampo" aria-hidden="true">${[[50,88],[18,66],[40,70],[60,70],[82,66],[30,46],[50,52],[70,46],[22,22],[50,16],[78,22]].map(([x,y])=>`<i style="left:${x}%;top:${y}%"></i>`).join("")}</div></div>`}
   if(i===2)return `<div class="bvLeque">${X.slice(0,3).map((p,k)=>`<span class="bvL${k}">${fig(p,{tag:"span"})}</span>`).join("")}</div>`;
   if(i===3){const k=(typeof LJC!=="undefined"?LJC:[]).find(x=>x.k==="kit"&&x.s&&(x.r||0)>=2);let c="";try{c=k?itImg(k,"lg"):""}catch(e){}
-    return `<div class="bvTroca"><span class="bvCam">${c}</span><svg class="bvSeta" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22h34l-8-8M54 42H20l8 8" fill="none" stroke="#F2C230" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`}
+    return `<div class="bvTroca"><span class="bvCam">${c}</span><svg class="bvSeta" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22h34l-8-8M54 42H20l8 8" fill="none" stroke="#2EE6C4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`}
   return `<div class="bvTaca"><img src="img/i10/abas-1-7.webp" alt=""></div>`}
 V.bv=function(){const i=BV?BV.i:0,t=BVT[i],last=i===BVT.length-1,q=rmOn()?" bvQ":"";
   return `<div class="bvW${q}" data-i="${i}"><div class="bvTop"><span class="bvDots" aria-label="Tela ${i+1} de ${BVT.length}">${BVT.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</span><button class="bvPular" data-act="bvPular">Pular</button></div>

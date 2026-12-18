@@ -4,15 +4,15 @@
       Embaixo da tabela, "Rodada": resultados da última rodada e jogos da próxima.
    3) Calendário: lista "Seus jogos" com rodada, data, adversário, casa ou fora e o placar de quem já jogou. */
 try{if(typeof document!=="undefined"&&document.createElement&&document.head){const st=document.createElement("style");st.textContent=
- "table.tab tr[data-act]{cursor:pointer}table.tab tr.tSel td{background:rgba(242,194,48,.12)}"+
- ".tmC{margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(242,194,48,.5)}.tmC h4{margin:0;display:flex;align-items:center;gap:8px;font-size:1.05rem}"+
- ".tmF{display:inline-flex;gap:3px;vertical-align:middle}.tmF i{width:16px;height:16px;border-radius:4px;font:800 10px/16px Archivo,sans-serif;font-style:normal;text-align:center;color:#16261D}"+
+ "table.tab tr[data-act]{cursor:pointer}table.tab tr.tSel td{background:rgba(46,230,196,.12)}"+
+ ".tmC{margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(46,230,196,.5)}.tmC h4{margin:0;display:flex;align-items:center;gap:8px;font-size:1.05rem}"+
+ ".tmF{display:inline-flex;gap:3px;vertical-align:middle}.tmF i{width:16px;height:16px;border-radius:4px;font:800 10px/16px Archivo,sans-serif;font-style:normal;text-align:center;color:#181E26}"+
  ".tmF .v{background:#46B37A}.tmF .e{background:#C9C2A8}.tmF .d{background:#E2786B}"+
  ".rdL{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 8px;align-items:center;font-size:.86rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06)}"+
- ".rdL .h{text-align:right}.rdL b{text-align:center;min-width:44px;font-variant-numeric:tabular-nums}.rdL.me{color:#F2C230;font-weight:700}"+
+ ".rdL .h{text-align:right}.rdL b{text-align:center;min-width:44px;font-variant-numeric:tabular-nums}.rdL.me{color:#2EE6C4;font-weight:700}"+
  ".sjL{display:grid;grid-template-columns:58px 1fr auto;gap:2px 10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.88rem}"+
- ".sjL small{display:block;font-weight:400;color:#9FA89F;font-size:.72rem}.sjL .cf{font-size:.7rem;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.08)}"+
- ".sjL .cf.c{background:rgba(70,179,122,.25)}.sjL .rs{font-weight:800;min-width:54px;text-align:right}.sjL .rs.v{color:#46B37A}.sjL .rs.d{color:#E2786B}.sjL.nx{background:rgba(242,194,48,.08);border-radius:8px;padding:7px 6px}";document.head.appendChild(st)}}catch(e){}
+ ".sjL small{display:block;font-weight:400;color:#8E9AA7;font-size:.72rem}.sjL .cf{font-size:.7rem;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.08)}"+
+ ".sjL .cf.c{background:rgba(70,179,122,.25)}.sjL .rs{font-weight:800;min-width:54px;text-align:right}.sjL .rs.v{color:#46B37A}.sjL .rs.d{color:#E2786B}.sjL.nx{background:rgba(46,230,196,.08);border-radius:8px;padding:7px 6px}";document.head.appendChild(st)}}catch(e){}
 
 /* ---------- 1. guardar resultados por rodada ---------- */
 let RES139=null;

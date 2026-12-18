@@ -20,8 +20,8 @@
       const gi=h.indexOf('<div class="pkGoal">');const ge=gi>=0?h.indexOf('<span class="pkKeeper"></span></div>',gi):-1;if(ge>0){const at=ge+'<span class="pkKeeper"></span></div>'.length;
         h=h.slice(0,at)+`<div class="pkStep">${z==null?'<p class="small" style="margin:8px 0 6px">Escolha o canto primeiro.</p>':""}${meter}<button class="btn pkKick" data-act="pkKick" ${z==null?"disabled":""}>${z==null?"Chutar":"Chutar agora"}</button></div>`+h.slice(at)}}}}catch(e){logE(e)}return h}}
 try{if(typeof document!=="undefined"&&document.head){const st=document.createElement("style");st.textContent=
- ".pkStep .pkMeter{height:44px!important;border-radius:22px!important;margin:8px 0 10px!important;background:#2E4236!important;border:2px solid #0E1712!important}"+
- ".pkStep .pkMeter #pkNeedle{width:8px!important;margin-left:-4px!important;background:#fff!important;box-shadow:0 0 0 2px #0E1712!important}"+
- ".pkStep .pkLab.c{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.72rem;font-weight:800;color:#0E1712;pointer-events:none}"+
- ".pkStep .pkKick{width:100%;min-height:56px;font-size:1.1rem}.pkZ.on{background:rgba(242,194,48,.55)!important;outline:3px solid #F2C230;outline-offset:-3px}";
+ ".pkStep .pkMeter{height:44px!important;border-radius:22px!important;margin:8px 0 10px!important;background:#2C3845!important;border:2px solid #0B0E13!important}"+
+ ".pkStep .pkMeter #pkNeedle{width:8px!important;margin-left:-4px!important;background:#fff!important;box-shadow:0 0 0 2px #0B0E13!important}"+
+ ".pkStep .pkLab.c{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.72rem;font-weight:800;color:#0B0E13;pointer-events:none}"+
+ ".pkStep .pkKick{width:100%;min-height:56px;font-size:1.1rem}.pkZ.on{background:rgba(46,230,196,.55)!important;outline:3px solid #2EE6C4;outline-offset:-3px}";
  document.head.appendChild(st)}}catch(e){}

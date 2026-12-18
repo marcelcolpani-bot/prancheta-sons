@@ -284,7 +284,7 @@ var M204={};
   if(t){B.msgAt=pl;car.note=(car.note||"")+" "+t;try{bibNews(car,t)}catch(e){}}}
  const _cr3=carRec;carRec=function(S,M){const car=S.car;try{if(car&&!car.ol&&!car.ch)car.lossRun=M.gf<M.ga?(car.lossRun||0)+1:0}catch(e){}const r=_cr3.apply(this,arguments);try{if(car&&!car.ol&&!car.ch&&car.bd)msgP(S,M)}catch(e){}return r};
  /* ---------- telas ---------- */
- const bar=c=>`<div style="height:8px;border-radius:6px;background:var(--line,#2E4236);overflow:hidden;margin:4px 0 2px"><div style="height:100%;width:${c}%;background:${c>=70?"#3BB273":c>=45?"#F2C230":c>=25?"#E89B3C":"#E2786B"}"></div></div>`;
+ const bar=c=>`<div style="height:8px;border-radius:6px;background:var(--line,#2C3845);overflow:hidden;margin:4px 0 2px"><div style="height:100%;width:${c}%;background:${c>=70?"#3BB273":c>=45?"#2EE6C4":c>=25?"#E89B3C":"#E2786B"}"></div></div>`;
  function headH(car){const B=bd(car),m=mood(B.conf);return `<p class="small" style="margin:0"><b>${esc(B.pres.n)}</b>, presidente (${PF[B.pres.pf]}: ${PFD[B.pres.pf]}). Humor: ${m[0]}. Eleição em ${B.pres.ele}.</p><p class="small" style="margin:6px 0 0">Confiança da diretoria: <b>${B.conf}</b>/100</p>${bar(B.conf)}`}
  function goalsH(S){const car=S.car,B=bd(car),G=B.goals.filter(g=>g.y===car.year);if(!G.length)return "";
   return `<p class="small" style="margin:8px 0 2px"><b>Objetivos do ano</b></p>`+G.map(g=>{const p=prog(S,g),st=g.done===1?"✔":g.done===-1?"✘":p.ok?"no caminho":"abaixo";return `<div class="kv small">${g.prom?"<b>Promessa:</b> ":""}${esc(g.txt.replace(/^Promessa: /,""))} · <span class="muted">${esc(p.now)} · ${st}</span></div>`}).join("")}

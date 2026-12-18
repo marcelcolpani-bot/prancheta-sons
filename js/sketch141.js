@@ -6,9 +6,9 @@
    3) Quem sobe leva isso na trajetória ("subiu do sub-17 com 64, +14 em 3 anos").
    4) Fim de ano: quem voltou de empréstimo ganha um bloco próprio, "68 → 71 (+3)". */
 try{if(typeof document!=="undefined"&&document.createElement&&document.head){const st=document.createElement("style");st.textContent=
- ".s17G{display:block;font-size:.72rem;color:#46B37A;font-weight:700}.s17G.z{color:#9FA89F;font-weight:400}"+
- ".lnB{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.9rem}.lnB small{display:block;color:#9FA89F;font-size:.74rem}"+
- ".lnB b.up{color:#46B37A}.lnB b.eq{color:#9FA89F}";document.head.appendChild(st)}}catch(e){}
+ ".s17G{display:block;font-size:.72rem;color:#46B37A;font-weight:700}.s17G.z{color:#8E9AA7;font-weight:400}"+
+ ".lnB{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.9rem}.lnB small{display:block;color:#8E9AA7;font-size:.74rem}"+
+ ".lnB b.up{color:#46B37A}.lnB b.eq{color:#8E9AA7}";document.head.appendChild(st)}}catch(e){}
 
 /* marca de chegada */
 {const _k=s17Kid;s17Kid=function(car,age){const p=_k.apply(this,arguments);try{p.ovr0=p.ovr;p.age0=p.age;p.y0=car.year;p.h17=[[car.year,p.ovr]]}catch(e){}return p}}

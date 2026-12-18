@@ -94,7 +94,7 @@ var M205={};
  const _cr=carRec;carRec=function(S2,Mx){const r=_cr.apply(this,arguments);try{const car=S2.car;if(car&&!car.ol&&typeof fanG==="function"){if(car.fanRy!==car.year){car.fanR=[];car.fanRy=car.year}car.fanR.push(Math.round(fanG(car)));if(car.fanR.length>80)car.fanR=car.fanR.slice(-80)}
    if(car&&!car.ol)monthTick(S2)}catch(e){logE(e)}return r};
  function spark(L,w,h){if(!L||L.length<2)return "";const n=L.length,pts=L.map((v,i)=>`${Math.round(i*(w-4)/(n-1))+2},${Math.round(h-2-(v/100)*(h-4))}`).join(" ");
-  return `<svg class="fanSp" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${w}" y1="${h/2}" y2="${h/2}" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="3 3"/><polyline fill="none" stroke="#F2C230" stroke-width="2" points="${pts}"/></svg>`}
+  return `<svg class="fanSp" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${w}" y1="${h/2}" y2="${h/2}" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="3 3"/><polyline fill="none" stroke="#2EE6C4" stroke-width="2" points="${pts}"/></svg>`}
  function fanHistH(car){const R=car.fanRy===car.year?car.fanR||[]:[],Y=car.fanY||[];if(R.length<2&&!Y.length)return "";
   return `<div class="fanTm"><p class="small" style="margin:8px 0 2px"><b>Termômetro desta temporada</b></p>${R.length>=2?spark(R,300,46):`<p class="small muted" style="margin:0">A curva aparece depois de 2 jogos.</p>`}
    ${Y.length?`<p class="small" style="margin:8px 0 4px"><b>Ao longo da carreira</b></p><div class="fanYr">${Y.slice(-10).map(x=>`<span title="${esc(x.c)}"><b>${x.v}</b><small>Ano ${x.y} · ${esc(x.c)}</small></span>`).join("")}</div>`:""}</div>`}
@@ -202,8 +202,8 @@ var M205={};
   if(a==="chEnd"){try{if(S&&S.car&&S.car.ch){delete mem.des;delete memI.des;try{SAVEIO.del(chKey())}catch(e){}}}catch(e){}S=null;M=null;go("home");return true}
   return _ca.apply(this,arguments)};
  try{if(typeof document!=="undefined"&&document.createElement){const st=document.createElement("style");st.textContent=
-  ".dfD{display:inline-flex;gap:3px}.dfD i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18);display:inline-block}.dfD i.on.l1,.dfD i.on.l2{background:#5CC77A}.dfD i.on.l3{background:#F2C230}.dfD i.on.l4,.dfD i.on.l5{background:#E5573F}"+
-  ".tqC{border:2px solid #F2C230}.tqO{display:flex;flex-direction:column;gap:6px}.tqB{text-align:left;display:flex;flex-direction:column;gap:2px}.tqB small{opacity:.75;font-weight:400}"+
+  ".dfD{display:inline-flex;gap:3px}.dfD i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18);display:inline-block}.dfD i.on.l1,.dfD i.on.l2{background:#5CC77A}.dfD i.on.l3{background:#2EE6C4}.dfD i.on.l4,.dfD i.on.l5{background:#E5573F}"+
+  ".tqC{border:2px solid #2EE6C4}.tqO{display:flex;flex-direction:column;gap:6px}.tqB{text-align:left;display:flex;flex-direction:column;gap:2px}.tqB small{opacity:.75;font-weight:400}"+
   ".fanSp{display:block;color:inherit}.fanYr{display:flex;gap:6px;overflow-x:auto}.fanYr span{flex:none;min-width:74px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.05);display:flex;flex-direction:column}.fanYr small{opacity:.7;font-size:11px}";
   document.head.appendChild(st)}}catch(e){}
 })();

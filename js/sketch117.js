@@ -7,20 +7,20 @@
    9. Dia da base: a garotada chega com um momento próprio.
    +  Tutorial da 1ª pré-temporada da Carreira: uma lição por semana, sobre coisas que o tutorial inicial não cobre. */
 try{if(typeof document!=="undefined"){const st=document.createElement("style");st.textContent=
- ".axC{padding:12px 14px!important}.axH{display:flex;align-items:center;gap:10px}.axH .tsp{width:44px;height:44px;border-radius:50%;flex:none;border:2px solid #F2C230;background-color:#E9E4D4}"+
- ".axH div{flex:1;min-width:0}.axH b{display:block}.axH small{color:#9FA89F}.axH .btn{width:auto;margin:0;padding:8px 12px;font-size:.92rem}"+
- ".axL{margin:10px 0 0;display:flex;flex-direction:column;gap:8px}.axI{background:rgba(255,255,255,.05);border-radius:10px;padding:9px 10px;border-left:3px solid #F2C230}"+
+ ".axC{padding:12px 14px!important}.axH{display:flex;align-items:center;gap:10px}.axH .tsp{width:44px;height:44px;border-radius:50%;flex:none;border:2px solid #2EE6C4;background-color:#E9E4D4}"+
+ ".axH div{flex:1;min-width:0}.axH b{display:block}.axH small{color:#8E9AA7}.axH .btn{width:auto;margin:0;padding:8px 12px;font-size:.92rem}"+
+ ".axL{margin:10px 0 0;display:flex;flex-direction:column;gap:8px}.axI{background:rgba(255,255,255,.05);border-radius:10px;padding:9px 10px;border-left:3px solid #2EE6C4}"+
  ".axI.s3{border-left-color:#E2786B}.axI.s1{border-left-color:#6FD39A}.axI p{margin:0 0 6px;font-size:.92rem}.axI .chip{font-size:.82rem}"+
  ".axD{margin-top:10px}.axD summary{cursor:pointer}.axT{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}"+
- ".tuP{border:1px solid rgba(242,194,48,.45)!important;background:linear-gradient(180deg,rgba(242,194,48,.10),rgba(242,194,48,.03))!important}"+
- ".tuP small{color:#F2C230;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}.tuP h3{margin:4px 0 6px}.tuP .row{gap:6px;margin-top:8px}"+
+ ".tuP{border:1px solid rgba(46,230,196,.45)!important;background:linear-gradient(180deg,rgba(46,230,196,.10),rgba(46,230,196,.03))!important}"+
+ ".tuP small{color:#2EE6C4;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}.tuP h3{margin:4px 0 6px}.tuP .row{gap:6px;margin-top:8px}"+
  ".cmpC table{width:100%;border-collapse:collapse;font-size:.86rem}.cmpC td{padding:5px 2px;vertical-align:middle}.cmpC td.n{width:46px;font-size:.8rem;text-align:center;font-weight:800}"+
  ".cmpC .bar{height:7px;border-radius:4px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}.cmpC .bar i{position:absolute;top:0;bottom:0;border-radius:4px}"+
- ".cmpC .L i{right:0;background:#7DB7E8}.cmpC .Rr i{left:0;background:#F2C230}.cmpC .lb2{text-align:center;color:#9FA89F;font-size:.72rem;letter-spacing:.04em}.cmpC td.w{color:#6FD39A}"+
+ ".cmpC .L i{right:0;background:#7DB7E8}.cmpC .Rr i{left:0;background:#2EE6C4}.cmpC .lb2{text-align:center;color:#8E9AA7;font-size:.72rem;letter-spacing:.04em}.cmpC td.w{color:#6FD39A}"+
  ".stfR{display:flex;align-items:center;gap:10px;margin:8px 0 2px;padding:8px;border-radius:10px;background:rgba(255,255,255,.04)}.stfR .tsp{width:38px;height:38px;border-radius:50%;flex:none;background-color:#E9E4D4}"+
- ".stfR div{flex:1;min-width:0}.stfR small{color:#9FA89F;display:block}.stfQ{margin:6px 0 0;font-size:.88rem;background:rgba(242,194,48,.08);border-radius:8px;padding:8px}"+
- ".bdH{text-align:center;padding:18px 14px!important;background:radial-gradient(circle at 50% 0,rgba(242,194,48,.25),transparent 70%),#16241B!important}"+
- ".bdH>small{color:#F2C230;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.bdH h2{margin:6px 0 4px;font-size:1.9rem}.bdH .stfR{text-align:left;margin-top:12px}"+
+ ".stfR div{flex:1;min-width:0}.stfR small{color:#8E9AA7;display:block}.stfQ{margin:6px 0 0;font-size:.88rem;background:rgba(46,230,196,.08);border-radius:8px;padding:8px}"+
+ ".bdH{text-align:center;padding:18px 14px!important;background:radial-gradient(circle at 50% 0,rgba(46,230,196,.25),transparent 70%),#171D24!important}"+
+ ".bdH>small{color:#2EE6C4;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.bdH h2{margin:6px 0 4px;font-size:1.9rem}.bdH .stfR{text-align:left;margin-top:12px}"+
  ".bdIn .plist>*{animation:bdUp .55s ease both}.bdIn .plist>*:nth-child(2){animation-delay:.12s}.bdIn .plist>*:nth-child(3){animation-delay:.24s}.bdIn .plist>*:nth-child(4){animation-delay:.36s}.bdIn .plist>*:nth-child(5){animation-delay:.48s}"+
  "@keyframes bdUp{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:none}}";document.head.appendChild(st)}}catch(e){}
 
@@ -99,7 +99,7 @@ function cmpH(S,sel){const p=sel.p,pos=p.pos[0],mine=squad(S).filter(q=>q.pos.in
   const q=mine.find(x=>x.id===CMP17)||mine[0],rows=pos==="GOL"?[["GOL","Goleiro"]]:ATL17;
   const line=(lab,a,b,fmt)=>{const mx=Math.max(a,b,1);return `<tr><td class="n${a>b&&!fmt?" w":""}">${fmt?fmt(a):Math.round(a)}</td><td><div class="bar L"><i style="width:${Math.round(a/mx*100)}%"></i></div></td><td class="lb2">${lab}</td><td><div class="bar Rr"><i style="width:${Math.round(b/mx*100)}%"></i></div></td><td class="n${b>a&&!fmt?" w":""}">${fmt?fmt(b):Math.round(b)}</td></tr>`};
   return `<div class="card cmpC"><h3>Comparar com o seu</h3><div class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 8px">${mine.map(x=>`<button class="chip" data-act="cmpP" data-v="${x.id}" aria-pressed="${x.id===q.id}">${esc(x.short||x.name)} ${x.ovr}</button>`).join("")}</div>
-   <table><tr><td class="n" colspan="2" style="text-align:left;color:#7DB7E8">${esc(q.short||q.name)}</td><td></td><td class="n" colspan="2" style="text-align:right;color:#F2C230">${esc(p.short||p.name)}</td></tr>
+   <table><tr><td class="n" colspan="2" style="text-align:left;color:#7DB7E8">${esc(q.short||q.name)}</td><td></td><td class="n" colspan="2" style="text-align:right;color:#2EE6C4">${esc(p.short||p.name)}</td></tr>
    ${line("Nível na posição",ovrAt(q,pos),ovrAt(p,pos))}${line("Idade",q.age||0,p.age||0)}${pKnown(p)||true?line("Potencial",q.pot||q.ovr,p.pot||p.ovr):""}
    ${rows.map(([k,n])=>line(n,(q.a||{})[k]||0,(p.a||{})[k]||0)).join("")}
    ${line("Salário por ano",wage(q),wage(p),v=>money(v))}</table></div>`}

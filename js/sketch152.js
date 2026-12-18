@@ -51,11 +51,11 @@ if(typeof window!=="undefined"&&window.addEventListener){window.addEventListener
 /* sem os balões antigos e sem o cartão de decisão no 1º jogo: quem guia é o tutorial */
 {const _tj=tcJogo;tcJogo=function(n){const r=_tj.apply(this,arguments);try{if(n===0&&M){M.tu2c=1;TC.ens[0]=9}}catch(e){}return r}}
 try{if(typeof document!=="undefined"&&document.head){const st=document.createElement("style");st.textContent=
- "#cmO{position:fixed;inset:0;z-index:200;display:none;pointer-events:none}#cmO .cmB{position:fixed;background:rgba(3,7,5,.8);pointer-events:auto}"+
- "#cmO .cmR{position:fixed;border:2px solid #F2C230;border-radius:14px;box-shadow:0 0 0 6px rgba(242,194,48,.22),0 0 28px rgba(242,194,48,.45);animation:cmP 1.6s ease-in-out infinite}"+
- "@keyframes cmP{50%{box-shadow:0 0 0 10px rgba(242,194,48,.12),0 0 36px rgba(242,194,48,.55)}}"+
- "#cmO .cmP{position:fixed;left:14px;right:14px;max-width:460px;margin:0 auto;background:#EEF2EC;color:#0E1712;border-radius:18px;padding:14px 16px 16px;pointer-events:auto;box-shadow:0 12px 32px rgba(0,0,0,.5)}"+
+ "#cmO{position:fixed;inset:0;z-index:200;display:none;pointer-events:none}#cmO .cmB{position:fixed;background:rgba(4,5,7,.8);pointer-events:auto}"+
+ "#cmO .cmR{position:fixed;border:2px solid #2EE6C4;border-radius:14px;box-shadow:0 0 0 6px rgba(46,230,196,.22),0 0 28px rgba(46,230,196,.45);animation:cmP 1.6s ease-in-out infinite}"+
+ "@keyframes cmP{50%{box-shadow:0 0 0 10px rgba(46,230,196,.12),0 0 36px rgba(46,230,196,.55)}}"+
+ "#cmO .cmP{position:fixed;left:14px;right:14px;max-width:460px;margin:0 auto;background:#E9EEF3;color:#0B0E13;border-radius:18px;padding:14px 16px 16px;pointer-events:auto;box-shadow:0 12px 32px rgba(0,0,0,.5)}"+
  "#cmO .cmH{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#cmO .cmN{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#5B6B60}"+
  "#cmO .cmSk{border:0;background:none;color:#5B6B60;font:inherit;font-size:.8rem;min-height:32px;text-decoration:underline}"+
- "#cmO .cmX{margin:0;font-size:1rem;line-height:1.45}#cmO .cmX b{font-weight:800}#cmO .cmOk{margin-top:12px;width:100%;background:#0E1712!important;color:#F2C230!important;border:0!important}";
+ "#cmO .cmX{margin:0;font-size:1rem;line-height:1.45}#cmO .cmX b{font-weight:800}#cmO .cmOk{margin-top:12px;width:100%;background:#0B0E13!important;color:#2EE6C4!important;border:0!important}";
  document.head.appendChild(st)}}catch(e){}

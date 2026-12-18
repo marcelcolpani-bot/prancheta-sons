@@ -5,8 +5,8 @@
    que vale de verdade ao assumir (2 posições acima de onde ele está). */
 try{if(typeof document!=="undefined"&&document.createElement&&document.head){const st=document.createElement("style");st.textContent=
  ".moV{margin-top:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px}.moG{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;font-size:.86rem;align-items:center}"+
- ".moG .h{color:#9FA89F;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}.moG .up{color:#2faa62;font-weight:700}.moG .dn{color:#e0702a;font-weight:700}"+
- ".moA{background:rgba(242,194,48,.08);border-left:3px solid #F2C230;border-radius:8px;padding:8px 10px;margin-top:10px}.moA p{margin:4px 0;font-size:.9rem}.moA b.v{color:#F2C230}";document.head.appendChild(st)}}catch(e){}
+ ".moG .h{color:#8E9AA7;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}.moG .up{color:#2faa62;font-weight:700}.moG .dn{color:#e0702a;font-weight:700}"+
+ ".moA{background:rgba(46,230,196,.08);border-left:3px solid #2EE6C4;border-radius:8px;padding:8px 10px;margin-top:10px}.moA p{margin:4px 0;font-size:.9rem}.moA b.v{color:#2EE6C4}";document.head.appendChild(st)}}catch(e){}
 
 let MO144=false;
 function mo144(S){const car=S.car,o=car.midOff,T=S.season,fc=Object.assign(Object.create(car),{me:o.n,div:o.d}),c=carClub(fc);if(!c)return null;

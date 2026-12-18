@@ -21,16 +21,16 @@ function v2HelpDup176(root){root.querySelectorAll(".card,.foldIn").forEach(c=>{c
 try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=`
 .dl176Hero{position:relative;border-radius:22px;overflow:hidden;margin:0 0 14px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
 .dl176Hero .banr{margin:0!important;border-radius:0!important;height:200px}
-.dl176Hero .dl176P{position:absolute!important;left:0;right:0;bottom:0;margin:0!important;border-radius:0!important;border:0!important;background:linear-gradient(180deg,rgba(14,23,18,0),rgba(14,23,18,.92) 30%)!important;box-shadow:none!important;padding:40px 14px 12px!important}
-.dl176P .dlN{display:grid!important;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}.dl176P .dlN span{display:flex;flex-direction:column;align-items:center;font-size:.62rem;color:#9AA79E}.dl176P .dlN b{font-size:1.2rem;font-stretch:70%;font-weight:900;color:#F2EFE4}
+.dl176Hero .dl176P{position:absolute!important;left:0;right:0;bottom:0;margin:0!important;border-radius:0!important;border:0!important;background:linear-gradient(180deg,rgba(14,18,23,0),rgba(14,18,23,.92) 30%)!important;box-shadow:none!important;padding:40px 14px 12px!important}
+.dl176P .dlN{display:grid!important;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}.dl176P .dlN span{display:flex;flex-direction:column;align-items:center;font-size:.62rem;color:#9AA79E}.dl176P .dlN b{font-size:1.2rem;font-stretch:70%;font-weight:900;color:#E9EEF3}
 .dl176Hero{min-height:300px}.dl176Hero .banr{height:300px}
 #app .dl176M{border-color:#3A5A45!important}#app .dl176M h3{font-size:1.25rem}#app .dl176M .btn{width:100%}
 .dl176N{font-size:.8rem;opacity:.8}
 .cqL{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cqI{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:6px;background:linear-gradient(180deg,#1A2920,#141F19);border:1px solid #2A3C31;border-radius:16px;padding:10px 6px;min-height:118px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.cqI > div{display:flex;flex-direction:column;gap:3px}.cqI b{font-size:.78rem;line-height:1.15}.cqI span{display:none;font-size:.7rem;color:#C9D3CC;line-height:1.25}.cqI.op span{display:block}.cqI.op{grid-column:span 3;flex-direction:row;text-align:left;min-height:0;border-color:#F2C230}
-.cqI .i19.off{filter:grayscale(1) brightness(.6);opacity:.7}.cqI:has(.i19:not(.off)){border-color:#F2C230;background:radial-gradient(80% 60% at 50% 30%,rgba(242,194,48,.18),#141F19 70%)}
-.cq176H{display:flex;align-items:center;gap:14px}.cqRing{flex:none;width:82px;height:82px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,#141F19 78%,transparent 80% 100%),conic-gradient(#F2C230 calc(var(--p)*1%),#24332A 0)}
+.cqI{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:6px;background:linear-gradient(180deg,#1A2129,#14191F);border:1px solid #2A323C;border-radius:16px;padding:10px 6px;min-height:118px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.cqI > div{display:flex;flex-direction:column;gap:3px}.cqI b{font-size:.78rem;line-height:1.15}.cqI span{display:none;font-size:.7rem;color:#C3CCD5;line-height:1.25}.cqI.op span{display:block}.cqI.op{grid-column:span 3;flex-direction:row;text-align:left;min-height:0;border-color:#2EE6C4}
+.cqI .i19.off{filter:grayscale(1) brightness(.6);opacity:.7}.cqI:has(.i19:not(.off)){border-color:#2EE6C4;background:radial-gradient(80% 60% at 50% 30%,rgba(46,230,196,.18),#14191F 70%)}
+.cq176H{display:flex;align-items:center;gap:14px}.cqRing{flex:none;width:82px;height:82px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,#14191F 78%,transparent 80% 100%),conic-gradient(#2EE6C4 calc(var(--p)*1%),#232D39 0)}
 .cqRing b{font-size:1.6rem;font-stretch:70%;font-weight:900;line-height:1}.cqRing small{font-size:.7rem;color:#9AA79E}
 #app h3.sec{font-stretch:75%;font-weight:900;font-size:1.15rem;margin:16px 2px 8px}
 `;document.head.appendChild(st)}}catch(e){}

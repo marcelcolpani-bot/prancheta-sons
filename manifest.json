@@ -1,14 +1,14 @@
 {
- "name": "Prancheta",
- "short_name": "Prancheta",
+ "name": "Playbook FC",
+ "short_name": "Playbook FC",
  "description": "Jogo de técnico de futebol: monte o time, comande a carreira e vire lenda.",
  "lang": "pt-BR",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#12211A",
- "theme_color": "#12211A",
+ "background_color": "#0B0E13",
+ "theme_color": "#0B0E13",
  "icons": [
   {
    "src": "img/ui/icone-192.png",

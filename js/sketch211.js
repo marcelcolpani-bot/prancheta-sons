@@ -117,14 +117,14 @@ var M211={};
    <g fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".35"><line x1="0" y1="0" x2="100" y2="0"/><rect x="18" y="0" width="64" height="24"/><rect x="34" y="0" width="32" height="8"/><path d="M40 24 A11 11 0 0 0 60 24"/></g>
    <circle cx="50" cy="16" r=".5" fill="#fff" fill-opacity=".5"/>
    <rect id="tqGoal" x="${GX0}" y="-6" width="${GX1-GX0}" height="6" fill="url(#tqNet)" stroke="#fff" stroke-width=".6"/>
-   <rect id="tqZone" x="${GX0-6}" y="-15" width="${GX1-GX0+12}" height="16" fill="#F2C94C" fill-opacity="0" rx="1.5"/>
-   <line id="tqAim" x1="0" y1="0" x2="0" y2="0" stroke="#F2C94C" stroke-width=".7" stroke-dasharray="1.6 1.2" stroke-linecap="round" opacity="0"/>
-   <circle id="tqTgt" cx="0" cy="0" r="2.4" fill="none" stroke="#F2C94C" stroke-width=".5" opacity="0"/>
+   <rect id="tqZone" x="${GX0-6}" y="-15" width="${GX1-GX0+12}" height="16" fill="#2EE6C4" fill-opacity="0" rx="1.5"/>
+   <line id="tqAim" x1="0" y1="0" x2="0" y2="0" stroke="#2EE6C4" stroke-width=".7" stroke-dasharray="1.6 1.2" stroke-linecap="round" opacity="0"/>
+   <circle id="tqTgt" cx="0" cy="0" r="2.4" fill="none" stroke="#2EE6C4" stroke-width=".5" opacity="0"/>
    ${g.D.map((d,i)=>pl(d,"th",0.15*i)).join("")}
    <g class="tp gk" style="animation-delay:.4s"><rect id="tqK" x="${(g.k.x-2.6).toFixed(1)}" y="${(g.k.y-1.4).toFixed(1)}" width="5.2" height="2.8" rx="1.3"/></g>
    ${others.map((o,i)=>pl(o,"us"+(g.passes>=2?" off":""),0.1+0.12*i)).join("")}
    <g class="tp us hold"><circle cx="${H.x.toFixed(1)}" cy="${H.y.toFixed(1)}" r="2.6"/><text x="${H.x.toFixed(1)}" y="${(H.y+5.6).toFixed(1)}">${nm(H.s)}</text></g>
-   <circle class="tqRing" cx="${H.x.toFixed(1)}" cy="${(H.y-3).toFixed(1)}" r="2.2" fill="none" stroke="#F2C94C" stroke-width=".4"/>
+   <circle class="tqRing" cx="${H.x.toFixed(1)}" cy="${(H.y-3).toFixed(1)}" r="2.2" fill="none" stroke="#2EE6C4" stroke-width=".4"/>
    <circle cx="${H.x.toFixed(1)}" cy="${(H.y-3).toFixed(1)}" r="1.6" fill="#fff" filter="url(#tqGlow)" opacity=".8"/>
    <circle id="tqBall" cx="${H.x.toFixed(1)}" cy="${(H.y-3).toFixed(1)}" r="1.15" fill="#fff"/>
   </svg>`}
@@ -251,7 +251,7 @@ var M211={};
  .tq211 .tqSc{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;opacity:.85;max-width:430px;width:100%}.tq211 .tqSc span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tq211 .tqSc span:first-child{text-align:right}.tq211 .tqSc b{font-size:18px;color:#fff}
  .tq211 .tqHd{text-align:center;animation:tqPop .45s cubic-bezier(.2,.9,.3,1.35) both}
  .tq211 .tqMin{display:inline-block;font-size:12px;opacity:.6;letter-spacing:.08em;margin-right:6px}
- .tq211 .tqTit{font-size:30px;letter-spacing:.02em;color:#F2C94C;text-shadow:0 0 18px rgba(242,201,76,.45)}
+ .tq211 .tqTit{font-size:30px;letter-spacing:.02em;color:#2EE6C4;text-shadow:0 0 18px rgba(46,230,196,.45)}
  .tq211 .tqSub{display:block;font-size:14px;opacity:.8;margin-top:2px}
  .tq211 .tqPitch{position:relative;width:100%;max-width:430px;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);animation:tqZoom .5s cubic-bezier(.2,.8,.25,1) both}
  .tq211 svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;background:#0d2a1a}
@@ -264,10 +264,10 @@ var M211={};
  .tq211 .tqRing{transform-box:fill-box;transform-origin:center;animation:tqRing 1.2s ease-out infinite}
  .tq211 #tqGoal.hit{animation:tqNet .5s ease-out}
  .tq211 .tqLbl{position:absolute;left:50%;top:10px;transform:translateX(-50%) translateY(-6px);opacity:0;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);font-size:13px;font-weight:700;white-space:nowrap;transition:opacity .15s,transform .2s cubic-bezier(.2,.9,.3,1.3)}
- .tq211 .tqLbl.on{opacity:1;transform:translateX(-50%) translateY(0)}.tq211 .tqLbl.good{color:#8fe3a8}.tq211 .tqLbl.warn{color:#F2C94C}.tq211 .tqLbl.bad{color:#ff8a7a}
+ .tq211 .tqLbl.on{opacity:1;transform:translateX(-50%) translateY(0)}.tq211 .tqLbl.good{color:#8fe3a8}.tq211 .tqLbl.warn{color:#2EE6C4}.tq211 .tqLbl.bad{color:#ff8a7a}
  .tq211 .tqLbl.shake{animation:tqShake .35s}
  .tq211 .tqRes{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;opacity:0;pointer-events:none;text-shadow:0 4px 20px rgba(0,0,0,.8)}
- .tq211 .tqRes.on{animation:tqRes .5s cubic-bezier(.2,.9,.3,1.45) both}.tq211 .tqRes.g{color:#F2C94C;font-size:52px}.tq211 .tqRes.n{color:#fff}.tq211 .tqRes.b{color:#ffb1a6}
+ .tq211 .tqRes.on{animation:tqRes .5s cubic-bezier(.2,.9,.3,1.45) both}.tq211 .tqRes.g{color:#2EE6C4;font-size:52px}.tq211 .tqRes.n{color:#fff}.tq211 .tqRes.b{color:#ffb1a6}
  .tq211 .tqHint{max-width:430px;text-align:center;font-size:13px;line-height:1.4;opacity:.75;margin:0}
  .tq211 .tqAuto{background:transparent;border:1px solid rgba(255,255,255,.18);color:inherit;opacity:.8;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px}
  .tq211 .tqAuto:active{transform:scale(.96)}
