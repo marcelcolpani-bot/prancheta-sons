@@ -54,10 +54,10 @@ async function extrasPuxa(){
 async function jogadorVisto(){try{await rest("POST","kz_jogadores?on_conflict=user_id,jogo",{user_id:ses.user.id,jogo:JOGO,email:ses.user.email,visto_em:new Date().toISOString()},{"Prefer":"resolution=merge-duplicates,return=minimal"})}catch(e){}}
 
 /* ---- tela de entrada ---- */
-const CSS=`#kzL{position:fixed;inset:0;z-index:99999;background:#12211A;color:#F3EBD3;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Archivo,system-ui,sans-serif}
+const CSS=`#kzL{position:fixed;inset:0;z-index:99999;background:#0B0E13;color:#F3EBD3;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Archivo,system-ui,sans-serif}
 #kzL .bx{width:100%;max-width:360px}#kzL h1{font-size:2rem;margin:0 0 4px;letter-spacing:.5px}#kzL p{margin:0 0 16px;opacity:.85;font-size:.95rem;line-height:1.35}
-#kzL label{display:block;font-size:.8rem;margin:10px 0 4px;opacity:.85}#kzL input{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:12px;border-radius:10px;border:2px solid #3B5446;background:#0C1712;color:#F3EBD3}
-#kzL button{width:100%;font:inherit;font-weight:800;font-size:1rem;padding:13px;border-radius:12px;border:0;margin-top:14px;cursor:pointer}#kzL .p{background:#E8B931;color:#12211A}#kzL .s{background:transparent;color:#F3EBD3;border:2px solid #3B5446}
+#kzL label{display:block;font-size:.8rem;margin:10px 0 4px;opacity:.85}#kzL input{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:12px;border-radius:10px;border:2px solid #3B5446;background:#0E1217;color:#F3EBD3}
+#kzL button{width:100%;font:inherit;font-weight:800;font-size:1rem;padding:13px;border-radius:12px;border:0;margin-top:14px;cursor:pointer}#kzL .p{background:#E8B931;color:#0B0E13}#kzL .s{background:transparent;color:#F3EBD3;border:2px solid #3B5446}
 #kzL .m{min-height:1.2em;margin-top:12px;font-size:.88rem;color:#F6D77A}#kzL .lg{font-size:.75rem;opacity:.6;margin-top:18px}#kzL a{color:#F6D77A}
 #kzC{position:fixed;left:10px;bottom:10px;z-index:9999;font:600 .72rem Archivo,system-ui,sans-serif;background:rgba(18,33,26,.85);color:#F3EBD3;border:1px solid #3B5446;border-radius:99px;padding:6px 10px;display:none;cursor:pointer}`;
 function el(h){const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild}
@@ -89,7 +89,7 @@ function telaEntrar(){
 }
 function chipConta(){
   const st=document.createElement("style");st.textContent=CSS.split("\n").filter(l=>l.indexOf("#kzC")===0).join("\n")+`
-#kzM{position:fixed;left:10px;bottom:46px;z-index:9999;background:#12211A;color:#F3EBD3;border:1px solid #3B5446;border-radius:12px;padding:10px;width:240px;font:500 .8rem Archivo,system-ui,sans-serif;display:none}
+#kzM{position:fixed;left:10px;bottom:46px;z-index:9999;background:#0B0E13;color:#F3EBD3;border:1px solid #3B5446;border-radius:12px;padding:10px;width:240px;font:500 .8rem Archivo,system-ui,sans-serif;display:none}
 #kzM button{display:block;width:100%;margin-top:8px;font:700 .85rem Archivo,system-ui,sans-serif;padding:9px;border-radius:9px;border:1px solid #3B5446;background:transparent;color:#F3EBD3;cursor:pointer}#kzM .x{color:#F2A08F;border-color:#6B3A32}#kzM .m{margin-top:8px;color:#F6D77A}`;document.head.appendChild(st);
   const c=el(`<button id="kzC" type="button" title="Sua conta"></button>`);c.textContent="👤 "+(ses.user.email||"conta");document.body.appendChild(c);
   const M=el(`<div id="kzM" role="dialog"><div>Conta: <b></b></div><button type="button" data-k="sair">Sair da conta</button><button type="button" class="x" data-k="exc">Excluir minha conta e o progresso</button><div class="m"></div></div>`);
