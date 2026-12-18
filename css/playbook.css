@@ -84,3 +84,6 @@ h2,h3,body.nv h2,body.nv h3{font-weight:700;letter-spacing:-.01em}
 /* escudos: sombra suave, sem carimbo */
 .esc.big{filter:drop-shadow(0 6px 14px rgba(0,0,0,.45)) drop-shadow(0 0 1px rgba(159,216,255,.35))!important}
 .esc .eO:not(.eN){mix-blend-mode:multiply}
+/* vestiário: placa de vidro abaixo do quadro, sem ficar por baixo da moldura */
+.qd .qdP,.vestG .qdP{position:relative;z-index:3;margin-top:14px!important;background:rgba(14,19,26,.86)!important;color:#E9EEF3!important;border:1px solid rgba(46,230,196,.45)!important;box-shadow:0 4px 12px rgba(0,0,0,.45)!important;text-shadow:none!important;font-family:var(--mono);letter-spacing:.02em}
+.qd .qdP.art .qdPI{display:none}
