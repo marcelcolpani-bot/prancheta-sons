@@ -23,5 +23,5 @@ try{if(typeof document!=="undefined"&&document.head&&document.createElement){con
 .fc179 small{font-size:.68rem;color:#7E8C82;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.fc179 b{font-size:.95rem;line-height:1.2}.fc179 b small{display:block;text-transform:none;letter-spacing:0;font-weight:600;color:#9AA79E;font-size:.72rem}
 .fc179D{margin:0 0 10px}.fc179D summary{cursor:pointer;color:#2EE6C4;font-weight:800;min-height:40px;display:flex;align-items:center}.fc179D .kv{font-size:.85rem;margin:6px 0}
 .fc179P{font-size:.75rem!important}
-#app .dec179{background:radial-gradient(90% 100% at 0% 0%,rgba(46,230,196,.16),#14191F 70%)!important;border-color:#6B5518!important;font-size:.95rem!important;padding:12px 14px!important;margin-top:10px}
+#app .dec179{background:radial-gradient(90% 100% at 0% 0%,rgba(46,230,196,.16),#14191F 70%)!important;border-color:#16302B!important;font-size:.95rem!important;padding:12px 14px!important;margin-top:10px}
 `;document.head.appendChild(st)}}catch(e){}

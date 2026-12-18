@@ -23,7 +23,7 @@ var M215={};
  try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=`
  html body #app .btn.g1o,html body .btn.g1o{background:transparent!important;background-image:none!important;color:#2EE6C4!important;border:1.5px solid rgba(46,230,196,.7)!important;box-shadow:none!important;text-shadow:none!important}
  .v2Main{display:flex;flex-direction:column}.v2Main > .mode[data-v="carr"]{order:-1;min-height:150px}
- .v2Main > .mode[data-v="carr"]::after{content:"O jogo principal";position:absolute;top:10px;right:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:#2EE6C4;color:#1a1300;padding:3px 7px;border-radius:999px;font-weight:800}
+ .v2Main > .mode[data-v="carr"]::after{content:"O jogo principal";position:absolute;top:10px;right:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:#2EE6C4;color:#16302B;padding:3px 7px;border-radius:999px;font-weight:800}
  .v2Main > .mode{position:relative}
  html body #app .chip[data-act="snd"]{background:transparent!important;background-image:none!important;color:inherit!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}
  html body #app [data-act="bdAsk"].chip{flex:1 1 100%!important;width:100%;border-radius:12px!important;min-height:44px;text-align:left;padding:10px 14px!important;aspect-ratio:auto!important}`;document.head.appendChild(st)}}catch(e){}
