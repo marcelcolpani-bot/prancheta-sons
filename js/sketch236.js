@@ -33,11 +33,30 @@ if(typeof clubAct==="function"){const _ca=clubAct;clubAct=function(a,v){let had=
 const _r=render;render=function(){const r=_r.apply(this,arguments);try{
   if(typeof scr!=="undefined"&&scr==="draft"&&typeof S!=="undefined"&&S&&S.offer&&S.offer.players&&typeof cardTier==="function"){
     const L=S.offer.players.find(p=>cardTier(p)==="lenda");if(L&&!seen("rv"+L.id+"|"+(S.car?S.car.year:0)))pbCine("reveal","LENDA",esc(L.name)+" apareceu no sorteio")}
-  if(typeof scr!=="undefined"&&scr==="janela"&&S&&S.car&&S.car.win){const w=S.car.win,pk=w.packs&&w.packs[w.i];if(pk&&pk.k==="base"&&pk.pl&&pk.pl.length&&!seen("jb"+(S.car.me||"")+"|"+S.car.year)){const b=pk.pl.slice().sort((x,y)=>(y.pot||y.ovr)-(x.pot||x.ovr))[0];pbCine("base.webp","JOIA DA BASE",esc(b.name)+", "+b.age+" anos, pode chegar a "+(b.pot||b.ovr))}}
+  if(typeof scr!=="undefined"&&scr==="janela"&&S&&S.car&&S.car.win){const w=S.car.win,pk=w.packs&&w.packs[w.i];if(pk&&pk.k==="base"&&pk.pl&&pk.pl.length&&!seen("jb"+(S.car.me||"")+"|"+S.car.year)){const b=pk.pl.slice().sort((x,y)=>(y.pot||y.ovr)-(x.pot||x.ovr))[0];pbCine("joia.webp","JOIA DA BASE",esc(b.name)+", "+b.age+" anos, pode chegar a "+(b.pot||b.ovr))}}
+  if(typeof scr!=="undefined"&&scr==="pre"&&typeof M!=="undefined"&&M&&typeof koFinal==="function"){let f=false;try{f=koFinal()}catch(e){}if(f&&!seen("en"+(M.opp&&M.opp.name)+"|"+(S.car?S.car.year:Date.now()%1e6)))pbCine("entrada.webp","É FINAL","contra "+esc(M.opp.name))}
+  if(typeof scr!=="undefined"&&scr==="sumula"&&typeof M!=="undefined"&&M&&M.win===true&&typeof koFinal==="function"){let f=false;try{f=koFinal()}catch(e){}if(!f&&!seen("vi"+(M.opp&&M.opp.name)+"|"+(S.car?S.car.year+"|"+(S.season&&S.season.step):"")+"|"+M.gf+M.ga)&&(S.mode==="copa"||M.gf-M.ga>=3))pbCine("vitoria.webp",M.gf-M.ga>=3?"GOLEADA":"VITÓRIA","venceu o "+esc(M.opp.name)+" por "+M.gf+" x "+M.ga)}
   if(typeof scr!=="undefined"&&scr==="cfim"&&S&&S.car&&S.car.end){const e=S.car.end,k=(S.car.me||"")+"|"+e.y;
     const champ=e.pos===1||e.cup||e.kc||e.km;
+    if(e.km&&!seen("mu"+k))pbCine("mundial.webp","CAMPEÃO DO MUNDO","o mundo é seu");
+    else if(e.kc&&!seen("co"+k))pbCine("continental.webp","CAMPEÃO CONTINENTAL","a taça do continente é sua");
+    if(e.fired&&!seen("fi"+k))pbCine("demitido.webp","DEMITIDO","o "+esc(S.car.me||"clube")+" decidiu seguir sem você");
+    else if(e.down&&!seen("dn"+k))pbCine("rebaixamento.webp","REBAIXADO","o time cai de divisão. Hora de reconstruir");
+    if((S.car._apo||[]).length&&!seen("ap"+k)){const a=S.car._apo;pbCine("aposentadoria.webp","ADEUS, ÍDOLO",esc(a[0])+(a.length>1?" e mais "+(a.length-1):"")+" pendurou as chuteiras");S.car._apo=[]}
     if((champ||e.up)&&!seen("tt"+k))pbCine("titulo",champ?"CAMPEÃO!":"ACESSO!",champ&&e.up?"título e acesso conquistados":champ?(e.pos===1?"campeão da liga":"taça conquistada"):"subiu de divisão",{snd:1});
     const tu=e.tup||[];if(tu.length&&!seen("ev"+k)){const top=tu.find(x=>x.to==="lenda")||tu[tu.length-1],sq=squad(S),p=sq.find(q=>q.id===top.id);
       pbCine("evolucao",top.to==="lenda"?"LENDA":"EVOLUÇÃO",(p?esc(p.name):"Seu jogador")+" subiu pra "+(TIERN[top.to]||top.to).toLowerCase()+(tu.length>1?" e mais "+(tu.length-1):""))}}
  }catch(e){}return r};
+
+/* contratação, obra concluída, ídolo aposentado (avisado no fim da temporada) */
+if(typeof carBuy==="function"){const _cb=carBuy;carBuy=function(S2,src,id){let p=null;try{const it=mkList(S2,src).find(x=>x.p.id===id);p=it&&it.p}catch(e){}const r=_cb.apply(this,arguments);try{if(!r&&p)pbCine("contratacao.webp","CONTRATADO",esc(p.name)+" assinou com o "+esc(S2.car.me||"clube"))}catch(e){}return r}}
+if(typeof cpxUp==="function"){const _cu=cpxUp;cpxUp=function(car,k0,before){const r=_cu.apply(this,arguments);try{if(CPXA&&CPXA.up){const b=CPX.find(x=>x[0]===CPXA.k);setTimeout(()=>pbCine("obra.webp","OBRA CONCLUÍDA",(b?b[1]:"Prédio")+" na fase "+CPXA.to),1500)}}catch(e){}return r}}
+if(typeof hallAdd==="function"){const _ha=hallAdd;hallAdd=function(car,p,why){const r=_ha.apply(this,arguments);try{if(why==="aposentou"&&car&&car.hall&&car.hall.length&&car.hall[car.hall.length-1].n===p.name)(car._apo=car._apo||[]).push(p.name)}catch(e){}return r}}
+/* cena de gol na partida: foto realista no lugar das camadas 3D (gol nosso, gol deles, defesa do goleiro) */
+if(typeof gScene==="function"){const _gs=gScene;gScene=function(e){let h=_gs(e);try{h=h.replace('<div class="gsc ','<div class="gsc gPhoto ').replace('<img class="gBg"','<img class="gPh" src="img/cine/'+(e.us?"gol":"sofrido")+'.webp" alt=""><img class="gBg"')}catch(x){}return h}}
+if(typeof saveScene==="function"){const _ss=saveScene;saveScene=function(e){let h=_ss(e);try{h=h.replace('<div class="gsc sv"','<div class="gsc sv gPhoto"').replace('<img class="gBg"','<img class="gPh" src="img/cine/defesa.webp" alt=""><img class="gBg"')}catch(x){}return h}}
+try{const s2=document.createElement("style");s2.textContent=`.gsc.gPhoto{height:260px}.gsc.gPhoto .gBg,.gsc.gPhoto .gA,.gsc.gPhoto .gF,.gsc.gPhoto .gNet{display:none!important}
+.gsc.gPhoto .gPh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;animation:gPhK 3.4s ease-out both}
+.gsc.gPhoto.sv .gPh{object-position:60% 30%}.gsc.gPhoto.gt .gPh{object-position:50% 60%}
+@keyframes gPhK{from{transform:scale(1.18)}to{transform:scale(1.02)}}`;document.head.appendChild(s2)}catch(e){}
 })();
