@@ -81,3 +81,6 @@ h2,h3,body.nv h2,body.nv h3{font-weight:700;letter-spacing:-.01em}
 .fig.img .cAge em{font-style:normal;padding:0 3px;border-radius:3px;font-size:.92em}
 /* capa nova: mostra os cards inteiros e o campo, não as mãos */
 #app .heroArt img,#app.v2Home2 .heroArt img{object-position:center 34%!important}
+/* escudos: sombra suave, sem carimbo */
+.esc.big{filter:drop-shadow(0 6px 14px rgba(0,0,0,.45)) drop-shadow(0 0 1px rgba(159,216,255,.35))!important}
+.esc .eO:not(.eN){mix-blend-mode:multiply}
