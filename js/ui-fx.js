@@ -39,7 +39,7 @@ if($.addEventListener){$.addEventListener("pointermove",e=>{if(rmOn())return;con
 
 /* ---- cena de gol em camadas: fundo + ação (ou quadros de movimento) + comemoração + rede; e replay em giz ---- */
 const FSKIN={b:[1,2,3,19,23,34,44,48,49,50,51,52,61,66,71,75,85,86,87,88,89,91,92,97,119,124,130,132,146,149],c:[63,65,67,68,69,72,73,74,76,78,79,80,81,84,90,93,94,95,98,105,106,107,109,110,111,112,113,114,116,117,118,120,121,123,125,127,128,129,131,133,135,136,137,138,140,142,145,148,151,153,154,155,156,4,5,6,7,14,17,18,20,24,29,30,35,36,39,40,42,43,45,46,47,53,54,55]};
-const skinOf=p=>{if(!p)return "";const n=faceNum(p);return FSKIN.b.includes(n)?"-b":FSKIN.c.includes(n)?"-c":""};
+let skinOf=p=>{if(!p)return "";const n=faceNum(p);return FSKIN.b.includes(n)?"-b":FSKIN.c.includes(n)?"-c":""};
 function koFinal(){if(S.mode==="copa")return S.stage===3&&!M.league;const T=S.season;if(!T||!T.cal)return false;const ev=T.cal[T.step];const K=ev&&KN[ev.type];return !!(K&&ev.stage===K[1].length-1)}
 function gBg(){if(koFinal())return "final";const car=S.car,h=hsh((M.opp&&M.opp.name)+"|"+M.min);if(car&&car.div>=LD-1&&h%3)return "tarde";return ["noite","chuva","fora","noite","tarde"][h%5]}
 function gAct(how,h){if(/pênalti/.test(how))return "penalti";if(/falta/.test(how))return "falta";if(/escanteio/.test(how))return "cabecada";

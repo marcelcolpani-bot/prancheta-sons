@@ -56,6 +56,8 @@ var M211={};
     A.sp[sp==="ck"?"ck":"fk"].n++}
   if(!sh||!sh.p)return; // sketch 89: time sem ninguém em condição de chutar (raro): o lance morre
   xg=clamp(xg*vShot(sh.p,r,m)*vGk(gk),0.02,0.95); // sketch 48: perfil e moral nos lances (js/vestiario.js)
+  if(us&&!forced&&r==="penalti"&&M.tick<18&&!M.tqC&&!M.pkC&&typeof M230!=="undefined"&&M230.on&&M230.on(A,M)){/* sketch 230: pênalti no jogo, você bate */
+   M.pkC={A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K};return}
   if(us&&!forced&&!sp&&r!=="penalti"&&M.tick<18&&!M.tqC&&on211(A,M)){
    M.tqC={A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K,n:0};M.tq211n=(M.tq211n||0)+1;return}
   const crO=undefined,roll=null;

@@ -46,7 +46,7 @@ function kitBigSvg(c,spon){const a=c[0],b=c[1]||c[0],p=c[2]||0,id="kb"+(SHB++);
    <rect width="210" height="230" fill="url(#${id}t)"/><rect width="210" height="230" fill="url(#${id}l)"/><rect width="210" height="230" fill="url(#${id}v)"/></g>
   <path d="M70 18 C78 30 92 34 100 34 C108 34 122 30 130 18 C122 40 110 46 100 46 C90 46 78 40 70 18 Z" fill="${b===a?ink:b}"/>
   <path d="${body}" fill="none" stroke="#090C10" stroke-width="3" stroke-linejoin="round"/>
-  ${spon?`<text x="100" y="146" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-stretch="70%" font-size="${spon.length>11?13:16}" fill="${ink}" opacity=".92" letter-spacing=".5">${esc(spon.toUpperCase())}</text>`:""}</svg>`}
+  ${spon?`<text x="100" y="146" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="900" font-stretch="70%" font-size="${spon.length>11?13:16}" fill="${ink}" opacity=".92" letter-spacing=".5">${esc(spon.toUpperCase())}</text>`:""}</svg>`}
 function kitHeroH(car){const c=kitOf(car);let crest="";try{crest=escH(car.me,30,"kitCr")}catch(e){}
   return `<div class="kitHero"><div class="kitHw">${kitBigSvg(c,car.spon&&String(car.spon.n).replace(/\s*\(.*\)\s*/,""))}${crest?`<span class="kitHc">${crest}</span>`:""}</div><div class="kitHt"><small>Camisa oficial</small><b>${esc(car.me)}</b><span class="muted small">${KITP[c[2]]||""}${car.spon?" · patrocínio "+esc(String(car.spon.n).replace(/\s*\(.*\)\s*/,"")):""}</span></div></div>`}
 

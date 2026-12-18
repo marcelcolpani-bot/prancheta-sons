@@ -7,7 +7,7 @@
       recolhidas com resumo, abrem ao tocar e continuam abertas enquanto você mexe. */
 try{if(typeof document!=="undefined"&&document.createElement&&document.head){const st=document.createElement("style");st.textContent=
  ".mag .dot{position:relative}"+
- ".hbB{position:absolute;top:-6px;right:-8px;min-width:15px;height:15px;padding:0 3px;border-radius:999px;background:#2EE6C4;color:#181E26;font:800 9px/15px Archivo,sans-serif;font-style:normal;border:1.5px solid #181E26;box-sizing:border-box;text-align:center}"+
+ ".hbB{position:absolute;top:-6px;right:-8px;min-width:15px;height:15px;padding:0 3px;border-radius:999px;background:#2EE6C4;color:#181E26;font:800 9px/15px 'Space Grotesk',sans-serif;font-style:normal;border:1.5px solid #181E26;box-sizing:border-box;text-align:center}"+
  ".cmp .hbB{top:-5px;right:-6px;min-width:13px;height:13px;line-height:12px;font-size:8px}"+
  ".mag.fit134g .dot{border:3px solid #2faa62!important}.mag.fit134b .dot{border:3px solid #e0702a!important}"+
  ".bdLg{margin:8px 2px 0;font-size:.72rem;color:#8E9AA7;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}"+

@@ -24,7 +24,7 @@ try{if(typeof document!=="undefined"){const st=document.createElement("style");s
  ".cgD.now{outline:2px solid #2EE6C4;outline-offset:-1px;color:#E9EEF3}.cgD b{font-size:.6rem;color:#E9EEF3;text-align:center;font-weight:700}"+
  ".cgNx{background:rgba(46,230,196,.1);border:1px solid rgba(46,230,196,.35);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:.9rem}"+
  ".kitHw.kitImg{background-size:contain;background-repeat:no-repeat;background-position:center;position:relative}"+
- ".kitHw.kitImg .kitSp{position:absolute;left:24%;right:24%;top:55%;text-align:center;overflow:hidden;white-space:nowrap;font-size:12px!important;font-family:Archivo,sans-serif;font-weight:900;font-stretch:70%;letter-spacing:.5px;font-size:15px}"+
+ ".kitHw.kitImg .kitSp{position:absolute;left:24%;right:24%;top:55%;text-align:center;overflow:hidden;white-space:nowrap;font-size:12px!important;font-family:'Space Grotesk',sans-serif;font-weight:900;font-stretch:70%;letter-spacing:.5px;font-size:15px}"+
  ".kitB .kitIm,.kitE .kitIm{display:block;width:64px;height:64px;margin:0 auto;background-size:contain;background-repeat:no-repeat;background-position:center}";
  document.head.appendChild(st)}}catch(e){}
 

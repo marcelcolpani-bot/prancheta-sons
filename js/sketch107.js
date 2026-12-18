@@ -70,7 +70,7 @@ carCal=function(S){const car=S.car,T=S.season,lg=T.cal.filter(e=>e.type==="liga"
   est.forEach((e,k)=>{e.t=addD(F.d0,-7*(2*(est.length-k))-7).getTime();e.wk=-1});
   pre.filter(e=>e.type==="sup").forEach(e=>{e.t=addD(F.d0,-7).getTime();e.wk=-1});
   const lastL=T.cal.filter(e=>e.type==="liga").slice(-1)[0],sm=T.cal.filter(e=>e.type==="smund");sm.forEach((e,k)=>{e.t=addD(new Date(lastL.t),10+7*k).getTime();e.wk=(lastL.wk||0)+2+k})}catch(e){logE(e)}}}
-Object.assign(CALC,{est:["#C9A0F2","Estadual"],sup:["#E9EEF3","Supercopa"],pra:["#B8C2CC","Prata"],smund:["#FF9F43","Supermundial"],cont:["#7DB7E8","Copa Elite"]});
+Object.assign(CALC,{est:["#C9A0F2","Estadual"],sup:["#E9EEF3","Supercopa"],pra:["#B8C2CC","Prata"],smund:["#2EE6C4","Supermundial"],cont:["#7DB7E8","Copa Elite"]});
 /* pré-temporada: com estadual, ela acontece durante o estadual (o mercado anda junto) */
 
 /* ---------- campeões do ano: registro pras outras telas ---------- */

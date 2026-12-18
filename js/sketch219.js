@@ -41,6 +41,6 @@ var M219={};
  try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=`
  html body .ljToast{bottom:auto!important;top:calc(env(safe-area-inset-top,0px) + 116px)!important}
  html body #app .ach219{display:block;margin:12px auto 4px;background:transparent;border:0;color:inherit;opacity:.6;text-decoration:underline;font-size:13px}
- html body #app .cv181,html body #app .cv181 *,html body .tq211,html body .tq211 *,html body .ft214,html body .ft214 *{font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+ html body #app .cv181,html body #app .cv181 *,html body .tq211,html body .tq211 *,html body .ft214,html body .ft214 *{font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
  html body #app .cv181 .cvEnd219{display:block;width:100%;margin-top:12px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);text-decoration:none;color:inherit;font-weight:700;font-size:14px}`;document.head.appendChild(st)}}catch(e){}
 })();

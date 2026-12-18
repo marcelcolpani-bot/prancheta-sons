@@ -5,12 +5,12 @@
 try{if(typeof document!=="undefined"&&document.createElement&&document.head){const st=document.createElement("style");st.textContent=
  ".vp{margin:8px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}"+
  ".vpV{display:flex;align-items:baseline;gap:6px;justify-content:center}.vpV span{font-size:.85rem;color:#8E9AA7}"+
- ".vpN{width:7.5em;font:800 1.5rem Archivo,sans-serif;text-align:center;background:transparent;border:0;border-bottom:2px dashed rgba(46,230,196,.6);color:inherit;padding:2px 0;-moz-appearance:textfield}"+
+ ".vpN{width:7.5em;font:800 1.5rem 'Space Grotesk',sans-serif;text-align:center;background:transparent;border:0;border-bottom:2px dashed rgba(46,230,196,.6);color:inherit;padding:2px 0;-moz-appearance:textfield}"+
  ".vpN::-webkit-outer-spin-button,.vpN::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}"+
  ".vpR{width:100%;margin:10px 0 4px;accent-color:#2EE6C4;height:28px}"+
  ".vpS{display:flex;justify-content:space-between;font-size:.7rem;color:#8E9AA7}"+
  ".vpF{margin:8px 0 8px;font-size:.84rem;line-height:1.35;padding:6px 10px;border-radius:8px;border-left:3px solid #8E9AA7}"+
- ".vpF.g{border-color:#2faa62}.vpF.y{border-color:#e0a92a}.vpF.r{border-color:#e0573a}.vp .btn{width:100%;margin:0}";document.head.appendChild(st)}}catch(e){}
+ ".vpF.g{border-color:#2faa62}.vpF.y{border-color:#2EE6C4}.vpF.r{border-color:#e0573a}.vp .btn{width:100%;margin:0}";document.head.appendChild(st)}}catch(e){}
 
 /* valor mostrado em "mi" (o money() multiplica por MK) */
 const vpMi=v=>{const m=v*MK;return (m>=10?m.toFixed(1):m.toFixed(2)).replace(".",",")},vpIn=mi=>mi/MK;

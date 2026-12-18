@@ -6,7 +6,7 @@
 try{if(typeof document!=="undefined"&&document.createElement&&document.head){const st=document.createElement("style");st.textContent=
  "table.tab tr[data-act]{cursor:pointer}table.tab tr.tSel td{background:rgba(46,230,196,.12)}"+
  ".tmC{margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(46,230,196,.5)}.tmC h4{margin:0;display:flex;align-items:center;gap:8px;font-size:1.05rem}"+
- ".tmF{display:inline-flex;gap:3px;vertical-align:middle}.tmF i{width:16px;height:16px;border-radius:4px;font:800 10px/16px Archivo,sans-serif;font-style:normal;text-align:center;color:#181E26}"+
+ ".tmF{display:inline-flex;gap:3px;vertical-align:middle}.tmF i{width:16px;height:16px;border-radius:4px;font:800 10px/16px 'Space Grotesk',sans-serif;font-style:normal;text-align:center;color:#181E26}"+
  ".tmF .v{background:#46B37A}.tmF .e{background:#C9C2A8}.tmF .d{background:#E2786B}"+
  ".rdL{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 8px;align-items:center;font-size:.86rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06)}"+
  ".rdL .h{text-align:right}.rdL b{text-align:center;min-width:44px;font-variant-numeric:tabular-nums}.rdL.me{color:#2EE6C4;font-weight:700}"+

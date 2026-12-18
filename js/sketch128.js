@@ -214,14 +214,14 @@ const habRd=car=>{let n=1;try{const lv=(car.st||{}).ct||(car.lv||{}).ct||0;if(lv
   }catch(e){logE(e)}return h}}
 
 try{if(typeof document!=="undefined"){const st=document.createElement("style");st.textContent=`
-.habP{display:inline-block;padding:2px 8px;border-radius:999px;background:#1f4d36;color:#f3e7c4;font:700 12px Archivo,sans-serif;margin:2px 2px 2px 0}
-.habS{font-size:11px;color:#c9b77a;font-weight:600}.mkX{display:block;margin-top:3px;line-height:1.4}.habTop{padding:8px 0 4px;margin-bottom:6px;border-bottom:1px solid rgba(127,127,127,.2)}
-.fitP{display:inline-block;padding:2px 8px;border-radius:999px;font:700 12px Archivo,sans-serif;border:1.5px solid currentColor}
-.fitP.xs{padding:0 6px;font-size:11px}.fitP.f4{color:#2faa62}.fitP.f3{color:#8cc63f}.fitP.f2{color:#e0a92a}.fitP.f1{color:#e0573a}
+.habP{display:inline-block;padding:2px 8px;border-radius:999px;background:#1f4d36;color:#E9EEF3;font:700 12px "Space Grotesk",sans-serif;margin:2px 2px 2px 0}
+.habS{font-size:11px;color:#8E9AA7;font-weight:600}.mkX{display:block;margin-top:3px;line-height:1.4}.habTop{padding:8px 0 4px;margin-bottom:6px;border-bottom:1px solid rgba(127,127,127,.2)}
+.fitP{display:inline-block;padding:2px 8px;border-radius:999px;font:700 12px "Space Grotesk",sans-serif;border:1.5px solid currentColor}
+.fitP.xs{padding:0 6px;font-size:11px}.fitP.f4{color:#2faa62}.fitP.f3{color:#8cc63f}.fitP.f2{color:#2EE6C4}.fitP.f1{color:#e0573a}
 .chip.xs{min-height:28px;padding:2px 8px;font-size:12px}
 .shC .shR{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.shC .shR .chip{flex:1 1 30%}
-.oppF{border-left:4px solid #e0a92a}
-.fanB{height:10px;border-radius:6px;background:rgba(127,127,127,.25);overflow:hidden;margin-top:8px}.fanB i{display:block;height:100%;background:linear-gradient(90deg,#e0573a,#e0a92a,#2faa62)}
+.oppF{border-left:4px solid #2EE6C4}
+.fanB{height:10px;border-radius:6px;background:rgba(127,127,127,.25);overflow:hidden;margin-top:8px}.fanB i{display:block;height:100%;background:linear-gradient(90deg,#e0573a,#2EE6C4,#2faa62)}
 .fanL{margin-top:8px;display:grid;gap:3px}.fanL .up{color:#2faa62;font-weight:700}.fanL .dn{color:#e0573a;font-weight:700}
 .famC{margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.12);line-height:1.5}
 `;document.head.appendChild(st)}}catch(e){}

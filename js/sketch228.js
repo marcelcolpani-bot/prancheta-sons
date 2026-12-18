@@ -31,3 +31,5 @@ try{if(typeof document!=="undefined"&&document.head&&document.createElement){con
  '.fA .face.pf,.fig.img .cFace .face.pf,.tcC .face.pf{aspect-ratio:1/1;background-size:cover}'+
  '.tcC .face.pf{height:40px}';
  document.head.appendChild(st)}}catch(e){}
+/* cor de pele das cenas de gol vem do rosto novo (PFSKIN), não mais do rosto antigo */
+if(typeof skinOf==="function"&&typeof PFSKIN!=="undefined"){const _sk=skinOf;skinOf=function(p){try{const id=p&&pfOf(p);if(id&&PFSKIN[id]!=null)return PFSKIN[id]}catch(e){}return _sk(p)}}

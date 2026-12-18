@@ -1,5 +1,5 @@
 /* sketch 102 (06/dez): Carreira com visual novo, "Noite de jogo" (mockup A aprovado pelo Marcel).
-   - Tema escuro só no hub da Carreira (classe nv no body), letra de placar (Archivo condensada).
+   - Tema escuro só no hub da Carreira (classe nv no body), letra de placar ("Space Grotesk" condensada).
    - Menu de baixo com 5 seções: Início, Time, Mercado, Clube, Competições. As abas antigas viram sub-abas dentro delas.
    - Início = painel do técnico: "Precisa de você" (o que pede ação), próximo jogo, 4 blocos (Tabela, Caixa, Elenco, Torcida),
      Manchete da rodada e o feed Mundo da bola.
