@@ -112,3 +112,10 @@ html body #app.v2Home2 .heroArt img,html body #app .heroArt img{object-position:
 .bench .mag.full .dot{background:linear-gradient(180deg,#F4F7FA,#D9E2EA)!important;color:#0B0E13!important;border:2px solid #2EE6C4!important}
 /* anel do escudo: escudo inteiro dentro do miolo do anel */
 .itRing .ringO{inset:-27%!important;background-size:400% 400%!important}
+/* lesionado bem visível no campinho: ficha vermelha, cruz branca e pulso */
+.board .mag.hurt .dot,.bench .mag.hurt .dot{background:linear-gradient(180deg,#FF8A8A,#E04848)!important;color:#fff!important;border:2px solid #fff!important;box-shadow:0 0 0 4px rgba(255,107,107,.45),0 0 18px rgba(255,107,107,.7)!important;position:relative;animation:pbHurt 1.3s ease-in-out infinite}
+.board .mag.hurt .dot::after,.bench .mag.hurt .dot::after{content:"+";position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:#fff;color:#E04848;font:800 15px/18px system-ui;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.board .mag.hurt .sb2,.bench .mag.hurt .sb2{color:#fff!important;background:#E04848;border-radius:4px;padding:1px 5px;font-weight:700;opacity:1!important;text-transform:uppercase;letter-spacing:.04em;font-size:.62rem}
+@keyframes pbHurt{50%{box-shadow:0 0 0 7px rgba(255,107,107,.15),0 0 24px rgba(255,107,107,.9)}}
+@media (prefers-reduced-motion: reduce){.board .mag.hurt .dot{animation:none}}
+.cpxC .cpx{margin-top:34px!important}
