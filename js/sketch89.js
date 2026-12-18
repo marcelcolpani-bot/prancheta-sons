@@ -4,7 +4,7 @@
    Todo clube online nasce igual: força OLR na 4ª divisão, estrutura nível 1, sem começo turbinado.
    Você escolhe nome, apelido, estádio, escudo e cores. Você é o fundador (dono): ninguém te demite. */
 const OLR=68;
-function olZ(){return setup.olz||(setup.olz={n:"",a:"",e:"",f:1,sy:"1-1",pt:0,c:["#2EE6C4","#181E26"]})}
+function olZ(){return setup.olz||(setup.olz={n:"",a:"",e:"",f:1,sy:"1-1",pt:0,c:["#F2C230","#16261D"]})}
 function olRead(){const z=olZ(),g=id=>{const el=typeof document!=="undefined"&&document.getElementById(id);return el?String(el.value):null};
   const n=g("olN"),a=g("olA"),e=g("olE");if(n!=null)z.n=n;if(a!=null)z.a=a;if(e!=null)z.e=e;return z}
 const olClean=(s,n)=>String(s==null?"":s).replace(/[<>&"'`\\]/g,"").replace(/\s+/g," ").trim().slice(0,n);

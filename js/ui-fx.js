@@ -7,7 +7,7 @@ rmApply();
 const hsh=s=>{let h=2166136261;s=String(s||"");for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 
 /* escudo montado por código: forma (8) + símbolo (32) + cores do clube + padrão. Seleção usa a bandeira dentro do escudo. */
-const ESCPAL=[["#1F5A3A","#2EE6C4"],["#C8382B","#E9EEF3"],["#2B4C9B","#E9EEF3"],["#181E26","#2EE6C4"],["#7A1F2B","#2EE6C4"],["#E8772E","#181E26"],["#E9EEF3","#1F5A3A"],["#5B3A8C","#E9EEF3"]];
+const ESCPAL=[["#1F5A3A","#F2C230"],["#C8382B","#F2EFE4"],["#2B4C9B","#F2EFE4"],["#16261D","#F2C230"],["#7A1F2B","#F2C230"],["#E8772E","#16261D"],["#F2EFE4","#1F5A3A"],["#5B3A8C","#F2EFE4"]];
 /* desenho do escudo: 0 a 3 grátis, 4 a 11 vendidos na loja (sketch 81) */
 /* escBg: versão única em ui-escudo.js (sketch 89) */
 /* escH: versão única em ui-escudo.js (sketch 89) */
