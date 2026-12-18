@@ -3,14 +3,14 @@
    - Cartões dos modos com borda discreta (era tudo contornado de amarelo).
    - Nome visível troca em todo o jogo: título da aba, boas-vindas, Taça do tutorial ("Elástico FC"), moldura Premium,
      imagem de compartilhar. Chaves de save e a marca do backup continuam "prancheta" pra não perder progresso. */
-try{if(typeof document!=="undefined"&&document.title!==undefined)document.title="Playbook FC"}catch(e){}
-try{if(typeof BVT!=="undefined"&&BVT[0]&&BVT[0][0]==="Prancheta")BVT[0][0]="Playbook FC"}catch(e){}
-try{const it=ljItem("mold-prem");if(it)it.n="Playbook Premium"}catch(e){}
-const RN169=[["Prancheta FC","Playbook FC"],["Prancheta Premium","Playbook Premium"],["Elástico FC","Playbook FC"],["Elástico Premium","Playbook Premium"],["Unidos da Prancheta","Unidos da Várzea"],["Nome provisório. ",""]];
+try{if(typeof document!=="undefined"&&document.title!==undefined)document.title="Elástico FC"}catch(e){}
+try{if(typeof BVT!=="undefined"&&BVT[0]&&BVT[0][0]==="Prancheta")BVT[0][0]="Elástico FC"}catch(e){}
+try{const it=ljItem("mold-prem");if(it)it.n="Elástico Premium"}catch(e){}
+const RN169=[["Prancheta FC","Elástico FC"],["Prancheta Premium","Elástico Premium"],["Elástico FC","Elástico FC"],["Elástico Premium","Elástico Premium"],["Unidos da Prancheta","Unidos da Várzea"],["Nome provisório. ",""]];
 function rn169(root){try{const w=document.createTreeWalker(root,4);let n;while(n=w.nextNode()){let t=n.nodeValue;if(t.indexOf("Prancheta")<0&&t.indexOf("Elástico")<0)continue;RN169.forEach(([a,b])=>{t=t.split(a).join(b)});if(t!==n.nodeValue)n.nodeValue=t}
   root.querySelectorAll("[placeholder*='Prancheta']").forEach(e=>{let t=e.getAttribute("placeholder");RN169.forEach(([a,b])=>{t=t.split(a).join(b)});e.setAttribute("placeholder",t)})}catch(e){}}
-{const _vh=V.home;V.home=function(){let h=_vh.apply(this,arguments);try{h=h.replace("<h1>Prancheta</h1>",'<h1>Playbook <span>FC</span></h1>')}catch(e){}return h}}
-try{if(typeof CanvasRenderingContext2D!=="undefined"){const _ft=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t){if(t==="Prancheta")arguments[0]="Playbook FC";return _ft.apply(this,arguments)}}}catch(e){}
+{const _vh=V.home;V.home=function(){let h=_vh.apply(this,arguments);try{h=h.replace("<h1>Prancheta</h1>",'<h1>Elástico <span>FC</span></h1>')}catch(e){}return h}}
+try{if(typeof CanvasRenderingContext2D!=="undefined"){const _ft=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t){if(t==="Prancheta")arguments[0]="Elástico FC";return _ft.apply(this,arguments)}}}catch(e){}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document==="undefined"||!document.createTreeWalker)return r;const root=document.getElementById("app");if(!root||!root.querySelector||!root.classList)return r;
   rn169(root);if(scr==="home")root.classList.add("v2Home2");else root.classList.remove("v2Home2")}catch(e){logE(e)}return r}}
 try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=

@@ -34,7 +34,7 @@ function next(){if(on||!Q.length)return;on=true;css();const c=Q.shift(),el=docum
 window.pbCine=function(v,t,s,opt){try{if(typeof rmOn==="function"&&rmOn())return;if(typeof navigator!=="undefined"&&navigator.webdriver)return;Q.push({v,t,s,snd:opt&&opt.snd,inner:opt&&opt.inner});next()}catch(e){}};
 const seen=k=>{try{const K="pbCine1",o=JSON.parse(localStorage.getItem(K)||"{}");if(o[k])return true;o[k]=1;const ks=Object.keys(o);if(ks.length>300)delete o[ks[0]];localStorage.setItem(K,JSON.stringify(o));return false}catch(e){return false}};
 /* abertura: escudo de vidro com a marca, uma vez por sessão */
-try{if(!sessionStorage.getItem("pbAb")){sessionStorage.setItem("pbAb","1");setTimeout(()=>pbCine("abertura.webp","","",{inner:"PLAYBOOK<small>FC</small>"}),400)}}catch(e){}
+try{if(!sessionStorage.getItem("pbAb")){sessionStorage.setItem("pbAb","1");setTimeout(()=>pbCine("abertura.webp","","",{inner:"ELÁSTICO<small>FC</small>"}),400)}}catch(e){}
 /* 1) pacote do dia na loja */
 if(typeof clubAct==="function"){const _ca=clubAct;clubAct=function(a,v){let had=null;try{if(a==="ljBuy"&&v&&typeof ljOwn==="function")had=ljOwn(v)}catch(e){}const r=_ca.apply(this,arguments);try{if(a==="ljBuy"&&v&&had===false&&ljOwn(v)){let n="";try{n=ljItem(v).n}catch(e){}let inner="";try{inner=`<div class="cnIn it">${itImg(ljItem(v),"lg")}</div>`.replace(/^<div class="cnIn it">|<\/div>$/g,"")}catch(e){}pbCine("compra.webp","NOVO NA COLEÇÃO",n?esc(n)+" é seu":"item adicionado à sua coleção",{inner})}}catch(e){}try{if((a==="ljPack"||a==="ljPack2")&&typeof lj!=="undefined"&&lj&&lj.msg&&!/já foi aberto/.test(lj.msg))pbCine("pacote","PACOTE ABERTO",lj.msg.replace(/!.*$/,"!"))}catch(e){}return r}}
 /* 2,3,4) olhando a tela depois de cada render */

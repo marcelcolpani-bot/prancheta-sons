@@ -450,7 +450,7 @@ function cvCard(S,M){const C=M.cv;if(!C)return "";const o=prCred(S),J=k=>CVJ[k]|
     return `<button class="cvA" data-act="cvA" data-v="${k}" data-m="${A.m}"><small>${esc((CVMV[A.m]||[A.m])[0])}</small><span>"${esc(cvAText(S,M,Q,k))}"</span><em>${e.chips.map(t=>`<i>${esc(t)}</i>`).join("")}</em></button>`}).join("")+`</div><button class="cvEnd" data-act="cvEnd">Encerrar a coletiva</button>`}}
   else cur=`<div class="cvHl"><small>Manchete de amanhã</small><b>${esc(C.hl||"")}</b></div>`;
   const tot=C.done?C.log.length:Math.min(CVN,Math.max(C.qs.length,C.log.length+1));
-  return `<div class="card cv181" id="cv181"><div class="cvWall">${"Playbook FC · Sala de imprensa · ".repeat(6)}</div><div class="cvTop"><div class="cvMic">🎙</div><div><b>Sala de imprensa</b><small>${C.done?"Coletiva encerrada":"Pergunta "+(C.log.length+1)+(C.log.length+1>CVN?"":" de "+CVN)}${" · credibilidade "+Math.round(o.cred)}</small></div></div><div class="cvBody">${C.log.length?`<div class="cvLog">${log}</div>`:""}${cur}</div></div>`}
+  return `<div class="card cv181" id="cv181"><div class="cvWall">${"Elástico FC · Sala de imprensa · ".repeat(6)}</div><div class="cvTop"><div class="cvMic">🎙</div><div><b>Sala de imprensa</b><small>${C.done?"Coletiva encerrada":"Pergunta "+(C.log.length+1)+(C.log.length+1>CVN?"":" de "+CVN)}${" · credibilidade "+Math.round(o.cred)}</small></div></div><div class="cvBody">${C.log.length?`<div class="cvLog">${log}</div>`:""}${cur}</div></div>`}
 
 /* prH: a súmula passa a mostrar a coletiva nova. Auxiliar na coletiva (sketch117) segue o caminho antigo. */
 {const _ph=prH;prH=function(){try{if(typeof M==="undefined"||!M||!PRON)return "";const car=S&&S.car;if(car&&car.dlg&&car.dlg.pr)return _ph.apply(this,arguments);
