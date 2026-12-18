@@ -1,0 +1,3 @@
+/* sketch 79: folhas da Leva 15 que já estão no link (preenchido quando a arte chega; vazio = o jogo usa o desenho simples de antes).
+   Nomes: camisas-base, camisas-base2, camisas-b..p, vestiario, quadros, aneis, festas, festas-pecas, molduras, bolas, mosaicos, loja-pecas, passe */
+const ART15=new Set(["camisas-base","camisas-b","camisas-c","camisas-d","camisas-e","camisas-f","vestiario","quadros","aneis","festas","festas-pecas","molduras","bolas","mosaicos","loja-pecas","passe","camisas-base2","camisas-g","camisas-h","camisas-i","camisas-j","camisas-k","camisas-l","camisas-m","camisas-n","camisas-o","camisas-p"]);
