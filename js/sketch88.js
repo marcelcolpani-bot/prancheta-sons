@@ -39,7 +39,7 @@ function hubAvisos(S){if(!S||S.mode!=="carr"||!S.car||!S.season)return "";const 
 {const _h=V.hub;V.hub=function(){const h=_h.apply(this,arguments);try{if(S&&S.car&&(S.car.cnov||[]).length&&h.includes("cantoN"))S.car.cnovSeen=1;else if(S&&S.car)S.car.cnovSeen=0}catch(e){logE(e)}return h}}
 
 /* ---- 25. textos: Passe no máximo, título ---- */
-try{if(typeof document!=="undefined"&&document.title)document.title="Prancheta"}catch(e){logE(e)}
+try{if(typeof document!=="undefined"&&document.title)document.title="Elástico FC"}catch(e){logE(e)}
 
 /* ---- 27. uma linha explicando cada modo social ---- */
 {const _oh=onlineH;onlineH=function(){let h=_oh.apply(this,arguments);try{

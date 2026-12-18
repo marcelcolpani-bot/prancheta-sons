@@ -21,7 +21,7 @@ function shareImg(lines,title,sub,big,name){if(typeof document==="undefined"||!d
   x.fillStyle="#E9EEF3";x.font="900 76px "+ff;wrapT(x,title,W/2,400,W-200,86);
   x.fillStyle="#2EE6C4";x.font="900 260px "+ff;x.fillText(big,W/2,780);
   x.textAlign="left";let y=930;lines.forEach(([k,v])=>{x.fillStyle="#8E9AA7";x.font="500 44px "+ff;x.fillText(k,120,y);x.fillStyle="#E9EEF3";x.font="800 52px "+ff;wrapT(x,v,120,y+64,W-240,60,"left");y+=170});
-  x.textAlign="center";x.fillStyle="#6F8175";x.font="600 40px "+ff;x.fillText("Prancheta",W/2,H-120);
+  x.textAlign="center";x.fillStyle="#6F8175";x.font="600 40px "+ff;x.fillText("Elástico FC",W/2,H-120);
   c.toBlob(b=>{if(!b)return;const file=typeof File!=="undefined"?new File([b],name+".png",{type:"image/png"}):null;
     try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:title}).catch(()=>{});return}}catch(e){}
     const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)},"image/png")}

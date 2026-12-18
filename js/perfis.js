@@ -79,7 +79,7 @@ const CQ=[
  ["olA","Elite online","Chegar à 1ª divisão na Campeonato online.","ol","../l20/cqc",5],
  ["olTit","Título online","Ganhar um título na Campeonato online.","ol","../l20/cqc",6],
  ["cq25","Colecionador","Fazer 25 conquistas.","meta","../l20/cqc",7],
- ["zerou","Zerou o Prancheta","Mundial, estrutura completa e uma lenda na mesma carreira.","meta","conq2",1],
+ ["zerou","Zerou o Elástico","Mundial, estrutura completa e uma lenda na mesma carreira.","meta","conq2",1],
  ["cq50","Completista","Fazer 50 conquistas.","meta","../l20/cqc",8]];
 const CQN=Object.fromEntries(CQ.map(x=>[x[0],x]));
 const CQSK="prancheta.conqs.v1";
@@ -163,7 +163,7 @@ let PVCQ=0;
   if(a==="bugOpen"){bugMsg="";go("bug");return true}
   if(a==="bugOk"){const t=((typeof document!=="undefined"&&document.getElementById&&document.getElementById("bugT")||{}).value||bugTx||"").trim();if(!t){bugMsg="Escreva o que aconteceu antes.";render();return true}
     const L=lsGet(BGK,[]);L.push([Date.now(),t.slice(0,2000)]);lsSet(BGK,L.slice(-50));pfBump("D",3);bugTx="";bugMsg="Guardado. Copiado pra área de transferência.";
-    try{navigator.clipboard&&navigator.clipboard.writeText("Prancheta, aviso: "+t)}catch(e){logE(e)}if(L.length===1&&typeof ljToast==="function")ljToast("Emblema de testador liberado.");render();return true}
+    try{navigator.clipboard&&navigator.clipboard.writeText("Elástico FC, aviso: "+t)}catch(e){logE(e)}if(L.length===1&&typeof ljToast==="function")ljToast("Emblema de testador liberado.");render();return true}
   if(a==="cDiv"&&+v===0&&!d1Ok()){setup.d1ask=1;render();return true}
   if(a==="d1Ad"){rwAd("d1",()=>{setup.d1=1;setup.d1ask=0;d1Pick()});return true}
   if(a==="turbo"){if(setup.turbo)return true;rwAd("turbo",()=>{setup.turbo=1});return true}

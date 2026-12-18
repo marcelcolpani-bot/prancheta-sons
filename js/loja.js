@@ -17,7 +17,7 @@ const LJC=[
  {id:"mold-giz",k:"mold",n:"Traço de giz",p:100},
  {id:"mold-rel",k:"mold",n:"Relâmpago",ev:1},
  {id:"mold-campo",k:"mold",n:"Gramado",ev:1},
- {id:"mold-prem",k:"mold",n:"Prancheta Premium",prem:1},
+ {id:"mold-prem",k:"mold",n:"Elástico Premium",prem:1},
  {id:"esc-louro",k:"esc",n:"Coroa de louros",p:100},
  {id:"esc-estrela",k:"esc",n:"Estrelas de campeão",p:120},
  {id:"esc-fita",k:"esc",n:"Fita dourada",p:80},

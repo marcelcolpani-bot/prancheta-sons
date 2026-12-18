@@ -7,7 +7,7 @@ function sellH(p,price){const x=sellView(S,p,price);return `<div class="selV v${
 const V={
 home(){const svs=SMODES.map(m=>[m,loadSave(m)]).filter(x=>x[1]).map(x=>[x[0],saveLabel(x[1])]).filter(x=>x[1]);
   /* sketch 51: tela inicial com a capa desenhada (Leva 7); título e chamada por cima do papel creme do topo */
-  return `<div class="heroArt"><img src="img/ui/capa.webp" alt="" decoding="async"><div class="heroT"><h1>Prancheta</h1>
+  return `<div class="heroArt"><img src="img/ui/capa.webp" alt="" decoding="async"><div class="heroT"><h1>Elástico <span>FC</span></h1>
  <p class="lead">Monte seu álbum de craques, comande o clube dentro e fora de campo e escreva a sua história.</p></div></div>
  <div class="row" style="justify-content:center;margin-bottom:12px"><button class="chip" data-act="snd" aria-pressed="${sndOn}">Som ${sndOn?"ligado":"desligado"}</button><button class="chip" data-act="rmT" aria-pressed="${RMU}">Menos movimento</button></div>
  ${svs.map(([m,sl],k)=>`<button class="btn${k?" alt":""}" data-act="resumeSave" data-v="${m}" style="margin-bottom:12px">Continuar: ${esc(sl)}</button>`).join("")}

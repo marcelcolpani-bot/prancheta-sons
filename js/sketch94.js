@@ -6,7 +6,7 @@
 /* sketch 96: a Taça é o tutorial e pode ser fácil (Marcel, 26/nov). Força crescente: 1º jogo roteirizado, depois 68, 70 e o grupo decide a 4ª.
    Isso vale só pros times da Taça; a dificuldade do jogo de verdade não muda. */
 const TCO=[["Unidos do Teste",72,"pressao","4-4-2"],["Atlético Demonstração",68,"posse","4-2-3-1"],["Real Amistoso",70,"retranca","5-3-2"]];
-const TCME="Prancheta FC",TCR1=["retranca","area","posse"];
+const TCME="Elástico FC",TCR1=["retranca","area","posse"];
 let TC=null;
 const tcSpec=i=>{const b=TCO[i];return [b[0],b[1],b[2],b[3],b[0]]};
 /* rosto fixo pelo nome: o mesmo adversário tem a mesma cara na abertura e no jogo */

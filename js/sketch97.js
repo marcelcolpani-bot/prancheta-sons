@@ -5,7 +5,7 @@
    - Sem imagem nova: capa, cartas, retrato do técnico, camisa e troféu que já existem. Sem som.
    - BV_ON=false desliga tudo de uma vez. */
 const BV_ON=true,BVK="prancheta.boasvindas.v1";
-const BVT=[["Prancheta","Bem-vindo, técnico. Monte seu álbum de craques, comande o clube dentro e fora de campo e escreva a sua história.","Vamos lá"],
+const BVT=[["Elástico FC","Bem-vindo, técnico. Monte seu álbum de craques, comande o clube dentro e fora de campo e escreva a sua história.","Vamos lá"],
  ["Você é o técnico","Escolha quem joga, desenhe a tática e mexa no time quando o jogo apertar.","Próximo"],
  ["Seu álbum de craques","Cada jogador é uma carta. Abra pacotes, junte craques e monte o seu time.","Próximo"],
  ["Suas decisões mudam o jogo","Trocar um jogador cansado, mudar a tática ou conversar no vestiário pode virar uma partida. O jogo mostra o que funcionou.","Próximo"],
@@ -13,7 +13,7 @@ const BVT=[["Prancheta","Bem-vindo, técnico. Monte seu álbum de craques, coman
 let BV=null; /* {i: tela, rev: veio do "Rever as dicas"} */
 const bvVista=()=>!!lsGet(BVK,false),bvMarca=()=>lsSet(BVK,true);
 let BVXI=null;
-function bvXI(){if(BVXI)return BVXI;try{const O=oppOfTeam(teamRead(teamCode(botTeam(["Prancheta FC",80,"equil","4-3-3","Prancheta FC"]))).o);BVXI=O.slots.map(z=>z.p).filter(Boolean).sort((a,b)=>b.ovr-a.ovr)}catch(e){logE(e);BVXI=[]}return BVXI}
+function bvXI(){if(BVXI)return BVXI;try{const O=oppOfTeam(teamRead(teamCode(botTeam(["Elástico FC",80,"equil","4-3-3","Elástico FC"]))).o);BVXI=O.slots.map(z=>z.p).filter(Boolean).sort((a,b)=>b.ovr-a.ovr)}catch(e){logE(e);BVXI=[]}return BVXI}
 function bvArte(i){const X=bvXI();
   if(i===0)return `<div class="bvCapa" aria-hidden="true"></div>`;
   if(i===1){let t="";try{t=tecSp(3,1,"bvTec",1)}catch(e){}return `<div class="bvTecW">${t}<div class="bvCampo" aria-hidden="true">${[[50,88],[18,66],[40,70],[60,70],[82,66],[30,46],[50,52],[70,46],[22,22],[50,16],[78,22]].map(([x,y])=>`<i style="left:${x}%;top:${y}%"></i>`).join("")}</div></div>`}

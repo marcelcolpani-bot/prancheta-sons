@@ -9,7 +9,7 @@ function tu2Save(o){lsSet(TU2K,o)}
 let TU2=null; /* estado da sessão de tutorial em andamento */
 const TU2CAND=[["Líder",3,"um Líder com a moral lá em cima"],["Sensível",1,"um Sensível com a moral boa"],["Esquentado",-2,"um Esquentado com a moral baixa"]];
 function tu2Fim(st){const o=tu2Load();o.st=st;tu2Save(o);try{const t=tutSt();t.off=true;tutSave(t)}catch(e){logE(e)}TU2=null;S=null;M=null}
-function tu2Novo(){const me=teamRead(teamCode(botTeam(["Prancheta FC",74,"equil","4-3-3","Prancheta FC"])));if(me.err)return false;
+function tu2Novo(){const me=teamRead(teamCode(botTeam(["Elástico FC",74,"equil","4-3-3","Elástico FC"])));if(me.err)return false;
   S=sOfTeam(me.o);S.tut2=1;S.cap=null;S.vcap=null;const L=S.slots.filter(z=>z.p&&z.pos!=="GOL").map(z=>z.p);
   TU2CAND.forEach((c,i)=>{const p=L[i*3+1]||L[i];p.trait=c[0];p.moral=c[1];p.pk=1});
   const ps=[L[2],L[5]];ps[0].trait="Sensível";ps[1].trait="Chinelinho";ps.forEach(p=>{p.pk=1;p.moral=0});

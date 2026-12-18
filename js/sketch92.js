@@ -46,7 +46,7 @@ olWhen=function(t){const ms=t-olNow();if(ms<=0)return "agora";const h=Math.floor
 
 /* ===== 3. Liga de ranking (teste com bots) ===== */
 const RKK="prancheta.rank.v1",RKF=["Bronze III","Bronze II","Bronze I","Prata III","Prata II","Prata I","Ouro III","Ouro II","Ouro I","Elite","Lenda"],RKUP=150,RKDN=45,RKDIA=10,RKRIV=3,RKOVR=70,RKQ=20,RKMIN=5,RKREP=[[3,1],[2,0],[1,0]];
-const RKTEC=["Seu Nonato","Dona Cida","Professor Juca","Tião Prancheta","Mestre Valdir","Lu da Várzea","Carlão do Apito","Zeca Tático","Dinho Retranca","Bia Pressão","Nando Posse","Rô Contra-ataque","Tonhão","Gina da Base","Pedrão Lateral","Marquinho Ponta","Cris do Meio","Vado Zagueiro","Lena Goleira","Fábio Escalação"];
+const RKTEC=["Seu Nonato","Dona Cida","Professor Juca","Tião da Lousa","Mestre Valdir","Lu da Várzea","Carlão do Apito","Zeca Tático","Dinho Retranca","Bia Pressão","Nando Posse","Rô Contra-ataque","Tonhão","Gina da Base","Pedrão Lateral","Marquinho Ponta","Cris do Meio","Vado Zagueiro","Lena Goleira","Fábio Escalação"];
 const RKCLB=["Unidos do Morro","Atlético Beira-Rio","Ferroviária do Norte","Estrela Azul","Juventude da Serra","Operário do Vale","Real Planalto","Grêmio da Praça","Esporte Clube Cerrado","União Litoral"];
 const rkWeek=()=>String(Math.floor((Date.now()-3*36e5-4*864e5)/(7*864e5)));
 const rkDay=()=>new Date(Date.now()-3*36e5).toISOString().slice(0,10);
@@ -83,7 +83,7 @@ V.rank=function(){const o=rkLoad();const cm=rkCiclo(o);if(cm)rkSave(o);rkDia(o);
   const top=`<div class="top"><h2>Liga de ranking</h2><button class="back" data-act="go" data-to="home">Voltar</button></div>`;
   const aviso=`<div class="card main" style="margin-top:0"><p style="margin:0"><b>Teste com bots.</b> A fila procura um técnico online por ${RKQ} segundos; se ninguém aparecer, você joga contra o time salvo de outro técnico, comandado pela IA. Por enquanto todos são bots. Jogar ao vivo contra pessoas liga quando o jogo tiver jogadores suficientes.</p></div>`;
   if(!me||me.err)return top+aviso+`<div class="card"><h3>Monte o seu time do ranking</h3><p class="small muted" style="margin:-4px 0 8px">Ele é só deste modo e nasce igual pra todo mundo: nota média ${RKOVR}. Depois cresce com o que você ganhar aqui.</p>
-   <label class="small olL">Nome do time<input id="rkN" class="dlIn" maxlength="30" placeholder="Ex.: Unidos da Prancheta"></label>
+   <label class="small olL">Nome do time<input id="rkN" class="dlIn" maxlength="30" placeholder="Ex.: Unidos da Várzea"></label>
    <div class="lb" style="margin-top:10px">Formação</div><div class="row" style="gap:6px;flex-wrap:wrap">${["4-3-3","4-4-2","4-2-3-1","3-5-2","5-3-2"].map(f=>`<button class="chip${(rkq.f||"4-3-3")===f?" on":""}" data-act="rkForm" data-v="${f}">${f}</button>`).join("")}</div>
    ${rkq.msg?`<p class="small planst">${esc(rkq.msg)}</p>`:""}<button class="btn" data-act="rkCria" style="margin-top:12px">Criar time do ranking</button></div>`;
   const T=rkTabela(o),pos=T.findIndex(x=>x.me)+1,lim=o.day.n>=RKDIA;
