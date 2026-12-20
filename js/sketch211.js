@@ -161,11 +161,23 @@ var M211={};
   const show=a=>{const H=holderOf(c);aim.setAttribute("x1",H.x);aim.setAttribute("y1",H.y-3);aim.setAttribute("x2",a.T.x);aim.setAttribute("y2",a.T.y);aim.setAttribute("opacity",a.k==="none"?.35:1);
    tg.setAttribute("cx",a.T.x);tg.setAttribute("cy",a.T.y);tg.setAttribute("opacity",a.k==="none"?0:1);zone.setAttribute("fill-opacity",a.k==="shot"?.1:.04);
    const L=lblFor(c,a);lbl.textContent=L[0];lbl.className="tqLbl on "+L[1]};
-  svg.addEventListener("pointerdown",e=>{if(c.busy)return;down=true;try{svg.setPointerCapture(e.pointerId)}catch(x){}last=readAim(c,pt(svg,e));show(last);e.preventDefault()});
-  svg.addEventListener("pointermove",e=>{if(!down||c.busy)return;last=readAim(c,pt(svg,e));show(last);e.preventDefault()});
-  const up=e=>{if(!down||c.busy)return;down=false;const a=last;last=null;if(!a||a.k==="none"){aim.setAttribute("opacity",0);tg.setAttribute("opacity",0);zone.setAttribute("fill-opacity",0);lbl.className="tqLbl on shake";lbl.textContent="Solte no gol ou num companheiro";return}
+  /* 20/dez (Marcel): mira fina no gol. Quando o dedo entra no gol, a mira passa a andar 2,3x mais devagar que o dedo
+     (atravessar o gol vira ~150px de dedo em vez de ~68) e aparece uma lupa do gol em cima do campo com o goleiro e a bola. */
+  const ZM=2.3;let fine=null;
+  const pit=ov.querySelector(".tqPitch");let lupa=document.getElementById("tqLupa");
+  if(pit&&!lupa){pit.insertAdjacentHTML("beforeend",`<div class="tqLupa" id="tqLupa"><div class="lG"><i class="lM"></i><i class="lK" id="tqLK"></i><i class="lB" id="tqLB"></i></div><small>mira fina: o dedo anda, a bola anda devagar</small></div>`);lupa=document.getElementById("tqLupa")}
+  const gxP=x=>((x-GX0)/(GX1-GX0)*100).toFixed(1)+"%";
+  const aimPt=e=>{const P=pt(svg,e);
+   if(!fine&&P.y<=1.2)fine={r:{x:P.x,y:P.y},a:{x:P.x,y:P.y}};else if(fine&&P.y>4)fine=null;
+   if(!fine)return P;return {x:cl(fine.a.x+(P.x-fine.r.x)/ZM,GX0-4,GX1+4),y:cl(fine.a.y+(P.y-fine.r.y)/ZM,-14,1.2)}};
+  const lupaShow=a=>{if(!lupa)return;const on=!!fine&&a&&a.k==="shot";lupa.classList.toggle("on",on);if(!on)return;
+   const B=document.getElementById("tqLB"),K=document.getElementById("tqLK");if(K)K.style.left=gxP(c.geo.k.x);
+   if(B){B.style.left=gxP(cl(a.x0,GX0-1.5,GX1+1.5));B.style.top=(cl(-a.T.y/13,0,1.08)*-100+100).toFixed(1)+"%";const L=lblFor(c,a);B.className="lB "+L[1]}};
+  svg.addEventListener("pointerdown",e=>{if(c.busy)return;down=true;try{svg.setPointerCapture(e.pointerId)}catch(x){}fine=null;last=readAim(c,aimPt(e));show(last);lupaShow(last);e.preventDefault()});
+  svg.addEventListener("pointermove",e=>{if(!down||c.busy)return;last=readAim(c,aimPt(e));show(last);lupaShow(last);e.preventDefault()});
+  const up=e=>{if(!down||c.busy)return;down=false;fine=null;lupaShow(null);const a=last;last=null;if(!a||a.k==="none"){aim.setAttribute("opacity",0);tg.setAttribute("opacity",0);zone.setAttribute("fill-opacity",0);lbl.className="tqLbl on shake";lbl.textContent="Solte no gol ou num companheiro";return}
    aim.setAttribute("opacity",0);tg.setAttribute("opacity",0);lbl.className="tqLbl";exec(c,a)};
-  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",()=>{down=false})}
+  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",()=>{down=false;fine=null;lupaShow(null)})}
  M211.mount=mount;
  /* ---------- física simples e resultado (decidido na hora de soltar; a animação só mostra) ---------- */
  const eo=t=>1-Math.pow(1-t,3);
@@ -260,6 +272,15 @@ var M211={};
  .tq211 .tqMin{display:inline-block;font-size:12px;opacity:.6;letter-spacing:.08em;margin-right:6px}
  .tq211 .tqTit{font-size:30px;letter-spacing:.02em;color:#2EE6C4;text-shadow:0 0 18px rgba(46,230,196,.45)}
  .tq211 .tqSub{display:block;font-size:14px;opacity:.8;margin-top:2px}
+ .tq211 .tqLupa{position:absolute;left:50%;top:46px;width:78%;max-width:320px;transform:translateX(-50%) scale(.9);opacity:0;transition:opacity .15s,transform .15s;pointer-events:none;z-index:5;
+  background:rgba(8,14,12,.9);border:1px solid rgba(46,230,196,.45);border-radius:14px;padding:10px 22px 6px;box-shadow:0 10px 30px rgba(0,0,0,.55);text-align:center}
+ .tq211 .tqLupa.on{opacity:1;transform:translateX(-50%) scale(1)}
+ .tq211 .tqLupa small{display:block;margin-top:6px;font-size:10px;letter-spacing:.04em;opacity:.6}
+ .tq211 .tqLupa .lG{position:relative;height:58px;border:3px solid #E9EEF3;border-bottom:0;border-radius:3px 3px 0 0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 8px);box-shadow:inset 0 -2px 0 rgba(255,255,255,.5)}
+ .tq211 .tqLupa .lM{position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed rgba(255,255,255,.14)}
+ .tq211 .tqLupa .lK{position:absolute;bottom:0;width:20%;height:46%;margin-left:-10%;border-radius:8px 8px 3px 3px;background:#FF9F45;opacity:.95}
+ .tq211 .tqLupa .lB{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:3px solid #2EE6C4;box-shadow:0 0 10px rgba(255,255,255,.7)}
+ .tq211 .tqLupa .lB.warn{border-color:#FFC24D}.tq211 .tqLupa .lB.bad{border-color:#FF6B5E}
  .tq211 .tqPitch{position:relative;width:100%;max-width:430px;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);animation:tqZoom .5s cubic-bezier(.2,.8,.25,1) both}
  .tq211 svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;background:#0d2a1a}
  .tq211 .tp circle{stroke:rgba(0,0,0,.55);stroke-width:.45}

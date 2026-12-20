@@ -68,7 +68,7 @@ var M230={};
     if(fx){let h="";for(let i=0;i<16;i++){const a=(i/16)*Math.PI*2+Math.random()*0.3,d=40+Math.random()*60;h+=`<i style="left:${X[col]};top:${Y};--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d).toFixed(0)}px;animation-delay:${(Math.random()*0.08).toFixed(2)}s"></i>`}fx.innerHTML=h}}
    if(el){el.textContent=res==="gol"?"GOL!":res==="fora"?"Pra fora!":"Defendeu!";el.className="tqRes on "+(res==="gol"?"g pop":"b")}
   }catch(e){}},430)}
- M230.kick=kick;
+ M230.kick=kick;M230.anim=anim;
  /* simulação sem tela (testes): canto e força bons ou automático */
  M230.sim=function(X,mode){const c=X.pkC;if(!c)return null;X.pkC=null;X.paused=X.pkNext||null;X.pkNext=null;
   const T=M211.tail;if(mode==="auto"){T(c.A,c.D,c.pa,c.pd,X,true,c.m,"penalti","",null,c.sh,c.xg,c.gk,c.K,undefined,undefined);return {res:"auto"}}
