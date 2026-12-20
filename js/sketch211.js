@@ -9,7 +9,7 @@
 var M211={};
 (function(){
  const GX0=42,GX1=58; // traves
- const TQMIN=0.06,TQMAX=2; /* sketch 237: só chance boa vira lance, no máximo 2 por jogo, 15 minutos entre eles */
+ const TQMIN=0.06; /* sketch 237: só chance boa vira lance. SEM limite de lances por jogo (decisão do Marcel, 17/dez e 20/dez): time dominando cria mais chance boa e ganha mais lances */
  function tqMode211(){try{if(typeof M205!=="undefined"&&M205.tqMode)return M205.tqMode()}catch(e){}return 1}
  function big211(M){try{if(typeof isBigM==="function"&&isBigM(M))return true}catch(e){}const l=(M&&M.label||"").toLowerCase();return /final|semi|clássico|decis/.test(l)||!!(M&&(M.big||M.ko))}
  function on211(Sx,Mx){if(typeof S==="undefined"||typeof M==="undefined"||Sx!==S||Mx!==M)return false;if(!Sx||!Mx||Mx.done||Sx.mode==="duel"||!Sx.car)return false;
@@ -59,7 +59,7 @@ var M211={};
   xg=clamp(xg*vShot(sh.p,r,m)*vGk(gk),0.02,0.95); // sketch 48: perfil e moral nos lances (js/vestiario.js)
   if(us&&!forced&&r==="penalti"&&M.tick<18&&!M.tqC&&!M.pkC&&typeof M230!=="undefined"&&M230.on&&M230.on(A,M)){/* sketch 230: pênalti no jogo, você bate */
    M.pkC={A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K};return}
-  if(us&&!forced&&!sp&&r!=="penalti"&&M.tick<18&&!M.tqC&&xg>=TQMIN&&(M.tq211n||0)<TQMAX&&m-(M.tqLastM==null?-99:M.tqLastM)>=15&&on211(A,M)){M.tqLastM=m;
+  if(us&&!forced&&!sp&&r!=="penalti"&&M.tick<18&&!M.tqC&&xg>=TQMIN&&on211(A,M)){
    M.tqC={A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K,n:0};M.tq211n=(M.tq211n||0)+1;return}
   const crO=undefined,roll=null;
   const st=A.st[r];st.n++;st.xg+=xg;if(us)M.xgf+=xg;else M.xga+=xg;
@@ -89,7 +89,7 @@ var M211={};
   try{if(Mx&&Mx.tqC&&(Mx.done||!Mx.tqC.sh||!Mx.tqC.sh.p||Mx.tqC.sh.out)){Mx.tqC=null}/* quem ia chutar foi expulso no mesmo minuto: o lance morre */
    if(Mx&&Mx.tqC&&!Mx.done){if(Mx.paused&&Mx.paused!=="tq")Mx.tqNext=Mx.paused;Mx.paused="tq";if(!Mx.tqC.geo)Mx.tqC.geo=geo211(Mx.tqC);Mx.tqC.xgCur=Mx.tqC.xg}}catch(e){logE(e)}return r};
  const R2=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
- function tqBase(c){return cl(0.08+1.5*(c.xgCur!=null?c.xgCur:c.xg||0.03),0.1,0.45)}
+ function tqBase(c){const x0=c.xg||0.03,x1=c.xgCur!=null?c.xgCur:x0;return cl(0.08+1.5*(x0+x1)/2,0.1,0.45)/* passe melhora a chance, mas pela metade: o chute ainda é o que decide */}
  M211.base=tqBase;
  function af(p){const y=Math.max(1.5,p.y);return Math.abs(Math.atan2(GX1-p.x,y)-Math.atan2(GX0-p.x,y))}
  function geo211(c){const S0=c.A,hs=c.sh,r=c.r,side=Math.random()<0.5?-1:1;
