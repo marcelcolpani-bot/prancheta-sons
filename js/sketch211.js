@@ -244,7 +244,7 @@ var M211={};
     const nw=P.R0,f0=((H.s.p.a||{}).FIN||60),f1=((nw.s.p.a||{}).FIN||60);c0.xgCur=cl(c0.xgCur*cl(Math.pow(af(nw)/af(H),0.7),0.6,1.6)*Math.pow(f1/f0,0.8),0.03,0.85);c0.crO=H.s;g.hold=bi;g.passes++}mode="best"}
   const c=X.tqC;if(!c)return null;if(!c.sh||!c.sh.p){X.tqC=null;X.paused=X.tqNext||null;return null}if(!c.geo)c.geo=geo211(c);if(c.xgCur==null)c.xgCur=c.xg;const H=holderOf(c);let out={res:"auto",k:1};
   if(mode==="auto")tqTail(c.A,c.D,c.pa,c.pd,X,true,c.m,c.r,c.sp,c.tk,H.s,c.xgCur,c.gk,c.K,c.crO,undefined);
-  else{const kx=c.geo.k.x,last=(X.tqSide||[]).slice(-1)[0],far=kx<50?GX1-1.6:GX0+1.6,alt=last==="d"?GX0+1.6:last==="e"?GX1-1.6:far,a=mode==="best"?{x0:(Math.abs(alt-kx)>=4?alt:far),pw:0.7}:{x0:kx,pw:0.2};/* mira boa troca de canto (o goleiro lê quem repete) */const r=shotCalc(c,a);tqTail(c.A,c.D,c.pa,c.pd,X,true,c.m,c.r,c.sp,c.tk,H.s,r.xg,c.gk,c.K,c.crO,r.roll);out=r;(X.tqR=X.tqR||[]).push({res:r.res,k:r.k,m:c.m})}
+  else{const kx=c.geo.k.x,last=(X.tqSide||[]).slice(-1)[0],far=kx<50?GX1-1.6:GX0+1.6,alt=last==="d"?GX0+1.6:last==="e"?GX1-1.6:far,a=mode==="best"?{x0:(Math.abs(alt-kx)>=4?alt:far),pw:0.7}:mode==="human"?{x0:cl((Math.abs(alt-kx)>=4?alt:far)+(Math.random()-0.5)*6,GX0-1,GX1+1),pw:cl(0.45+Math.random()*0.45,0.2,1)}:{x0:kx,pw:0.2};/* human: mira no canto com erro de dedo, pra medir *//* mira boa troca de canto (o goleiro lê quem repete) */const r=shotCalc(c,a);tqTail(c.A,c.D,c.pa,c.pd,X,true,c.m,c.r,c.sp,c.tk,H.s,r.xg,c.gk,c.K,c.crO,r.roll);out=r;(X.tqR=X.tqR||[]).push({res:r.res,k:r.k,m:c.m})}
   X.tqC=null;X.paused=X.tqNext||null;X.tqNext=null;return out};
 
  M211.close=close211;

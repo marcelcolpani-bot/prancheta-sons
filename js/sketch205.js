@@ -46,7 +46,7 @@ var M205={};
  function tqShooter(S){try{const R=["dentro","dentro","lado","contra","longa"],z=_sc(S,R[Math.floor(Math.random()*R.length)]);if(z&&z.p&&!z.out&&z.pos!=="GOL"&&!(z.p.unav>0))return z}catch(e){}return tqShooter0(S)}
  function tqShooter0(S){const L=S.slots.filter(s=>s.p&&!s.out&&s.pos!=="GOL"&&!(s.p.unav>0));L.sort((x,y)=>((y.pos==="ATA"||y.pos==="PON")?6:0)+((y.p.a||{}).FIN||0)-(((x.pos==="ATA"||x.pos==="PON")?6:0)+((x.p.a||{}).FIN||0)));return L[0]||null}
  const _st=stepTick;stepTick=function(Sx,Mx){const r=_st.apply(this,arguments);
-  try{if(typeof S!=="undefined"&&Sx===S&&typeof M!=="undefined"&&Mx===M&&tqOn(Sx,Mx)&&!Mx.paused&&Mx.tick>=2&&Mx.tick<=12&&(Mx.tqN||0)<3&&Mx.tick-(Mx.tqT||-9)>=3&&Math.random()<0.2){
+  try{if(typeof M211==="undefined"&&typeof S!=="undefined"&&Sx===S&&typeof M!=="undefined"&&Mx===M&&tqOn(Sx,Mx)&&!Mx.paused&&Mx.tick>=2&&Mx.tick<=12&&(Mx.tqN||0)<3&&Mx.tick-(Mx.tqT||-9)>=3&&Math.random()<0.2){
      const fast=typeof spdNow==="function"&&spdNow()===2;if(Mx.tq||(fast&&!bigM(Mx))){}else{
     const sh=tqShooter(Sx);if(sh){Mx.tqP={pid:sh.p.id,nm:sh.p.short||sh.p.name,fit:tqFit(Sx,sh),t:Mx.tick};Mx.tqN=(Mx.tqN||0)+1;Mx.tqT=Mx.tick;Mx.paused="tq"}}}
    }catch(e){logE(e)}return r};
