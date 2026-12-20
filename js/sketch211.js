@@ -9,6 +9,7 @@
 var M211={};
 (function(){
  const GX0=42,GX1=58; // traves
+ const TQMIN=0.06,TQMAX=2; /* sketch 237: só chance boa vira lance, no máximo 2 por jogo, 15 minutos entre eles */
  function tqMode211(){try{if(typeof M205!=="undefined"&&M205.tqMode)return M205.tqMode()}catch(e){}return 1}
  function big211(M){try{if(typeof isBigM==="function"&&isBigM(M))return true}catch(e){}const l=(M&&M.label||"").toLowerCase();return /final|semi|clássico|decis/.test(l)||!!(M&&(M.big||M.ko))}
  function on211(Sx,Mx){if(typeof S==="undefined"||typeof M==="undefined"||Sx!==S||Mx!==M)return false;if(!Sx||!Mx||Mx.done||Sx.mode==="duel"||!Sx.car)return false;
@@ -58,7 +59,7 @@ var M211={};
   xg=clamp(xg*vShot(sh.p,r,m)*vGk(gk),0.02,0.95); // sketch 48: perfil e moral nos lances (js/vestiario.js)
   if(us&&!forced&&r==="penalti"&&M.tick<18&&!M.tqC&&!M.pkC&&typeof M230!=="undefined"&&M230.on&&M230.on(A,M)){/* sketch 230: pênalti no jogo, você bate */
    M.pkC={A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K};return}
-  if(us&&!forced&&!sp&&r!=="penalti"&&M.tick<18&&!M.tqC&&on211(A,M)){
+  if(us&&!forced&&!sp&&r!=="penalti"&&M.tick<18&&!M.tqC&&xg>=TQMIN&&(M.tq211n||0)<TQMAX&&m-(M.tqLastM==null?-99:M.tqLastM)>=15&&on211(A,M)){M.tqLastM=m;
    M.tqC={A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K,n:0};M.tq211n=(M.tq211n||0)+1;return}
   const crO=undefined,roll=null;
   const st=A.st[r];st.n++;st.xg+=xg;if(us)M.xgf+=xg;else M.xga+=xg;
@@ -88,6 +89,8 @@ var M211={};
   try{if(Mx&&Mx.tqC&&(Mx.done||!Mx.tqC.sh||!Mx.tqC.sh.p||Mx.tqC.sh.out)){Mx.tqC=null}/* quem ia chutar foi expulso no mesmo minuto: o lance morre */
    if(Mx&&Mx.tqC&&!Mx.done){if(Mx.paused&&Mx.paused!=="tq")Mx.tqNext=Mx.paused;Mx.paused="tq";if(!Mx.tqC.geo)Mx.tqC.geo=geo211(Mx.tqC);Mx.tqC.xgCur=Mx.tqC.xg}}catch(e){logE(e)}return r};
  const R2=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function tqBase(c){return cl(0.08+1.5*(c.xgCur!=null?c.xgCur:c.xg||0.03),0.1,0.45)}
+ M211.base=tqBase;
  function af(p){const y=Math.max(1.5,p.y);return Math.abs(Math.atan2(GX1-p.x,y)-Math.atan2(GX0-p.x,y))}
  function geo211(c){const S0=c.A,hs=c.sh,r=c.r,side=Math.random()<0.5?-1:1;
   const st={dentro:[50+R2(-10,10),30],lado:[50+side*R2(22,28),R2(12,17)],contra:[50+R2(-8,8),44],longa:[50+R2(-6,6),R2(14,18)],roubada:[50+R2(-12,12),30]}[r]||[50,28];
@@ -137,7 +140,7 @@ var M211={};
    <div class="tqPitch">${svg211(c)}<div class="tqLbl" id="tqLbl"></div><div class="tqRes" id="tqRes"></div></div>
    <p class="tqHint">${g.cross&&!g.passes?`Arraste até um ponto da <b>área</b> pra cruzar. Quem estiver perto cabeceia ou chuta de primeira.`:c.fresh?`De primeira! Chute logo, antes do goleiro se ajeitar.`:hintN()<2?`Arraste até o <b>gol</b> pra chutar (perto da linha: colocado; no fundo da rede: forte)${g.passes<2?" ou até um <b>companheiro</b> pra passar":""}. Solte pra executar.`:`Arraste até o gol ou até um companheiro e solte.`}</p>
    <button class="tqAuto" data-act="tqGo" data-v="auto">Deixar no automático</button></div>`}
- if(typeof V!=="undefined"&&V.match){const _vm=V.match;V.match=function(){let h=_vm.apply(this,arguments);try{if(M&&M.paused==="tq"&&M.tqC&&M.tqC.geo)h+=ovH()}catch(e){logE(e)}return h}}
+ if(typeof V!=="undefined"&&V.match){const _vm=V.match;V.match=function(){let h=_vm.apply(this,arguments);try{if(M&&M.paused==="tq"&&M.tqC&&M.tqC.geo&&!(globalThis.fxBusy237&&globalThis.fxBusy237()))h+=ovH()}catch(e){logE(e)}return h}}
  /* ---------- toque ---------- */
  function pt(svg,e){const P=svg.createSVGPoint();P.x=e.clientX;P.y=e.clientY;const m=svg.getScreenCTM();return m?P.matrixTransform(m.inverse()):{x:0,y:0}}
  function readAim(c,T){const g=c.geo,H=holderOf(c);
@@ -177,7 +180,9 @@ var M211={};
   /* goleiro lê o canto: três chutes seguidos no mesmo lado e ele já sai pra lá */
   const side=a.x0<50?"e":"d",hist=(M&&M.tqSide)||[],read=hist.length>=2&&hist.slice(-2).every(x=>x===side);if(M){M.tqSide=hist.concat([side]).slice(-3)}
   const plR=read?pl*0.35:pl;
-  const k=cl(0.8+0.45*plR*(pw<0.3?0.55:1)*(0.85+0.3*Math.min(pw,0.85)),0.8,1.25),base=c.xg||c.xgCur,xg=cl(base*cl((c.xgCur/base)*k,0.8,1.25),0.02,0.9);/* teto total do lance: passe + chute nunca passam de -20% a +25% */
+  /* sketch 237 (20/dez, Marcel: "erro a maioria"): o lance agora é uma chance de verdade e a mira decide.
+     Base pela qualidade da chance; canto longe do goleiro com força boa ~dobra; em cima do goleiro cai pra menos da metade. */
+  const q=plR*(pw<0.3?0.6:1)*(0.85+0.3*Math.min(pw,0.85)),base=tqBase(c),xg=cl(base*(0.3+1.25*q),0.03,0.6),k=xg/Math.max(0.02,c.xgCur||c.xg||0.05);
   if(Math.random()<pWide)return {res:"trave",xg,roll:1,k};if(Math.random()<pOver)return {res:"cima",xg,roll:1,k};
   const roll=Math.random();return {res:roll<xg?"gol":"defesa",xg,roll,k}}
  function segD(p,a,b){const vx=b.x-a.x,vy=b.y-a.y,L=vx*vx+vy*vy||1,t=cl(((p.x-a.x)*vx+(p.y-a.y)*vy)/L,0,1);return Math.hypot(a.x+t*vx-p.x,a.y+t*vy-p.y)}
@@ -220,7 +225,7 @@ var M211={};
  function close211x(c,res,o){if(!c.hc){c.hc=1;hintUp()}const Mx=M;if(!Mx||Mx.tqC!==c)return;const H=holderOf(c),nm0=H.s.p.name;
   Mx.sgf=Mx.gf;Mx.sga=Mx.ga;const gn=Mx.goals.length,e0=(Mx.ev=Mx.ev||[]).length;
   if(res==="cortado"){Mx.log.unshift({m:c.m,t:"Lance: o passe de "+nm0+" foi cortado"})}
-  else if(res==="auto"){const base=c.xg||c.xgCur;tqTail(c.A,c.D,c.pa,c.pd,Mx,true,c.m,c.r,c.sp,c.tk,H.s,cl(base*cl(c.xgCur/base,0.8,1.25),0.02,0.9),c.gk,c.K,c.crO,undefined)}
+  else if(res==="auto"){tqTail(c.A,c.D,c.pa,c.pd,Mx,true,c.m,c.r,c.sp,c.tk,H.s,c.xgCur,c.gk,c.K,c.crO,undefined)}
   else{const r=c.out;tqTail(c.A,c.D,c.pa,c.pd,Mx,true,c.m,c.r,c.sp,c.tk,H.s,r.xg,c.gk,c.K,c.crO,r.roll);
    if(res==="defesa"&&!(r.xg>0.24))Mx.log.unshift({m:c.m,t:"Lance: defesa do goleiro no chute de "+nm0});
    if(res==="fora"||res==="cima"||res==="trave")Mx.log.unshift({m:c.m,t:"Lance: "+nm0+(res==="fora"?" mandou pra fora":res==="cima"?" isolou por cima":" acertou a trave")});

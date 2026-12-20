@@ -56,7 +56,7 @@ var M205={};
    const f=M.tq.f,k=f>=1?1.18:f>0?1.05:0.93;v*=k;M.tqR=(M.tqR||[]).concat([{k,m,nm:p.short||p.name}]);M.tq=null}}catch(e){}return v};
  /* lance que não saiu porque o jogo acabou: avisa no fim, sem bônus nem castigo */
  const _fin=finish;finish=function(Sx,Mx){try{if(Mx&&Mx.tq){Mx.log.unshift({m:90,t:"O lance escolhido não chegou a sair: o jogo acabou antes."});Mx.tqLost=(Mx.tqLost||0)+1;Mx.tq=null}}catch(e){}return _fin.apply(this,arguments)};
- function tqCardH(){if(!M||M.paused!=="tq"||!M.tqP)return "";const P=M.tqP;
+ function tqCardH(){if(!M||M.paused!=="tq"||!M.tqP||!!(globalThis.fxBusy237&&globalThis.fxBusy237()))return "";const P=M.tqP;
   return `<div class="card tqC"><p class="small muted" style="margin:0">Lance! ${M.min||P.t*5}', ${esc(P.nm)} recebe na frente da área</p><h3 style="margin:4px 0 8px">Como ele finaliza?</h3>
    <div class="tqO">${TQO.map(o=>`<button class="btn tqB" data-act="tqGo" data-v="${o[0]}"><b>${o[1]}</b><small>${o[2]}</small></button>`).join("")}</div>
    <button class="chip" data-act="resume" style="margin-top:8px">Deixar no automático</button>

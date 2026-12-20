@@ -25,7 +25,7 @@ var M230={};
    </div>
    <p class="tqHint">Toque no canto quando a agulha estiver na faixa verde. Ângulo de cima rende mais e arrisca mais.</p>
    <button class="tqAuto" data-act="pk230" data-v="auto">Deixar no automático</button></div>`}
- if(V.match){const _vm=V.match;V.match=function(){let h=_vm.apply(this,arguments);try{if(M&&M.paused==="pk"&&M.pkC)h+=ovH()}catch(e){logE(e)}return h}}
+ if(V.match){const _vm=V.match;V.match=function(){let h=_vm.apply(this,arguments);try{if(M&&M.paused==="pk"&&M.pkC&&!(globalThis.fxBusy237&&globalThis.fxBusy237()))h+=ovH()}catch(e){logE(e)}return h}}
  function tick(){try{const c=M&&M.pkC,n=document.getElementById("pk230N");if(!c||M.paused!=="pk"||!n||c.busy)return;n.style.left=val(c).toFixed(1)+"%";requestAnimationFrame(tick)}catch(e){}}
  {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document!=="undefined"&&document.getElementById&&M&&M.pkC&&M.paused==="pk"&&!M.pkC.busy)requestAnimationFrame(tick)}catch(e){}return r}}
  /* fecha pelo mesmo caminho do lance jogável: vira um lance de pênalti sem campinho */
