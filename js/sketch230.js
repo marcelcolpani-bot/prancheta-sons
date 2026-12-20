@@ -21,7 +21,7 @@ var M230={};
    <div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">Pênalti!</b><span class="tqSub">${esc(p.name)} vai bater · finalização ${p.a.FIN} · goleiro ${g?esc(g.short||g.name)+" ("+g.a.GOL+")":"improvisado"}</span></div>
    <div class="pk230Box">
     <div class="pkMeter"><i class="pkG" style="left:${PKC-w}%;width:${2*w}%"></i><i class="pkRed l" style="width:${PKLO}%"></i><i class="pkRed r" style="left:${PKHI}%;width:${100-PKHI}%"></i><b id="pk230N" style="left:0%"></b><span class="pkLab l">fraco</span><span class="pkLab r">forte</span></div>
-    <div class="pkGoal pk230G">${[0,1,2,3,4,5].map(z=>`<button class="pkZ" data-act="pk230" data-v="${z}" aria-label="${["alto à esquerda","alto no meio","alto à direita","baixo à esquerda","baixo no meio","baixo à direita"][z]}"></button>`).join("")}<span class="pkKeeper" id="pk230K"><svg viewBox="0 0 60 80" aria-hidden="true"><g class="pkArms"><path d="M14 30 L4 14" /><path d="M46 30 L56 14" /><circle cx="4" cy="12" r="4.2" class="pkGl"/><circle cx="56" cy="12" r="4.2" class="pkGl"/></g><circle cx="30" cy="12" r="7.5" class="pkHd"/><path d="M18 22 Q30 18 42 22 L44 50 Q30 54 16 50 Z" class="pkBd"/><path d="M20 50 L16 74" class="pkLg"/><path d="M40 50 L44 74" class="pkLg"/></svg></span><i class="pkBall" id="pk230B"></i><i class="pkNet" id="pk230Net"></i><div class="pkFx" id="pk230Fx"></div><div class="tqRes" id="pk230R"></div></div>
+    <div class="pkGoal pk230G">${[0,1,2,3,4,5].map(z=>`<button class="pkZ" data-act="pk230" data-v="${z}" aria-label="${["alto à esquerda","alto no meio","alto à direita","baixo à esquerda","baixo no meio","baixo à direita"][z]}"></button>`).join("")}<span class="pkKeeper" id="pk230K"></span><i class="pkBall" id="pk230B"></i><i class="pkNet" id="pk230Net"></i><div class="pkFx" id="pk230Fx"></div><div class="tqRes" id="pk230R"></div></div>
    </div>
    <p class="tqHint">Toque no canto quando a agulha estiver na faixa verde. Ângulo de cima rende mais e arrisca mais.</p>
    <button class="tqAuto" data-act="pk230" data-v="auto">Deixar no automático</button></div>`}
@@ -52,15 +52,16 @@ var M230={};
     viaja até o canto, rede que estufa, clarão e faíscas no gol; na defesa a bola espirra; no "fora" passa raspando. */
  function anim(z,res,A){
   const col=z%3,hi=z<3,G=document.querySelector(".pk230G"),k=document.getElementById("pk230K"),b=document.getElementById("pk230B"),el=document.getElementById("pk230R");
-  /* pra onde o goleiro vai: na defesa ele chega na bola; no gol ele pode ter lido certo e não alcançar */
-  let gc=A.gc!=null?A.gc:[0,1,2][Math.floor(Math.random()*3)];if(res==="defesa"||res==="def")gc=col;
-  const X=["17%","50%","83%"],Y=hi?"26%":"72%";
-  if(k){k.classList.add("set");setTimeout(()=>{try{k.classList.remove("set");k.classList.add(gc===1?"up":"dv");k.style.left=X[gc];
-    const ang=gc===1?0:(gc===0?-1:1)*(hi&&gc===col?78:62);k.style.transform=`translateY(${gc===1?(hi?-26:-6):(hi&&gc===col?-22:-4)}%) rotate(${ang}deg)`}catch(e){}},140)}
+  /* pra onde o goleiro vai: na defesa ele chega na bola; no gol ou lê errado o lado, ou acerta o lado e erra a altura */
+  let gc=A.gc!=null?A.gc:[0,1,2][Math.floor(Math.random()*3)];const save=res==="defesa"||res==="def";if(save)gc=col;
+  const kHi=save?hi:(gc===col?!hi:Math.random()<0.5),X=["17%","50%","83%"],Y=hi?"26%":"72%";
+  if(k){k.classList.add("set");setTimeout(()=>{try{k.classList.remove("set");
+    if(gc===1){k.classList.add("up");k.style.transform=kHi?"translateY(-16%)":"translateY(4%) scaleY(.92)"}
+    else{k.classList.add("dv",save?"hold":"miss",kHi?"hi":"lo");k.style.left=gc===0?"30%":"70%";k.style.transform=gc===0?"scaleX(-1)":""}}catch(e){}},140)}
   if(b){b.classList.add("go");let tx=X[col],ty=Y;
    if(res==="fora"){if(hi){ty="-14%"}else{tx=col===0?"-6%":col===2?"106%":X[col];ty=col===1?"-14%":"70%"}}
    b.style.left=tx;b.style.top=ty;
-   if(res==="defesa"||res==="def")setTimeout(()=>{try{b.classList.add("rb");b.style.left=col===0?"-4%":col===2?"104%":(Math.random()<0.5?"8%":"92%");b.style.top=hi?"-10%":"104%"}catch(e){}},430)}
+   if(save)setTimeout(()=>{try{b.style.opacity="0"}catch(e){}},400)}
   setTimeout(()=>{try{
    if(res==="gol"){const n=document.getElementById("pk230Net");if(n){n.style.left=X[col];n.style.top=Y;n.classList.add("on")}
     if(G)G.classList.add("gol");const fx=document.getElementById("pk230Fx");
@@ -87,17 +88,14 @@ var M230={};
  .pk230 .pkZ{border:1px dashed rgba(159,216,255,.45);background:rgba(46,230,196,.04)}
  .pk230 .pkZ:active,.pk230 .pkZ.on{background:rgba(46,230,196,.35);border-style:solid;border-color:#2EE6C4}
  .pk230 .pk230G{overflow:visible;margin-bottom:46px}
- .pk230 .pkKeeper{position:absolute;left:50%;bottom:0;width:26%;height:74%;margin-left:-13%;background:none;border-radius:0;opacity:1;transition:left .42s cubic-bezier(.15,.8,.25,1),transform .42s cubic-bezier(.15,.8,.25,1);transform-origin:50% 85%;pointer-events:none;z-index:2;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));animation:pkSway 1.6s ease-in-out infinite}
- .pk230 .pkKeeper svg{width:100%;height:100%;overflow:visible}
- .pk230 .pkKeeper .pkHd{fill:#E9C8A6}
- .pk230 .pkKeeper .pkBd{fill:#FF8A3D;stroke:#C8642A;stroke-width:1.5}
- .pk230 .pkKeeper .pkLg{stroke:#1B2430;stroke-width:6;stroke-linecap:round;fill:none}
- .pk230 .pkKeeper .pkArms path{stroke:#FF8A3D;stroke-width:6;stroke-linecap:round;fill:none;transition:d .3s}
- .pk230 .pkKeeper .pkGl{fill:#2EE6C4;stroke:#0B0E13;stroke-width:1}
- .pk230 .pkKeeper .pkArms{transform-origin:30px 30px;transition:transform .3s;transform:rotate(0deg) scaleY(.75)}
- .pk230 .pkKeeper.set{animation:none;transform:scaleY(.9) translateY(4%)}
- .pk230 .pkKeeper.dv,.pk230 .pkKeeper.up{animation:none}
- .pk230 .pkKeeper.dv .pkArms,.pk230 .pkKeeper.up .pkArms{transform:scaleY(1.15)}
+ html body .pk230 .pkKeeper{z-index:2;transition:left .4s cubic-bezier(.15,.8,.25,1),transform .4s cubic-bezier(.15,.8,.25,1),bottom .4s cubic-bezier(.15,.8,.25,1);transform-origin:50% 90%;animation:pkSway 1.6s ease-in-out infinite;width:36%!important;margin-left:-18%!important;height:96%!important}
+ html body .pk230 .pkKeeper.set{animation:none;transform:scaleY(.93) translateY(3%)}
+ html body .pk230 .pkKeeper.up{animation:none}
+ html body .pk230 .pkKeeper.dv{animation:none;width:62%!important;margin-left:-31%!important;height:62%!important;background-position:center!important}
+ html body .pk230 .pkKeeper.dv.miss{background-image:url(img/seq/seq-goleiro-2.webp)!important}
+ html body .pk230 .pkKeeper.dv.hold{background-image:url(img/seq/seq-goleiro-3.webp)!important}
+ html body .pk230 .pkKeeper.dv.hi{bottom:33%}
+ html body .pk230 .pkKeeper.dv.lo{bottom:-2%}
  @keyframes pkSway{0%,100%{transform:translateX(-4%)}50%{transform:translateX(4%)}}
  .pk230 .pkBall{position:absolute;left:50%;top:calc(100% + 30px);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;z-index:3;pointer-events:none;
   background:radial-gradient(circle at 35% 30%,#fff 0 30%,#DDE5EC 60%,#9AA7B3 100%);box-shadow:0 4px 8px rgba(0,0,0,.5),inset -3px -3px 0 rgba(0,0,0,.12);

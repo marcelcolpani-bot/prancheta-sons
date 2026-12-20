@@ -152,7 +152,7 @@ var M211={};
   return {k:"none",T}}
  function mateAt(c,i){const g=c.geo;return i===-2?{s:c.sh,x:g.h.x,y:g.h.y}:g.T[i]}
  function lblFor(c,a){if(a.k==="shot"){const inside=a.x0>=GX0&&a.x0<=GX1;if(!inside)return ["Fora do gol","bad"];
-   const kx=c.geo.k.x,side=a.x0<kx?"no canto esquerdo":"no canto direito",far=Math.abs(a.x0-kx)>4.5;return [(a.pw>0.85?"Bomba ":a.pw<0.3?"Chute fraco ":a.pw<0.6?"Chute colocado ":"Chute firme ")+(far?side:"em cima do goleiro"),a.pw>0.85?"warn":far?"good":"warn"]}
+   const kx=c.geo.k.x,side=a.x0<kx?"no canto esquerdo":"no canto direito",far=Math.abs(a.x0-kx)>4.5;return [(a.pw>0.85?"Bomba ":a.pw<0.6?"Chute colocado ":"Chute forte ")+(far?side:"em cima do goleiro"),a.pw>0.85?"warn":far?"good":"warn"]}
   if(a.k==="cross"){let bi=-1,bd=9;c.geo.T.forEach((t,i)=>{const d=Math.hypot(t.x-a.T.x,t.y-a.T.y);if(d<bd){bd=d;bi=i}});return bi>=0?["Cruzamento pra "+(c.geo.T[bi].s.p.short||c.geo.T[bi].s.p.name),"good"]:["Cruzamento sem ninguém por perto","warn"]}
   if(a.k==="pass")return ["Passe pra "+(mateAt(c,a.i).s.p.short||mateAt(c,a.i).s.p.name),"good"];return ["Solte no gol ou num companheiro",""]}
  function mount(){const ov=document.getElementById("tqOv"),svg=document.getElementById("tq211");if(!ov||!svg||svg.dataset.on)return;svg.dataset.on=1;const c=M.tqC;if(!c)return;
@@ -182,7 +182,7 @@ var M211={};
   const plR=read?pl*0.35:pl;
   /* sketch 237 (20/dez, Marcel: "erro a maioria"): o lance agora é uma chance de verdade e a mira decide.
      Base pela qualidade da chance; canto longe do goleiro com força boa ~dobra; em cima do goleiro cai pra menos da metade. */
-  const q=plR*(pw<0.3?0.6:1)*(0.85+0.3*Math.min(pw,0.85)),base=tqBase(c),xg=cl(base*(0.3+1.25*q),0.03,0.6),k=xg/Math.max(0.02,c.xgCur||c.xg||0.05);
+  const q=plR*(0.88+0.25*Math.min(pw,0.85))/* 20/dez: perto da linha = colocado (instrução da tela), não castiga mais como 'fraco' */,base=tqBase(c),xg=cl(base*(0.3+1.25*q),0.03,0.6),k=xg/Math.max(0.02,c.xgCur||c.xg||0.05);
   if(Math.random()<pWide)return {res:"trave",xg,roll:1,k};if(Math.random()<pOver)return {res:"cima",xg,roll:1,k};
   const roll=Math.random();return {res:roll<xg?"gol":"defesa",xg,roll,k}}
  function segD(p,a,b){const vx=b.x-a.x,vy=b.y-a.y,L=vx*vx+vy*vy||1,t=cl(((p.x-a.x)*vx+(p.y-a.y)*vy)/L,0,1);return Math.hypot(a.x+t*vx-p.x,a.y+t*vy-p.y)}

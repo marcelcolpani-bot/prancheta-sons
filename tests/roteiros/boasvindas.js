@@ -1,6 +1,6 @@
 /* sketch 97: boas-vindas de 5 telas antes da Taça (adendo do Silvinho, D18). */
 const L = require("../lib");
-const T = [["Playbook FC","Bem-vindo, técnico. Monte seu álbum de craques, comande o clube dentro e fora de campo e escreva a sua história.","Vamos lá"],
+const T = [["Elástico FC","Bem-vindo, técnico. Monte seu álbum de craques, comande o clube dentro e fora de campo e escreva a sua história.","Vamos lá"],
  ["Você é o técnico","Escolha quem joga, desenhe a tática e mexa no time quando o jogo apertar.","Próximo"],
  ["Seu álbum de craques","Cada jogador é uma carta. Abra pacotes, junte craques e monte o seu time.","Próximo"],
  ["Suas decisões mudam o jogo","Trocar um jogador cansado, mudar a tática ou conversar no vestiário pode virar uma partida. O jogo mostra o que funcionou.","Próximo"],
