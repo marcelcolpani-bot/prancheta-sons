@@ -106,6 +106,11 @@
    if(a==="o254rk"&&OL()){save();rkq.msg="";rkq.t0=0;go("rank");return true}}catch(e){logE(e)}
   return _ca.apply(this,arguments)};
  if(V.olnew){const _vn=V.olnew;V.olnew=function(){return _vn.apply(this,arguments).replace(/<b>Uma rodada por dia, no horário que você e o rival combinarem\.<\/b>[^<]*/,"<b>Uma partida por dia, com hora marcada.</b> Na hora você entra e joga ao vivo. Não deu? O seu time joga com o plano que você deixou.")}}
+ /* começar outro clube: só daqui, com dois toques (o botão "Campeonato online" sempre abre o clube que já existe) */
+ let zerar=0;
+ if(V.seuclube){const _sc=V.seuclube;V.seuclube=function(){let h=_sc.apply(this,arguments);try{if(M206.olGet())h+=`<div class="card"><p class="small muted" style="margin:0 0 8px">${zerar?"<b>Isso apaga este clube, o elenco e a campanha, sem volta.</b> Toque de novo pra confirmar.":"Quer recomeçar com outro nome, escudo e elenco?"}</p><button class="chip" data-act="o254zer">${zerar?"Apagar e fundar outro clube":"Fundar outro clube do zero"}</button></div>`}catch(e){logE(e)}return h};
+  const _cz=clubAct;clubAct=function(a,v,b){if(a==="o254zer"){if(!zerar){zerar=1;render();return true}zerar=0;try{delete mem.ol;delete memI.ol;SAVEIO.del(SKM("ol"));cloudDel("ol");localStorage.removeItem(OLAGK);localStorage.removeItem("elastico-ol-vivo");const D=olLoad();if(D&&D.club&&D.club.sc){D.club=null;D.liga=null;olSave()}}catch(e){logE(e)}S=null;M=null;olNew();return true}
+   if(zerar&&a!=="o254zer")zerar=0;return _cz.apply(this,arguments)}}
  /* ajuda do online e tutorial: agora com o jogo ao vivo */
  {const _hb=V.hub;V.hub=function(){let h=_hb.apply(this,arguments);try{if(OL()){
    h=h.replace(/<p><b>Você não precisa estar online na hora\.<\/b>[\s\S]*?<\/p>/,"<p><b>Jogue ao vivo ou deixe pronto.</b> A liga é às 20h, ou no horário que você combinou, e a copa às 13h. Na hora, a sala fica aberta 30 minutos: entrou, você joga a partida inteira. Não entrou, o plano automático joga com o time que você deixou. Saiu no meio, o plano termina de onde parou.</p>")

@@ -29,7 +29,9 @@
     ganhando o jogo mas fora no agregado, ele se abre e vai pra cima; perdendo o jogo mas classificado, ele fecha.
     Vale pra tudo que o técnico rival decide na parada (plano, formação, recuar/adiantar, trocas). */
  if(typeof oppAI2==="function"){const _ai=oppAI2;oppAI2=function(S,M){const l1=M&&M.leg===2&&M.l1&&M.l1.gf!=null?M.l1:null;
-   if(!l1)return _ai.apply(this,arguments);
+   if(!l1){/* 1ª fase da Copa Nacional: jogo único em que o empate classifica o visitante. Empatado, quem está fora de casa já está passando. */
+    let v=0;try{const e=S&&S.season&&S.car&&!S.car.ol&&M&&!M.league&&M.gf===M.ga&&M.home!=null?seasonEvent(S.season,S):null;if(e&&e.type==="nac"&&e.stage===0)v=M.home?-1:1}catch(x){}
+    if(!v)return _ai.apply(this,arguments);if(v>0)M.gf++;else M.ga++;try{return _ai.apply(this,arguments)}finally{if(v>0)M.gf--;else M.ga--}}
    M.gf+=l1.gf;M.ga+=l1.ga;M.l1={gf:0,ga:0,opp:l1.opp};
    try{return _ai.apply(this,arguments)}finally{M.gf-=l1.gf;M.ga-=l1.ga;M.l1=l1}}}
 })();

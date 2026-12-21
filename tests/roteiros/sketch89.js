@@ -1,4 +1,4 @@
-/* sketch 89: conquistas ampliadas, duelos (perfil, Escada, Desafio da semana), escalar o melhor time, volta do intervalo */
+/* sketch 89: conquistas ampliadas, duelos (perfil, Escada, Rival da semana), escalar o melhor time, volta do intervalo */
 const L = require("../lib");
 module.exports = Bot => {
   const b = new Bot("sketch89");
@@ -10,7 +10,7 @@ module.exports = Bot => {
   b.tap("go", d => d.to === "home");
   // duelo: perfil, escada e desafio
   b.tap("dlOpen"); if (b.scr() !== "duel") { b.fail("duelo", "não abriu"); return b; }
-  for (const t of ["Faixa Bronze", "Escada de duelos", "Desafio da semana"]) if (!b.html().includes(t)) b.fail("duelo", "sem " + t);
+  for (const t of ["Faixa Bronze", "Escada de duelos", "Rival da semana"]) if (!b.html().includes(t)) b.fail("duelo", "sem " + t);
   b.tap("dlSort"); b.tap("startDraft"); if (!L.draft(b)) return b;
   for (let i = 0; i < 10 && b.scr() !== "duel"; i++) L.step(b);
   if (!b.ev("!!dlMe()")) { b.fail("duelo", "time sorteado não virou time de duelo: " + b.scr()); return b; }
