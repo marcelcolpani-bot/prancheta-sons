@@ -4,6 +4,7 @@
    Enquanto o servidor (Firebase) não entra, os outros clubes são do próprio jogo; quando entrar, viram pessoas de verdade.
    Loja dentro da lei: vitrine (você vê os 3 jogadores antes de pagar e escolhe 1, com limite por semana), pacote grátis do dia, olheiro premium.
    Negociação entre jogadores reais: depende do servidor (fica registrada a vontade, entra com o Firebase). */
+function handleResume(m){const b=document.createElement?document.createElement("button"):null;if(!b||!b.dataset)return false;b.dataset.act="resumeSave";b.dataset.v=m;b.style.display="none";(typeof $!=="undefined"&&$?$:document.body).appendChild(b);b.click();b.remove();return true}
 const OLHR=23; /* 20h de Brasília = 23h UTC */
 const OLCMAX=40;
 function olSlot(t){const d=new Date(t);let x=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),OLHR);if(x<=t)x+=864e5;return x}
@@ -18,15 +19,22 @@ function olWhen(t){const ms=t-olNow();if(ms<=0)return "agora";const h=Math.floor
 function olPlayOne(S){const T=S.season,ev=seasonEvent(T,S);if(!ev)return false;const car=S.car;
   const O=evTeam(S,T,ev);oppReset(O);M=startMatch(S,O);M.league=ev.type==="liga"||ev.phase==="g"||isGrp(T,ev);M.label=evLabel(ev);{const h=carHome(S,O,ev);M.home=h;if(h!=null)M.label+=h?", em casa":", fora"}
   try{vKick(S,M)}catch(e){logE(e)}
+  /* 21/dez (sketch 253): guarda o time que você deixou, pra as trocas e mudanças do plano valerem só neste jogo */
+  try{saveBase(S)}catch(e){logE(e)}
+  try{if(typeof olPre==="function")olPre(S,M,ev)}catch(e){logE(e)}
   S.ent=entros(S);S.form0=S.form;M.p0=prof(S);M.o0=prof(M.opp);M.cur=null;M.manualPens=false;
-  let g=0;while(!M.done&&g++<400){stepTick(S,M);M.paused=null}
+  /* pênalti a favor e chance clara (os lances de dedo) o time resolve sozinho: antes eles se perdiam */
+  let g=0;while(!M.done&&g++<400){stepTick(S,M);
+    try{if(M.pkC&&typeof M230!=="undefined")M230.sim(M,"auto");if(M.tqC&&typeof M211!=="undefined")M211.sim(M,"auto")}catch(e){logE(e);M.pkC=null;M.tqC=null}
+    M.paused=null}
   const lbl=M.label,gf=M.gf,ga=M.ga,opp=M.opp&&M.opp.name;
   try{devRun()}catch(e){logE(e)}carRec(S,M);carMoral(S,M);afterMatch(S);seasonApply(S.season,S,M);const more=seasonEvent(S.season,S);if(more)carTick(S);
   car.ol.log=(car.ol.log||[]).concat([[lbl,opp,gf,ga,M.win===true?1:M.win===false?-1:0]]).slice(-30);M=null;
+  try{if(S.base)restoreBase(S)}catch(e){logE(e)}
   if(!more){car.ol.end=1}return !!more}
 /* abre o app: roda as rodadas que já passaram */
 function olCatchUp(S){if(!isOL(S))return 0;const car=S.car,o=car.ol;if(o.sy!==car.year){o.sy=car.year;o.next=car.year===1?olSlot(olNow()):Math.max(olSlot(olNow()),olMonth(o.lastEnd||olNow()));o.end=0}
-  if(car.phase&&car.phase!=="season")return 0;if(o.end)return 0;let n=0;
+  if(car.phase&&car.phase!=="season")return 0;if(o.end||o.c247)return 0;let n=0;
   while(o.next<=olNow()&&n<OLCMAX&&!o.end){if(!S.season||!seasonEvent(S.season,S)){o.end=1;break}if(!car.spon){car.spon=sponOffers(car)[0]}olPlayOne(S);o.next+=864e5;n++}
   if(o.end){o.lastEnd=olNow()}if(n){o.seen=0;save()}return n}
 /* novo: 4ª divisão do Brasil, 3 clubes pra escolher */
@@ -39,7 +47,7 @@ V.olnew=function(){return `<div class="top"><h2>Campeonato online</h2><button cl
  <div class="card"><h3>Começo turbinado</h3><p class="muted small" style="margin:0 0 8px">Um nível a mais em todas as áreas da estrutura, só no começo.</p>${setup.turbo?`<p class="small" style="margin:0;font-weight:600">Turbinado.</p>`:`<button class="chip" data-act="turbo">Turbinar${ljLoad().prem?" (Premium)":" (anúncio)"}</button>`}</div>
  <div class="dock"><button class="btn" data-act="go" data-to="setup" ${setup.cclub?"":"disabled"}>Escolher a formação</button></div>`};
 /* cartão do hub: próxima rodada e o que rolou desde a última visita */
-function olHubH(S){const o=S.car.ol,L=(o.log||[]).slice(-(o.vn||0)),seen=o.vn||0;
+function olHubH(S){const o=S.car.ol,L=o.vn?(o.log||[]).slice(-o.vn):[];
   const res=L.length?`<p class="small" style="margin:8px 0 0"><b>Desde a última visita:</b> ${L.map(x=>esc(x[0])+" "+x[2]+" x "+x[3]+" "+esc(x[1]||"")).join("; ")}.</p>`:"";
   return `<div class="card olC"><p style="margin:0"><b>Campeonato online.</b> ${o.end?"Temporada encerrada. A próxima começa "+olWhen(Math.max(olSlot(olNow()),olMonth(o.lastEnd||olNow())))+".":"Próximo jogo: "+olWhen(o.next)+". Deixe o time pronto: ele joga sozinho."}</p>${res}
  <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button class="chip" data-act="vitOpen">Vitrine de jogadores</button><button class="chip" data-act="olTrade">Negociar com outro técnico</button></div>${olMsg?`<p class="small" style="margin:8px 0 0;font-weight:600">${esc(olMsg)}</p>`:""}</div>`}
@@ -64,7 +72,8 @@ V.vit=function(){const v=vitOffer(S),st=vitSt(),L=ljLoad(),left=VITMAX-st.n;
  ${vitM?`<p class="small" style="font-weight:600">${esc(vitM)}</p>`:""}
  <p class="muted small sec">Sem sorteio pago: o pacote surpresa é só o grátis do dia. O jogador entra no elenco e recebe salário do clube.</p>`};
 {const _ca=clubAct;clubAct=function(a,v,b){
-  if(a==="olcNew"){olNew();return true}
+  if(a==="olcNew"){/* já tem clube? "Campeonato online" abre ele, nunca começa outro por cima */
+    if(v!=="novo"&&loadSave("ol"))return handleResume("ol");olNew();return true}
   if(a==="olWait"){olMsg="No campeonato online o jogo roda sozinho às 20h. Ajuste o time, a tática e as ordens até lá.";render();return true}
   if(a==="olTrade"){olMsg="Negociação entre técnicos de verdade entra junto com o servidor online. As propostas dos clubes do jogo continuam no Mercado.";render();return true}
   if(a==="vitOpen"){vitM="";go("vit");return true}

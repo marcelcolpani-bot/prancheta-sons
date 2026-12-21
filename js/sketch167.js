@@ -6,7 +6,7 @@
 let lj167n=24,lj167k="";
 function v2Pre167(root){if(root.querySelector(".v2PreH")||typeof M==="undefined"||!M||!M.opp)return;const q=s=>root.querySelector(s);
   const top=q(".top"),tabs=q(".tabs.ic"),ban=q(".banr.banS"),stk=q(".card.preStk");if(!top||!tabs)return;
-  let me="Seu time";try{me=S.car?S.car.me:(S.dlNm||((S.slots.find(z=>z.p)||{p:{}}).p.country)||"Seu time")}catch(e){}
+  let me="Seu time";try{me=meuNome(S)}catch(e){}
   const on=String(M.opp.name||"Adversário"),cr=n=>{try{return escH(n,62,"big")}catch(e){return ""}};
   let plan="";try{const h=M.opp.hist;if(h){const k=Object.keys(h).sort((a,b)=>h[b]-h[a])[0];if(k&&PLANS[k])plan=PLANS[k][0]}}catch(e){}
   const lines=stk?[...stk.querySelectorAll("p")].map(p=>p.textContent.trim()).filter(Boolean):[];

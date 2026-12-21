@@ -19,5 +19,6 @@
  /* fundação do clube online: os 4 grátis junto dos outros grátis */
  if(typeof V!=="undefined"&&V.olnew){const _n=V.olnew;V.olnew=function(){let h=_n.apply(this,arguments);try{if(h.indexOf('data-k="sy" data-v="2-16"')<0||h.indexOf('data-v="8-1"')>=0)return h;const z=olZ();
    const add=qs(false).map(q=>`<button class="czB${z.sy===q?" on":""}" data-act="olSet" data-k="sy" data-v="${q}" aria-label="símbolo">${escTile(z,"sy",q)}</button>`).join("");
-   const i=h.indexOf('data-k="sy" data-v="2-16"'),e=h.indexOf("</button>",i)+9;h=h.slice(0,e)+add+h.slice(e)}catch(e){logE(e)}return h}}
+   /* bola, coroa e triângulo vêm primeiro: antes ficavam escondidos no "Ver todos os símbolos" */
+   const i=h.indexOf('data-act="olSet" data-k="sy"'),e=h.lastIndexOf("<button",i);h=h.slice(0,e)+add+h.slice(e)}catch(e){logE(e)}return h}}
 })();

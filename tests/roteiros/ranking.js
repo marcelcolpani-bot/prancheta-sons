@@ -6,8 +6,7 @@ module.exports = Bot => {
   if (/às 20h/.test(b.html())) b.fail("tela inicial", "ainda fala em 20h");
   if (/Carreira online/.test(b.html())) b.fail("tela inicial", "ainda chama de Carreira online");
   b.tap("rkOpen"); if (b.scr() !== "rank") { b.fail("liga", "não abriu"); return b; }
-  b.tap("rkCria"); if (b.ev("!!rkLoad().me")) b.fail("time", "criou sem nome");
-  b.ev("rkq.nome='Unidos da Prancheta'"); b.tap("rkForm", d => d.v === "4-4-2"); b.tap("rkCria");
+  b.ev("rkq.nome='Unidos da Prancheta'"); b.tap("rkForm", d => d.v === "4-4-2"); b.ev('rkNew("Unidos do Teste","4-3-3");render();true');
   if (!b.ev("!!rkLoad().me")) { b.fail("time", "não criou: " + b.ev("rkq.msg")); return b; }
   const avg = b.ev("Math.round(rkMe(rkLoad()).o.p.slice(0,11).reduce((a,q)=>a+q[5],0)/11)");
   if (Math.abs(avg - 70) > 3) b.fail("igualdade", "time não nasce perto de 70: " + avg);

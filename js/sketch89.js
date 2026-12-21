@@ -49,7 +49,7 @@ const estNm=car=>car&&car.estN?car.estN:"";
   const box=`<div class="lb" style="margin-top:14px">Nome do estádio</div><input id="czE" maxlength="40" value="${esc(estNm(car))}" aria-label="Nome do estádio" placeholder="Ex.: Estádio da Pedreira"><button class="btn alt" data-act="czEst" style="margin-top:10px">Salvar nome do estádio</button>`;
   return h.replace(/<\/details>$/,box+"</details>")}}
 {const _ca=clubAct;clubAct=function(a,v,b){
-  if(a==="olcNew"){olNew();return true}
+  if(a==="olcNew"){if(v!=="novo"&&loadSave("ol"))return handleResume("ol");/* já tem clube: abre ele, nunca começa outro por cima */olNew();return true}
   if(a==="olSet"){const z=olRead(),k=b&&b.dataset?b.dataset.k:"";if(k==="f")z.f=+v;else if(k==="sy")z.sy=v;else if(k==="pt")z.pt=+v;else if(k==="c0")z.c=[v].concat(z.c.slice(1));else if(k==="c1")z.c=[z.c[0],v].concat(z.c.slice(2));else if(k==="c2")z.c=v?[z.c[0],z.c[1],v]:[z.c[0],z.c[1]];setup.olMsg="";render();return true}
   if(a==="olGo"){const er=olFound();if(er){setup.olMsg=er;render();return true}go("setup");return true}
   if(a==="czEst"&&S&&S.car&&isOwner(S.car)){const el=document.getElementById("czE"),t=olClean(el?el.value:"",40);if(t.length<3){fmsg="Clube: nome de estádio curto demais.";render();return true}

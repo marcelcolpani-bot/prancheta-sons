@@ -2,7 +2,7 @@
 const L = require("../lib");
 module.exports = Bot => {
   const b = new Bot("treino-online"); const n = [];
-  b.tap("rkOpen"); b.ev("rkq.nome='Treino FC'"); b.tap("rkCria");
+  b.tap("rkOpen"); b.ev("rkq.nome='Treino FC'"); b.ev('rkNew("Unidos do Teste","4-3-3");render();true');
   if (!b.ev("!!rkLoad().me")) { b.fail("time", "não criou"); return b; }
   if (!/Treino do time/.test(b.html())) b.fail("tela", "sem o card de treino no ranking");
   // joga 1 jogo e ganha PT

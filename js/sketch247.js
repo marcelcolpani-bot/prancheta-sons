@@ -66,11 +66,12 @@
  const _cu=olCatchUp;olCatchUp=function(X){let n=0;
   try{if(typeof isOL==="function"&&isOL(X)&&X.season){OL246.init(X);const car=X.car,o=car.ol,T=X.season;o.c247=1;
    if(!T.o247&&!o.end)build(X);
+   if(typeof OL246.entrar==="function")OL246.entrar(X);
    const r0=typeof olcRod==="function"?olcRod(X):0;
    if(!(car.phase&&car.phase!=="season")&&!o.end){let g=0;
-    while(g++<90){const ev=seasonEvent(T,X);if(!ev){o.end=1;break}if(evT(X,ev)>now())break;if(!car.spon&&typeof sponOffers==="function")car.spon=sponOffers(car)[0];olPlayOne(X);n++;if(o.end)break}
-    const nx=o.end?null:seasonEvent(T,X);if(nx)o.next=evT(X,nx);if(o.end)o.lastEnd=now();
-    if(n){o.seen=0;if(o.join&&r0===0&&n>1&&car.year===1&&!o.joinN){o.joinN=1;OL246.note(X,"Você assumiu o clube na rodada "+(olcRod(X)+1)+": os jogos anteriores do mês já tinham sido jogados pelo clube do jogo, e os pontos são seus. A partir de agora é com você.")}
+    while(g++<90){const ev=seasonEvent(T,X);if(!ev){o.end=1;break}if(evT(X,ev)+(typeof OL246.grace==="function"?OL246.grace(X,ev):0)>now())break;if(!car.spon&&typeof sponOffers==="function")car.spon=sponOffers(car)[0];olPlayOne(X);n++;if(o.end)break}
+    const nx=o.end?null:seasonEvent(T,X);if(nx)o.next=evT(X,nx);if(o.end&&(n||!o.lastEnd))o.lastEnd=now();
+    if(n){o.seen=0;
      if(typeof save==="function")save()}}}}catch(e){logE(e)}
   let m=0;try{m=_cu.apply(this,arguments)}catch(e){logE(e)}
   try{if(isOL(X)&&X.season&&!X.car.ol.end){const nx=seasonEvent(X.season,X);if(nx)X.car.ol.next=evT(X,nx)}}catch(e){logE(e)}

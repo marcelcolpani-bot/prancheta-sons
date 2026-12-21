@@ -98,7 +98,7 @@ function chipConta(){
   c.addEventListener("click",()=>{M.style.display=M.style.display==="block"?"none":"block";conf=0;msg.textContent=""});
   M.querySelector('[data-k="sair"]').addEventListener("click",async()=>{msg.textContent="Guardando e saindo...";await extrasEnvia(false);guarda(null);location.reload()});
   M.querySelector('[data-k="exc"]').addEventListener("click",async()=>{if(!conf){conf=1;msg.textContent="Isso apaga a conta e todo o progresso salvo nela, sem volta. Toque de novo pra confirmar.";return}
-    msg.textContent="Excluindo...";try{await rest("POST","rpc/kz_excluir_conta",{},{});guarda(null);try{for(const k of Object.keys(localStorage))if(/^prancheta|^kz-/.test(k))localStorage.removeItem(k)}catch(e){}msg.textContent="Conta excluída.";setTimeout(()=>location.reload(),1200)}
+    msg.textContent="Excluindo...";try{await rest("POST","rpc/kz_excluir_conta",{},{});guarda(null);try{for(const k of Object.keys(localStorage))if(/^prancheta|^kz-/.test(k))localStorage.removeItem(k);indexedDB.deleteDatabase("elastico-saves")}catch(e){}msg.textContent="Conta excluída.";setTimeout(()=>location.reload(),1200)}
     catch(e){msg.textContent="Não deu pra excluir agora. Escreva pra kizukaistudios@gmail.com que a gente apaga."}});
   setInterval(()=>{let home=false;try{home=(typeof scr!=="undefined"&&scr==="home")}catch(e){}c.style.display=home?"block":"none";if(!home)M.style.display="none"},800)}
 /* ---- liga tudo ---- */

@@ -81,7 +81,7 @@ function rkStart(){const o=rkLoad(),me=rkMe(o);if(!me||me.err)return;const op=rk
   try{if(typeof ljMatch==="function"&&!M.ljD){M.ljD=1;ljMatch(S,M,"duel")}}catch(x){logE(x)}S=null;M=null;go("rank")}}
 V.rank=function(){const o=rkLoad();const cm=rkCiclo(o);if(cm)rkSave(o);rkDia(o);const me=rkMe(o);
   const top=`<div class="top"><h2>Liga de ranking</h2><button class="back" data-act="go" data-to="home">Voltar</button></div>`;
-  const aviso=`<div class="card main" style="margin-top:0"><p style="margin:0"><b>Teste com bots.</b> A fila procura um técnico online por ${RKQ} segundos; se ninguém aparecer, você joga contra o time salvo de outro técnico, comandado pela IA. Por enquanto todos são bots. Jogar ao vivo contra pessoas liga quando o jogo tiver jogadores suficientes.</p></div>`;
+  const aviso=`<div class="card" style="margin-top:0"><p class="small muted" style="margin:0"><b>Partidas na hora, quantas quiser.</b> Procura um rival por ${RKQ} segundos; sem ninguém na fila, você enfrenta o time salvo de outro técnico, comandado pela IA. Por enquanto todos são bots.</p></div>`;
   if(!me||me.err)return top+aviso+`<div class="card"><h3>Monte o seu time do ranking</h3><p class="small muted" style="margin:-4px 0 8px">Ele é só deste modo e nasce igual pra todo mundo: nota média ${RKOVR}. Depois cresce com o que você ganhar aqui.</p>
    <label class="small olL">Nome do time<input id="rkN" class="dlIn" maxlength="30" placeholder="Ex.: Unidos da Várzea"></label>
    <div class="lb" style="margin-top:10px">Formação</div><div class="row" style="gap:6px;flex-wrap:wrap">${["4-3-3","4-4-2","4-2-3-1","3-5-2","5-3-2"].map(f=>`<button class="chip${(rkq.f||"4-3-3")===f?" on":""}" data-act="rkForm" data-v="${f}">${f}</button>`).join("")}</div>

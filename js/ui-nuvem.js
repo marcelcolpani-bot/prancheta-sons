@@ -35,7 +35,7 @@ async function cloudFlush(){if(cloud.busy||cloud.st!=="on")return;cloud.busy=tru
 function cloudDel(m){delete cloud.meta[m];cloud.pend.delete(m);if(cloud.st==="on")ccol().doc(m+"_meta").delete().catch(()=>{})}
 async function cloudGet(m){const cm=cloud.meta[m];let s="";for(let i=0;i<cm.n;i++){const d=await ccol().doc(m+"_"+cm.set+"_"+i).get();if(!d.exists)return null;s+=d.data().s}return svParse(await unpack(s))}
 function putLocal(m,d){const str=svStr(d);mem[m]=str;memI[m]={t:d.t||Date.now(),lb:saveLabel(d)};try{SAVEIO.set(SKM(m),str);SVFAIL=false}catch(e){SVFAIL=true}}
-async function cloudInit(){setTimeout(()=>{if(cloud.st==="wait"){cloud.st="off";if(scr==="home")render()}},9000);
+async function cloudInit(){if(!window.claude||!window.claude.use){cloud.st="off";return}try{await SVDB.ready}catch(e){}setTimeout(()=>{if(cloud.st==="wait"){cloud.st="off";if(scr==="home")render()}},9000);
   try{if(!window.claude||!window.claude.use){cloud.st="off";return}
     const [db,user,dl]=await Promise.all([window.claude.use("db"),window.claude.use("user"),window.claude.use("downloads")]);DLS=dl;
     const id=user?await user.id():null;if(!db||!id){cloud.st="off";return}CDB=db;CUID=id;
@@ -46,7 +46,7 @@ async function cloudInit(){setTimeout(()=>{if(cloud.st==="wait"){cloud.st="off";
       else if(loc&&(!cm||lt>cm.t+1500)){if(!loc.t)loc.t=Date.now();putLocal(m,loc);cloudQ(m)}}}
   catch(e){if(cloud.st==="wait")cloud.st="off"}
   finally{if(scr==="home")render()}}
-const MODN={carr:"Carreira",temp:"Temporada",copa:"Copa Mundial"};
+const MODN={carr:"Carreira",temp:"Temporada",copa:"Copa Mundial",ol:"Campeonato online"};
 function cloudTxt(){return cloud.st==="wait"?"Procurando seu save na conta. Só um instante.":cloud.st==="on"?"Save na conta ligado: o progresso fica na sua conta e aparece em qualquer aparelho em que você entrar."+(cloud.pend.size||cloud.busy?" Enviando agora.":cloud.last?" Último envio às "+new Date(cloud.last).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+".":""):cloud.st==="full"?"O espaço do save na conta encheu. Por enquanto o progresso fica só neste aparelho. Baixe um backup.":"Aqui o progresso fica só neste aparelho e pode sumir. Baixe um backup de vez em quando, logo abaixo."}
 function bkH(){const L=SMODES.map(m=>[m,loadSave(m)]).filter(x=>x[1]);
   return `<details class="card" ${bk.open?"open":""}><summary>Backup do save</summary><p class="muted small" style="margin:8px 0 10px">O backup é um arquivo de texto com o seu progresso. Guarde nos Arquivos ou mande para você mesmo. Se o save sumir, é só carregar o arquivo aqui.</p>

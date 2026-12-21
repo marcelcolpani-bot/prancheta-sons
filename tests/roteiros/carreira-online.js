@@ -2,6 +2,7 @@
 const L = require("../lib");
 module.exports = Bot => {
   const b = new Bot("carreira-online");
+  b.ev("globalThis.SH0=OL246.C0+(2*28+7)*864e5+13*36e5-Date.now();OLSHIFT=SH0"); // sempre dia 8 do mês, 10h da manhã: o teste não depende do dia nem da hora em que roda
   if (!b.tap("olcNew")) { b.fail("início", "sem botão Começar carreira online"); return b; }
   if (b.ev("setup.cdiv") !== 3) b.fail("divisão", "não começou na 4ª");
   if (/data-act="cClub"/.test(b.html())) b.fail("fundar", "ainda mostra clubes pra escolher");
@@ -21,6 +22,7 @@ module.exports = Bot => {
   if (!b.ev("S.car.ol")) b.fail("online", "carreira sem marca online");
   if (b.ev("slotOf(S)") !== "ol") b.fail("save", "não usa o slot online");
   for (let i = 0; i < 6 && b.scr() !== "hub"; i++) { const x = b.btns()[0]; if (!x) break; b.click(x.ds); }
+  b.tap("spon"); // o patrocínio é escolhido antes de ver o cartão do jogo
   if (b.has("prep")) b.fail("hub", "botão de jogar continua na carreira online");
   // sketch 209: liga de 14 clubes, 26 rodadas sem copas (cabe no ciclo de 28 dias), plano pré-programado, trava, agenda e prêmios
   // sketch 247: 26 rodadas da liga + copas do online (Supercopa, Taça das Divisões, Copa do País com ida e volta) = 39 jogos no calendário
@@ -52,11 +54,11 @@ module.exports = Bot => {
   b.ev("S.car.ol.next=olSlot(olNow())");
   const mo0 = b.ev("ljLoad().mo");
   const s0 = b.ev("S.season.step");
-  b.ev("OLSHIFT=5*864e5"); b.ev("render()");
-  const s1 = b.ev("S.season.step");
+  b.ev("OLSHIFT=SH0+5*864e5"); b.ev("render()");
+  const s1 = b.ev("S.season.step"), jg = b.ev("S.season.cal.filter(e=>e.my&&!e.antes).length"); // só os jogos seus (copa em que você já caiu passa sem jogo)
   if (s1 - s0 < 4) b.fail("rodadas", `rodaram ${s1 - s0} de 5 dias`);
   if (!/Desde a última visita/.test(b.html())) b.fail("resumo", "sem o resumo das rodadas");
-  if (b.ev("ljLoad().mo") - mo0 < 5 * (s1 - s0)) b.fail("prêmios", "moedas por rodada não entraram: " + (b.ev("ljLoad().mo") - mo0));
+  if (b.ev("ljLoad().mo") - mo0 < 5 * jg) b.fail("prêmios", "moedas por rodada não entraram: " + (b.ev("ljLoad().mo") - mo0));
   b.ev(`ljAdd(1000,"teste")`); b.ev("htab='merc';render()"); b.tap("vitOpen"); // sketch 244: a vitrine mora no Mercado
   if (b.scr() !== "vit") b.fail("vitrine", "não abriu");
   const n0 = b.ev("squad(S).length+(S.res||[]).length+S.bench.filter(Boolean).length");
@@ -64,7 +66,7 @@ module.exports = Bot => {
   if (b.ev("vitSt().n") !== 1) b.fail("vitrine", "não comprou");
   b.ev("S.car.vit.taken=0;render()"); b.tap("vitBuy"); if (b.ev("vitSt().n") !== 1) b.fail("vitrine", "passou do limite de 1 por semana");
   if (b.ev("S.car.vit.P.some(p=>p.ovr>vitTeto(S)+1)")) b.fail("vitrine", "jogador acima do teto: " + b.ev("JSON.stringify([S.car.vit.P.map(p=>p.ovr),vitTeto(S)])"));
-  b.ev("OLSHIFT=60*864e5"); b.tap("go", d => d.to === "hub");
+  b.ev("OLSHIFT=SH0+60*864e5"); b.tap("go", d => d.to === "hub");
   const yr = b.ev("S.car.year"), sc = b.scr(); if (!b.ev("S.car.ol.end")) b.fail("fim", "temporada não acabou em 60 dias"); if (!/Fim de temporada|fim de temporada|Temporada encerrada|cfim/i.test(b.html())) b.note2 = 1;
   b.note = `rodou ${s1 - s0} rodadas em 5 dias, vitrine ok, depois de 60 dias: ano ${yr}, tela ${sc}`;
   if (!["cfim", "hub"].includes(sc)) b.fail("fim", "tela inesperada " + sc);

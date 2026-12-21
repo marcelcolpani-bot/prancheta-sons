@@ -44,8 +44,26 @@ function svRev(k,v){if(v&&typeof v==="object"&&v._z!=null&&v.pos){const z=v._z;d
 const svStr=o=>JSON.stringify(o,svRep),svParse=s=>JSON.parse(s,svRev);
 let SVFAIL=false;
 /* sketch 88: todo save passa por aqui. Hoje é o armazenamento do aparelho; com o servidor, troca só este objeto pra nuvem. */
-const SAVEIO={get:k=>localStorage.getItem(k),set:(k,v)=>localStorage.setItem(k,v),del:k=>localStorage.removeItem(k),size:v=>v?v.length:0};
-const mem={},memI={};function save(){try{const X=CS||S,t=Date.now(),str=svStr({S:X,uid:UID,t}),sm=slotOf(X);mem[sm]=str;memI[sm]={t,lb:saveLabel({S:X})};try{SAVEIO.set(SKM(sm),str);SVFAIL=false}catch(e){SVFAIL=true}cloudQ(X.mode)}catch(e){logE(e)}}
+/* 21/dez: o localStorage do iPhone aceita uns 2,5 milhões de letras no total, e o save do online sozinho passa de 1,4 milhão.
+   Quando não cabia, o jogo seguia na tela mas ficava gravado só o último save pequeno (o do sorteio do elenco).
+   Agora save grande mora no IndexedDB (sem esse limite); pequeno continua no localStorage. Na abertura vale o mais novo. */
+const SVDB={ok:null,db:null,c:{},q:{},run:{},BIG:3e5,ready:null};
+const svT=s=>{const m=/"t":(\d+)\}$/.exec(String(s||"").slice(-40));return m?+m[1]:0};
+function svReq(mode,fn){return new Promise((ok,no)=>{try{const tx=SVDB.db.transaction("saves",mode),r=fn(tx.objectStore("saves"));tx.oncomplete=()=>ok(r&&r.result);tx.onerror=tx.onabort=()=>no(tx.error)}catch(e){no(e)}})}
+/* grava a versão mais nova de cada chave, uma por vez; só apaga a cópia antiga do localStorage depois de confirmar */
+async function svPump(k){if(SVDB.run[k]||!SVDB.db)return;SVDB.run[k]=1;try{while(k in SVDB.q){const v=SVDB.q[k];delete SVDB.q[k];
+    try{if(v===null)await svReq("readwrite",s=>s.delete(k));else{await svReq("readwrite",s=>s.put(v,k));SVFAIL=false;if(SVDB.c[k]!=null)try{localStorage.removeItem(k)}catch(e){}}}
+    catch(e){if(v!==null){try{localStorage.setItem(k,v);SVFAIL=false}catch(e2){SVFAIL=true}}}}}finally{SVDB.run[k]=0}}
+SVDB.ready=new Promise(done=>{const off=()=>{SVDB.ok=false;for(const k in SVDB.q){const v=SVDB.q[k];delete SVDB.q[k];if(v!==null)try{localStorage.setItem(k,v)}catch(e){SVFAIL=true}}done(false)};
+  try{if(typeof indexedDB==="undefined"||!indexedDB){off();return}const tm=setTimeout(()=>{if(SVDB.ok===null)off()},5000),r=indexedDB.open("elastico-saves",1);
+    r.onupgradeneeded=()=>{r.result.createObjectStore("saves")};r.onerror=r.onblocked=()=>{clearTimeout(tm);if(SVDB.ok===null)off()};
+    r.onsuccess=async()=>{clearTimeout(tm);if(SVDB.ok===false)return;SVDB.db=r.result;try{const K=await svReq("readonly",s=>s.getAllKeys()),L=await svReq("readonly",s=>s.getAll());
+        K.forEach((k,i)=>{if(k in SVDB.c||k in SVDB.q)return;const ls=localStorage.getItem(k);if(ls==null||svT(ls)<svT(L[i]))SVDB.c[k]=L[i]});SVDB.ok=true;Object.keys(SVDB.q).forEach(svPump);done(true);
+        try{if(K.length&&typeof scr!=="undefined"&&scr==="home"&&typeof render==="function")render()}catch(e){}}catch(e){off()}}}catch(e){off()}});
+const SAVEIO={get:k=>SVDB.c[k]!=null?SVDB.c[k]:localStorage.getItem(k),
+  set:(k,v)=>{if(v.length<SVDB.BIG||SVDB.ok===false){localStorage.setItem(k,v);if(SVDB.ok!==false&&SVDB.c[k]!=null){delete SVDB.c[k];SVDB.q[k]=null;svPump(k)}return}SVDB.c[k]=v;SVDB.q[k]=v;svPump(k)},
+  del:k=>{localStorage.removeItem(k);if(SVDB.c[k]!=null){delete SVDB.c[k];SVDB.q[k]=null;svPump(k)}},size:v=>v?v.length:0};
+const mem={},memI={};function save(){try{const X=CS||S,t=Date.now(),str=svStr({S:X,uid:UID,t}),sm=slotOf(X);mem[sm]=str;memI[sm]={t,lb:saveLabel({S:X})};try{SAVEIO.set(SKM(sm),str);SVFAIL=false}catch(e){SVFAIL=true}cloudQ(sm)/* era X.mode: o online nunca subia pra conta */}catch(e){logE(e)}}
 function loadSave(m){try{let s=mem[m];if(!s){try{s=SAVEIO.get(SKM(m))}catch(e){logE(e)}}return svParse(s||"null")}catch(e){return null}}
 function clearSave(){const m=slotOf(S);delete mem[m];delete memI[m];try{SAVEIO.del(SKM(m))}catch(e){logE(e)}cloudDel(m)}
 function saveLabel(d){try{const X=d.S;if(X.mode==="carr")return (X.car.ol?"Campeonato online, ":"Carreira, ")+X.car.me+", "+(X.car.pais&&X.car.pais!=="BR"?CT[X.car.pais].n+", ":"")+divNm(X.car.pais,X.car.div)+", ano "+X.car.year;if(X.mode==="temp"){const ev=X.season.cal[X.season.step];return "Temporada "+X.season.len+", "+(ev?evLabel(ev).toLowerCase():"fim")}return "Copa Mundial, "+(X.grp&&!X.grp.done?"grupo, jogo "+(X.grp.round+1):STAGES[X.stage].toLowerCase())}catch(e){return ""}}

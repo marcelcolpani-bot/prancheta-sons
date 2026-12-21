@@ -6,7 +6,7 @@
      cinza abaixo) em todas as listas: elenco, mercado, escalação. */
 function ovr177(root){root.querySelectorAll(".pkn,.ovrB,.pkr > b:first-child").forEach(b=>{if(b.dataset.o177)return;const v=parseInt(b.textContent,10);if(!(v>0&&v<100))return;b.dataset.o177=1;b.classList.add("o177",v>=80?"t4":v>=72?"t3":v>=65?"t2":"t1")})}
 function sb177(root){const sb=root.querySelector(".sb .sbT");if(!sb||sb.dataset.s177)return;sb.dataset.s177=1;const T=sb.querySelectorAll(".tm");if(T.length<2)return;
-  let me="";try{me=S.car?S.car.me:S.mode==="nat"?"":(S.dlNm||"")}catch(e){}const nm=[me,(M&&M.opp&&M.opp.name)||""];
+  let me="";try{me=S.mode==="nat"?"":meuNome(S)}catch(e){}const nm=[me,(M&&M.opp&&M.opp.name)||""];
   T.forEach((t,i)=>{if(!nm[i])return;try{t.insertAdjacentHTML("afterbegin",`<span class="sbE">${escH(nm[i],30)}</span>`)}catch(e){}})}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document==="undefined")return r;const root=document.getElementById("app");if(!root||!root.querySelector||!root.classList||typeof document.createElement!=="function")return r;
   ovr177(root);if(scr==="match"||scr==="sumula")sb177(root)}catch(e){logE(e)}return r}}

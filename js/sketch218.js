@@ -13,7 +13,7 @@ var M218={};
 (function(){
  const has=()=>typeof document!=="undefined"&&document.getElementById&&document.createElement&&document.body;
  /* ---------- 1. portas do online ---------- */
- const DOORS=[["Meu clube online","Seu clube, seu elenco, uma rodada por dia contra gente de verdade. Todo mundo começa igual.",[["olcNew","Campeonato online"],["go:seuclube","Seu Clube"]],"modo-online"],
+ const DOORS=[["Meu clube online","Seu clube, seu elenco, uma partida por dia com hora marcada, ligas e copas do mês. Todo mundo começa igual.",[["olcNew","Campeonato online"],["go:seuclube","Seu Clube"]],"modo-online"],
   ["Contra amigos","Seu time contra o dos amigos: num duelo por código ou numa liga só de vocês.",[["dlOpen","Duelo por código"],["olOpen","Liga de amigos"]],null],
   ["Ranking e desafios","Partidas rápidas valendo faixa e ranking da semana, e um desafio igual pra todo mundo por dia.",[["rkOpen","Liga de ranking"],["diaOpen","Desafio diário"]],null]];
  function firstTime(app){const t=app.querySelector(":scope > .tu2Ofe");if(!t)return;const cont=[...app.querySelectorAll("button")].some(b=>/^Continuar/.test((b.textContent||"").trim())&&!t.contains(b));if(cont)t.style.display="none"}

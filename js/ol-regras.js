@@ -10,6 +10,8 @@
  R.dayAt=(n,day,hour)=>C0+(n*LEN+day-1)*DAY+((hour==null?0:hour)+TZ)*H;
  R.roundDay=k=>k+2;               /* rodada k (0 a 25) no dia k+2 */
  R.LIGA_H=20;R.COPA_H=13;R.SUP_H=20;
+ R.LIVE=30*6e4;                    /* sala aberta: até 30 minutos depois da hora dá pra entrar e jogar ao vivo; depois o plano joga */
+ R.recover=h=>Math.max(0.3,Math.min(1,h/20)); /* fôlego: quanto da recuperação normal cabe entre um jogo e o outro (20h ou mais = tudo) */
  R.WINDOWS=[[1,4],[15,17],[28,28]];
  R.winOf=t=>{const c=R.cycle(t),i=R.WINDOWS.findIndex(w=>c.day>=w[0]&&c.day<=w[1]);return {open:i>=0,id:i>=0?c.n*10+i:null,day:c.day,n:c.n,idx:i}};
  /* copas do mês: tipo, fase, perna e dia */

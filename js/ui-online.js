@@ -4,7 +4,7 @@ let dl={msg:"",opp:null,res:null,tx:"",rtx:"",busy:false};
 const dlMe=()=>{const d=dlLoad();if(!d.me)return null;const r=teamRead(d.me);return r.err?null:r};
 const dlHasCar=()=>!!loadSave("carr");
 function dlTeamCard(o,lb){const cap=o.c>=0?o.p[o.c]:null;
-  return `<div class="dlT"><span class="dlE">${escH(o.n,40)}</span><div><small>${esc(lb)}</small><b>${esc(o.n)}</b><span class="small muted">${o.f}, ${esc(dlPlan(o))}, nota média ${dlOvr(o)}${cap?", capitão "+esc(cap[1]):""}${o.src==="carr"?", time da Carreira":o.src==="bot"?", amigo de teste":o.src==="dia"?", desafio do dia":", time sorteado"}</span></div></div>`}
+  return `<div class="dlT"><span class="dlE">${escH(o.n,40)}</span><div><small>${esc(lb)}</small><b>${esc(o.n)}</b><span class="small muted">${o.f}, ${esc(dlPlan(o))}, nota média ${dlOvr(o)}${cap?", capitão "+esc(cap[1]):""}${o.src==="carr"?", time da Carreira":o.src==="bot"?", amigo de teste":o.src==="ol"?", Seu Clube online":o.src==="dia"?", desafio do dia":", time sorteado"}</span></div></div>`}
 function dlBox(id,txt,ro){return `<textarea id="${id}" class="dlCode" rows="3" ${ro?"readonly":""} spellcheck="false" autocomplete="off" placeholder="${ro?"":"Cole aqui o código que o seu amigo mandou"}">${esc(txt||"")}</textarea>`}
 function dlHistH(d){const T=dlTab(d);if(!T.length)return `<p class="small muted" style="margin:0">Nenhum confronto ainda. Jogue contra o time de um amigo ou mande o seu.</p>`;
   return `<table class="tab"><tr><th>Contra</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Gols</th></tr>${T.map(t=>`<tr><td>${esc(t.vs)}${t.bot?' <small class="muted">teste</small>':""}</td><td>${t.n}</td><td>${t.w}</td><td>${t.e}</td><td>${t.l}</td><td>${t.gf}:${t.ga}</td></tr>`).join("")}</table>

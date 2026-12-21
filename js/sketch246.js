@@ -2,8 +2,7 @@
    Desenho: claude/elastico-online-desenho-completo-v2.md
    1. A temporada online segue o relógio de 28 dias de todo mundo (o mesmo da Copa e do evento do mês):
       dia 1 pré-temporada, dias 2 a 27 as 26 rodadas, dia 28 encerramento.
-      Quem entra no meio do mês assume a campanha de um clube do jogo: as rodadas que já passaram são jogadas
-      pelo plano pré-programado, e ele segue dali.
+      Quem entra no meio do mês assume a vaga de um clube do jogo no meio da tabela (sketch 253).
    2. Janelas do online: dia 1 até a rodada 3 (dias 1 a 4), rodadas 14 a 16 (dias 15 a 17) e o dia 28.
    3. Propostas pelos seus jogadores: valem 2 dias. Uma contraproposta de cada lado, cada volta com até 12h
       pra responder. O clube do jogo responde no tempo dele, como um técnico de verdade faria. */
@@ -32,9 +31,7 @@
    else if(!o.end&&o.cn==null){/* save de antes do calendário: entra no calendário de todo mundo */o.cn=cy(now()).n;const k=typeof olcRod==="function"?olcRod(X):0;o.next=rt(o.cn,k);if(k===0&&car.year===1)o.join=cy(now()).day}
    else if(!o.end&&o.cn!=null&&!o.c247){const k=typeof olcRod==="function"?olcRod(X):0;const t=rt(o.cn,k);if(Math.abs(t-o.next)>20*H)o.next=t}}
  const _cu=olCatchUp;olCatchUp=function(X){try{init(X)}catch(e){logE(e)}
-  const r0=(()=>{try{return isOL(X)&&X.season&&typeof olcRod==="function"?olcRod(X):0}catch(e){return 0}})();
   const n=_cu.apply(this,arguments);
-  try{const o=X.car&&X.car.ol;if(o&&o.join&&r0===0&&n>1&&X.car.year===1&&!o.joinN){o.joinN=1;note(X,"Você assumiu o clube na rodada "+(olcRod(X)+1)+": as rodadas anteriores do mês já tinham sido jogadas pelo clube do jogo, e os pontos são seus. A partir de agora é com você.")}}catch(e){logE(e)}
   try{if(isOL(X)){const o=X.car.ol;if(o.end&&o.cn!=null)o.lastEnd=Math.min(o.lastEnd||now(),rt(o.cn,25))}}catch(e){logE(e)}
   try{res(X)}catch(e){logE(e)}return n};
  OL246.init=init;OL246.note=(X,t)=>note(X,t);OL246.res=X=>res(X);
