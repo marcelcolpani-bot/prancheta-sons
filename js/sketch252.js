@@ -7,6 +7,7 @@
    - se ele já estava na pressão, a partir dos 60' (ou na primeira mudança depois de abrir 2 gols) ele fecha o time
      (retranca ou equilibrado) pra segurar o resultado;
    - nunca "adianta o time" estando na frente.
+   Em jogo de volta de copa, "na frente" é pelo agregado (ver o fim do arquivo).
    Assim, retranca e contra-ataque continua sendo a arma de quem está na frente (ou empatado contra quem se lança),
    e quem está atrás precisa propor o jogo pra virar. Nada muda no motor da partida: só a cabeça do técnico rival. */
 (function(){
@@ -24,4 +25,11 @@
  const _od=oppDo;oppDo=function(S,M,c){try{const O=M.opp,d=M.ga-M.gf;if(O&&d>0&&c){if(c.k==="plan"&&c.v==="pressao"){const alt=safe(O,COUNTER[c.mine]||[]);c=alt.length?Object.assign({},c,{v:pick(alt)}):{k:"ment-"}}else if(c.k==="ment+")c={k:"ment-"}}}catch(e){logE(e)}
   const r=_od.call(this,S,M,c);
   try{if(c&&c.hold&&M.log&&M.log[0]&&M.log[0].c==="opp")M.log[0].t="O técnico do "+M.opp.name+" fechou o time pra segurar o resultado: saiu da pressão e foi para "+PLANS[c.v][0].toLowerCase()}catch(e){logE(e)}return r};
+ /* 21/dez (Marcel): "a não ser que seja copa e ele precise do placar". No jogo de volta o técnico rival decide pelo agregado:
+    ganhando o jogo mas fora no agregado, ele se abre e vai pra cima; perdendo o jogo mas classificado, ele fecha.
+    Vale pra tudo que o técnico rival decide na parada (plano, formação, recuar/adiantar, trocas). */
+ if(typeof oppAI2==="function"){const _ai=oppAI2;oppAI2=function(S,M){const l1=M&&M.leg===2&&M.l1&&M.l1.gf!=null?M.l1:null;
+   if(!l1)return _ai.apply(this,arguments);
+   M.gf+=l1.gf;M.ga+=l1.ga;M.l1={gf:0,ga:0,opp:l1.opp};
+   try{return _ai.apply(this,arguments)}finally{M.gf-=l1.gf;M.ga-=l1.ga;M.l1=l1}}}
 })();
