@@ -52,6 +52,8 @@ function midJoin(S,o){const car=S.car,T=S.season,r0=car.job?car.job.r0+car.job.w
 {const _cs=carSeason;carSeason=function(S){const r=_cs.apply(this,arguments);try{const car=S.car,J=car&&car.midJ;if(J){const T=S.season;let done=0;
   for(const k in T.ko||{})if(T.ko[k]&&!T.ko[k].dummy)T.ko[k].alive=false;if(T.cup)T.cup.alive=false;
   const me=T.tab[0];if(me.str==null)me.str=S.slots.filter(z=>z.p).reduce((a,z)=>a+ovrAt(z.p,z.pos),0)/11;
+  /* J.last (desafio da semana): simula tudo menos as últimas J.last rodadas da liga, seja qual for o tamanho dela (21/dez) */
+  if(J.last){const nL=T.cal.filter(e=>e.type==="liga").length;J.r=Math.max(0,nL-J.last)}
   let g=0;while(T.step<T.cal.length&&done<J.r&&g++<400){const e=T.cal[T.step];
     if(e.type==="liga"){e.pairs.forEach(([i,j])=>{const a=T.tab[i],b=T.tab[j],sp=simLg(T,i,j,e);addRes(a,b,sp[0],sp[1])});done++;T.step++}
     else{const s0=T.step;seasonEvent(T,S);if(T.step===s0)T.step++}}

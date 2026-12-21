@@ -156,8 +156,8 @@ var M205={};
   setup.cdiv=c.div;setup.cclub=cl.n;setup.len="curta";setup.cdif=1;DESP=true;
   let car=null;M205.chNew=true;try{car=carNew(setup.cworld,setup.cdiv,setup.cclub,"curta",1,"BR")}finally{M205.chNew=false;try{const W=setup.cworld;Object.assign(setup,JSON.parse(keep));setup.cworld=wk}catch(e){}}
   clearTimeout(timer);if(typeof CS!=="undefined")CS=null;M=null;S=newRun(setup.form||"4-4-2",Z(),"carr",car.pool);S.car=car;
-  car.ch={id:c.id,wk:c.wk,t:c.t,d:c.d,st:"run"};car.chBuy=0;car.chHL=0;car.midJ={r:CHSKIP,goal:car.goal};chSave();go("draft")}
- const CHSKIP=20; /* a temporada tem 30 rodadas: o desafio começa com 20 simuladas e você joga as 10 últimas */
+  car.ch={id:c.id,wk:c.wk,t:c.t,d:c.d,st:"run"};car.chBuy=0;car.chHL=0;car.midJ={r:CHSKIP,last:10,goal:car.goal};chSave();go("draft")}
+ const CHSKIP=20; /* reserva: o número certo sai do tamanho real da liga (midJ.last=10 no sketch 130), pra sempre sobrar 10 rodadas */
  /* depois das 20 rodadas simuladas: o alvo fica a 3-7 pontos (difícil, mas possível) */
  function chRef(c,st,n){const u=UPN3();if(c.id==="queda")return st[n-u-1];if(c.id==="acesso"||c.id==="terceira")return st[u-1];if(c.id==="campeao")return st[0];if(c.id==="semgasto")return st[5];return null}
  function chGap(S2){const car=S2.car,c=CH.find(x=>x.id===car.ch.id),T=S2.season,st=standing(T),me=st.find(r=>r.me),ref=chRef(c,st,st.length);if(!ref||!me||ref===me)return null;return ref.pts-me.pts}
