@@ -39,8 +39,8 @@ function bidAsk(S,i,x){const car=S.car,b=(car.bids||[])[i];if(!b)return "";const
 {const _ce=carEnd;carEnd=function(S){const r=_ce.apply(this,arguments);try{const car=S.car,L=car.sellOn||[];if(L.length){const keep=[];L.forEach(x=>{if(car.year-x.y>=1&&Math.random()<0.3){const v=Math.round((x.v||0)*(1.1+Math.random()*0.5)*x.pct/100);car.cash+=v;bibNews(car,"O "+x.club+" revendeu "+x.n+": "+x.pct+"% da venda, "+money(v)+", caem no caixa do "+car.me)}else keep.push(x)});car.sellOn=keep.slice(-8)}}catch(e){logE(e)}return r}}
 
 /* ---------- telas ---------- */
-{const _vh=V.hub;V.hub=function(){let h=_vh.apply(this,arguments);try{if(!S||!S.car||!S.season||S.car.ol||S.car.job)return h;const car=S.car;
-  if(htab==="elenco"){const c=boostH(S);if(c)h=nvTop128(h,c)}
+{const _vh=V.hub;V.hub=function(){let h=_vh.apply(this,arguments);try{if(!S||!S.car||!S.season||S.car.job)return h;const car=S.car;/* 21/dez: no online também dá pra pedir mais pela venda (antes era só offline) */
+  if(htab==="elenco"&&!car.ol){const c=boostH(S);if(c)h=nvTop128(h,c)}
   if(htab==="merc"&&mk.tab==="bids")h=h.replace(/(<button class="chip" data-act="bidNo" data-i="(\d+)">Recusar<\/button><\/div>)/g,(m0,a,i)=>{const b=(car.bids||[])[+i];if(!b)return m0;
     let x=`<div class="ngR">`;if(b.alt)x+=`<div class="small" style="margin-bottom:6px">Contraproposta do ${esc(b.club)}:</div><div class="grid2"><button class="chip" data-act="bidAlt" data-i="${i}" data-v="mid">${money(b.alt.mid)} à vista</button><button class="chip" data-act="bidAlt" data-i="${i}" data-v="pct">${money(b.alt.pct)} agora + 30% de uma venda futura</button></div>`;
     else if((b.neg||0)<2)x+=`<div class="small" style="margin-bottom:6px">Pedir mais${b.neg?" (última chance)":""}:</div><div class="row" style="gap:6px"><button class="chip" data-act="bidAsk" data-i="${i}" data-v="0.1">+10%</button><button class="chip" data-act="bidAsk" data-i="${i}" data-v="0.2">+20%</button><button class="chip" data-act="bidAsk" data-i="${i}" data-v="0.35">+35%</button></div>`;

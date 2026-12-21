@@ -62,6 +62,6 @@ try{if(typeof document!=="undefined"&&document.addEventListener){
     h=h.slice(0,a)+`<div class="lb" style="margin-top:8px">Salário (ele pede ${money(sp)} por ano)</div>`+mid.replace(/Olheiro:<\/b> chance de aceitar \d+% \([^)]*\)\./,"Olheiro:</b>")+vpH({k:"sal",act:"ngJ",min:sp*0.7,max:sp*1.6,val:sal,unit:"mi por ano",d:{sp},step:sp/200})+h.slice(e)}}catch(e){logE(e)}return h}}
 
 /* ---------- venda: pedir mais ---------- */
-{const _vh=V.hub;V.hub=function(){let h=_vh.apply(this,arguments);try{if(!S||!S.car||S.car.ol||htab!=="merc"||mk.tab!=="bids")return h;const car=S.car;
+{const _vh=V.hub;V.hub=function(){let h=_vh.apply(this,arguments);try{if(!S||!S.car||htab!=="merc"||mk.tab!=="bids")return h;/* 21/dez: valor livre também no online */const car=S.car;
   h=h.replace(/<div class="small" style="margin-bottom:6px">Pedir mais( \(última chance\))?:<\/div><div class="row" style="gap:6px">(<button class="chip" data-act="bidAsk"[^>]*>[^<]*<\/button>)+<\/div>/g,(m0,last)=>{const i=+(m0.match(/data-i="(\d+)"/)||[])[1];const b=(car.bids||[])[i];if(!b)return m0;
     return `<div class="small" style="margin-bottom:2px">Pedir mais${last||""}:</div>`+vpH({k:"sell",act:"bidAsk",attrs:`data-i="${i}"`,min:b.price*1.01,max:b.price*1.6,val:b.price*1.1,d:{p:b.price,w:!!b.wants},step:b.price/200})})}catch(e){logE(e)}return h}}
