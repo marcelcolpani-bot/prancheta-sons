@@ -12,7 +12,11 @@ var M211={};
  const TQMIN=0.06; /* sketch 237: só chance boa vira lance. SEM limite de lances por jogo (decisão do Marcel, 17/dez e 20/dez): time dominando cria mais chance boa e ganha mais lances */
  function tqMode211(){try{if(typeof M205!=="undefined"&&M205.tqMode)return M205.tqMode()}catch(e){}return 1}
  function big211(M){try{if(typeof isBigM==="function"&&isBigM(M))return true}catch(e){}const l=(M&&M.label||"").toLowerCase();return /final|semi|clássico|decis/.test(l)||!!(M&&(M.big||M.ko))}
- function on211(Sx,Mx){if(typeof S==="undefined"||typeof M==="undefined"||Sx!==S||Mx!==M)return false;if(!Sx||!Mx||Mx.done||Sx.mode==="duel"||!Sx.car)return false;
+ function on211(Sx,Mx){if(typeof S==="undefined"||typeof M==="undefined"||Sx!==S||Mx!==M)return false;if(!Sx||!Mx||Mx.done)return false;
+   /* 21/dez (Marcel): o tutorial ensina o lance. No 1º jogo da Taça vem UM lance guiado depois dos 72'; nos jogos seguintes da Taça vale a opção de lances normal
+      (a Taça roda no formato de duelo contra bot, por isso vem antes da regra do duelo) */
+   if(Sx.tut2&&Mx.tu2){if(Mx.tu2===1)return Mx.min>=72&&!Mx.tutL;return tqMode211()!==0}
+   if(Sx.mode==="duel"||!Sx.car)return false;
    const m=tqMode211();return m===2||(m===1&&big211(Mx))}
  M211.on=on211;
  /* attack com o rabo separado: a chance do seu time pode esperar o seu dedo */
@@ -59,8 +63,8 @@ var M211={};
   xg=clamp(xg*vShot(sh.p,r,m)*vGk(gk),0.02,0.95); // sketch 48: perfil e moral nos lances (js/vestiario.js)
   if(us&&!forced&&r==="penalti"&&M.tick<18&&!M.tqC&&!M.pkC&&typeof M230!=="undefined"&&M230.on&&M230.on(A,M)){/* sketch 230: pênalti no jogo, você bate */
    M.pkC={A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K};return}
-  if(us&&!forced&&!sp&&r!=="penalti"&&M.tick<18&&!M.tqC&&xg>=TQMIN&&on211(A,M)){
-   M.tqC={A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K,n:0};M.tq211n=(M.tq211n||0)+1;return}
+  if(us&&!forced&&!sp&&r!=="penalti"&&M.tick<18&&!M.tqC&&xg>=(M.tu2===1?0.02:TQMIN)&&on211(A,M)){
+   M.tqC={A,D,pa,pd,us,m,r,sp,tk,sh,xg:M.tu2===1?Math.max(xg,0.2):xg,gk,K,n:0};M.tq211n=(M.tq211n||0)+1;if(M.tu2===1)M.tutL=1;return}
   const crO=undefined,roll=null;
   const st=A.st[r];st.n++;st.xg+=xg;if(us)M.xgf+=xg;else M.xga+=xg;
   M.stats["sh"+K]++;if(xg>0.24)M.stats["big"+K]++;
@@ -86,6 +90,8 @@ var M211={};
  };
  /* o lance não pode ser atropelado pelo bloqueio velho (sketch 205) nem pelas paradas do mesmo minuto */
  const _st=stepTick;stepTick=function(Sx,Mx){try{if(Mx)Mx.tqN=99}catch(e){}const r=_st.apply(this,arguments);
+  /* tutorial (21/dez): o lance guiado tem que vir. Se até os 80' o time não criou nenhum, o motor gera um ataque nosso agora */
+  try{if(Mx&&Sx===S&&Sx.tut2&&Mx.tu2===1&&!Mx.tutL&&!Mx.tqC&&!Mx.done&&!Mx.paused&&Mx.min>=80&&Mx.tick<18&&Mx.opp){const p0=Mx.pkC;for(let k=0;k<60&&!Mx.tqC;k++){attack(Sx,Mx.opp,prof(Sx),prof(Mx.opp),Mx,true,Mx.min);if(Mx.pkC&&!p0)Mx.pkC=null}}}catch(e){logE(e)}
   try{if(Mx&&Mx.tqC&&(Mx.done||!Mx.tqC.sh||!Mx.tqC.sh.p||Mx.tqC.sh.out)){Mx.tqC=null}/* quem ia chutar foi expulso no mesmo minuto: o lance morre */
    if(Mx&&Mx.tqC&&!Mx.done){if(Mx.paused&&Mx.paused!=="tq")Mx.tqNext=Mx.paused;Mx.paused="tq";if(!Mx.tqC.geo)Mx.tqC.geo=geo211(Mx.tqC);Mx.tqC.xgCur=Mx.tqC.xg}}catch(e){logE(e)}return r};
  const R2=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v));

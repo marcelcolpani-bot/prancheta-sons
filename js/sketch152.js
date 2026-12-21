@@ -15,7 +15,8 @@ const CMSTEPS=[
  {id:"tat",when:()=>cmM()&&M.paused==="ht"&&tab!=="tat"&&!TC.cmPl,sel:'[data-act="tab"][data-v="tat"]',t:"Intervalo, e vocês estão perdendo. A pressão deles rouba a bola no seu toque curto. Vamos mudar: toque em <b>Tática</b>."},
  {id:"ret",when:()=>cmM()&&M.paused==="ht"&&tab==="tat"&&!TC.cmPl,sel:'[data-act="plan"][data-v="retranca"]',t:"Contra quem sobe pra pressionar, o contra-ataque funciona: eles deixam espaço nas costas. Toque em <b>Retranca e contra-ataque</b>."},
  {id:"volta2",when:()=>cmM()&&M.paused==="ht"&&!!TC.cmPl,sel:'[data-act="resume"]',t:"Plano trocado. <b>Volte pro jogo</b> e veja a diferença."},
- {id:"vira",when:()=>cmM()&&M.paused==="p2",sel:".sb",ok:"Boa",t:"Olha o placar. Mudar no intervalo é o que vira um jogo. Daqui até o fim é com você."}
+ {id:"vira",when:()=>cmM()&&M.paused==="p2",sel:".sb",ok:"Boa",t:"Olha o placar. Mudar no intervalo é o que vira um jogo. Daqui até o fim é com você."},
+ {id:"lance",when:()=>cmM()&&M.paused==="tq"&&!!M.tqC,sel:"#tqOv .tqPitch",t:"<b>Lance de perigo!</b> Nas chances boas o jogo para e quem chuta é você. <b>Arraste a bola até o gol</b>, longe do goleiro (o laranja). Perto da linha sai colocado, no fundo da rede sai forte. Dentro do gol a mira fica fina, olhe a lupa. Também dá pra arrastar até um companheiro pra tocar."}
 ];
 function cmDone(id){TC&&((TC.cmD=TC.cmD||{})[id]=1)}
 function cmStep(){if(!cmT())return null;const D=TC.cmD||{};return CMSTEPS.find(s=>!D[s.id]&&s.when())||null}
@@ -44,7 +45,7 @@ function cmUpdate(){if(typeof document==="undefined"||!document.querySelector||!
     const below=y1+16,ph=P.offsetHeight||150;P.style.top=(below+ph<H-12?below:Math.max(12,y0-16-ph))+"px"})}
 /* o toque no alvo conclui o passo (deixa o clique seguir pro jogo) */
 if(typeof document!=="undefined"&&document.addEventListener)document.addEventListener("click",e=>{if(!CM.on||!CM.el)return;const s=cmStep();if(!s||s.ok)return;if(CM.el.contains(e.target)){cmDone(s.id);if(s.id==="ret")TC.cmPl=1;setTimeout(cmUpdate,30)}},true);
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document!=="undefined"){if(cmT())setTimeout(cmUpdate,0);else cmHide()}}catch(e){logE(e)}return r}}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document!=="undefined"){if(cmT()){setTimeout(cmUpdate,0);setTimeout(cmUpdate,350)}else cmHide()}}catch(e){logE(e)}return r}}
 if(typeof window!=="undefined"&&window.addEventListener){window.addEventListener("resize",()=>{if(CM.on)cmUpdate()});window.addEventListener("scroll",()=>{if(CM.on)cmUpdate()},{passive:true})}
 /* o jogo não anda enquanto um passo de leitura está na tela */
 {const _st=stepTick;stepTick=function(X,Mm){if(CM.hold&&Mm&&Mm.tu2===1){return}return _st.apply(this,arguments)}}
