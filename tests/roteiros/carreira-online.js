@@ -23,7 +23,8 @@ module.exports = Bot => {
   for (let i = 0; i < 6 && b.scr() !== "hub"; i++) { const x = b.btns()[0]; if (!x) break; b.click(x.ds); }
   if (b.has("prep")) b.fail("hub", "botão de jogar continua na carreira online");
   // sketch 209: liga de 14 clubes, 26 rodadas sem copas (cabe no ciclo de 28 dias), plano pré-programado, trava, agenda e prêmios
-  if (b.ev("S.season.cal.length") !== 26 || b.ev("S.season.cal.some(e=>e.type!=='liga')")) b.fail("formato", "não é liga de 26 rodadas: " + b.ev("S.season.cal.length"));
+  // sketch 247: 26 rodadas da liga + copas do online (Supercopa, Taça das Divisões, Copa do País com ida e volta) = 39 jogos no calendário
+  if (b.ev("S.season.cal.filter(e=>e.type==='liga').length") !== 26 || b.ev("S.season.cal.filter(e=>e.o247).length") !== 13) b.fail("formato", "não é liga de 26 rodadas + 13 jogos de copa: " + b.ev("S.season.cal.length"));
   if (!/Quando você não está/.test(b.html())) b.fail("ordens", "sem a linha do plano na central");
   b.ev("OL244X.ord=true;OL244X.hr=true;render()"); // sketch 244: o plano e a troca de horário ficam numa linha que abre
   b.tap("olOrd"); if (b.scr() !== "olord") b.fail("ordens", "tela não abriu"); b.tap("olOrdSave"); if (b.scr() !== "hub") b.fail("ordens", "não voltou ao salvar");

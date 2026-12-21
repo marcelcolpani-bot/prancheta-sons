@@ -22,20 +22,22 @@
    return {open:true,d,txt:w[1]===28?"Janela de fechamento aberta hoje (dia 28). Contratações já valem pro próximo ano.":"Janela aberta até o fim do dia "+w[1]+" ("+w[2]+"). Faltam "+(hrs>=48?Math.round(hrs/24)+" dias":hrs+"h")+"."}}
   const nx=WIN.find(x=>x[0]>d)||WIN[0];const dl=nx[0]>d?nx[0]-d:28-d+nx[0];
   return {open:false,d,txt:"Janela fechada. Abre de novo no dia "+nx[0]+" do mês"+(nx[0]===15?" (rodada 14)":nx[0]===28?" (fechamento)":" (pré-temporada)")+", daqui a "+dl+(dl===1?" dia":" dias")+"."}}
- globalThis.OL246={cy,rt,win};
+ globalThis.OL246={cy,rt,win,C0,DAY,H};
 
  /* ---------- 1. calendário ---------- */
- const _cu=olCatchUp;olCatchUp=function(X){try{if(isOL(X)&&X.season){const car=X.car,o=car.ol;
+ function init(X){if(!(isOL(X)&&X.season))return;const car=X.car,o=car.ol;
    if(o.sy!==car.year){const cn=cy(now()).n;o.cn=car.year===1||o.cn==null?cn:Math.max(o.cn+1,cn);o.sy=car.year;o.end=0;
     /* o primeiro jogo que ainda não aconteceu: as rodadas que já passaram são jogadas pelo plano */
     o.next=rt(o.cn,0);o.join=car.year===1?cy(now()).day:0}
    else if(!o.end&&o.cn==null){/* save de antes do calendário: entra no calendário de todo mundo */o.cn=cy(now()).n;const k=typeof olcRod==="function"?olcRod(X):0;o.next=rt(o.cn,k);if(k===0&&car.year===1)o.join=cy(now()).day}
-   else if(!o.end&&o.cn!=null){const k=typeof olcRod==="function"?olcRod(X):0;const t=rt(o.cn,k);if(Math.abs(t-o.next)>20*H)o.next=t}}}catch(e){logE(e)}
+   else if(!o.end&&o.cn!=null&&!o.c247){const k=typeof olcRod==="function"?olcRod(X):0;const t=rt(o.cn,k);if(Math.abs(t-o.next)>20*H)o.next=t}}
+ const _cu=olCatchUp;olCatchUp=function(X){try{init(X)}catch(e){logE(e)}
   const r0=(()=>{try{return isOL(X)&&X.season&&typeof olcRod==="function"?olcRod(X):0}catch(e){return 0}})();
   const n=_cu.apply(this,arguments);
   try{const o=X.car&&X.car.ol;if(o&&o.join&&r0===0&&n>1&&X.car.year===1&&!o.joinN){o.joinN=1;note(X,"Você assumiu o clube na rodada "+(olcRod(X)+1)+": as rodadas anteriores do mês já tinham sido jogadas pelo clube do jogo, e os pontos são seus. A partir de agora é com você.")}}catch(e){logE(e)}
   try{if(isOL(X)){const o=X.car.ol;if(o.end&&o.cn!=null)o.lastEnd=Math.min(o.lastEnd||now(),rt(o.cn,25))}}catch(e){logE(e)}
   try{res(X)}catch(e){logE(e)}return n};
+ OL246.init=init;OL246.note=(X,t)=>note(X,t);OL246.res=X=>res(X);
  /* próxima temporada: no dia 2 do próximo ciclo (o dia 1 é a pré-temporada) */
  if(typeof olMonth==="function"){const _om=olMonth;olMonth=function(t){try{if(OL()){const c=cy(t==null?now():t);return rt(c.n+1,0)}}catch(e){}return _om.apply(this,arguments)}}
 
