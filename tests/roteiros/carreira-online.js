@@ -24,7 +24,8 @@ module.exports = Bot => {
   if (b.has("prep")) b.fail("hub", "botão de jogar continua na carreira online");
   // sketch 209: liga de 14 clubes, 26 rodadas sem copas (cabe no ciclo de 28 dias), plano pré-programado, trava, agenda e prêmios
   if (b.ev("S.season.cal.length") !== 26 || b.ev("S.season.cal.some(e=>e.type!=='liga')")) b.fail("formato", "não é liga de 26 rodadas: " + b.ev("S.season.cal.length"));
-  if (!/Plano pré-programado/.test(b.html())) b.fail("ordens", "sem card do plano na central");
+  if (!/Quando você não está/.test(b.html())) b.fail("ordens", "sem a linha do plano na central");
+  b.ev("OL244X.ord=true;OL244X.hr=true;render()"); // sketch 244: o plano e a troca de horário ficam numa linha que abre
   b.tap("olOrd"); if (b.scr() !== "olord") b.fail("ordens", "tela não abriu"); b.tap("olOrdSave"); if (b.scr() !== "hub") b.fail("ordens", "não voltou ao salvar");
   b.ev(`(()=>{const o=ordOf(S.car);o.rules=[{q:"perd",min:60,p:"pressao"},{q:"",min:60,p:"equil"},{q:"",min:60,p:"equil"}];o.sn=2;o.sm=65;o.yel=0})()`);
   const rr = b.ev(`(()=>{const k=JSON.stringify(S.ins);const T=S.season,ev=seasonEvent(T,S),O=evTeam(S,T,ev);oppReset(O);const m=startMatch(S,O);S.ins=Object.assign({},S.ins,planIns("retranca"));m.min=61;m.gf=0;m.ga=1;ordRun(S,m);const p=planOf(S.ins,S,true);m.min=66;ordRun(S,m);const r={p,subs:m.subs,log:m.log.slice(0,3).map(x=>x.t).join(" | ")};S.ins=JSON.parse(k);return JSON.stringify(r)})()`);
@@ -36,7 +37,7 @@ module.exports = Bot => {
   b.ev("S.car.ol.next=olNow()+5*6e4"); b.tap("olOrd"); b.ev(`clubAct("olOrdSave","",{dataset:{}})`); if (!/travada/.test(b.ev("fmsg"))) b.fail("trava", "ordens salvaram com a rodada a 5 minutos"); b.tap("go", d => d.to === "hub");
   b.ev("S.car.ol.next=olSlot(olNow())");
   // horário combinado: 3 opções, cada um marca 2, o que bater fecha
-  b.ev("render()"); if (!/Horário combinado/.test(b.html())) b.fail("horário", "sem card de horário");
+  b.ev("render()"); if (!/Horário combinado|<b>Horário:<\/b>|<b>Jogo /.test(b.html())) b.fail("horário", "sem card de horário"); // sketch 244: horário vira uma linha no cartão do online
   if (b.ev("olSch(S).opts.length") !== 3 || b.ev("olSch(S).op.length") !== 2) b.fail("horário", "não são 3 opções com 2 do rival");
   const ops = JSON.parse(b.ev("JSON.stringify(olSch(S).opts)"));
   b.tap("olHr", d => +d.v === ops[0]); if (b.ev("olSch(S).ok")) b.fail("horário", "fechou com 1 marcado");
@@ -55,7 +56,7 @@ module.exports = Bot => {
   if (s1 - s0 < 4) b.fail("rodadas", `rodaram ${s1 - s0} de 5 dias`);
   if (!/Desde a última visita/.test(b.html())) b.fail("resumo", "sem o resumo das rodadas");
   if (b.ev("ljLoad().mo") - mo0 < 5 * (s1 - s0)) b.fail("prêmios", "moedas por rodada não entraram: " + (b.ev("ljLoad().mo") - mo0));
-  b.ev(`ljAdd(1000,"teste")`); b.tap("vitOpen");
+  b.ev(`ljAdd(1000,"teste")`); b.ev("htab='merc';render()"); b.tap("vitOpen"); // sketch 244: a vitrine mora no Mercado
   if (b.scr() !== "vit") b.fail("vitrine", "não abriu");
   const n0 = b.ev("squad(S).length+(S.res||[]).length+S.bench.filter(Boolean).length");
   b.tap("vitBuy");

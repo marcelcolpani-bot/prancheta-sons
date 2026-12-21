@@ -21,7 +21,10 @@
   "conq":["Conquistas","Metas do jogo inteiro. Cada uma dá um prêmio quando você completa."]
  };
  const keyOf=()=>{try{if(typeof scr==="undefined")return null;if(S&&S.tut2)return null;if(scr==="hub")return htab&&htab!=="jogo"?"hub:"+htab:null;return scr}catch(e){return null}};
- const cardH=k=>{const L=IN[k];return `<div class="card in241"><small>Primeira vez aqui</small><h3>${L[0]}</h3><p class="small">${L[1]}</p><div class="row"><button class="chip" data-act="in241Ok" data-v="${k}">Entendi</button><button class="chip" data-act="in241All">Já sei jogar</button></div></div>`};
+ /* no online a aba de competições é a Liga (sem copas) */
+ const INOL={"hub:tab":["Liga","A tabela do seu campeonato online: 14 clubes, uma rodada por dia no horário combinado. Os primeiros sobem, os últimos caem."]};
+ const isOl=()=>{try{return typeof isOL==="function"&&S&&isOL(S)}catch(e){return false}};
+ const cardH=k=>{const L=(isOl()&&INOL[k])||IN[k];return `<div class="card in241"><small>Primeira vez aqui</small><h3>${L[0]}</h3><p class="small">${L[1]}</p><div class="row"><button class="chip" data-act="in241Ok" data-v="${k}">Entendi</button><button class="chip" data-act="in241All">Já sei jogar</button></div></div>`};
  const put=h=>{const k=keyOf();if(!k||!IN[k])return h;const o=ld();if(o.__all||o[k])return h;
   const m=h.match(/^\s*<div class="(top|heroArt)[\s\S]*?<\/div>(\s*<\/div>)?/);return m?h.replace(m[0],m[0]+cardH(k)):cardH(k)+h};
  for(const n of ["hub","loja","vest","seuclube","rank","conq"]){if(typeof V[n]!=="function")continue;const _v=V[n];V[n]=function(){const h=_v.apply(this,arguments);try{return put(h)}catch(e){logE(e);return h}}}
