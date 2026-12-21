@@ -22,23 +22,10 @@ module.exports = Bot => {
   const c0 = b.ev("loadSave('ol').S.car.cash"), m0 = b.ev("ljLoad().mo"); b.ev("clubAct('scSpon')"); b.ev("clubAct('scGift')");
   if (b.ev("loadSave('ol').S.car.cash") !== c0 || b.ev("ljLoad().mo") !== m0) b.fail("diário", "bônus diário duplicado ainda paga");
   const sp = 0, mo1 = m0, mo0 = m0;
-  /* Copa do Elenco: joga até acabar; nenhum jogador passa de 3 jogos; o clube não muda */
-  const sq0 = b.ev("JSON.stringify(squad(loadSave('ol').S).map(p=>[p.id,p.sta,p.unav||0,(p.ms||{}).g||0]))");
-  const rest = b.ev("(()=>{const L=squad(loadSave('ol').S).slice().sort((a,b)=>b.ovr-a.ovr).slice(0,2).map(p=>p.id);L.forEach(id=>M206.ceRest(id));return L})()");
-  if (!/data-act="ceRest"/.test(b.ev("V.seuclube()"))) b.fail("Copa do Elenco", "sem os chips de escalação");
-  for (let i = 0; i < 6 && b.has("scCe"); i++) b.tap("scCe");
-  const usedRest = b.ev(`(()=>{const {ce}=M206.ceSt();return ${JSON.stringify(rest)}.map(id=>ce.u[id]||0)})()`);
-  if (usedRest.some(x => x > 0)) b.fail("Copa do Elenco", "jogador de descanso entrou em campo: " + JSON.stringify(usedRest));
-  const ce = b.ev("(()=>{const {ce}=M206.ceSt();return {g:ce.g.length,max:Math.max(0,...Object.values(ce.u)),done:ce.done}})()");
-  if (!ce.g) b.fail("Copa do Elenco", "nenhum jogo jogado");
-  if (ce.max > 3) b.fail("Copa do Elenco", "jogador entrou em " + ce.max + " jogos");
-  /* amistoso: 3 por dia */
-  for (let i = 0; i < 4; i++) b.tap("scAm", d => d.v === "igual");
-  const am = b.ev("M206.xLoad().am"); if (!am || am.n !== 3) b.fail("amistoso", "limite diário errado: " + JSON.stringify(am));
-  const sq1 = b.ev("JSON.stringify(squad(loadSave('ol').S).map(p=>[p.id,p.sta,p.unav||0,(p.ms||{}).g||0]))");
-  if (sq0 !== sq1) b.fail("separação", "Copa do Elenco ou amistoso mexeu no elenco do Seu Clube");
-  /* evento do mês recebeu os jogos da Copa do Elenco */
-  const ev = b.ev("M206.xLoad().ev"); if (!ev || ev.cyc !== b.ev("M206.cyc().n")) b.fail("evento", "evento do mês não contou nada");
+  /* 21/dez (sketch 247): Copa do Elenco e amistoso saíram do Seu Clube (as copas agora são dentro do Campeonato online) */
+  const scH = b.ev("V.seuclube()");
+  if (/data-act="scCe"|data-act="scAm"|Copa do Elenco/.test(scH)) b.fail("Seu Clube", "Copa do Elenco ou amistoso ainda aparecem");
+  const ce = { g: 0, max: 0 };
   /* ranking com o Seu Clube, com teto da faixa */
   const rk = b.ev(`(()=>{const o=rkLoad();o.f=0;rkSave(o);const t=rkMe(o);if(!t||t.err)return null;const xi=t.o.s.map(i=>t.o.p[i][5]);return {n:t.o.n,avg:xi.reduce((a,x)=>a+x,0)/xi.length,max:Math.max(...t.o.p.map(q=>q[5])),cap:RKCAP[0]}})()`);
   if (!rk || rk.n !== "Unidos do Teste FC") b.fail("ranking", "ranking não usa o Seu Clube: " + JSON.stringify(rk));

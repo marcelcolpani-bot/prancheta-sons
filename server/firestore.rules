@@ -1,0 +1,16 @@
+rules_version = '2';
+// Elástico FC online: o celular lê, quem escreve é o servidor (Cloud Functions, que passam por cima destas regras).
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function logado() { return request.auth != null; }
+    match /paises/{pais} { allow read: if logado(); match /{sub=**} { allow read: if logado(); } }
+    match /jogos/{id} { allow read: if logado(); }
+    match /negocios/{id} { allow read: if logado(); }          // histórico público de transferências
+    match /livres/{id} { allow read: if logado(); }
+    match /clubes/{id} { allow read: if logado(); }             // elenco e escudo de todo mundo são públicos
+    match /propostas/{id} {
+      allow read: if logado() && (resource.data.compradorDono == request.auth.uid || resource.data.vendedorDono == request.auth.uid);
+    }
+    match /{doc=**} { allow write: if false; }                  // nenhuma escrita direta do celular
+  }
+}
