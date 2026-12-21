@@ -8,7 +8,7 @@
 /* ---------- nomes ---------- */
 const NACN={BR:"Copa Nacional",AR:"Copa da Pátria",EN:"Copa do Reino",ES:"Copa da Coroa",IT:"Copa Tricolor",DE:"Copa Federal",FR:"Copa da República",PT:"Taça Lusitana",NL:"Copa das Tulipas",TR:"Copa do Crescente",US:"Copa da União",MX:"Copa do Sol",KS:"Copa dos Reis",QA:"Copa da Pérola",MA:"Copa do Atlas"};
 const praNm=co=>"Copa Continental Prata"+(co==="EU"?" Europa":co==="AA"?" Afro-Asiática":" Sul-Americana");
-Object.assign(KN,{est:["Campeonato Estadual",["oitavas","quartas","semifinal","final"],[.004,.008,.015,.04]],sup:["Supercopa",["final"],[.08]],
+Object.assign(KN,{est:["Campeonato Estadual",["oitavas","quartas","semifinal","final"],[.004,.008,.04,.056]]/* 21/dez (Marcel): chegar na final paga ~14 mi e o título paga ~20 mi a mais (no fácil) */,sup:["Supercopa",["final"],[.08]],
   pra:["Copa Continental Prata",["grupo, jogo 1","grupo, jogo 2","grupo, jogo 3","quartas","semifinal","final"],[.05,.05,.05,.18,.3,.6]],smund:["Supermundial de Clubes",["oitavas","quartas","semifinal","final"],[1,1.6,2.6,4.5]]});
 {const _sc=setCtry;setCtry=function(car){const r=_sc.apply(this,arguments);try{const k=(car&&car.pais)||"BR",kt=ctOf(car);KN.nac[0]=NACN[k]||"Copa Nacional";KN.pra[0]=praNm(kt.co);KN.sup[0]="Supercopa "+(kt.n==="Brasil"?"do Brasil":kt.em.replace(/^(na|no|nos|em) /,"de "));}catch(e){}return r}}
 

@@ -185,7 +185,7 @@ const EURC=[["Branco de Madri","HS",["#F2EFE4","#F2C230"]],["Vermelho de Manches
 FORC.concat(EURC).forEach(c=>{COL[c[0]]=c[2]});
 /* correção de 03/12: TOPK corta a premiação de quem está na 1ª divisão (fim de ano, Copa Nacional, Continental e Mundial). Divisões de baixo: igual. */
 const TOPK=0.6;
-const koPrize=(car,t,k)=>(car.div===0?TOPK:1)*18*wage({ovr:DIVT[0]})*0.9*DM[car.dif||0]*KN[t][2][k]*(typeof lgPz==="function"?(t==="nac"?lgPz(car):t==="cont"?(CONTM[ctOf(car).co]||1):1):1);
+const koPrize=(car,t,k)=>(car.div===0&&t!=="est"?TOPK:1)*/* 21/dez: estadual é um torneio só (times de todas as séries), prêmio igual pra todos */18*wage({ovr:DIVT[0]})*0.9*DM[car.dif||0]*KN[t][2][k]*(typeof lgPz==="function"?(t==="nac"?lgPz(car):t==="cont"?(CONTM[ctOf(car).co]||1):1):1);
 const shuf=a=>fyS(a.slice());
 function carCal(S){const car=S.car,T=S.season,long=T.nr>15,lg=T.cal.filter(e=>e.type==="liga"),at={},put=(r,e)=>{(at[r]=at[r]||[]).push(e)};
   (long?[2,6,10,15,20,26]:[1,3,5,8,10,13]).forEach((r,k)=>put(r,{type:"nac",stage:k}));
