@@ -111,6 +111,11 @@
  if(V.seuclube){const _sc=V.seuclube;V.seuclube=function(){let h=_sc.apply(this,arguments);try{if(M206.olGet())h+=`<div class="card"><p class="small muted" style="margin:0 0 8px">${zerar?"<b>Isso apaga este clube, o elenco e a campanha, sem volta.</b> Toque de novo pra confirmar.":"Quer recomeçar com outro nome, escudo e elenco?"}</p><button class="chip" data-act="o254zer">${zerar?"Apagar e fundar outro clube":"Fundar outro clube do zero"}</button></div>`}catch(e){logE(e)}return h};
   const _cz=clubAct;clubAct=function(a,v,b){if(a==="o254zer"){if(!zerar){zerar=1;render();return true}zerar=0;try{delete mem.ol;delete memI.ol;SAVEIO.del(SKM("ol"));cloudDel("ol");localStorage.removeItem(OLAGK);localStorage.removeItem("elastico-ol-vivo");const D=olLoad();if(D&&D.club&&D.club.sc){D.club=null;D.liga=null;olSave()}}catch(e){logE(e)}S=null;M=null;olNew();return true}
    if(zerar&&a!=="o254zer")zerar=0;return _cz.apply(this,arguments)}}
+ /* propostas pelos seus jogadores: só de clube do online (mercado só entre técnicos), nunca de clube de fora */
+ function soOnline(X){const car=X.car,W=car.world,ok=new Set(W.flat().map(c=>c.n));(car.bids||[]).forEach(b=>fixB(car,W,ok,b))}
+ function fixB(car,W,ok,b){if(!b||(ok.has(b.club)&&b.kind!=="fora"))return b;const up=car.div>0&&Math.random()<0.6,L=W[up?car.div-1:car.div].filter(c=>c.n!==car.me);if(!L.length)return b;b.club=pick(L).n;b.kind=up?"acima":"rival";b.wants=up;return b}
+ {const _mb=mkBids;mkBids=function(X){const out=_mb.apply(this,arguments);try{if(isOL(X)){const W=X.car.world,ok=new Set(W.flat().map(c=>c.n));out.forEach(b=>fixB(X.car,W,ok,b))}}catch(e){logE(e)}return out}}
+ {const _hf=V.hub;V.hub=function(){try{if(OL()&&S.car.bids&&S.car.bids.some(b=>b&&b.kind==="fora"))soOnline(S)}catch(e){logE(e)}return _hf.apply(this,arguments)}}
  /* ajuda do online e tutorial: agora com o jogo ao vivo */
  {const _hb=V.hub;V.hub=function(){let h=_hb.apply(this,arguments);try{if(OL()){
    h=h.replace(/<p><b>Você não precisa estar online na hora\.<\/b>[\s\S]*?<\/p>/,"<p><b>Jogue ao vivo ou deixe pronto.</b> A liga é às 20h, ou no horário que você combinou, e a copa às 13h. Na hora, a sala fica aberta 30 minutos: entrou, você joga a partida inteira. Não entrou, o plano automático joga com o time que você deixou. Saiu no meio, o plano termina de onde parou.</p>")
