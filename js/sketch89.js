@@ -11,7 +11,7 @@ const olClean=(s,n)=>String(s==null?"":s).replace(/[<>&"'`\\]/g,"").replace(/\s+
 olNew=function(){setup.mode="carr";setup.ins=Z();setup.cpais="BR";setup.cworld=mkWorld("BR");
   setup.cworld[3].forEach(c=>{c.r=OLR});carCols({world:setup.cworld});
   setup.olc=1;setup.len="curta";setup.cdif=0;setup.turbo=0;setup.cdiv=3;setup.cclub=null;setup.olz=null;setup.olMsg="";olZ();go("olnew")};
-function olEscPv(z,w){return escDraw(z.f,z.pt,+z.sy.split("-")[0],+z.sy.split("-")[1],z.c[0],z.c[1],w||72)}
+function olEscPv(z,w){ESC3=z.c[2]||null;try{return escDraw(z.f,z.pt,+z.sy.split("-")[0],+z.sy.split("-")[1],z.c[0],z.c[1],w||72)}finally{ESC3=null}}
 V.olnew=function(){const z=olZ(),t=(k,v)=>escTile(z,k,v);
   return `<div class="top"><h2>Campeonato online</h2><button class="back" data-act="go" data-to="home">Voltar</button></div>
  <div class="card main" style="margin-top:0"><p style="margin:0 0 8px"><b>Uma rodada por dia, às 20h de Brasília.</b> Deixe o time, a tática e as ordens prontos: o jogo roda sozinho na hora e você vê o resultado quando abrir.</p>
@@ -23,6 +23,7 @@ V.olnew=function(){const z=olZ(),t=(k,v)=>escTile(z,k,v);
   <label class="small olL">Nome do estádio<input id="olE" class="dlIn" maxlength="40" value="${esc(z.e)}" placeholder="Ex.: Estádio da Pedreira"></label>
   <div class="lb">Cor principal</div><div class="pal">${KPAL.map(x=>`<button class="pc${z.c[0]===x?" on":""}" style="background:${x}" data-act="olSet" data-k="c0" data-v="${x}" aria-label="cor principal"></button>`).join("")}</div>
   <div class="lb">Segunda cor</div><div class="pal">${KPAL.map(x=>`<button class="pc${z.c[1]===x?" on":""}" style="background:${x}" data-act="olSet" data-k="c1" data-v="${x}" aria-label="segunda cor"></button>`).join("")}</div>
+  <div class="lb">Terceira cor (opcional, pra clube tricolor)</div><div class="pal"><button class="pc pcN${z.c[2]?"":" on"}" data-act="olSet" data-k="c2" data-v="" aria-label="sem terceira cor">×</button>${KPAL.map(x=>`<button class="pc${z.c[2]===x?" on":""}" style="background:${x}" data-act="olSet" data-k="c2" data-v="${x}" aria-label="terceira cor"></button>`).join("")}</div>
   <div class="lb">Forma do escudo</div><div class="czF czG">${[1,2,3,4,5,6,7,8].map(f=>`<button class="czB${z.f===f?" on":""}" data-act="olSet" data-k="f" data-v="${f}" aria-label="forma ${f}">${t("f",f)}</button>`).join("")}</div>
   <div class="lb">Símbolo</div><div class="czS czG">${[1,2].flatMap(s=>Array.from({length:16},(_,j)=>s+"-"+(j+1))).map(q=>`<button class="czB${z.sy===q?" on":""}" data-act="olSet" data-k="sy" data-v="${q}" aria-label="símbolo">${t("sy",q)}</button>`).join("")}</div>
   <div class="lb">Desenho</div><div class="czF czG">${[0,1,2,3].map(j=>`<button class="czB${z.pt===j?" on":""}" data-act="olSet" data-k="pt" data-v="${j}" aria-label="${ESCPN[j]}">${t("pt",j)}</button>`).join("")}</div>
@@ -49,7 +50,7 @@ const estNm=car=>car&&car.estN?car.estN:"";
   return h.replace(/<\/details>$/,box+"</details>")}}
 {const _ca=clubAct;clubAct=function(a,v,b){
   if(a==="olcNew"){olNew();return true}
-  if(a==="olSet"){const z=olRead(),k=b&&b.dataset?b.dataset.k:"";if(k==="f")z.f=+v;else if(k==="sy")z.sy=v;else if(k==="pt")z.pt=+v;else if(k==="c0")z.c=[v,z.c[1]];else if(k==="c1")z.c=[z.c[0],v];setup.olMsg="";render();return true}
+  if(a==="olSet"){const z=olRead(),k=b&&b.dataset?b.dataset.k:"";if(k==="f")z.f=+v;else if(k==="sy")z.sy=v;else if(k==="pt")z.pt=+v;else if(k==="c0")z.c=[v].concat(z.c.slice(1));else if(k==="c1")z.c=[z.c[0],v].concat(z.c.slice(2));else if(k==="c2")z.c=v?[z.c[0],z.c[1],v]:[z.c[0],z.c[1]];setup.olMsg="";render();return true}
   if(a==="olGo"){const er=olFound();if(er){setup.olMsg=er;render();return true}go("setup");return true}
   if(a==="czEst"&&S&&S.car&&isOwner(S.car)){const el=document.getElementById("czE"),t=olClean(el?el.value:"",40);if(t.length<3){fmsg="Clube: nome de estádio curto demais.";render();return true}
     S.car.estN=t;fmsg="Clube: o estádio agora se chama "+t+".";save();render();return true}

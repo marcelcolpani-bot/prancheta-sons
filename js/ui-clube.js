@@ -74,13 +74,14 @@ function timeAct(a,i){if(scr!=="hub"||htab!=="elenco")return false;
   return false}
 
 /* ---------- camisa: padrão + cores ---------- */
-const KITP=["Lisa","Listras","Faixa","Metade","Horizontal"];
+const KITP=["Lisa","Listras","Faixa","Metade","Horizontal","Faixa no peito"];
 const KPAL=["#E9EEF3","#16181A","#C8382B","#7A1F2B","#1F8A4C","#0E5C30","#2B4C9B","#7DB7E8","#2EE6C4","#E8792B","#6B3FA0","#8A8F96"];
 let SHN=0;
-function shirtSvg(c){const a=c[0],b=c[1]||c[0],p=c[2]||0,id="sh"+(SHN++),body="M6.5 2.2 2 5.3l2.2 4 2.3-1.1V18h7V8.2l2.3 1.1 2.2-4-4.5-3.1c-.7 1.6-2 2.4-3.5 2.4s-2.8-.8-3.5-2.4z";
-  const pat=p===1?`<path d="M7.6 2v17M10 2v17M12.4 2v17" stroke="${b}" stroke-width="1.15"/>`:p===2?`<path d="M3 4 17 18" stroke="${b}" stroke-width="3.2"/>`:p===3?`<rect x="10" y="0" width="10" height="20" fill="${b}"/>`:p===4?`<path d="M2 9h16M2 12.5h16M2 16h16" stroke="${b}" stroke-width="1.5"/>`:"";
+function shirtSvg(c){const a=c[0],b=c[1]||c[0],p=c[2]||0,t=c[3]||b,id="sh"+(SHN++),body="M6.5 2.2 2 5.3l2.2 4 2.3-1.1V18h7V8.2l2.3 1.1 2.2-4-4.5-3.1c-.7 1.6-2 2.4-3.5 2.4s-2.8-.8-3.5-2.4z";
+  /* t = 3ª cor (clube tricolor, 21/dez); sem ela, t = 2ª cor e a camisa fica igual era */
+  const pat=p===1?`<path d="M7.6 2v17M12.4 2v17" stroke="${b}" stroke-width="1.15"/><path d="M10 2v17" stroke="${t}" stroke-width="1.15"/>`:p===2?`<path d="M3 4 17 18" stroke="${b}" stroke-width="3.2"/>${t!==b?`<path d="M2.2 5.6 15.6 19" stroke="${t}" stroke-width="1.3"/>`:""}`:p===3?`<rect x="10" y="0" width="10" height="20" fill="${b}"/>${t!==b?`<path d="M10 2v17" stroke="${t}" stroke-width="1.1"/>`:""}`:p===4?`<path d="M2 9h16M2 16h16" stroke="${b}" stroke-width="1.5"/><path d="M2 12.5h16" stroke="${t}" stroke-width="1.5"/>`:p===5?`<rect x="0" y="8.2" width="20" height="2" fill="${b}"/><rect x="0" y="10.2" width="20" height="2" fill="${t}"/>`:"";
   return `<svg viewBox="0 0 20 20" aria-hidden="true">${pat?`<defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs>`:""}<path d="${body}" fill="${a}"/>${pat?`<g clip-path="url(#${id})">${pat}</g>`:""}<path d="${body}" fill="none" stroke="#181E26" stroke-width="1.3" stroke-linejoin="round"/><path d="M2 5.3l2.2 4 2.3-1.1V4.6z M18 5.3l-2.2 4-2.3-1.1V4.6z" fill="${p===3?a:b}" stroke="#181E26" stroke-width="1.1" stroke-linejoin="round"/></svg>`}
-function kitOf(car){if(car&&car.kit&&car.kit.c)return [car.kit.c[0],car.kit.c[1],car.kit.p||0];const c=COL[car&&car.me]||["#2EE6C4","#181E26"];return [c[0],c[1]||c[0],0]}
+function kitOf(car){if(car&&car.kit&&car.kit.c){const k=[car.kit.c[0],car.kit.c[1],car.kit.p||0];if(car.kit.c[2])k.push(car.kit.c[2]);return k}const c=COL[car&&car.me]||["#2EE6C4","#181E26"];return c[2]?[c[0],c[1]||c[0],5,c[2]]:[c[0],c[1]||c[0],0]}
 function pitchKits(){const cnt={};S.slots.forEach(z=>{if(z.p)cnt[z.p.country]=(cnt[z.p.country]||0)+1});
   const mine=S.car?S.car.me:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
   const us=S.car?kitOf(S.car):teamCol(mine,["#2EE6C4","#181E26"]);let th=teamCol(M&&M.opp?(M.opp.key||M.opp.name):"",["#E9EEF3","#181E26"]);
@@ -89,17 +90,19 @@ function pitchKits(){const cnt={};S.slots.forEach(z=>{if(z.p)cnt[z.p.country]=(c
 const kitOpen=S=>!!(S&&S.car&&S.season&&S.season.step===0);
 function kitOpts(car){const c=COL[car.me]||["#2EE6C4","#181E26"],a=c[0],b=c[1]||c[0],h=hsh(car.me+"|"+car.year);
   const acc=[b,"#2EE6C4","#E9EEF3","#16181A"].find(x=>colDist(x,a)>90&&colDist(x,b)>60)||"#2EE6C4";
+  if(c[2])return [[a,b,5,c[2]],[a,b,1,c[2]],[b,a,4,c[2]]];/* clube tricolor: os 3 modelos usam as 3 cores */
   return [[a,b,1+h%4],[b,a,0],[a,acc,1+(h>>>3)%4]]}
 let KE=null; // rascunho do editor de camisa
 function kitCardH(car){const cur=kitOf(car),open=kitOpen(S),sw=c=>`<span class="kitS">${shirtSvg(c)}</span>`;
   if(!open)return `<div class="card kitC"><div class="kitR">${sw(cur)}<div><h3 style="margin:0">Camisa da temporada</h3><p class="small muted" style="margin:4px 0 0">${KITP[cur[2]]}, nas cores do clube. Camisa nova só na virada do ano, antes do primeiro jogo.</p></div></div></div>`;
-  const ops=kitOpts(car),e=KE||(KE={c:[cur[0],cur[1]],p:cur[2]});
+  const ops=kitOpts(car),e=KE||(KE={c:[cur[0],cur[1]].concat(cur[3]?[cur[3]]:[]),p:cur[2]});
   return `<div class="card kitC main"><h3>Camisa da temporada</h3><p class="small muted" style="margin:-4px 0 10px">A diretoria mandou 3 modelos. Escolha um ou monte o seu. A troca é grátis agora, antes do primeiro jogo.</p>
   <div class="kitO">${ops.map((o,j)=>`<button class="kitB${cur.join()===o.join()?" on":""}" data-act="kitPick" data-v="${j}">${sw(o)}<small>${KITP[o[2]]}</small></button>`).join("")}</div>
-  <details class="fold"${KE&&KE.open?" open":""}><summary><b>Montar a minha</b></summary><div class="kitE"><div class="kitP">${sw([e.c[0],e.c[1],e.p])}</div><div>
+  <details class="fold"${KE&&KE.open?" open":""}><summary><b>Montar a minha</b></summary><div class="kitE"><div class="kitP">${sw([e.c[0],e.c[1],e.p].concat(e.c[2]?[e.c[2]]:[]))}</div><div>
   <div class="lb">Padrão</div><div class="row">${KITP.map((n,j)=>`<button class="chip" data-act="kitE" data-k="p" data-v="${j}" aria-pressed="${e.p===j}">${n}</button>`).join("")}</div>
   <div class="lb">Cor principal</div><div class="pal">${KPAL.map(x=>`<button class="pc${e.c[0]===x?" on":""}" style="background:${x}" data-act="kitE" data-k="c0" data-v="${x}" aria-label="cor"></button>`).join("")}</div>
   <div class="lb">Segunda cor</div><div class="pal">${KPAL.map(x=>`<button class="pc${e.c[1]===x?" on":""}" style="background:${x}" data-act="kitE" data-k="c1" data-v="${x}" aria-label="cor"></button>`).join("")}</div>
+  <div class="lb">Terceira cor (opcional)</div><div class="pal"><button class="pc pcN${e.c[2]?"":" on"}" data-act="kitE" data-k="c2" data-v="" aria-label="sem terceira cor">×</button>${KPAL.map(x=>`<button class="pc${e.c[2]===x?" on":""}" style="background:${x}" data-act="kitE" data-k="c2" data-v="${x}" aria-label="cor"></button>`).join("")}</div>
   <button class="btn alt" data-act="kitSave" style="margin-top:10px">Usar esta camisa</button></div></div></details></div>`}
 
 /* ---------- clube personalizado (só o dono) ---------- */
@@ -118,7 +121,8 @@ function custCardH(car){if(!isOwner(car))return `<details class="card fold"><sum
    <div class="lb">Símbolo</div><div class="czS czG">${Array.from({length:ESCNS},(_,r)=>r+1).flatMap(s=>Array.from({length:16},(_,j)=>s+"-"+(j+1))).map(q=>{const lk=+q.split("-")[0]>2&&typeof ljOwn==="function"&&!ljOwn("escs-"+q);return `<button class="czB${z.sy===q?" on":""}${lk?" lk":""}" data-act="czSet" data-k="sy" data-v="${q}" aria-label="símbolo">${escTile(z,"sy",q)}</button>`}).join("")}</div>
    <div class="lb">Desenho</div><div class="czF czG">${ESCPN.map((t,j)=>{const lk=j>3&&typeof ljOwn==="function"&&!ljOwn("escp-"+j);return `<button class="czB${z.pt===j?" on":""}${lk?" lk":""}" data-act="czSet" data-k="pt" data-v="${j}" aria-label="${t}">${escTile(z,"pt",j)}</button>`}).join("")}</div>`:""}
   ${CZT==="cor"?`<div class="lb">Cor principal</div><div class="pal">${KPAL.map(x=>`<button class="pc${z.c[0]===x?" on":""}" style="background:${x}" data-act="czSet" data-k="c0" data-v="${x}" aria-label="cor"></button>`).join("")}</div>
-   <div class="lb">Segunda cor</div><div class="pal">${KPAL.map(x=>`<button class="pc${z.c[1]===x?" on":""}" style="background:${x}" data-act="czSet" data-k="c1" data-v="${x}" aria-label="cor"></button>`).join("")}</div><p class="small muted" style="margin:8px 0 0">As cores valem no escudo, na tabela e no campinho. A camisa da temporada segue a escolhida na virada.</p>`:""}
+   <div class="lb">Segunda cor</div><div class="pal">${KPAL.map(x=>`<button class="pc${z.c[1]===x?" on":""}" style="background:${x}" data-act="czSet" data-k="c1" data-v="${x}" aria-label="cor"></button>`).join("")}</div>
+   <div class="lb">Terceira cor (opcional)</div><div class="pal"><button class="pc pcN${z.c[2]?"":" on"}" data-act="czSet" data-k="c2" data-v="" aria-label="sem terceira cor">×</button>${KPAL.map(x=>`<button class="pc${z.c[2]===x?" on":""}" style="background:${x}" data-act="czSet" data-k="c2" data-v="${x}" aria-label="cor"></button>`).join("")}</div><p class="small muted" style="margin:8px 0 0">As cores valem no escudo, na tabela e no campinho. A camisa da temporada segue a escolhida na virada.</p>`:""}
   ${CZT==="nome"?`<p class="small muted" style="margin:0 0 8px">O nome novo entra na próxima temporada, quando as tabelas e as copas são montadas de novo. O histórico guarda o nome antigo.</p><input id="czN" maxlength="34" value="${esc(z.nn||car.me)}" aria-label="Nome do clube"><button class="btn alt" data-act="czName" style="margin-top:10px">Trocar o nome na virada</button>${z.nn?`<button class="chip" data-act="czName" data-v="" style="margin-top:8px">Desistir da troca</button>`:""}`:""}</details>`}
 function czName(car,t){t=String(t==null?"":t).replace(/\s+/g," ").trim();if(!isOwner(car))return "Só o dono muda o nome.";
   if(!t||t===car.me){car.cz=car.cz||{};delete car.cz.nn;return "Troca de nome cancelada."}
@@ -177,12 +181,12 @@ function clubAct(a,v,b){const car=S&&S.car;
     else{if(v===S.form)return true;syncRoles(S);reform(S,v);S.auto={};sub=null;swp=null}
     saveBase(S);save();render();return true}
   if((a==="subIn"||a==="subOut")&&scr==="hub")return timeAct(a,+b.dataset.i);
-  if(a==="kitPick"&&car&&kitOpen(S)){const o=kitOpts(car)[+v];car.kit={c:[o[0],o[1]],p:o[2],y:car.year};KE=null;sfxOk();save();render();return true}
-  if(a==="kitE"){const k=b.dataset.k;KE=KE||{c:kitOf(car).slice(0,2),p:kitOf(car)[2]};KE.open=true;if(k==="p")KE.p=+v;else KE.c[k==="c0"?0:1]=v;render();return true}
+  if(a==="kitPick"&&car&&kitOpen(S)){const o=kitOpts(car)[+v];car.kit={c:[o[0],o[1]].concat(o[3]?[o[3]]:[]),p:o[2],y:car.year};KE=null;sfxOk();save();render();return true}
+  if(a==="kitE"){const k=b.dataset.k,ko=kitOf(car);KE=KE||{c:ko.slice(0,2).concat(ko[3]?[ko[3]]:[]),p:ko[2]};KE.open=true;if(k==="p")KE.p=+v;else if(k==="c2"){if(v)KE.c[2]=v;else KE.c.length=2}else KE.c[k==="c0"?0:1]=v;render();return true}
   if(a==="kitSave"&&car&&kitOpen(S)&&KE){car.kit={c:KE.c.slice(),p:KE.p,y:car.year};KE=null;sfxOk();save();render();return true}
   if(a==="czT"){CZT=v;render();return true}
   if(a==="czSet"&&car&&isOwner(car)){const k=b.dataset.k,keep=car.cz&&car.cz.nn,z=czCur(car);z.c=z.c.slice();
-    if(k==="f")z.f=+v;else if(k==="sy")z.sy=v;else if(k==="pt")z.pt=+v;else z.c[k==="c0"?0:1]=v;
+    if(k==="f")z.f=+v;else if(k==="sy")z.sy=v;else if(k==="pt")z.pt=+v;else if(k==="c2"){if(v)z.c[2]=v;else z.c.length=2}else z.c[k==="c0"?0:1]=v;
     car.cz={f:z.f,sy:z.sy,pt:z.pt,c:z.c};if(keep)car.cz.nn=keep;custApply(car);fmsg="Clube: escudo e cores salvos.";save();render();return true}
   if(a==="czName"&&car){const el=document.getElementById("czN"),t=v!=null?v:(el?el.value:"");fmsg="Clube: "+czName(car,t);save();render();return true}
   if(a==="cTec"){setup.ctec=+v;sfxOk();render();return true}
