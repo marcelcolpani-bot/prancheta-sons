@@ -9,7 +9,7 @@ function alert234(){try{if(typeof document==="undefined"||typeof document.queryS
 playFx=function(q,done){const k=SPDF[spdNow()]||1;
   if(!q.length){fx=null;hold=0;M.sgf=M.gf;M.sga=M.ga;done();return}
   const e=q.shift(),r=rg(e),fs=fast&&!r;fx={ev:e,ph:"pre"};render();
-  timer=setTimeout(()=>{fx.ph="res";if(e.goal){sfxGoal(e.us,e);if(e.us)M.sgf++;else M.sga++;if(e.g)e.g.hid=false}else if(typeof sfxUuuh==="function")sfxUuuh(e.us);render();
+  timer=setTimeout(()=>{if(!fx)return;fx.ph="res";if(e.goal){sfxGoal(e.us,e);if(e.us)M.sgf++;else M.sga++;if(e.g)e.g.hid=false}else if(typeof sfxUuuh==="function")sfxUuuh(e.us);render();
     if(r)alert234();if(e.goal&&!fs){fxShake(e.us);if(e.us)confete(70)}
     const rm=typeof rmOn==="function"&&rmOn();
     timer=setTimeout(()=>playFx(q,done),fs?350:r?Math.max(2800,k*(rm?2200:3400)):k*(e.goal?(rm?1800:3200):(!e.us?1500:900)))},fs?220:r?Math.max(800,850*k):850*k)};

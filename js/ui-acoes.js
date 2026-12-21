@@ -18,7 +18,7 @@ function endSave(){if(S.mode!=="copa")return;if(M.league){if(!M.applied){grpAppl
 function playFx(q,done){
   if(!q.length){fx=null;hold=0;M.sgf=M.gf;M.sga=M.ga;done();return}
   const e=q.shift();fx={ev:e,ph:"pre"};render();
-  timer=setTimeout(()=>{fx.ph="res";if(e.goal){sfxGoal(e.us,e);if(e.us)M.sgf++;else M.sga++;if(e.g)e.g.hid=false}else if(typeof sfxUuuh==="function")sfxUuuh(e.us);render();if(e.goal&&!fast){fxShake(e.us);if(e.us)confete(70)}
+  timer=setTimeout(()=>{if(!fx)return;fx.ph="res";if(e.goal){sfxGoal(e.us,e);if(e.us)M.sgf++;else M.sga++;if(e.g)e.g.hid=false}else if(typeof sfxUuuh==="function")sfxUuuh(e.us);render();if(e.goal&&!fast){fxShake(e.us);if(e.us)confete(70)}
     timer=setTimeout(()=>playFx(q,done),fast?350:(e.goal?(rmOn()?1800:3200):(!e.us?1500:900)))},fast?220:850);
 }
 function pkStart(){pk={P:pensInit(S,M),phase:"pick",cur:null};go("pens")}
