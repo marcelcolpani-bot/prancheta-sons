@@ -30,7 +30,7 @@ module.exports = Bot => {
   b.ev("(()=>{const o=rkLoad();o.ser={n:9,p:15,h:[]};o.day.n=0;rkSave(o)})()");
   for (let k = 0; k < 3 && b.ev("rkLoad().f") === 0; k++) { b.tap("rkGo"); b.tap("rkAI"); b.ev("M.gf=3;M.ga=0"); for (let i = 0; i < 200 && b.scr() !== "rank"; i++) { if (b.has("dlEnd")) { b.tap("dlEnd"); continue } if (!L.step(b)) b.flush(); } if (b.ev("rkLoad().f") === 0) b.ev("(()=>{const o=rkLoad();o.ser={n:9,p:15,h:[]};o.day.n=0;rkSave(o)})()"); }
   if (b.ev("rkLoad().f") !== 1) b.fail("faixa", "não subiu com a série de 10 fechando em 18 pontos: " + b.ev("JSON.stringify(rkLoad().ser)"));
-  if (!/Ranking da faixa Bronze II/.test(b.html())) b.fail("faixa", "tabela não mostra a faixa nova");
+  if (!/<h3>Bronze II<\/h3>/.test(b.html())) b.fail("faixa", "tabela não mostra a faixa nova");
   b.note = `time ${avg}, ${o.hist.length} jogo(s), faixa ${b.ev("RKF[rkLoad().f]")}`;
   return b;
 };

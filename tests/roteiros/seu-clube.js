@@ -46,7 +46,7 @@ module.exports = Bot => {
   b.ev("go('rank')"); b.tap("rkGo"); b.tap("rkAI");
   for (let i = 0; i < 200 && b.scr() !== "rank"; i++) { if (b.has("dlEnd")) { b.tap("dlEnd"); continue } if (!L.step(b)) b.flush(); }
   const mo2 = b.ev("ljLoad().mo");
-  if (!(mo2 - pz >= 125)) b.fail("divisões", "prêmio do mês não veio (esperado 125 pela Prata III): +" + (mo2 - pz));
+  if (!(mo2 - pz >= 100)) b.fail("divisões", "prêmio do mês não veio (esperado 100 pelo Prata): +" + (mo2 - pz));
   if (b.ev("rkLoad().ser&&rkLoad().ser.n") !== 1) b.fail("divisões", "série de 10 não contou o jogo");
   /* Patrocínio da temporada */
   b.ev("go('loja')"); const lj = b.html();

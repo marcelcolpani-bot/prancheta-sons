@@ -105,7 +105,7 @@ function chipConta(){
 if(!ON){window.KZ={on:false};return}
 if(!ses||!ses.user||!ses.user.id){window.KZ={on:true,logado:false};telaEntrar();return}
 window.claude={use:async k=>k==="db"?DB:k==="user"?{id:async()=>ses.user.id}:null};
-window.KZ={on:true,logado:true,email:ses.user.email,sair:()=>{guarda(null);location.reload()}};
+window.KZ={on:true,logado:true,email:ses.user.email,jogo:JOGO,rpc:(n,b)=>rest("POST","rpc/"+n,b),sair:()=>{guarda(null);location.reload()}};
 token(false).catch(e=>{if(!ses){telaEntrar()}});
 const boot=async()=>{
   chipConta();jogadorVisto();

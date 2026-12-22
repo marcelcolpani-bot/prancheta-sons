@@ -45,7 +45,7 @@ olWhen=function(t){const ms=t-olNow();if(ms<=0)return "agora";const h=Math.floor
 {const _vd=V.olord;V.olord=function(){return _vd.apply(this,arguments)}}
 
 /* ===== 3. Liga de ranking (teste com bots) ===== */
-const RKK="prancheta.rank.v1",RKF=["Bronze III","Bronze II","Bronze I","Prata III","Prata II","Prata I","Ouro III","Ouro II","Ouro I","Elite","Lenda"],RKUP=150,RKDN=45,RKDIA=10,RKRIV=3,RKOVR=70,RKQ=20,RKMIN=5,RKREP=[[3,1],[2,0],[1,0]];
+const RKK="prancheta.rank.v1",RKF=["Bronze III","Bronze II","Bronze I","Prata III","Prata II","Prata I","Ouro III","Ouro II","Ouro I","Platina III","Platina II","Platina I","Diamante III","Diamante II","Diamante I","Lenda"],RKUP=150,RKDN=45,RKDIA=10,RKRIV=3,RKOVR=70,RKQ=20,RKMIN=5,RKREP=[[3,1],[2,0],[1,0]];
 const RKTEC=["Seu Nonato","Dona Cida","Professor Juca","Tião da Lousa","Mestre Valdir","Lu da Várzea","Carlão do Apito","Zeca Tático","Dinho Retranca","Bia Pressão","Nando Posse","Rô Contra-ataque","Tonhão","Gina da Base","Pedrão Lateral","Marquinho Ponta","Cris do Meio","Vado Zagueiro","Lena Goleira","Fábio Escalação"];
 const RKCLB=["Unidos do Morro","Atlético Beira-Rio","Ferroviária do Norte","Estrela Azul","Juventude da Serra","Operário do Vale","Real Planalto","Grêmio da Praça","Esporte Clube Cerrado","União Litoral"];
 const rkWeek=()=>String(Math.floor((Date.now()-3*36e5-4*864e5)/(7*864e5)));
@@ -68,7 +68,7 @@ let rkq={t0:0,tm:null,msg:""};
 function rkOpp(o){const me=rkMe(o),base=me&&!me.err?Math.round(me.o.p.slice(0,11).reduce((a,q)=>a+(q[5]||70),0)/11):RKOVR;rkDia(o);
   const tecs=RKTEC.filter(t=>(o.day.vs[t]||0)<RKRIV),t=tecs[(hsh(String(Date.now()))>>>3)%tecs.length]||RKTEC[0],h=hsh(t+o.wk);
   const PK=Object.keys(PLANS),fm=["4-3-3","4-4-2","4-2-3-1","5-3-2","3-5-2"];
-  return {tec:t,b:[RKCLB[h%RKCLB.length],Math.max(60,Math.min(92,base+o.f+((h>>>6)%5)-2)),PK[(h>>>9)%PK.length],fm[(h>>>12)%fm.length],RKCLB[h%RKCLB.length]]}}
+  return {tec:t,b:[RKCLB[h%RKCLB.length],Math.max(60,Math.min(92,base+(typeof M257!=="undefined"&&M257.delta?M257.delta(o.f):o.f)+((h>>>6)%5)-2)),PK[(h>>>9)%PK.length],fm[(h>>>12)%fm.length],RKCLB[h%RKCLB.length]]}}
 function rkStart(){const o=rkLoad(),me=rkMe(o);if(!me||me.err)return;const op=rkOpp(o),r=teamRead(teamCode(botTeam(op.b)));if(r.err)return;
   S=sOfTeam(me.o);S.dlDif=o.f>=6?2:1;S.dlOpp={h:"rk:"+op.tec,n:op.b[0],bot:1,rk:1,tec:op.tec};const O=oppOfTeam(r.o);O.name=op.b[0];M=startMatch(S,O);M.label="Liga de ranking: "+op.b[0];M.rk=1;go("pre")}
 {const _de=dlEnd;dlEnd=function(){const op=S&&S.dlOpp;if(!op||!op.rk)return _de.apply(this,arguments);
@@ -81,7 +81,7 @@ function rkStart(){const o=rkLoad(),me=rkMe(o);if(!me||me.err)return;const op=rk
   try{if(typeof ljMatch==="function"&&!M.ljD){M.ljD=1;ljMatch(S,M,"duel")}}catch(x){logE(x)}S=null;M=null;go("rank")}}
 V.rank=function(){const o=rkLoad();const cm=rkCiclo(o);if(cm)rkSave(o);rkDia(o);const me=rkMe(o);
   const top=`<div class="top"><h2>Liga de ranking</h2><button class="back" data-act="go" data-to="home">Voltar</button></div>`;
-  const aviso=`<div class="card" style="margin-top:0"><p class="small muted" style="margin:0"><b>Partidas na hora, quantas quiser.</b> Procura um rival por ${RKQ} segundos; sem ninguém na fila, você enfrenta o time salvo de outro técnico, comandado pela IA. Por enquanto todos são bots.</p></div>`;
+  const aviso=`<div class="card" style="margin-top:0"><p class="small muted" style="margin:0"><b>Partidas na hora, quantas quiser.</b> Rival do seu tamanho, comandado pela IA. Na tabela entra todo mundo com conta e clube.</p></div>`;
   if(!me||me.err)return top+aviso+`<div class="card"><h3>Monte o seu time do ranking</h3><p class="small muted" style="margin:-4px 0 8px">Ele é só deste modo e nasce igual pra todo mundo: nota média ${RKOVR}. Depois cresce com o que você ganhar aqui.</p>
    <label class="small olL">Nome do time<input id="rkN" class="dlIn" maxlength="30" placeholder="Ex.: Unidos da Várzea"></label>
    <div class="lb" style="margin-top:10px">Formação</div><div class="row" style="gap:6px;flex-wrap:wrap">${["4-3-3","4-4-2","4-2-3-1","3-5-2","5-3-2"].map(f=>`<button class="chip${(rkq.f||"4-3-3")===f?" on":""}" data-act="rkForm" data-v="${f}">${f}</button>`).join("")}</div>

@@ -3,8 +3,8 @@
    Teto por faixa (ranking) e por divisão (Campeonato online): média dos 11 titulares e jogador mais forte.
    Ranking: 1 PT por jogo valendo ponto, +1 na vitória. Campeonato: 3 PT por jogo, +2 na vitória.
    Missão do dia: vencer sem levar gol, +2 PT (1 por dia). Teto semanal 40 PT. */
-const PTW=40,PTC={ovr:6,hab:15,fit:4},PTFIT=5;
-const RKCAP=[[72,82],[72,82],[72,82],[75,85],[75,85],[75,85],[78,88],[78,88],[78,88],[81,92],[84,96]];
+const PTW=40,PTC={ovr:10,hab:15,fit:4},PTFIT=5;
+const RKCAP=[[72,82],[72,82],[72,82],[75,85],[75,85],[75,85],[78,88],[78,88],[78,88],[81,92],[81,92],[81,92],[83,94],[83,94],[83,94],[85,96]];
 const OLCAP=[[82,95],[78,90],[75,86],[72,82]];
 const ptWk=()=>typeof rkWeek==="function"?rkWeek():String(Math.floor(Date.now()/(7*864e5)));
 const ptDay=()=>new Date(Date.now()-3*36e5).toISOString().slice(0,10);
