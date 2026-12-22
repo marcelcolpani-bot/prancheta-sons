@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elástico FC · cena de abertura</title>
+<style>html,body{margin:0;height:100%;background:#05070A;display:grid;place-items:center;overflow:hidden}@font-face{font-family:"Space Grotesk";font-weight:600 900;src:url(../fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600 900;src:url(../fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+canvas{grid-area:1/1;max-width:100vw;max-height:100vh}</style></head><body>
+<canvas id="cena"></canvas><canvas id="logo"></canvas>
+<script src="cena.js"></script><script src="logo-config.js"></script><script src="logo.js"></script>
+<script>
+/* ?w=1080&h=1920 tamanho · ?logo=0 sem nome · ?modo=fundo refletores já acesos · ?parado=1 só desenha quando chamam quadro(t) */
+const q=new URLSearchParams(location.search),V=innerHeight>innerWidth,W=+q.get("w")||(V?540:960),H=+q.get("h")||(V?960:540),comLogo=q.get("logo")!=="0";
+const cv=document.getElementById("cena"),lg=document.getElementById("logo");cv.width=lg.width=W;cv.height=lg.height=H;
+const cena=ELCena.criar(cv,{modo:q.get("modo")||"abertura"});
+window.quadro=(t,tipo,ql)=>{cena.desenhar(t);if(!comLogo||!window.ELLogo)return cv.toDataURL(tipo,ql);const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");g.drawImage(cv,0,0);ELLogo.desenhar(lg,t);g.drawImage(lg,0,0);return c.toDataURL(tipo,ql)};
+window.dois=(t,ql)=>{const a=quadroCena(t,ql);return[a,comLogo?junta(ql,t):a]};
+const quadroCena=(t,ql)=>{cena.desenhar(t);return cv.toDataURL("image/jpeg",ql)},cj=document.createElement("canvas");cj.width=W;cj.height=H;const junta=(ql,t)=>{const g=cj.getContext("2d");g.drawImage(cv,0,0);ELLogo.desenhar(lg,t);g.drawImage(lg,0,0);return cj.toDataURL("image/jpeg",ql)};
+window.soLogo=t=>{ELLogo.desenhar(lg,t);return lg.toDataURL("image/png")};
+if(q.get("parado")!=="1"){let t0=performance.now();const l=n=>{const t=((n-t0)/1000)%ELCena.DUR;if(!document.hidden){cena.desenhar(t);if(comLogo&&window.ELLogo)ELLogo.desenhar(lg,t)}requestAnimationFrame(l)};requestAnimationFrame(l)}
+</script></body></html>
