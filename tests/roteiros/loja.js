@@ -24,7 +24,7 @@ module.exports = async Bot => {
   b.tap("diaGo"); playTo(b, "sumula"); b.tap("diaEnd"); if (b.ev(`JSON.stringify(diaOf("${day}"))`) !== of1) b.fail("treino", "o treino mudou o oficial");
   const code = b.ev(`diaCode("${day}",{gf:4,ga:0,pw:null},"Silvio")`); b.click({ act: "diaF", v: code });
   const rk = b.ev(`diaRank("${day}")`); if (!rk.some(x => x.n === "Silvio") || rk.length < 6) b.fail("ranking", JSON.stringify(rk.map(x => x.n)));
-  b.click({ act: "diaF", v: code.slice(0, -1) + "x" }); if (!/não confere|cortado/.test(b.ev("lj.msg"))) b.fail("código do desafio mexido", b.ev("lj.msg"));
+  b.click({ act: "diaF", v: code.slice(0, -1) + (code.endsWith("x") ? "y" : "x") }); if (!/não confere|cortado/.test(b.ev("lj.msg"))) b.fail("código do desafio mexido", b.ev("lj.msg"));
   const evn = b.ev("evtState().n"); b.tap("ljBack");
   // evento: força a semana do muro e confere a soma e o prêmio
   b.ev(`(()=>{const E=evtState();E.n=0;E.done=false;})()`); const evId = b.ev("evtCur().id");

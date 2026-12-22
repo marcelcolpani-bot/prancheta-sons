@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Prancheta · checklist do teste</title>
+<title>Elástico FC · checklist do teste</title>
 <style>
 :root{--bg:#12211A;--card:#1A2E24;--ln:#3B5446;--tx:#F3EBD3;--mu:#B9B39E;--ou:#E8B931;--ok:#5FBF7A;--es:#E8B931;--qb:#E06A5A}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
@@ -20,9 +20,9 @@ textarea{min-height:44px;resize:vertical}label{display:block;margin:10px 0}
 a{color:#F6D77A}
 </style></head><body><main>
 <h1>Checklist do teste</h1>
-<p class="s">Prancheta · Kizukai Studios. Joga no celular, segue na ordem e marca cada item. Uma nota curta ajuda muito. No fim, toca em <b>Copiar relatório</b> e cola no WhatsApp do Mau. O que você marcar fica salvo neste aparelho.</p>
+<p class="s">Elástico FC · Kizukai Studios. Joga no celular, segue na ordem e marca cada item. Uma nota curta ajuda muito. No fim, toca em <b>Copiar relatório</b> e cola no WhatsApp do Mau. O que você marcar fica salvo neste aparelho.</p>
 <label>Seu nome<input id="nome" autocomplete="name"></label>
-<label>Aparelho<select id="ap"><option value="">Escolha</option><option>Android, app</option><option>Android, navegador</option><option>iPhone, navegador</option><option>Computador</option></select></label>
+<label>Aparelho<select id="ap"><option value="">Escolha</option><option>Android, navegador</option><option>iPhone, navegador</option><option>Computador</option></select></label>
 <div id="lista"></div>
 <h2>8 · As 3 perguntas que mais importam</h2>
 <label>1. Você jogaria de novo amanhã, sem ninguém pedir?<select id="q1"><option value="">Escolha</option><option>Sim</option><option>Talvez</option><option>Não</option></select></label>
@@ -30,13 +30,13 @@ a{color:#F6D77A}
 <label>3. Em que momento você pensou em fechar o jogo?<textarea id="q3"></textarea></label>
 <label>O que mais gostou?<textarea id="gostou"></textarea></label>
 <label>O que mais irritou?<textarea id="irritou"></textarea></label>
-<p class="s">Abrir o jogo: <a href="/">prancheta-kizukai.vercel.app</a> · App Android: <a href="/app/">baixar</a></p>
+<p class="s">Abrir o jogo: <a href="/">prancheta-kizukai.vercel.app</a></p>
 </main>
 <div class="bar"><div><span id="cnt">0 de 0</span><button id="cp" type="button">Copiar relatório</button></div></div>
 <script>
 const SEC=[
 ["1 · Antes de começar",[
- ["Abrir o jogo","Pelo link, pelo app ou pela tela de início do celular."],
+ ["Abrir o jogo","Pelo link ou pela tela de início do celular."],
  ["Criar conta e entrar","Ficou claro? Quanto tempo levou?"],
  ["Esqueci a senha","Na tela de entrar, toque em Esqueci a senha. Chegou o e-mail? Se aparecer aviso pra falar com a Kizukai, marque Estranho."],
  ["Som","A música e os efeitos ajudam ou cansam?"]]],
@@ -86,7 +86,7 @@ SEC.forEach(([t,its],si)=>{const h=document.createElement("h2");h.textContent=t;
 ["nome","ap","q1","q2","q3","gostou","irritou"].forEach(k=>{const e=document.getElementById(k);e.value=(st.f||{})[k]||"";e.addEventListener("input",()=>{st.f=Object.assign(st.f||{},{[k]:e.value});sv()});e.addEventListener("change",()=>{st.f=Object.assign(st.f||{},{[k]:e.value});sv()})});
 function conta(){let c=0;SEC.forEach((s,si)=>s[1].forEach((x,ii)=>{if((st[si+"_"+ii]||{}).v)c++}));document.getElementById("cnt").textContent=c+" de "+n}conta();
 const NM={ok:"OK",es:"Estranho",qb:"Quebrou"};
-document.getElementById("cp").addEventListener("click",async()=>{const f=st.f||{};let o=["Prancheta · relatório de teste","Nome: "+(f.nome||"?")+" · Aparelho: "+(f.ap||"?"),"Data: "+new Date().toLocaleDateString("pt-BR"),""];
+document.getElementById("cp").addEventListener("click",async()=>{const f=st.f||{};let o=["Elástico FC · relatório de teste","Nome: "+(f.nome||"?")+" · Aparelho: "+(f.ap||"?"),"Data: "+new Date().toLocaleDateString("pt-BR"),""];
  const prob=[];SEC.forEach(([t,its],si)=>{o.push("*"+t+"*");its.forEach(([a],ii)=>{const s=st[si+"_"+ii]||{};const v=s.v?NM[s.v]:"não testado";o.push("- "+a+": "+v+(s.n?" ("+s.n.trim()+")":""));if(s.v==="qb"||s.v==="es")prob.push((s.v==="qb"?"QUEBROU ":"Estranho ")+a)});o.push("")});
  o.push("*As 3 perguntas*","1. Jogaria de novo amanhã: "+(f.q1||"?"),"2. Indicaria (0 a 10): "+(f.q2||"?"),"3. Pensou em fechar quando: "+(f.q3||"?"),"Mais gostou: "+(f.gostou||"?"),"Mais irritou: "+(f.irritou||"?"));
  if(prob.length)o.splice(4,0,"Resumo dos problemas: "+prob.join("; "),"");

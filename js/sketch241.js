@@ -14,7 +14,7 @@
   "hub:tab":["Copas","Todas as competições que você disputa: tabela, chaveamento e artilharia. Dá pra olhar outros países e entrar em qualquer time pra ver o elenco."],
   "hub:time":["Raio-X","Os números do seu time: onde ele é forte, onde sofre e como está o entrosamento. É aqui que você entende por que ganhou ou perdeu."],
   "hub:tro":["Troféus","Seus títulos, recordes e os ídolos que o clube criou com você."],
-  "loja":["Loja","Aqui é só visual: camisas, molduras, escudo, comemoração de gol e sons. Nada da loja deixa o time mais forte."],
+  "loja":["Loja","Camisas, molduras, escudo, comemoração de gol e sons são só visuais. Na Carreira existem também ajudas pro dia a dia (tratar lesão, churrasco do grupo e desconto na renovação), sempre com limite. No online, a única ajuda é a vitrine de jogadores, pra completar o elenco, também com limite."],
   "vest":["Vestiário","As camisas que você tem. Toque numa pra usar no seu time."],
   "seuclube":["Seu Clube","O clube que você fundou no online. Ele joga em todos os modos online e cresce com os pontos de treino que você ganha jogando."],
   "rank":["Ranking","A liga de ranking: cada série de jogos vale ponto pra subir de faixa. Joga com o Seu Clube."],

@@ -41,7 +41,8 @@ function mkBrowser() {
 
 function load(B) {
   const html = fs.readFileSync(path.join(SRC, "index.html"), "utf8");
-  const files = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
+  const files = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1])
+    .filter(f => !/^js\/kz-/.test(f)); // login, nuvem e analytics (js/kz-*.js) só existem no navegador de verdade
   if (!files.length) throw new Error("index.html sem scripts");
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(SRC, f), "utf8"), B.ctx, { filename: f });
   return files;

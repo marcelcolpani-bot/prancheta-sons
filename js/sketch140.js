@@ -5,8 +5,8 @@
    Enquanto as gravações não carregam, toca o som antigo: nunca fica mudo. */
 const JS140=["torcida","pressao","gol","golc","uuuh","apito","apitof","vaia"],JB140={};let JL140=false,JCR140=null,JPR140=null,JVA140=0;
 function jDec140(n,ab){return new Promise((ok,no)=>{try{const p=AC.decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)}catch(e){no(e)}}).then(buf=>{JB140[n]=buf;if(n==="torcida"&&JCR140==null&&(scr==="match"||scr==="pens"))crowdSet(.16,.6)})}
-/* os sons ficam no GitHub (marcelcolpani-bot/prancheta-sons) e chegam pelo jsDelivr: o publicador do site não aceita arquivo de áudio */
-const JBASE140="https://cdn.jsdelivr.net/gh/marcelcolpani-bot/prancheta-sons@74fd641e4ae7/jogo/";
+/* os sons são os arquivos do próprio site, em snd/jogo (22/dez: antes vinham do GitHub público pelo jsDelivr) */
+const JBASE140="snd/jogo/";
 function jLoad140(){if(JL140||!AC||typeof fetch==="undefined")return;JL140=true;
   JS140.forEach(n=>{fetch(JBASE140+n+".mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>jDec140(n,ab)).catch(()=>{})})}
 {const _ac=ac;ac=function(){const r=_ac.apply(this,arguments);try{if(r)jLoad140()}catch(e){}return r}}
