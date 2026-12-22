@@ -1,0 +1,20 @@
+/* sketch 259: nome ofensivo não entra no online nem aparece pros outros; nome normal nunca é barrado. */
+module.exports = Bot => {
+  const b = new Bot("filtro-nome"), ruim = t => b.ev(`M259.ruim(${JSON.stringify(t)})`);
+  for (const t of ["Puta FC", "PUTA", "Putaria EC", "p u t a", "P.U.T.A", "Pu7a", "puuuta", "Caralho FC", "C4ralho", "karalho", "Filho da Puta", "filhodaputa", "FDP Futebol", "f.d.p", "Pau no Cu", "Cu de Boi", "Cuzão United", "Buceta", "Vai se foder", "vaisefoder", "Merda", "m3rda", "Porra Louca", "porrra", "Viados FC", "Viadinho", "Arrombados", "Nazistas FC", "Hitler EC", "Estupradores", "Pedófilo", "Fuck Off", "fuuuck", "Bitches", "Nigga FC", "Mierda", "Punheteiros", "Boquete", "vtnc", "Macaco fedido", "Traveco", "B0sta", "$hit", "p\u200buta"]) if (!ruim(t)) b.fail("deixou passar", t);
+  for (const t of ["Disputa FC", "Reputação EC", "Deputados", "Computador", "Pinto da Serra", "Rola Bola", "Pica-Pau", "Macaca", "Ponta Porã", "Cuiabá", "Curitiba", "Culinária FC", "Cubatão", "Canal FC", "Nacional", "Analândia", "Shitara", "Yamashita", "Níger", "Nigéria", "Nazaré", "Nazinha", "Nazário", "Vergara", "Fagner", "Cacetada", "Veado Campeiro", "Dick Vigarista", "Essex", "Sussex", "Penápolis", "Pênalti FC", "Assis", "Classe A", "Passo Fundo", "Bostânia", "Boston", "Botafogo", "Cooks", "Inócuo", "Tomar", "C.R.B.", "A.B.C.", "S.C. Internacional", "Santos FC", "Unidos da Serra FC", "Real Pedreira", "Operário", "Aleijadinho", "Porto Feliz", "Pau Brasil", "Pau-Ferro", "Mongólia", "Rapé", "Putinga", "Caraí", "Colhões", "1º de Maio", "15 de Piracicaba", "XV", "Corno do Bode", "Preto Velho", "Negro Lindo"]) if (ruim(t)) b.fail("barrou nome normal", t);
+  // nada que o próprio jogo cria pode ser barrado
+  const mal = JSON.parse(b.ev(`(()=>{const s=new Set();for(const k of Object.keys(CT)){const W=mkWorld(k);[].concat(...W).forEach(c=>{s.add(c.n);if(c.ap)s.add(c.ap)});[].concat(...W).slice(0,16).forEach(c=>{for(let j=0;j<16;j++){const p=carP({pais:k,world:W,me:c.n,year:1},["GOL","ZAG","MEI","ATA"][j%4],65,22);s.add(p.name);s.add(p.short)}})}[RKCLB,RKTEC].forEach(L=>L.forEach(n=>s.add(n)));globalThis.NT259=s.size;return JSON.stringify([...s].filter(M259.ruim))})()`));
+  if (mal.length) b.fail("barrou nome do jogo", mal.slice(0, 8).join(", ")); const nt = b.ev("NT259"); if (nt < 500) b.fail("amostra", "só " + nt + " nomes");
+  // entrada: fundar o clube, duelo, ligas e ranking
+  b.tap("olcNew"); const z = (n, a, e) => b.ev(`(()=>{const z=olZ();z.n=${JSON.stringify(n)};z.a=${JSON.stringify(a)};z.e=${JSON.stringify(e)};z.c=["#C8382B","#F2EFE4"]})()`);
+  for (const x of [["Puta FC", "", ""], ["Unidos FC", "o Caralho", ""], ["Unidos FC", "", "Arena Merda"]]) { z(...x); b.tap("olGo"); if (b.scr() !== "olnew" || !/não pode/.test(b.html())) b.fail("fundar", x.join("|") + " passou: " + b.scr()); }
+  z("Unidos FC", "o Leão", "Arena"); b.tap("olGo"); if (b.scr() !== "setup") b.fail("fundar", "nome bom não passou"); 
+  if (b.ev("czName({ol:{},own:{},me:'X'},'Puta FC')") !== b.ev("M259.AVISO")) b.fail("trocar", "online deixou");
+  b.ev("clubAct('dlNome','Viado',{dataset:{v:'Viado',act:'dlNome'}})"); if (/viado/i.test(b.ev("dlLoad().nome||''"))) b.fail("duelo", "salvou o nome");
+  b.ev("rkq.nome='Merda FC';clubAct('rkCria','',{dataset:{}})"); if (b.ev("rkq.msg") !== b.ev("M259.AVISO")) b.fail("ranking", "criou: " + b.ev("rkq.msg"));
+  // saída: tabela do servidor e código de duelo de quem furou a trava
+  const T = b.ev(`M257.monta(rkLoad(),rkDay(),rkDay(),[{clube:'Puta FC',faixa:1,pts:9,jogos:3,v:3,sg:2,eu:false},{clube:'Tigres do Mau',faixa:1,pts:7,jogos:3,v:2,sg:2,eu:false}]).map(x=>x.c).join("|")`); if (/puta/i.test(T) || !/Time do Bairro/.test(T) || !/Tigres do Mau/.test(T)) b.fail("tabela", T);
+  const D = b.ev(`(()=>{const t=botTeam(["Caralho FC",70,"equil","4-3-3","X"]);t.n="Caralho FC";t.p[0][0]="Zé Buceta";const r=teamRead(teamCode(t));return r.err||r.o.n+"|"+r.o.p[0][0]})()`); if (D !== "Time do Bairro|Jogador") b.fail("código", D);
+  b.note = "nomes ruins barrados, " + nt + " nomes do jogo passam"; return b;
+};

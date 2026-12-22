@@ -40,7 +40,7 @@ var M257={};
  let NOME="";const nome=()=>{try{const g=M206.olGet();if(g)NOME=g.S.car.me}catch(e){}return NOME};
  const J=()=>window.KZ.jogo||"prancheta";
  async function envia(){if(!srv())return false;const n=nome();if(!n)return false;const o=rkLoad(),h=rkDay(),y=add(h,-1),L=[h].concat(o.dias[y]&&o.dias[y].j?[y]:[]);
-  try{await window.KZ.rpc("kz_rank_envia",{p_jogo:J(),p_clube:n.slice(0,30),p_faixa:o.f||0,p_dias:L.map(k=>Object.assign({d:k},o.dias[k]||{p:0,j:0,v:0,gf:0,ga:0}))});return true}catch(e){return false}}
+  try{await window.KZ.rpc("kz_rank_envia",{p_jogo:J(),p_clube:lp(n).slice(0,30),p_faixa:o.f||0,p_dias:L.map(k=>Object.assign({d:k},o.dias[k]||{p:0,j:0,v:0,gf:0,ga:0}))});return true}catch(e){return false}}
  M257.envia=envia;
  const CA={};let ERR=false;
  async function puxa(de,ate,max){const k=de+"|"+ate,c=CA[k];if(c&&Date.now()-c.t<(max==null?6e4:max))return c.rows;const r=await window.KZ.rpc("kz_rank_tabela",{p_jogo:J(),p_de:de,p_ate:ate});if(!Array.isArray(r))throw new Error("sem tabela");CA[k]={t:Date.now(),rows:r};return r}
@@ -50,7 +50,8 @@ var M257={};
    let n=2+((x>>>7)%9);if(d===hoje){const hr=new Date(Date.now()-3*36e5).getUTCHours();n=Math.floor(n*Math.max(0,Math.min(1,(hr-7)/15)))}const q=Math.round(n*s*(.8+((x>>>13)%40)/100));p+=q;j+=n;v+=Math.min(n,Math.round(q/3.4))}
   return {c:BC[i],f:Math.max(0,Math.round((s-.7)/1.5*7)),p,j,v,sg:v,bot:1}}
  /* tabela completa: gente do servidor, você (sempre com o número mais novo do aparelho) e bots até 16 */
- function monta(o,de,ate,rows){const m=soma(o,de,ate),eu=(rows||[]).find(r=>r.eu),L=(rows||[]).filter(r=>!r.eu).map(r=>({c:r.clube,f:r.faixa,p:+r.pts,j:+r.jogos,v:+r.v,sg:+r.sg}));
+ const lp=n=>typeof M259!=="undefined"&&M259.limpo?M259.limpo(n):n;
+ function monta(o,de,ate,rows){const m=soma(o,de,ate),eu=(rows||[]).find(r=>r.eu),L=(rows||[]).filter(r=>!r.eu).map(r=>({c:lp(r.clube),f:r.faixa,p:+r.pts,j:+r.jogos,v:+r.v,sg:+r.sg}));
   const use=eu&&+eu.jogos>m.j?{p:+eu.pts,j:+eu.jogos,v:+eu.v,sg:+eu.sg}:m;L.push(Object.assign({c:nome()||"Seu time",f:o.f||0,me:1},use));
   for(let i=0;L.length<CF.VAGAS&&i<15;i++)L.push(bot(i,de,ate));
   return L.sort((a,b)=>b.p-a.p||b.v-a.v||b.sg-a.sg||(b.me?1:0)-(a.me?1:0)||(a.c<b.c?-1:1))}
