@@ -105,7 +105,7 @@ var M257={};
  function heroi(o){const s=o.ser||{n:0,p:0},Q=M206.SER,w=+rkWeek(),c=CA[wIni(w)+"|"+wFim(w)],T=monta(o,wIni(w),wFim(w),c&&c.rows),pos=T.findIndex(x=>x.me)+1;rkDia(o);
   return `<div class="card main h257 m${met(o.f)}"><div class="hr257">${emb(o.f,72)}<div><small class="muted">Sua faixa</small><h3>${esc(RKF[o.f||0])}</h3><small>Série: ${s.n} de ${Q.SERN} jogos, ${s.p} pontos</small><div class="b257"><i style="width:${Math.min(100,s.p/Q.SERUP*100)}%"></i></div><small class="muted">${o.f>=RKF.length-1?"Você está no topo.":s.p>=Q.SERUP?"Já garantiu a subida pra "+esc(RKF[o.f+1])+".":"Faltam "+(Q.SERUP-s.p)+" pra subir pra "+esc(RKF[(o.f||0)+1])+"."}</small></div></div>
    <div class="k257"><div><b>${pos}º</b><small>na semana</small></div><div><b>${T[pos-1].p}</b><small>pontos</small></div><div><b>${Math.min(o.day.n,RKDIA)} de ${RKDIA}</b><small>jogos valendo hoje</small></div></div></div>`}
- if(V.rank){const _vr=V.rank;V.rank=function(){try{const o0=rkLoad(),m0=rkCiclo(o0);if(m0)rkSave(o0);fecha();atualiza()}catch(e){logE(e)}let h=_vr.apply(this,arguments);try{const o=rkLoad(),me=rkMe(o);if(!me||me.err)return h;const cut=M208.cutAt;
+ if(V.rank){const _vr=V.rank;V.rank=function(){try{const o0=rkLoad(),m0=rkCiclo(o0);if(m0)rkSave(o0);fecha();entra();atualiza()}catch(e){logE(e)}let h=_vr.apply(this,arguments);try{const o=rkLoad(),me=rkMe(o);if(!me||me.err)return h;const cut=M208.cutAt;
    let i=h.indexOf('<div class="card"><div class="row" style="gap:12px;align-items:center">');if(i>=0){const h2=cut(h,i);h=h2.slice(0,i)+avisos(o)+heroi(o)+h2.slice(i)}
    i=h.indexOf('<div class="card"><p style="margin:0"><b>Novo ciclo.</b>');if(i>=0)h=cut(h,i);
    i=h.indexOf('<div class="card"><h3>Ranking da faixa');if(i>=0)h=cut(h,i);
@@ -116,7 +116,10 @@ var M257={};
   if(a==="rk257ok"){const o=rkLoad(),x=o[v];let pk=false;if(x){pk=!!(x.P&&x.P[1]&&x.P[1].length);x.ok=1;rkSave(o)}if(pk)return clubAct("pk256","",{dataset:{}});render();return true}
   return _ca.apply(this,arguments)};
  /* ao abrir o jogo: quem tem conta e clube já entra na tabela do dia, mesmo com zero ponto */
- if(typeof window!=="undefined"&&window.addEventListener&&typeof setTimeout==="function"&&typeof document!=="undefined"&&document.body!==undefined&&srv())setTimeout(()=>{envia()},5000);
+ /* a conta carrega depois do jogo: tenta até entrar, e de novo quando a pessoa volta pro jogo */
+ let EV=0;function entra(){if(!srv()||!nome()||Date.now()-EV<3e5)return false;EV=Date.now();envia().then(ok=>{if(!ok){EV=0;return}const w=+rkWeek();delete CA[wIni(w)+"|"+wFim(w)];delete CA[rkDay()+"|"+rkDay()];if(typeof scr!=="undefined"&&scr==="rank")atualiza()});return true}
+ M257.entra=entra;
+ if(typeof window!=="undefined"&&window.setInterval&&typeof document!=="undefined"&&document.addEventListener&&document.body!==undefined){let k=0;const t=window.setInterval(()=>{if(entra()||++k>40)window.clearInterval(t)},3e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)entra()})}
  try{if(typeof document!=="undefined"&&document.head&&document.createElement){const s=document.createElement("style");s.textContent=`
  .fig.cz-mold-camp,.swM.cz-mold-camp{box-shadow:0 0 0 2px #0B0E13,0 0 0 5px #F2C14E,0 0 18px 6px rgba(242,193,78,.55)}
  #app .h257{overflow:hidden}#app .h257.m0{background:linear-gradient(150deg,rgba(227,168,115,.22),transparent 60%),#141B24!important}#app .h257.m1{background:linear-gradient(150deg,rgba(232,238,243,.18),transparent 60%),#141B24!important}#app .h257.m2{background:linear-gradient(150deg,rgba(255,224,138,.22),transparent 60%),#141B24!important}#app .h257.m3{background:linear-gradient(150deg,rgba(130,235,225,.22),transparent 60%),#141B24!important}#app .h257.m4{background:linear-gradient(150deg,rgba(110,160,255,.28),transparent 60%),#141B24!important}#app .h257.m5{background:linear-gradient(150deg,rgba(199,90,255,.32),transparent 60%),#141B24!important}

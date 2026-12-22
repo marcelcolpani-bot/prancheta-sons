@@ -34,8 +34,9 @@ var M205={};
  M205.diffOf=diffOf;
  /* ---------- 3. toque no lance ---------- */
  const TQK="elastico-lances";
- function tqMode(){let v=null;try{const x=localStorage.getItem(TQK);if(x!=null)v=+x}catch(e){}if(v==null||!(v>=0&&v<=2))v=(S&&S.car&&S.car.ol)?2:1;return v}
- function tqSet(v){try{localStorage.setItem(TQK,String(v))}catch(e){}}
+ const tqOl=()=>!!(S&&((S.car&&S.car.ol)||(S.mode==="duel"&&S.dlOpp)));/* 22/dez: o online tem o ajuste dele (liga ou desliga) */
+ function tqMode(){let v=null;const ol=tqOl();try{const x=localStorage.getItem(ol?TQK+"-ol":TQK);if(x!=null)v=+x}catch(e){}if(v==null||!(v>=0&&v<=2))v=ol?2:1;return ol&&v===1?2:v}
+ function tqSet(v){try{localStorage.setItem(tqOl()?TQK+"-ol":TQK,String(v))}catch(e){}}
  function bigM(M){try{if(typeof isBigM==="function"&&isBigM(M))return true}catch(e){}const l=(M&&M.label||"").toLowerCase();return /final|semi|clássico|decis/.test(l)||!!(M&&(M.big||M.ko))}
  function tqOn(S,M){if(!S||!M||M.done||S.mode==="duel"||!S.car)return false;const m=tqMode();return m===2||(m===1&&bigM(M))}
  const TQO=[["prim","Chutar de primeira","bom pra quem finaliza bem"],["col","Dominar e bater colocado","bom pra quem tem calma e técnica"],["toq","Tocar pra quem chega","bom quando o meio passa bem"]];
@@ -61,9 +62,9 @@ var M205={};
    <div class="tqO">${TQO.map(o=>`<button class="btn tqB" data-act="tqGo" data-v="${o[0]}"><b>${o[1]}</b><small>${o[2]}</small></button>`).join("")}</div>
    <button class="chip" data-act="resume" style="margin-top:8px">Deixar no automático</button>
    <p class="small muted" style="margin:6px 0 0">Vale no próximo chute dele. A escolha certa ajuda um pouco; a errada atrapalha um pouco. Olhe quem está com a bola.</p></div>`}
- function tqSetH(){const m=tqMode(),L=[["0","Desligado"],["1","Só jogos grandes"],["2","Sempre"]];
-  return `<div class="row tqSet" style="gap:6px;flex-wrap:wrap;align-items:center"><small class="muted">Lances no jogo:</small>${L.map(x=>`<button class="chip${+x[0]===m?" on":""}" data-act="tqMode" data-v="${x[0]}" aria-pressed="${+x[0]===m}">${x[1]}</button>`).join("")}</div>`}
- M205.tqMode=tqMode;M205.tqFit=tqFit;
+ function tqSetH(){const m=tqMode(),L=tqOl()?[["0","Desligado"],["2","Ligado"]]:[["0","Desligado"],["1","Só jogos grandes"],["2","Sempre"]];
+  return `<div class="row tqSet" style="gap:6px;flex-wrap:wrap;align-items:center"><small class="muted">${tqOl()?"Jogar os lances com o dedo:":"Lances no jogo:"}</small>${L.map(x=>`<button class="chip${+x[0]===m?" on":""}" data-act="tqMode" data-v="${x[0]}" aria-pressed="${+x[0]===m}">${x[1]}</button>`).join("")}</div>`}
+ M205.tqMode=tqMode;M205.tqSetH=tqSetH;M205.tqFit=tqFit;
  if(typeof V!=="undefined"&&V.match){const _vm=V.match;V.match=function(){let h=_vm.apply(this,arguments);try{const c=tqCardH();if(c){const i=h.indexOf('<div class="card');h=i>=0?h.slice(0,i)+c+h.slice(i):h+c}
    if(M&&M.tqR&&M.tqR.length){const x=M.tqR[M.tqR.length-1];if(!x.shown){x.shown=1}}}catch(e){logE(e)}return h}}
  /* ---------- 2. relatório único no pré-jogo ---------- */

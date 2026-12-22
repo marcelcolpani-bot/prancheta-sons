@@ -36,7 +36,7 @@ function kit2CardH(car){if(!car||car.ol)return "";const K=kitsOf(car),open=kitOp
 /* as 3 camisas no mesmo card da camisa da temporada, com a mesma arte */
 let KSLOT=0;
 {const _ko=kitOpts;kitOpts=function(car){if(KSLOT>0)try{return kitAlts(car,KSLOT)}catch(e){}return _ko.apply(this,arguments)}}
-{const _kc=kitCardH;kitCardH=function(car){if(!car||car.ol)return _kc.apply(this,arguments);let h;
+{const _kc=kitCardH;kitCardH=function(car){if(!car)return _kc.apply(this,arguments);let h;
   if(KSLOT>0){const k3=K3ON;K3ON=true;try{h=_kc.apply(this,arguments)}finally{K3ON=k3}
     const nm=KSLOT===1?"Segunda camisa":"Terceira camisa";h=h.replace(/Camisa oficial/i,nm).replace("Montar a minha","Montar a "+(KSLOT===1?"segunda":"terceira")).replace("Usar esta camisa","Usar como "+nm.toLowerCase())}
   else h=_kc.apply(this,arguments);
@@ -46,7 +46,7 @@ const k3TabsH=()=>`<div class="tabs sm k3T">${["Principal","Segunda","Terceira"]
 if(typeof kitHeroH==="function"){const _kh=kitHeroH;kitHeroH=function(car){if(!car||!(KSLOT>0))return _kh.apply(this,arguments);const k3=K3ON;K3ON=true;
   let h;try{h=_kh.apply(this,arguments)}finally{K3ON=k3}return h.replace(/Camisa oficial/i,KSLOT===1?"Segunda camisa":"Terceira camisa")}}
 
-kitOf=function(car){if(K3ON&&KSLOT>0&&car&&S&&car===S.car&&!car.ol){const K=kitsOf(car);return K[KSLOT]}return KITOF0.apply(this,arguments)};
+kitOf=function(car){if(K3ON&&KSLOT>0&&car&&S&&car===S.car){const K=kitsOf(car);return K[KSLOT]}return KITOF0.apply(this,arguments)};
 
 /* ---------- editor do mundo ---------- */
 let EDT="club",EDK=null,EDMSG="";
@@ -107,7 +107,7 @@ function edCardH(car){if(!car||car.ol)return "";edApply(car);const me=car.pais||
   if(a==="edLigR"&&car){const K=EDK||car.pais||"BR";Object.keys(car.lgN||{}).forEach(k=>{if(k.startsWith(K+":"))delete car.lgN[k]});edApply(car);EDMSG="Nomes originais de volta.";save();render();return true}
   if(a==="edEst"&&car){const t=val("edE").replace(/\s+/g," ").trim().slice(0,40);if(!edPay(car)){EDMSG="Faltam moedas pra essa troca.";render();return true}car.estN=t;EDMSG=t?"Estádio agora se chama "+t+".":"Nome do estádio apagado.";save();render();return true}
   return _c.apply(this,arguments)}}
-{const _vh=V.hub;V.hub=function(){try{if(S&&S.car)edApply(S.car)}catch(e){}let h;K3ON=htab==="car";try{h=_vh.apply(this,arguments)}finally{K3ON=false}try{if(!S||!S.car||S.mode!=="carr"||S.car.ol||htab!=="car")return h;const car=S.car,add=edCardH(car);{const a0=h.indexOf('class="card kitC');const i=a0>=0?h.indexOf("</h3>",a0):-1;if(i>0)h=h.slice(0,i+5)+k3TabsH()+h.slice(i+5)}
+{const _vh=V.hub;V.hub=function(){try{if(S&&S.car)edApply(S.car)}catch(e){}let h;K3ON=htab==="car";try{h=_vh.apply(this,arguments)}finally{K3ON=false}try{if(!S||!S.car||S.mode!=="carr"||htab!=="car")return h;const car=S.car,add=car.ol?"":edCardH(car);{const a0=h.indexOf('class="card kitC');const i=a0>=0?h.indexOf("</h3>",a0):-1;if(i>0)h=h.slice(0,i+5)+k3TabsH()+h.slice(i+5)}if(car.ol)return h;
   const m=h.match(/<details class="card fold( cust)?"/);if(m){const i=h.indexOf(m[0]);h=h.slice(0,i)+add+h.slice(i)}else{const j=h.lastIndexOf('<div class="dock">');h=j>0?h.slice(0,j)+add+h.slice(j):h+add}}catch(e){logE(e)}return h}}
 try{if(typeof document!=="undefined"&&document.head){const st=document.createElement("style");st.textContent=`
 .k2R{display:flex;gap:10px;justify-content:space-around;margin:4px 0 6px}.k2I{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.75}.k2I.on{opacity:1}.k2I small{font-size:11px}.k2I .kitS svg{width:58px;height:58px}

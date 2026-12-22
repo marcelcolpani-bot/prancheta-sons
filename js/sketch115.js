@@ -60,9 +60,12 @@ function k115Clube(R,car){
     const tip=[...estr.querySelectorAll(":scope > p")].map(p=>p.textContent).find(t=>/nível 1 ao 15/.test(t));
     const ft=cpx.querySelector(":scope > p.small");if(ft)ft.textContent="Toque num prédio pra ver e melhorar as áreas dele. Cada área vai do nível 1 ao 15 e o prédio muda de cara a cada 3 níveis. A estrutura é do clube: se você trocar de time, ela fica.";
     estr.remove()}
+  /* online: sem salário, bolso nem reputação. O técnico é só o rosto (22/dez) */
+  if(car&&car.ol){[bolso,vida].forEach(n=>n&&n.remove())}
   /* você, técnico */
   let tx=null;
-  if(bolso||vida||tec){tx=document.createElement("div");tx.className="card tecX";
+  if(car&&car.ol&&tec){tx=document.createElement("div");tx.className="card tecX";const f0=tec.querySelector("summary .tsp,summary img");tx.innerHTML=`<div class="tecXH">${f0?f0.outerHTML:""}<div><b>Seu técnico</b><span class="muted small">O rosto que aparece na beira do campo</span></div></div>`;const d=document.createElement("details");d.className="fold";d.innerHTML="<summary><b>Trocar o rosto</b></summary>";const G=tec.querySelector(".tecG");if(G)d.appendChild(G);tx.appendChild(d);tec.remove();const rf=money&&[...money.querySelectorAll(":scope > details.fold")].find(d=>/Você, técnico/.test(d.textContent));if(rf)rf.remove()}
+  else if(bolso||vida||tec){tx=document.createElement("div");tx.className="card tecX";
     const face=tec&&tec.querySelector("summary img"),repT=money&&[...money.querySelectorAll(".tiles4 > div")].find(d=>/Reputação/.test(d.textContent));
     const rep=repT?(repT.querySelector("b")||repT).textContent.trim():"";
     const vt=vida&&vida.querySelector(".vidaT"),vals=vt?[...vt.children].map(d=>[(d.querySelector("small")||d.firstChild||{}).textContent||"",(d.querySelector("b")||{}).textContent||""]):[];

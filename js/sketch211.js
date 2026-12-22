@@ -16,7 +16,7 @@ var M211={};
    /* 21/dez (Marcel): o tutorial ensina o lance. No 1º jogo da Taça vem UM lance guiado depois dos 72'; nos jogos seguintes da Taça vale a opção de lances normal
       (a Taça roda no formato de duelo contra bot, por isso vem antes da regra do duelo) */
    if(Sx.tut2&&Mx.tu2){if(Mx.tu2===1)return Mx.min>=72&&!Mx.tutL;return tqMode211()!==0}
-   if(Sx.mode==="duel"||!Sx.car)return false;
+   if(Sx.mode==="duel"?!Sx.dlOpp:!Sx.car)return false;/* 22/dez (Marcel): ranking, duelo e desafio também têm lance */
    const m=tqMode211();return m===2||(m===1&&big211(Mx))}
  M211.on=on211;
  /* attack com o rabo separado: a chance do seu time pode esperar o seu dedo */
@@ -142,7 +142,7 @@ var M211={};
  function hintN(){try{return +(localStorage.getItem("elastico-tqh")||0)}catch(e){return 9}}
  function hintUp(){try{localStorage.setItem("elastico-tqh",String(hintN()+1))}catch(e){}}
  function ovH(){const c=M.tqC,H=holderOf(c),g=c.geo;
-  return `<div class="tq211${c.fresh?" fr":""}" id="tqOv"><div class="tqSc"><span>${esc(typeof S!=="undefined"&&S&&S.car&&S.car.me?S.car.me:"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div><div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">${g.passes?"Lance!":({lado:"Cruzamento!",contra:"Contra-ataque!",longa:"Bola longa!",roubada:"Roubada!"}[c.r]||"Lance!")}</b><span class="tqSub">${esc(H.s.p.name)} ${g.cross&&!g.passes?"na linha de fundo":"com a bola"}${g.passes?" · "+g.passes+(g.passes>1?" passes":" passe"):""}</span></div>
+  return `<div class="tq211${c.fresh?" fr":""}" id="tqOv"><div class="tqSc"><span>${esc(typeof S!=="undefined"&&S&&S.car&&S.car.me?S.car.me:typeof M258!=="undefined"&&M258.meu?M258.meu():"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div><div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">${g.passes?"Lance!":({lado:"Cruzamento!",contra:"Contra-ataque!",longa:"Bola longa!",roubada:"Roubada!"}[c.r]||"Lance!")}</b><span class="tqSub">${esc(H.s.p.name)} ${g.cross&&!g.passes?"na linha de fundo":"com a bola"}${g.passes?" · "+g.passes+(g.passes>1?" passes":" passe"):""}</span></div>
    <div class="tqPitch">${svg211(c)}<div class="tqLbl" id="tqLbl"></div><div class="tqRes" id="tqRes"></div></div>
    <p class="tqHint">${g.cross&&!g.passes?`Arraste até um ponto da <b>área</b> pra cruzar. Quem estiver perto cabeceia ou chuta de primeira.`:c.fresh?`De primeira! Chute logo, antes do goleiro se ajeitar.`:hintN()<2?`Arraste até o <b>gol</b> pra chutar (perto da linha: colocado; no fundo da rede: forte)${g.passes<2?" ou até um <b>companheiro</b> pra passar":""}. Solte pra executar.`:`Arraste até o gol ou até um companheiro e solte.`}</p>
    <button class="tqAuto" data-act="tqGo" data-v="auto">Deixar no automático</button></div>`}

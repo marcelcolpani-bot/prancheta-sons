@@ -9,14 +9,14 @@ const V2DEF={
   ["ele","Elenco",e=>/^(Elenco|Relacionados|Fora da lista|Duelo com amigos)/.test(v2Txt(e))]],
  car:[["din","Dinheiro",e=>e.matches(".fnC")||!!e.querySelector(".tiles4")],
   ["est","Estrutura",e=>e.matches(".cpxC,.s17C,.mnC")],
-  ["tor","Torcida",e=>e.matches(".fanC,.kitC")],
-  ["voc","Você",e=>e.matches(".tecX,.edC")||/^(Personalizar|Regras da carreira|Histórico)/.test(v2Txt(e))]]};
+  ["tor","Torcida",e=>e.matches(".fanC")||(e.matches(".kitC")&&!S.car.ol)],
+  ["voc","Você",e=>e.matches(".tecX,.edC,.es258")||(e.matches(".kitC")&&S.car.ol)||/^(Personalizar|Regras da carreira|Histórico)/.test(v2Txt(e))]]};
 function v2Seg(root){if(!S||!S.car||scr!=="hub")return;const D=V2DEF[htab];if(!D||root.querySelector(".v2Seg"))return;
   const kids=[...root.children].filter(e=>e.matches(".card,details"));const cur=V2SEG[htab]||D[0][0];
   const used=D.map(d=>kids.filter(e=>d[2](e)));if(used.every(L=>!L.length))return;
   D.forEach((d,i)=>used[i].forEach(e=>{if(d[0]!==cur)e.classList.add("v2Off")}));
   const bar=document.createElement("div");bar.className="v2Seg";bar.setAttribute("role","tablist");
-  bar.innerHTML=D.filter((d,i)=>used[i].length).map(d=>`<button role="tab" data-act="v2seg" data-v="${d[0]}" aria-selected="${d[0]===cur}">${d[1]}</button>`).join("");
+  bar.innerHTML=D.filter((d,i)=>used[i].length).map(d=>`<button role="tab" data-act="v2seg" data-v="${d[0]}" aria-selected="${d[0]===cur}">${d[0]==="voc"&&S.car.ol?"Estilo":d[1]}</button>`).join("");
   const sub=root.querySelector(".nvSub");const first=used.flat().sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1)[0];
   if(sub)sub.after(bar);else if(first)first.before(bar)}
 function v2Help(root){if(scr!=="hub")return;root.querySelectorAll(".card p.small,.card p.muted").forEach(p=>{if(p.dataset.v2h||p.closest(".v2Dec,.v2Hero,.nvNd,.mk2W,.v2Tip"))return;const t=p.textContent.trim();

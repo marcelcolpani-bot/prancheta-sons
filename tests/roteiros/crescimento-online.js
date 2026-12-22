@@ -9,13 +9,13 @@ module.exports = Bot => {
   const pt = () => b.ev("ptBox(S.car).n");
   // treino do dia: grupo (1 pra cada) e individual (2 pra um), cada um com 1 grátis e 1 com anúncio; no máximo 4 por jogador
   b.ev("ordT=()=>squad(S).reduce((a,p)=>a+(p.dvs||0)*100+(p.dx||0),0)"); const tr = () => JSON.parse(b.ev("JSON.stringify([M256.trSt(S.car).g,M256.trSt(S.car).i.length])")).join(), so = () => b.ev("ordT()"), T = (a, k) => b.tap(a, d => d.v === k);
-  if (b.has("tr256ad")) b.fail("treino", "ofereceu o anúncio antes do grátis"); const e0 = so();
+  if (!b.tap("tr259") || b.scr() !== "tr259") b.fail("treino", "não abriu a tela de treino"); if (b.has("tr256ad")) b.fail("treino", "ofereceu o anúncio antes do grátis"); const e0 = so();
   if (!T("tr256", "g") || tr() !== "1,0" || so() <= e0) b.fail("grupo", "não treinou: " + tr()); const e1 = so(); b.click({ act: "tr256", v: "g" }); if (so() !== e1) b.fail("grupo", "treinou duas vezes de graça");
-  b.tap("tr256ad", d => d.v === "g"); if (b.scr() !== "ad" || so() !== e1) b.fail("anúncio", "não abriu, ou deu antes"); b.flush(); b.tap("adSkip"); if (tr() !== "2,0" || so() <= e1 || b.scr() !== "hub") b.fail("anúncio", "grupo: " + tr() + " " + b.scr());
+  b.tap("tr256ad", d => d.v === "g"); if (b.scr() !== "ad" || so() !== e1) b.fail("anúncio", "não abriu, ou deu antes"); b.flush(); b.tap("adSkip"); if (tr() !== "2,0" || so() <= e1 || b.scr() !== "tr259") b.fail("anúncio", "grupo: " + tr() + " " + b.scr());
   if (!T("tr256", "i") || tr() !== "2,1") b.fail("individual", "não treinou: " + tr()); const a1 = b.ev("M256.trSt(S.car).i[0]"), e2 = so(); b.ev(`M256.treina("i",true,${a1})`); if (so() !== e2 || tr() !== "2,1") b.fail("individual", "repetiu o jogador");
-  b.tap("tr256ad", d => d.v === "i"); b.flush(); b.tap("adSkip"); if (tr() !== "2,2" || b.ev("new Set(M256.trSt(S.car).i).size") !== 2) b.fail("individual", "anúncio: " + tr());
+  if (!b.tap("tr259n")) b.fail("individual", "sem o botão de escolher outro"); b.tap("tr256ad", d => d.v === "i"); b.flush(); b.tap("adSkip"); if (tr() !== "2,2" || b.ev("new Set(M256.trSt(S.car).i).size") !== 2) b.fail("individual", "anúncio: " + tr());
   const e3 = so(); for (const k of ["g", "i"]) { b.click({ act: "tr256ad", v: k }); if (b.scr() === "ad") b.fail("limite", "terceiro treino " + k); b.click({ act: "tr256", v: k }); } if (so() !== e3) b.fail("limite", "passou do limite do dia");
-  b.ev("OLSHIFT=SH0-2*864e5"); b.click({ act: "tr256", v: "g" }); if (so() !== e3) b.fail("relógio", "voltar a data liberou treino"); b.ev("OLSHIFT=SH0+864e5"); b.check("amanhã"); if (!b.has("tr256")) b.fail("treino", "não voltou no dia seguinte"); b.ev("OLSHIFT=SH0");
+  b.ev("OLSHIFT=SH0-2*864e5"); b.click({ act: "tr256", v: "g" }); if (so() !== e3) b.fail("relógio", "voltar a data liberou treino"); b.ev("OLSHIFT=SH0+864e5"); b.check("amanhã"); if (!b.has("tr256")) b.fail("treino", "não voltou no dia seguinte"); b.ev("OLSHIFT=SH0"); b.tap("tr259b"); if (b.scr() !== "hub") b.fail("treino", "voltar não voltou pro clube");
   // teto da temporada por jogador: garoto de muito potencial +6, 26 a 29 anos +3, acima de 32 +1; e o teto da média da divisão
   const lim = JSON.parse(b.ev(`(()=>{const o=S.car.div;S.car.div=0;const f=(a,pot)=>{const p=carP(S.car,"MEI",60,a);p.pot=pot;p.dvs=0;p.dx=0;const n=[];for(let i=0;i<400;i++)M256.addTp(S,p,2,n);return p.ovr-60};const r=[f(18,85),f(24,63),f(27,60),f(31,60),f(34,60)];S.car.div=o;return JSON.stringify(r)})()`)); if (lim.join() !== "6,3,3,2,1") b.fail("teto da temporada", lim.join());
   if (b.ev(`(()=>{const p=S.slots.find(z=>z.p).p,k=S.slots.map(z=>z.p&&z.p.ovr);S.slots.forEach(z=>{if(z.p)z.p.ovr=80});const r=M256.addTp(S,p,2,[]);S.slots.forEach((z,i)=>{if(z.p)z.p.ovr=k[i]});return r}  )()`) !== "div" && b.ev("olCap(S.car)[1]") <= 80) b.fail("teto", "treinou acima do limite");
@@ -39,8 +39,8 @@ module.exports = Bot => {
   // copas e fim de temporada
   b.ev("S.season.ko=S.season.ko||{};S.season.ko.opais=Object.assign(S.season.ko.opais||{br:[],rnd:[]},{won:true});M256.copas(S);M256.copas(S)"); if (b.ev("S.car.pk.filter(q=>/Copa do País/.test(q.why)).length") !== 1) b.fail("copa", "pacote da copa errado"); b.ev("delete S.season.ko.opais.won;S.car.pk=[];save()");
   // ranking: PT do Seu Clube, prêmio da semana por posição, mínimo de 5 jogos
-  b.ev("ptBox(S.car).n=50;save();go('home')"); b.tap("rkOpen"); if (!/50 PT/.test(b.html())) b.fail("ranking", "não mostra os PT do Seu Clube");
-  b.tap("ptGo", d => d.v === "olrk" && d.k === "ovr"); if (b.ev("ptBox(M206.olGet().S.car).n") !== 40) b.fail("ranking", "treino não gastou do Seu Clube: " + b.ev("ptBox(M206.olGet().S.car).n"));
+  b.ev("ptBox(S.car).n=50;save();go('home')"); b.tap("rkOpen"); if (!/50 PT/.test(b.html())) b.fail("ranking", "não mostra os PT do Seu Clube"); b.tap("tr259");
+  b.tap("ptGo", d => d.v === "olrk" && d.k === "ovr"); if (b.ev("ptBox(M206.olGet().S.car).n") !== 40) b.fail("ranking", "treino não gastou do Seu Clube: " + b.ev("ptBox(M206.olGet().S.car).n")); b.tap("tr259b"); if (b.scr() !== "rank") b.fail("ranking", "treino não voltou pro ranking");
   // ranking 257: 16 faixas, três abas, semana, dia e mês premiam uma vez só
   if (b.ev("RKF.length") !== 16 || b.ev("RKCAP.length") !== 16) b.fail("faixas", "não são 16"); if (!/Sua faixa/.test(b.html()) || !/Prêmios da semana/.test(b.html())) b.fail("ranking", "sem a tela nova");
   for (const t of ["hoje", "faixa", "sem"]) if (!b.tap("rk257t", d => d.v === t)) b.fail("abas", "sem " + t);

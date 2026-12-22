@@ -9,7 +9,7 @@ var M230={};
  if(typeof M211==="undefined")return;
  const PER=1100;
  function modeOn(){try{return M205&&M205.tqMode?M205.tqMode():1}catch(e){return 1}}
- function on(Sx,Mx){if(typeof S==="undefined"||typeof M==="undefined"||Sx!==S||Mx!==M)return false;if(!Sx||!Mx||Mx.done||Sx.mode==="duel"||!Sx.car)return false;return modeOn()>0}
+ function on(Sx,Mx){if(typeof S==="undefined"||typeof M==="undefined"||Sx!==S||Mx!==M)return false;if(!Sx||!Mx||Mx.done||(Sx.mode==="duel"?!Sx.dlOpp:!Sx.car))return false;return modeOn()>0}
  M230.on=on;
  const val=c=>{const t=((Date.now()-(c.t0||0))%(2*PER))/PER;return (t<1?t:2-t)*100};
  /* o motor (sketch211) guarda a cobrança em M.pkC; aqui ela vira pausa "pk" */
@@ -17,7 +17,7 @@ var M230={};
   try{if(Mx&&Mx.pkC){const c=Mx.pkC;if(Mx.done||!c.sh||!c.sh.p||c.sh.out){Mx.pkC=null}else if(Mx.paused!=="pk"){if(Mx.paused&&Mx.paused!=="tq")Mx.pkNext=Mx.paused;Mx.paused="pk";c.t0=Date.now()-Math.random()*PER}}}catch(e){logE(e)}return r};
  function gkOf(c){return c.gk&&c.gk.p&&!c.gk.out?c.gk.p:null}
  function ovH(){const c=M.pkC,p=c.sh.p,g=gkOf(c),w=typeof penW==="function"?penW(p):8;
-  return `<div class="tq211 pk230" id="pkOv"><div class="tqSc"><span>${esc(S.car&&S.car.me?S.car.me:"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div>
+  return `<div class="tq211 pk230" id="pkOv"><div class="tqSc"><span>${esc(S.car&&S.car.me?S.car.me:typeof M258!=="undefined"&&M258.meu?M258.meu():"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div>
    <div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">Pênalti!</b><span class="tqSub">${esc(p.name)} vai bater · finalização ${p.a.FIN} · goleiro ${g?esc(g.short||g.name)+" ("+g.a.GOL+")":"improvisado"}</span></div>
    <div class="pk230Box">
     <div class="pkMeter"><i class="pkG" style="left:${PKC-w}%;width:${2*w}%"></i><i class="pkRed l" style="width:${PKLO}%"></i><i class="pkRed r" style="left:${PKHI}%;width:${100-PKHI}%"></i><b id="pk230N" style="left:0%"></b><span class="pkLab l">fraco</span><span class="pkLab r">forte</span></div>

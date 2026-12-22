@@ -9,7 +9,7 @@
  const withOpen=(fn)=>{const ss=S&&S.season;if(!ss)return fn();const st=ss.step;ss.step=0;try{return fn()}finally{ss.step=st}};
  const _kc=kitCardH;kitCardH=function(car){if(!isOl(car))return _kc.apply(this,arguments);
   let h=withOpen(()=>_kc.call(this,car));
-  try{const eq=typeof ljEq==="function"?ljEq("kit"):null,own=(typeof LJC!=="undefined"?LJC:[]).filter(x=>x.k==="kit"&&ljOwn(x.id));
+  try{const sl=typeof KSLOT!=="undefined"?KSLOT:0,k2=sl?(car.kits||[])[sl-1]:null,eq=sl?(k2&&k2.lj&&ljOwn(k2.lj)?ljItem(k2.lj):null):typeof ljEq==="function"?ljEq("kit"):null,own=(typeof LJC!=="undefined"?LJC:[]).filter(x=>x.k==="kit"&&ljOwn(x.id));
    const cur=kitOf(car);
    const row=`<div class="olK"><button class="olKb${eq?"":" on"}" data-act="olKit" data-v=""><span class="kitS">${shirtSvg(cur)}</span><small>Cores do clube</small></button>${own.map(x=>`<button class="olKb${eq&&eq.id===x.id?" on":""}" data-act="olKit" data-v="${esc(x.id)}">${itImg(x)}<small>${esc(x.n)}</small></button>`).join("")}</div>
     ${own.length?"":`<p class="small muted" style="margin:6px 0 0">As camisas que você comprar na loja aparecem aqui.</p>`}`;
@@ -18,10 +18,10 @@
   }catch(e){logE(e)}return h};
  const _ca=clubAct;clubAct=function(a,v,b){const car=S&&S.car;
   if(isOl(car)){
-   if(a==="olKit"){try{ljEquip(v||null,"kit");if(typeof sfxOk==="function")sfxOk();save();render()}catch(e){logE(e)}return true}
+   if(a==="olKit"){try{if(typeof KSLOT!=="undefined"&&KSLOT>0){kitsOf(car);const q=car.kits[KSLOT-1];if(v&&ljOwn(v))q.lj=v;else delete q.lj}else ljEquip(v||null,"kit");if(typeof sfxOk==="function")sfxOk();save();render()}catch(e){logE(e)}return true}
    if(a==="kitPick"||a==="kitE"||a==="kitSave"){const r=withOpen(()=>_ca.apply(this,arguments));
     /* escolheu um modelo nas cores do clube: sai da camisa da loja pra ele aparecer em campo */
-    if(a!=="kitE"){try{ljEquip(null,"kit")}catch(e){}render()}return r}}
+    if(a!=="kitE"&&!(typeof KSLOT!=="undefined"&&KSLOT>0)){try{ljEquip(null,"kit")}catch(e){}render()}return r}}
   return _ca.apply(this,arguments)};
  try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=`
  .olK{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory}
