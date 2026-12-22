@@ -12,10 +12,7 @@
  const _d=escDraw;escDraw=function(f,pt,sy,si,c1,c2,w){let h=_d.apply(this,arguments);try{
   h=h.replace(/<i class="eS" style="([^"]*)"><\/i>/,(m,st)=>{const k=st.match(/background:(#[0-9A-Fa-f]{6});/);if(!k)return m;const cor=CUR||k[1];st=st.replace(k[0],`background:${cor};`);
    const F=pt?[c1,c2].concat(ESC3?[ESC3]:[]):[c1];let o="";
-   if(pt&&CUR||F.some(c=>colDist(c,cor)<(pt?120:70))){const p=(st.match(/-webkit-mask-position:([\d.]+)% ([\d.]+)%/)||[]),im=(st.match(/-webkit-mask-image:(url\([^)]+\))/)||[])[1];
-    if(p[1]!=null&&im){const e="var(--sc)",P=[[1,0],[-1,0],[0,1],[0,-1],[.7,.7],[.7,-.7],[-.7,.7],[-.7,-.7]].map(([x,y])=>`calc(${p[1]}% + ${e}*${x}) calc(${p[2]}% + ${e}*${y})`).join(","),I=P.replace(/calc\([^,]*?\) calc\([^,]*?\)(?=,|$)/g,im);
-     const s2=st.replace(`background:${cor};`,`background:${lum(cor)>120?"#10151B":"#F3F6F9"};`).replace(/(-webkit-)?mask-image:[^;]+;/g,"").replace(/(-webkit-)?mask-position:[^;]+;?/g,"").replace(/;?$/,";");
-     o=`<i class="eS eSC" style="${s2}-webkit-mask-image:${I};mask-image:${I};-webkit-mask-position:${P};mask-position:${P}"></i>`}}
+   if(pt&&CUR||F.some(c=>colDist(c,cor)<(pt?120:70)))o=`<i class="eS eSC" style="${st.replace(/simbolos(\d?)\.webp/g,"simbolos$1C.webp").replace(`background:${cor};`,`background:${lum(cor)>120?"#0C1015":"#F6F8FA"};`)}"></i>`;
    return o+`<i class="eS" style="${st}"></i>`})}catch(e){}return h};
  const _h=escH;escH=function(nm){const a=arguments;return com(corDe(nm),()=>_h.apply(this,a))};
  /* editor e fundação: a peça mostrada segue a cor escolhida ali */
@@ -37,5 +34,5 @@
   return _a.apply(this,arguments)}}
  if(typeof carNew==="function"){const _w=carNew;carNew=function(){const F=typeof setup!=="undefined"&&setup&&setup.olc?setup.olFund:null,sc=F&&setup.olz&&setup.olz.sc,c=_w.apply(this,arguments);if(sc&&c&&c.me===F.n)c.sCor={[limpo(c.me)]:sc};return c}}
  if(typeof czRename==="function"){const _r=czRename;czRename=function(car){const o=car&&car.me,r=_r.apply(this,arguments);try{if(car&&car.me!==o&&car.sCor&&car.sCor[limpo(o)])car.sCor[limpo(car.me)]=car.sCor[limpo(o)]}catch(e){logE(e)}return r}}
- if(typeof document!=="undefined"&&document.head&&document.createElement){const s=document.createElement("style");s.textContent=".esc .eSC{--sc:max(.8px,calc(var(--w)*.026));clip-path:inset(calc(var(--sc)*1.1))}.pc.pcA{background:#1b222b;color:#E9EEF3;font-weight:700;font-size:12px}";document.head.appendChild(s)}
+ if(typeof document!=="undefined"&&document.head&&document.createElement){const s=document.createElement("style");s.textContent=".esc .eSC{transform:scale(1.18)}.pc.pcA{background:#1b222b;color:#E9EEF3;font-weight:700;font-size:12px}";document.head.appendChild(s)}
 }catch(e){try{logE(e)}catch(x){}}})();
