@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Elástico FC · abertura do jogo</title><style>
+@font-face{font-family:"Space Grotesk";font-weight:600 900;src:url(../fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600 900;src:url(../fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#05070A;display:grid;place-items:center;overflow:hidden}canvas{grid-area:1/1;max-width:100vw;max-height:100vh}</style></head><body><canvas id="cena"></canvas><canvas id="logo"></canvas>
+<script src="cena.js"></script><script src="logo-config.js"></script><script>LOGO.nome=LOGO.nome.toUpperCase()</script><script src="logo.js"></script><script src="roteiro-motion1.js"></script><script>
+const q=new URLSearchParams(location.search),V=innerHeight>innerWidth,W=+q.get("w")||(V?540:960),H=+q.get("h")||(V?960:540),cv=document.getElementById("cena"),lg=document.getElementById("logo"),cj=document.createElement("canvas");[cv,lg,cj].forEach(c=>{c.width=W;c.height=H});
+const cena=ELCena.criar(cv,{modo:"fundo",roteiro:ELJogo.roteiro}),pronto=Promise.all([ELLogo.pronto,ELJogo.pronto]);window.pronto=pronto.then(()=>1);
+window.quadro=(t,tipo,ql)=>{cena.desenhar(t);const g=cj.getContext("2d");g.drawImage(cv,0,0);ELJogo.camada(lg,t);g.drawImage(lg,0,0);return cj.toDataURL(tipo||"image/jpeg",ql||.96)};
+if(q.get("parado")!=="1")pronto.then(()=>{const t0=performance.now(),l=n=>{const t=2.37+((n-t0)/1000)%5.63;cena.desenhar(t);ELJogo.camada(lg,t);requestAnimationFrame(l)};requestAnimationFrame(l)});
+</script></body></html>

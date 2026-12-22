@@ -148,3 +148,7 @@ html body .pkKeeper{background:url(../img/seq/seq-goleiro-1.webp) center bottom/
 
 /* 21/dez: botão "sem terceira cor" nas paletas */
 .pc.pcN{background:repeating-linear-gradient(45deg,#1b222b 0 6px,#28323d 6px 12px);color:#E9EEF3;font-weight:800;font-size:16px;line-height:1}
+/* pacote visual (22/dez): fotos com sol são mais claras, o texto por cima ganha sombra */
+.gsc.gPhoto .gTx{text-shadow:0 1px 3px rgba(5,10,14,.9),0 0 18px rgba(5,10,14,.75)}
+.gsc.gPhoto .gTx b{text-shadow:0 2px 2px rgba(5,10,14,.75),0 0 26px rgba(5,10,14,.9)}
+.gsc.gPhoto .gTx .gTag{text-shadow:none}

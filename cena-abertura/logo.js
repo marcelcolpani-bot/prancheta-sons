@@ -17,7 +17,7 @@ function rastro(g,W,H,t,cx,cy){const V=W<H,a=ELCena.VIRADA-.62,b=ELCena.VIRADA;i
  const B=(p0,p1,p2,p3,u)=>{const v=1-u;return p0*v*v*v+3*p1*v*v*u+3*p2*v*u*u+p3*u*u*u},pt=u=>{const s=u<.5?0:3,q=u<.5?u*2:(u-.5)*2;return[0,1].map(i=>B(P[s][i],P[s+1][i],P[s+2][i],P[s+3][i],q))};
  g.save();g.globalCompositeOperation="lighter";g.lineCap="butt";const N=110,cau=.55;for(let j=0;j<N;j++){const u0=p-cau*(1-j/N),u1=p-cau*(1-(j+1.04)/N);if(u1<=0)continue;const A=pt(cl(u0)),Z=pt(cl(u1)),q=(j/N)**1.6*fa;[[.050,.10,C().cor],[.018,.36,C().cor],[.0062,.95,"#EFFFFB"]].forEach(([w,o,c])=>{g.strokeStyle=c;g.globalAlpha=o*q;g.lineWidth=Math.min(W,H)*w*(.35+.65*j/N);g.beginPath();g.moveTo(...A);g.lineTo(...Z);g.stroke()})}g.restore()}
 function desenhar(cv,t){const W=cv.width,H=cv.height,V=W<H,g=cv.getContext("2d");g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);const x=t-ELCena.VIRADA,A=arte(W,H),cx=W/2,cy=H*(V?.352:.425);
- rastro(g,W,H,t,cx,cy);if(x<0)return;
+ rastro(g,W,H,t,cx,cy);if(x<0)return;papel(g,W,H,x,false);
  const e=exp(x/.42),esc=(1.42-.42*e)*(1+.028*cl(x/3)),op=cl(x/.09);
  g.save();g.globalAlpha=.42*sv(0,.4,x);const R=A.w*.60;g.translate(cx,cy+A.h*.06);g.scale(1,.40);const s=g.createRadialGradient(0,0,0,0,0,R);s.addColorStop(0,"rgba(4,9,14,.92)");s.addColorStop(.55,"rgba(4,9,14,.55)");s.addColorStop(1,"rgba(4,9,14,0)");g.fillStyle=s;g.fillRect(-R,-R,R*2,R*2);g.restore();
  /* clarão atrás do nome */
@@ -29,6 +29,9 @@ function desenhar(cv,t){const W=cv.width,H=cv.height,V=W<H,g=cv.getContext("2d")
  if(A.tam){const l=sv(.18,.62,x),y=A.y2-A.h/2,x0=A.w2/2+A.t2*.45,len=(A.w*.30)*l;g.globalAlpha=op*l;[1,-1].forEach(d=>{const q=g.createLinearGradient(d*x0,0,d*(x0+len),0);q.addColorStop(0,A.cor);q.addColorStop(1,"rgba(46,230,196,0)");g.fillStyle=q;g.shadowColor=A.cor;g.shadowBlur=A.tam*.06;g.fillRect(Math.min(d*x0,d*(x0+len)),y-A.tam*.012,len,A.tam*.024)})}
  g.restore();
  /* faíscas da batida */
- g.save();g.globalCompositeOperation="lighter";for(let i=0;i<46;i++){const r=n=>{const v=Math.sin(i*127.1+n*311.7)*43758.5453;return v-Math.floor(v)},vd=.7+r(4)*1.1;if(x>vd)continue;const an=r(1)*6.283,vel=(.25+r(2)*.75)*W*(V?.62:.36)*(1-Math.exp(-x*2.6)),px=cx+Math.cos(an)*vel,py=cy+Math.sin(an)*vel*.55+x*x*H*.035,s=(1+r(3)*2.2)*Math.min(W,H)/1080*1.5;g.globalAlpha=(1-x/vd)**1.5*.9;g.fillStyle=i%3?C().cor:"#FFFFFF";g.beginPath();g.arc(px,py,s,0,7);g.fill()}g.restore()}
-window.ELLogo={desenhar,pronto};
+ g.save();g.globalCompositeOperation="lighter";for(let i=0;i<46;i++){const r=n=>{const v=Math.sin(i*127.1+n*311.7)*43758.5453;return v-Math.floor(v)},vd=.7+r(4)*1.1;if(x>vd)continue;const an=r(1)*6.283,vel=(.25+r(2)*.75)*W*(V?.62:.36)*(1-Math.exp(-x*2.6)),px=cx+Math.cos(an)*vel,py=cy+Math.sin(an)*vel*.55+x*x*H*.035,s=(1+r(3)*2.2)*Math.min(W,H)/1080*1.5;g.globalAlpha=(1-x/vd)**1.5*.9;g.fillStyle=i%3?C().cor:"#FFFFFF";g.beginPath();g.arc(px,py,s,0,7);g.fill()}g.restore();papel(g,W,H,x,true)}
+/* papel picado que sobe dos dois lados na entrada do nome */
+const rn=(i,n)=>{const v=Math.sin(i*127.1+n*311.7)*43758.5453;return v-Math.floor(v)};
+function papel(g,W,H,x,fr){if(x<0)return;const V=W<H,m=Math.min(W,H);g.save();for(let i=0;i<340;i++){if((rn(i,9)>.72)!==fr)continue;const pr=.45+rn(i,1)*1.1+(fr?.7:0),lado=rn(i,2)>.5?1:-1,x0=W*(.5+lado*(.56+.2*rn(i,3))),y0=H*(.62+.25*rn(i,4)),vx=-lado*W*(.45+1.5*rn(i,5))*(V?1:.8),vy=-H*(.75+.75*rn(i,6)),dr=1.9,s=(1-Math.exp(-dr*x))/dr,px=x0+vx*s+Math.sin(x*(2+3*rn(i,7))+i)*W*.02,py=y0+vy*s+H*.17*pr*x*x*.62+H*.05*x;if(py>H*1.05||py<-H*.05)continue;const a=x*(3+6*rn(i,8))+i,c=Math.cos(a),r=i+x*1.5,w=m*.014*pr,h=m*.024*pr;g.setTransform(Math.cos(r),Math.sin(r),-Math.sin(r)*c,Math.cos(r)*c,px,py);g.globalAlpha=(fr?.8:.95)*cl(x*12);g.fillStyle=(LOGO.papel||["#2EE6C4","#F4FBFF","#9FD8FF","#17A98F"])[i%4];g.fillRect(-w/2,-h/2,w,h);if(c>.75){g.fillStyle="rgba(255,255,255,.5)";g.fillRect(-w/2,-h/2,w,h)}}g.restore()}
+window.ELLogo={desenhar,pronto,arte,papel};
 })();
