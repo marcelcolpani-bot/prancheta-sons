@@ -1,21 +1,27 @@
 /* sketch 152 (14/dez): tutorial guiado de verdade (Marcel: "guiando o olhar do jogador, escurecendo a tela e literalmente
    ensinando"). No 1º jogo da Taça a tela escurece e só o botão da vez fica aceso, com uma frase curta. A história:
-   começa tocando a bola contra um time que pressiona, perde o 1º tempo, no intervalo o tutorial leva até a Tática,
-   troca pro contra-ataque e o 2º tempo vira (o roteiro de virada do sketch 94 garante). Jogo em velocidade lenta. */
+   começa cruzando a bola contra um time fechado, perde o 1º tempo, no intervalo o tutorial leva até a Tática e troca
+   pra posse de bola: quem está atrás vai pra cima, e o jogo vira (roteiro do sketch 94). Aos 70', na frente e com o rival
+   se abrindo, o tutorial ensina a outra metade: fechar com retranca e contra-ataque. Jogo em velocidade lenta.
+   21/dez (Marcel): antes ele ensinava a se fechar perdendo, que é o contrário do futebol e do que o jogo faz agora. */
 const CM={on:false,id:null,el:null,hold:false};
 const cmT=()=>typeof TC!=="undefined"&&TC&&TC.round===0;
 const cmM=()=>cmT()&&typeof M!=="undefined"&&M&&M.tu2===1&&scr==="match";
 const CMSTEPS=[
- {id:"adv",when:()=>cmT()&&scr==="tut2"&&TC.step==="abre",sel:".tcOp .advG",ok:"Entendi",t:"Esse é o seu primeiro adversário. Olhe o plano que ele mais usa: <b>pressão alta</b>. Ele sobe pra roubar a bola."},
- {id:"posse",when:()=>cmT()&&scr==="tut2"&&TC.step==="abre"&&!TC.plan,sel:'[data-act="tcPlan"][data-v="posse"]',t:"Vamos começar tocando a bola. Toque em <b>Posse de bola</b>."},
+ {id:"adv",when:()=>cmT()&&scr==="tut2"&&TC.step==="abre",sel:".tcOp .advG",ok:"Entendi",t:"Esse é o seu primeiro adversário. Olhe o plano que ele mais usa: <b>retranca e contra-ataque</b>. Ele fica atrás e espera o seu erro."},
+ {id:"posse",when:()=>cmT()&&scr==="tut2"&&TC.step==="abre"&&!TC.plan,sel:'[data-act="tcPlan"][data-v="area"]',t:"Vamos começar cruzando na área. Toque em <b>Bola na área</b>."},
  {id:"kick",when:()=>cmT()&&scr==="tut2"&&TC.step==="abre"&&!!TC.plan,sel:'[data-act="tcKick"]',t:"Plano escolhido. Agora é com o time: <b>comece o jogo</b>."},
  {id:"sb",when:()=>cmM()&&!M.paused&&!fx&&M.min<=10,sel:".sb",ok:"Bora",pause:1,t:"Aqui fica o placar. O jogo roda sozinho e para em 3 momentos pra você decidir: aos 25 minutos, no intervalo e aos 70."},
  {id:"grito",when:()=>cmM()&&M.paused==="p1"&&!(M.shP&&Object.keys(M.shP).some(k=>/^p1/.test(k))),sel:'.shG.best',t:"Parada técnica. Dá pra dar um grito pro time, e ele vale nos 10 minutos seguintes. Toque no grito <b>indicado</b> pro placar de agora."},
  {id:"volta1",when:()=>cmM()&&M.paused==="p1",sel:'[data-act="resume"]',t:"Grito dado. <b>Volte pro jogo</b>."},
- {id:"tat",when:()=>cmM()&&M.paused==="ht"&&tab!=="tat"&&!TC.cmPl,sel:'[data-act="tab"][data-v="tat"]',t:"Intervalo, e vocês estão perdendo. A pressão deles rouba a bola no seu toque curto. Vamos mudar: toque em <b>Tática</b>."},
- {id:"ret",when:()=>cmM()&&M.paused==="ht"&&tab==="tat"&&!TC.cmPl,sel:'[data-act="plan"][data-v="retranca"]',t:"Contra quem sobe pra pressionar, o contra-ataque funciona: eles deixam espaço nas costas. Toque em <b>Retranca e contra-ataque</b>."},
+ {id:"tat",when:()=>cmM()&&M.paused==="ht"&&tab!=="tat"&&!TC.cmPl,sel:'[data-act="tab"][data-v="tat"]',t:"Intervalo, e vocês estão perdendo. Eles se fecharam e os cruzamentos morrem na zaga. <b>Quem está atrás vai pra cima</b>: toque em <b>Tática</b>."},
+ {id:"ret",when:()=>cmM()&&M.paused==="ht"&&tab==="tat"&&!TC.cmPl,sel:'[data-act="plan"][data-v="posse"]',t:"Contra time fechado, o que funciona é trocar passe até abrir espaço. Toque em <b>Posse de bola</b>."},
  {id:"volta2",when:()=>cmM()&&M.paused==="ht"&&!!TC.cmPl,sel:'[data-act="resume"]',t:"Plano trocado. <b>Volte pro jogo</b> e veja a diferença."},
- {id:"vira",when:()=>cmM()&&M.paused==="p2",sel:".sb",ok:"Boa",t:"Olha o placar. Mudar no intervalo é o que vira um jogo. Daqui até o fim é com você."},
+ {id:"vira",when:()=>cmM()&&M.paused==="p2"&&M.gf>M.ga,sel:".sb",ok:"E agora?",t:"Virou! Agora quem precisa do gol são eles: saíram da retranca e vêm na <b>pressão alta</b>."},
+ {id:"vira0",when:()=>cmM()&&M.paused==="p2"&&M.gf<=M.ga,sel:".sb",ok:"Boa",t:"Seu time cresceu depois da mudança. Continue em cima: daqui até o fim é com você."},
+ {id:"tat2",when:()=>cmM()&&M.paused==="p2"&&M.gf>M.ga&&tab!=="tat"&&!TC.cmPl2,sel:'[data-act="tab"][data-v="tat"]',t:"<b>Quem está na frente não precisa se expor.</b> Toque em <b>Tática</b> de novo."},
+ {id:"fecha",when:()=>cmM()&&M.paused==="p2"&&M.gf>M.ga&&tab==="tat"&&!TC.cmPl2,sel:'[data-act="plan"][data-v="retranca"]',t:"Eles subiram e deixaram espaço nas costas. Toque em <b>Retranca e contra-ataque</b>: fecha a casa e sai na velocidade."},
+ {id:"volta3",when:()=>cmM()&&M.paused==="p2"&&!!TC.cmPl2,sel:'[data-act="resume"]',t:"Pronto. <b>Volte pro jogo</b>: daqui até o fim é com você."},
  {id:"lance",when:()=>cmM()&&M.paused==="tq"&&!!M.tqC,sel:"#tqOv .tqPitch",t:"<b>Lance de perigo!</b> Nas chances boas o jogo para e quem chuta é você. <b>Arraste a bola até o gol</b>, longe do goleiro (o laranja). Perto da linha sai colocado, no fundo da rede sai forte. Dentro do gol a mira fica fina, olhe a lupa. Também dá pra arrastar até um companheiro pra tocar."}
 ];
 function cmDone(id){TC&&((TC.cmD=TC.cmD||{})[id]=1)}
@@ -38,13 +44,13 @@ function cmUpdate(){if(typeof document==="undefined"||!document.querySelector||!
     const R=o.querySelector(".cmR");set(R,x0,y0,x1-x0,y1-y0);
     /* sem botão "ok", o próprio alvo é o botão: o anel deixa o toque passar */
     R.style.pointerEvents="none";
-    const P=o.querySelector(".cmP"),n=CMSTEPS.indexOf(s)+1;o.querySelector(".cmN").textContent=`Passo ${n} de ${CMSTEPS.length}`;o.querySelector(".cmX").innerHTML=s.t;
+    const P=o.querySelector(".cmP"),LS=CMSTEPS.filter(x=>x.id!=="vira0"),n=(s.id==="vira0"?LS.findIndex(x=>x.id==="vira"):LS.indexOf(s))+1;o.querySelector(".cmN").textContent=`Passo ${n} de ${LS.length}`;o.querySelector(".cmX").innerHTML=s.t;
     const ok=o.querySelector(".cmOk");ok.style.display=s.ok?"block":"none";ok.textContent=s.ok||"";
     /* também bloqueia o próprio alvo quando o passo é de ler (tem "ok") */
     R.style.pointerEvents=s.ok?"auto":"none";
     const below=y1+16,ph=P.offsetHeight||150;P.style.top=(below+ph<H-12?below:Math.max(12,y0-16-ph))+"px"})}
 /* o toque no alvo conclui o passo (deixa o clique seguir pro jogo) */
-if(typeof document!=="undefined"&&document.addEventListener)document.addEventListener("click",e=>{if(!CM.on||!CM.el)return;const s=cmStep();if(!s||s.ok)return;if(CM.el.contains(e.target)){cmDone(s.id);if(s.id==="ret")TC.cmPl=1;setTimeout(cmUpdate,30)}},true);
+if(typeof document!=="undefined"&&document.addEventListener)document.addEventListener("click",e=>{if(!CM.on||!CM.el)return;const s=cmStep();if(!s||s.ok)return;if(CM.el.contains(e.target)){cmDone(s.id);if(s.id==="ret")TC.cmPl=1;if(s.id==="fecha")TC.cmPl2=1;setTimeout(cmUpdate,30)}},true);
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document!=="undefined"){if(cmT()){setTimeout(cmUpdate,0);setTimeout(cmUpdate,350)}else cmHide()}}catch(e){logE(e)}return r}}
 if(typeof window!=="undefined"&&window.addEventListener){window.addEventListener("resize",()=>{if(CM.on)cmUpdate()});window.addEventListener("scroll",()=>{if(CM.on)cmUpdate()},{passive:true})}
 /* o jogo não anda enquanto um passo de leitura está na tela */

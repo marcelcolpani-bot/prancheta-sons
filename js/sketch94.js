@@ -5,7 +5,7 @@
    No máximo 2 intervenções de ensino por jogo; a final não tem nenhuma. Velocidade rápida por padrão. Nada vai pra carreira nem pro duelo. */
 /* sketch 96: a Taça é o tutorial e pode ser fácil (Marcel, 26/nov). Força crescente: 1º jogo roteirizado, depois 68, 70 e o grupo decide a 4ª.
    Isso vale só pros times da Taça; a dificuldade do jogo de verdade não muda. */
-const TCO=[["Unidos do Teste",72,"pressao","4-4-2"],["Atlético Demonstração",68,"posse","4-2-3-1"],["Real Amistoso",70,"retranca","5-3-2"]];
+const TCO=[["Unidos do Teste",72,"retranca","4-4-2"],["Atlético Demonstração",68,"posse","4-2-3-1"],["Real Amistoso",70,"pressao","4-4-2"]];
 const TCME="Elástico FC",TCR1=["retranca","area","posse"];
 let TC=null;
 const tcSpec=i=>{const b=TCO[i];return [b[0],b[1],b[2],b[3],b[0]]};
@@ -121,16 +121,22 @@ function tcTeach(){if(!TC||!M||!M.tu2||!M.paused||M.alert)return "";const n=TC.r
    (plano, formação, ajuste fino ou substituição), o 2º tempo vira. Só no 1º jogo; os outros ficam abertos.
    Como: força de finalização do motor (A.tf) e, se o acaso não resolver, um lance a mais pelo próprio motor (attack). */
 const tcSnap=X=>JSON.stringify([X.form,X.ins,X.slots.map(z=>z.p&&z.p.id)]);
-function tcForce(us,alvo){const A=us?S:M.opp,D=us?M.opp:S,t0=A.tf;A.tf=8;try{for(let k=0;k<40&&!alvo();k++)attack(A,D,prof(A),prof(D),M,us,M.min-R(0,3),"fk")}finally{A.tf=t0}}
+function tcForce(us,alvo,livre){const A=us?S:M.opp,D=us?M.opp:S,t0=A.tf;A.tf=8;try{/* livre: gol de bola rolando, do jeito do plano do time (antes era sempre falta direta, e a análise do jogo falava em bola parada) */
+  if(livre)for(let k=0;k<40&&!alvo();k++){const p0=M.pkC;attack(A,D,prof(A),prof(D),M,us,M.min-R(0,3));if(M.pkC&&!p0)M.pkC=null}
+  for(let k=0;k<40&&!alvo();k++)attack(A,D,prof(A),prof(D),M,us,M.min-R(0,3),"fk")}finally{A.tf=t0}}
 {const _st1=stepTick;stepTick=function(X,Mm){if(!(TC&&Mm&&Mm.tu2===1&&X===S))return _st1.apply(this,arguments);
   const O=Mm.opp,t=Mm.tick+1;
   if(t===10&&Mm.tcHt!=null)Mm.tcVira=tcSnap(S)!==Mm.tcHt;
-  if(t<=9){S.tf=0.15;O.tf=Mm.ga>0?0.12:0.5}else if(Mm.tcVira){S.tf=2.6;O.tf=t>=15?0.05:0.35}else{S.tf=1;O.tf=1}
+  if(t<=9){S.tf=0.15;O.tf=Mm.ga>0?0.12:0.5}else if(Mm.tcVira){S.tf=Mm.gf>Mm.ga?0.6:2.6;O.tf=t>=15?0.05:0.12}else{S.tf=1;O.tf=1}
   const r=_st1.apply(this,arguments);
-  try{if(t===3&&Mm.ga===0)tcForce(false,()=>Mm.ga>0);
-    if(t===8&&Mm.gf>=Mm.ga){const g=Mm.gf;tcForce(false,()=>Mm.ga>g)}
+  try{if(t===3&&Mm.ga===0)tcForce(false,()=>Mm.ga>0,1);
+    if(t===8&&Mm.gf>=Mm.ga){const g=Mm.gf;tcForce(false,()=>Mm.ga>g,1)}
+    if(t===9&&Mm.gf>=Mm.ga)tcForce(false,()=>Mm.ga>Mm.gf,1); /* o intervalo é sempre perdendo: é a aula */
     if(t===9){Mm.tcHt=tcSnap(S);Mm.tcH={shU:Mm.stats.shU,shT:Mm.stats.shT,xgf:Mm.xgf,xga:Mm.xga,gf:Mm.gf,ga:Mm.ga,form:S.form,plan:planOf(S.ins,S,true)||"",subs:Mm.subs||0}}
-    if(Mm.tcVira&&t===13&&Mm.gf<=Mm.ga){const g=Mm.gf;tcForce(true,()=>Mm.gf>g)}
+    if(t===10)Mm.tcAf={form:S.form,plan:planOf(S.ins,S,true)||"",subs:Mm.subs||0};
+    /* 21/dez (Marcel): quem perde vai pra cima, quem ganha fecha. A virada sai antes dos 70', pra dar tempo de ensinar a segunda metade */
+    if(Mm.tcVira&&t>=11&&t<=13&&Mm.gf<=Mm.ga&&(t!==12||Mm.gf<Mm.ga)){const g=Mm.gf;tcForce(true,()=>Mm.gf>g,1)}
+    if(Mm.tcVira&&t===14&&Mm.gf>Mm.ga&&!Mm.done){O.plan="pressao";O.ins=planIns("pressao");setRoles(O);O.fixed=[];Mm.log.unshift({m:Mm.min,c:"opp",t:"O técnico do "+O.name+" precisa do empate e mandou o time pra cima: agora vêm na pressão alta"})}
     if(Mm.tcVira&&t>=16&&Mm.gf<=Mm.ga)tcForce(true,()=>Mm.gf>Mm.ga)}catch(e){logE(e)}
   if(Mm.done||t>=18){S.tf=1;O.tf=1}
   return r}}
@@ -140,9 +146,9 @@ function tcForce(us,alvo){const A=us?S:M.opp,D=us?M.opp:S,t0=A.tf;A.tf=8;try{for
 {const _de=dlEnd;dlEnd=function(){const op=S&&S.dlOpp;if(!op||!op.tc||!TC)return _de.apply(this,arguments);const n=TC.round,oi=TC.oi;
   const pls=TC.cur.plans.length?TC.cur.plans:[TC.cur.plan0||"livre"],nm=k=>k==="livre"?"plano ajustado à mão":tcPN(k);
   if(n===0){const h=M.tcH;let fb="";
-    if(h){const mud=[];if(S.form!==h.form)mud.push("a formação para "+S.form);const p=planOf(S.ins,S,true)||"";if(p!==h.plan)mud.push(p?"o plano para "+tcPN(p).toLowerCase():"o ajuste fino do plano");if((M.subs||0)>h.subs)mud.push(pl((M.subs||0)-h.subs,"substituição","substituições"));
+    if(h){const mud=[];const af=M.tcAf||{form:S.form,plan:planOf(S.ins,S,true)||"",subs:M.subs||0};if(af.form!==h.form)mud.push("a formação para "+af.form);const p=af.plan,pf=planOf(S.ins,S,true)||"";if(p!==h.plan)mud.push(p?"o plano para "+tcPN(p).toLowerCase():"o ajuste fino do plano");if(af.subs>h.subs)mud.push(pl(af.subs-h.subs,"substituição","substituições"));const fecho=pf==="retranca"&&p!=="retranca"?" Na frente, fechou o time com retranca e contra-ataque pra segurar.":"";
       if(M.tcVira&&!mud.length)mud.push("o ajuste fino do time");
-      fb=M.tcVira?`Você virou o jogo. No intervalo você mudou ${mud.join(" e ")}. Do intervalo até o fim: ${M.stats.shU-h.shU} jogadas criadas contra ${M.stats.shT-h.shT}, e o placar foi de ${h.gf} x ${h.ga} para ${M.gf} x ${M.ga}. Mexer no intervalo é o que vira um jogo.`
+      fb=M.tcVira?`Você virou o jogo. No intervalo você mudou ${mud.join(" e ")}.${fecho} Do intervalo até o fim: ${M.stats.shU-h.shU} jogadas criadas contra ${M.stats.shT-h.shT}, e o placar foi de ${h.gf} x ${h.ga} para ${M.gf} x ${M.ga}. Perdendo, vá pra cima. Ganhando, feche a casa.`
         :`Você não mexeu no intervalo e o placar foi de ${h.gf} x ${h.ga} para ${M.gf} x ${M.ga}. Na próxima, use o intervalo: a aba Tática e o Elenco são onde se vira um jogo.`}
     TC.fb1=fb}
   TC.g[n]={gf:M.gf,ga:M.ga,pen:M.pens||"",op:tcNm(oi),planos:pls.map(nm).join(" → "),chg:Math.max(0,pls.length-1),subs:M.subs||0,talk:M.talkNote||""};
@@ -159,7 +165,7 @@ TU2TOUR.splice(0,TU2TOUR.length,['[data-act="mode"][data-v="carr"]',"Essa é a s
  ['[data-act="ljOpen"]',"A loja: camisas, escudos e o pacote grátis do dia. Nada que compre vitória."],
  ['[data-act="cqOpen"]',"Conquistas valem pra qualquer carreira e ficam neste aparelho."],
  ['[data-act="tu2Rev"]',"As dicas da Taça ficam aqui pra rever."]);
-TU2LIC.splice(0,TU2LIC.length,["Ler o adversário","Antes do jogo, veja o plano que ele mais usa e os números de cada setor. São pistas, não resposta pronta."],
+TU2LIC.splice(0,TU2LIC.length,["Perdendo ou ganhando","Quem está atrás precisa propor o jogo: posse de bola, pressão ou bola na área. Retranca e contra-ataque é arma de quem está na frente, ou empatado contra um time que se lança."],["Ler o adversário","Antes do jogo, veja o plano que ele mais usa e os números de cada setor. São pistas, não resposta pronta."],
  ["Reagir ou manter","O adversário pode mudar durante o jogo. O auxiliar aconselha; quem decide é você. Manter também é decisão."],
  ["Fôlego e trocas","Na parada, a aba Elenco mostra o fôlego de cada um. Você tem 5 substituições."],
  ["Vestiário","No intervalo, fale com o grupo ou com um jogador. Cada um reage do seu jeito, e repetir a mesma fala perde efeito."],
