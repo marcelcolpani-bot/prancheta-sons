@@ -44,9 +44,12 @@ var M258={};
   ck=null;if(k==="tq")clubAct("tqGo","auto",{dataset:{v:"auto"}});else if(k==="pk")clubAct("pk230","auto",{dataset:{v:"auto"}});else{const b=document.querySelector('#app [data-act="resume"]');if(b&&b.click)b.click();else return null;if(typeof ljToast==="function")ljToast("Tempo esgotado: o jogo voltou.")}return {k,left:0,tot:TL[k],fim:1}}
  M258.passo=passo;
  const mm=s=>{s=Math.ceil(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
- function pinta(){try{const x=passo(Date.now());let e=document.getElementById("rl258");if(!x||x.fim){if(e)e.remove();return}
-  const host=x.k==="tq"?document.getElementById("tqOv"):x.k==="pk"?document.getElementById("pkOv"):document.querySelector('#app .dock');if(!host){if(e)e.remove();return}
-  if(!e||e.parentElement!==host){if(e)e.remove();e=document.createElement("div");e.id="rl258";e.setAttribute("role","timer");e.innerHTML="<i><i></i></i><span></span>";const ref=x.k==="tq"||x.k==="pk"?host.querySelector(".tqHd"):null;if(ref)ref.after(e);else host.insertBefore(e,host.firstChild)}
+ function pinta(){try{const x=passo(Date.now());let e=document.getElementById("rl258");const ov=document.getElementById("tqOv")||document.getElementById("pkOv");
+  /* 22/dez: o relógio saía da tela na hora do chute e o campo inteiro descia. Agora fica preso no título (não ocupa espaço) e só apaga */
+  if(ov&&(!x||x.fim)){if(e&&ov.contains(e))e.style.opacity=0;else if(e)e.remove();return}
+  if(!x||x.fim){if(e)e.remove();return}
+  const host=x.k==="tq"?document.querySelector("#tqOv .tqHd"):x.k==="pk"?document.querySelector("#pkOv .tqHd"):document.querySelector('#app .dock');if(!host){if(e)e.remove();return}
+  if(!e||e.parentElement!==host){if(e)e.remove();e=document.createElement("div");e.id="rl258";e.setAttribute("role","timer");e.innerHTML="<i><i></i></i><span></span>";if(x.k==="tq"||x.k==="pk")host.appendChild(e);else host.insertBefore(e,host.firstChild)}e.style.opacity=1;
   e.className=(x.k==="tq"||x.k==="pk"?"ov ":"")+(x.left<=(x.tot>30?10:5)?"fim":"");e.querySelector("i i").style.width=(x.left/x.tot*100).toFixed(1)+"%";e.querySelector("span").textContent=x.k==="tq"||x.k==="pk"?Math.ceil(x.left)+" s":"O jogo volta em "+mm(x.left)}catch(err){}}
  try{if(typeof window!=="undefined"&&window.setInterval&&typeof document!=="undefined"&&document.querySelectorAll&&document.addEventListener){window.setInterval(pinta,250);document.addEventListener("pointerdown",e=>{if(e.target&&e.target.closest&&e.target.closest("#tqOv"))dn=Date.now()},true);["pointerup","pointercancel"].forEach(k=>document.addEventListener(k,()=>{dn=0},true))}}catch(e){}
  /* ---------- 3. o liga e desliga do lance no ranking e no início ---------- */
@@ -73,5 +76,5 @@ var M258={};
  #app .nd258{width:48px;height:48px;border-radius:50%;border:1px dashed rgba(233,238,243,.3);display:flex;align-items:center;justify-content:center;font-size:.6rem;opacity:.6}
  #app .kh258{display:flex;align-items:center;justify-content:center}
  #app .tq258{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}#app .card>.tq258:first-child{margin:0;padding:0;border:0}#app .tq258 b,#app .tq258 small{display:block}#app .tq258 .chip{flex:none}
- #rl258{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:.84rem;color:#C3CCD5;font-variant-numeric:tabular-nums}#rl258>i{flex:1;height:5px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}#rl258>i>i{display:block;height:100%;border-radius:4px;background:#2EE6C4;transition:width .25s linear}#rl258.fim{color:#FF8A73}#rl258.fim>i>i{background:#FF6B4A}#rl258.ov{width:100%;max-width:430px;margin:0}`;document.head.appendChild(s)}}catch(e){}
+ #rl258{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:.84rem;color:#C3CCD5;font-variant-numeric:tabular-nums}#rl258>i{flex:1;height:5px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}#rl258>i>i{display:block;height:100%;border-radius:4px;background:#2EE6C4;transition:width .25s linear}#rl258.fim{color:#FF8A73}#rl258.fim>i>i{background:#FF6B4A}#tqOv .tqHd,#pkOv .tqHd{position:relative;width:100%;max-width:430px;padding-bottom:24px}#rl258.ov{position:absolute;left:0;right:0;bottom:0;margin:0;transition:opacity .15s}`;document.head.appendChild(s)}}catch(e){}
 })();
