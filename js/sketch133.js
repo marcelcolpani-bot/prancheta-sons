@@ -51,7 +51,7 @@ let PTSEL={rk:0,ol:null};
   const k=h.indexOf('<div class="card"><h3>Ranking da faixa');h=k>=0?h.slice(0,k)+c+h.slice(k):h+c}catch(e){logE(e)}return h}}
 
 /* ---------- Campeonato online: elenco normal ---------- */
-const olCap=car=>OLCAP[clamp(car.div||3,0,3)];
+const olCap=car=>OLCAP[clamp(car.div==null?3:car.div,0,3)];
 {const _am=afterMatch;afterMatch=function(S){const r=_am.apply(this,arguments);try{if(S&&S.car&&S.car.ol&&M&&!M.ptD){M.ptD=1;const w=M.win===true;S.car.ptMsg=ptAdd(S.car,3+(w?2:0),w&&!M.ga)}}catch(e){logE(e)}return r}}
 function olSpend(S,k,id,hk){const car=S.car,b=ptBox(car),p=squad(S).find(x=>x.id===id),cap=olCap(car),c=PTC[k];if(!p)return "";if(b.n<c)return "Faltam pontos de treino: precisa de "+c+".";
   if(k==="ovr"){if(p.ovr+1>cap[1])return "Nesta divisão ninguém passa de "+cap[1]+".";const tit=S.slots.some(z=>z.p===p);if(tit){const a=avg11(S.slots.filter(z=>z.p).map(z=>z.p===p?p.ovr+1:z.p.ovr));if(a>cap[0])return "A média dos titulares não pode passar de "+cap[0]+" nesta divisão."}if(!up1(p))return "Ele já está no limite."}

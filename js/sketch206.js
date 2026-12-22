@@ -49,13 +49,13 @@ var M206={};
  const EVS=[{id:"gols",t:"Mês dos gols",d:"Marque 30 gols com o Seu Clube",goal:30,f:r=>r.gf},{id:"muro",t:"Mês da muralha",d:"Termine 8 jogos sem sofrer gol",goal:8,f:r=>r.ga===0?1:0},{id:"vit",t:"Mês das vitórias",d:"Vença 15 jogos",goal:15,f:r=>r.gf>r.ga?1:0}];
  const EVP=150;
  function evNow(){const c=cyc();return Object.assign({cyc:c.n},EVS[((c.n%EVS.length)+EVS.length)%EVS.length])}
- function evAdd(gf,ga){const x=xLoad(),e=evNow();if(!x.ev||x.ev.cyc!==e.cyc)x.ev={cyc:e.cyc,n:0,got:0};x.ev.n+=e.f({gf,ga});if(x.ev.n>=e.goal&&!x.ev.got){x.ev.got=1;ljAdd(EVP,"evento do mês: "+e.t)}xSave(x)}
+ function evAdd(gf,ga){const x=xLoad(),e=evNow();if(!x.ev||x.ev.cyc!==e.cyc)x.ev={cyc:e.cyc,n:0,got:0};x.ev.n+=e.f({gf,ga});if(x.ev.n>=e.goal&&!x.ev.got){x.ev.got=1;ljAdd(EVP,"evento do mês: "+e.t);x.pkP=(x.pkP||[]).concat([{k:"base",why:e.t}])}xSave(x)}
  M206.evAdd=evAdd;M206.evNow=evNow;
  if(typeof olPlayOne==="function"){const _op=olPlayOne;olPlayOne=function(S2){const n0=(S2.car.ol.log||[]).length;const r=_op.apply(this,arguments);try{const L=S2.car.ol.log||[];if(L.length>n0||L.length===30){const g=L[L.length-1];evAdd(g[2],g[3])}}catch(e){}return r}}
  /* ---------- 6. divisões do Duelo (Liga de ranking) ---------- */
  const SERN=10,SERUP=18,SERST=9,PRZ=f=>50+25*f;
  if(typeof rkCiclo==="function"){rkCiclo=function(o){const w=rkWeek();if(o.wk===w)return "";o.pts=0;o.wn=0;o.wk=w;o.ciclo="Semana nova: a tabela semanal zerou. Subir e cair agora é pela série de 10 jogos.";return o.ciclo}}
- function serPrize(o){const c=cyc().n;if(o.cyc==null){o.cyc=c;o.cb=o.f||0;return ""}if(o.cyc===c)return "";const f=o.cb||0,v=PRZ(f);o.cyc=c;o.cb=o.f||0;ljAdd(v,"Duelo: prêmio do mês ("+RKF[f]+")");return "Prêmio do mês pela faixa "+RKF[f]+": +"+v+" moedas."}
+ function serPrize(o){const c=cyc().n;if(o.cyc==null){o.cyc=c;o.cb=o.f||0;return ""}if(o.cyc===c)return "";const f=o.cb||0,v=PRZ(f);o.cyc=c;o.cb=o.f||0;ljAdd(v,"Duelo: prêmio do mês ("+RKF[f]+")");if(f>=6&&typeof M256!=="undefined"&&M256.fila)M256.fila(f>=9?"cra":"tit","Melhor faixa do mês, "+RKF[f]);return "Prêmio do mês pela faixa "+RKF[f]+": +"+v+" moedas."}
  if(typeof dlEnd==="function"){const _de=dlEnd;dlEnd=function(){const op=typeof S!=="undefined"&&S&&S.dlOpp;let gf=null,ga=null,counted=false,pts0=0;
    try{if(op&&op.rk){gf=M.gf;ga=M.ga;const o=rkLoad();rkDia(o);counted=o.day.n<RKDIA;pts0=o.pts}}catch(e){}
    const r=_de.apply(this,arguments);
@@ -129,7 +129,7 @@ var M206={};
    <div class="pk2"><div><small>Dinheiro do clube</small><b>${club?money(club.cash):"—"}</b><span class="small muted">mercado, salários, estrutura</span></div><div><small>Moedas da loja</small><b>${L.mo}</b><span class="small muted">visual e conforto</span></div></div></div>
   <div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div><b>Patrocinador do dia</b><br><small class="muted">${club?money(SPV[Math.min(3,club.div)])+" por dia, acumula até 3 dias":"Precisa do clube fundado"}</small></div><button class="chip" data-act="scSpon" ${club&&due?"":"disabled"}>${due?"Receber"+(due>1?" ("+due+" dias)":""):"Amanhã tem"}</button></div>
    <div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:10px"><div><b>Presente do dia</b><br><small class="muted">${GIFT.map((v,i)=>i===gi?"<b>"+v+"</b>":v).join(" · ")} moedas</small></div><button class="chip" data-act="scGift" ${x.gf===today()?"disabled":""}>${x.gf===today()?"Aberto":"Abrir"}</button></div></div>
-  <div class="card"><small class="muted">Evento do mês</small><h3 style="margin:2px 0 4px">${esc(e.t)}</h3><p class="small" style="margin:0">${esc(e.d)}. Prêmio: ${EVP} moedas.</p><div class="serB"><i style="width:${Math.min(100,ev.n/e.goal*100)}%"></i></div><p class="small muted" style="margin:4px 0 0">${ev.got?"Cumprido!":ev.n+" de "+e.goal}. Vale Campeonato, ranking e Copa do Elenco.</p></div>
+  <div class="card"><small class="muted">Evento do mês</small><h3 style="margin:2px 0 4px">${esc(e.t)}</h3><p class="small" style="margin:0">${esc(e.d)}. Prêmio: ${EVP} moedas e um Pacote Base.</p><div class="serB"><i style="width:${Math.min(100,ev.n/e.goal*100)}%"></i></div><p class="small muted" style="margin:4px 0 0">${ev.got?"Cumprido!":ev.n+" de "+e.goal}. Vale Campeonato, ranking e Copa do Elenco.</p></div>
   <div class="card"><small class="muted">Copa do Elenco · modo à parte</small><h3 style="margin:2px 0 4px">${ce.done?"Eliminado neste ciclo":ce.g.length>=CEN?"Campeão da Copa do Elenco!":"Jogo "+(ce.g.length+1)+" de "+CEN}</h3>
    <p class="small" style="margin:0 0 6px">Cada jogador entra em no máximo ${CEMAX} jogos: rode o elenco. Não cansa nem lesiona ninguém no Seu Clube.</p>
    ${ce.g.map((g,i)=>`<p class="small" style="margin:2px 0">${i+1}. ${esc(g.o)}: ${g.gf} x ${g.ga}${g.pens?" (pên. "+esc(g.pens)+")":""} ${g.w?"✓":"✗"}</p>`).join("")}

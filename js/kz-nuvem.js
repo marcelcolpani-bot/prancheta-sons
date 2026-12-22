@@ -42,14 +42,14 @@ function docs(col){return{doc(id){return{
 const DB={collection:docs};
 
 /* ---- extras do aparelho (tudo que começa com "prancheta", menos os saves principais, que já vão pelo jogo) ---- */
-function extrasLe(){const kv={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^prancheta/.test(k)&&!MAIN.test(k))kv[k]=localStorage.getItem(k)}}catch(e){}return kv}
+function extrasLe(){const kv={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^prancheta|^elastico-seuclube$/.test(k)&&!MAIN.test(k))kv[k]=localStorage.getItem(k)}}catch(e){}return kv}
 let ultimo="";
 async function extrasEnvia(keep){if(!ses)return;const kv=extrasLe(),s=JSON.stringify(kv);if(s===ultimo)return;const t=Date.now();
   try{await docs("kz/extras").doc("ls").set({t,kv},{keep});ultimo=s;localStorage.setItem(XK,String(t))}catch(e){}}
 async function extrasPuxa(){
   const d=await docs("kz/extras").doc("ls").get();if(!d.exists)return false;const r=d.data()||{},lt=+(localStorage.getItem(XK)||0);
   if(!r.kv||!(r.t>lt))return false;
-  try{for(const k of Object.keys(r.kv)){if(/^prancheta/.test(k)&&!MAIN.test(k))localStorage.setItem(k,r.kv[k])}localStorage.setItem(XK,String(r.t))}catch(e){return false}
+  try{for(const k of Object.keys(r.kv)){if(/^prancheta|^elastico-seuclube$/.test(k)&&!MAIN.test(k))localStorage.setItem(k,r.kv[k])}localStorage.setItem(XK,String(r.t))}catch(e){return false}
   ultimo=JSON.stringify(extrasLe());return true}
 async function jogadorVisto(){try{await rest("POST","kz_jogadores?on_conflict=user_id,jogo",{user_id:ses.user.id,jogo:JOGO,email:ses.user.email,visto_em:new Date().toISOString()},{"Prefer":"resolution=merge-duplicates,return=minimal"})}catch(e){}}
 
@@ -98,7 +98,7 @@ function chipConta(){
   c.addEventListener("click",()=>{M.style.display=M.style.display==="block"?"none":"block";conf=0;msg.textContent=""});
   M.querySelector('[data-k="sair"]').addEventListener("click",async()=>{msg.textContent="Guardando e saindo...";await extrasEnvia(false);guarda(null);location.reload()});
   M.querySelector('[data-k="exc"]').addEventListener("click",async()=>{if(!conf){conf=1;msg.textContent="Isso apaga a conta e todo o progresso salvo nela, sem volta. Toque de novo pra confirmar.";return}
-    msg.textContent="Excluindo...";try{await rest("POST","rpc/kz_excluir_conta",{},{});guarda(null);try{for(const k of Object.keys(localStorage))if(/^prancheta|^kz-/.test(k))localStorage.removeItem(k);indexedDB.deleteDatabase("elastico-saves")}catch(e){}msg.textContent="Conta excluída.";setTimeout(()=>location.reload(),1200)}
+    msg.textContent="Excluindo...";try{await rest("POST","rpc/kz_excluir_conta",{},{});guarda(null);try{for(const k of Object.keys(localStorage))if(/^prancheta|^elastico-seuclube$|^kz-/.test(k))localStorage.removeItem(k);indexedDB.deleteDatabase("elastico-saves")}catch(e){}msg.textContent="Conta excluída.";setTimeout(()=>location.reload(),1200)}
     catch(e){msg.textContent="Não deu pra excluir agora. Escreva pra kizukaistudios@gmail.com que a gente apaga."}});
   setInterval(()=>{let home=false;try{home=(typeof scr!=="undefined"&&scr==="home")}catch(e){}c.style.display=home?"block":"none";if(!home)M.style.display="none"},800)}
 /* ---- liga tudo ---- */
