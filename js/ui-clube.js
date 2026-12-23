@@ -41,7 +41,7 @@ function planBoard(){if(!S||!S.slots||!FORMS[S.form])return "";
 
 /* ---------- aba Time: escalação fora do jogo ---------- */
 function timeTabH(){if(S.base)restoreBase(S);
-  const msg=sub!==null?"Agora toque no titular que sai.":swp!==null?"Agora toque em outro titular para trocar os dois de posição, ou num reserva para entrar no lugar.":"Toque num reserva e depois num titular para mudar a escalação. Dois titulares trocam de posição. O que ficar aqui é o time do próximo jogo.";
+  const msg=sub!==null?"Agora toque no titular que sai.":swp!==null?DICA.txt(S.slots[swp],false):"Toque num reserva e depois num titular para mudar a escalação. Dois titulares trocam de posição. O que ficar aqui é o time do próximo jogo.";
   const ed=`<div class="card tEd"><h3>Escalação, ${esc(S.form)}</h3><p class="small muted" style="margin:0 0 10px">${msg}</p>${fmsg&&/titular|reserva|posição|escalação/.test(fmsg)?`<p class="small planst">${esc(fmsg)}</p>`:""}${board({act:"subOut",bact:"subIn",benchSel:sub,swp,pick:true})}</div>`;
   const tac=`<div class="card"><h3>Formação e plano de jogo</h3><p class="small muted" style="margin:-4px 0 10px">O que você deixar aqui vale para o próximo jogo. Na preparação dá para ajustar de novo vendo o adversário.</p>${tactic()}</div>`;
   return ed+capCardH()+tac+aulaH()+(S.car?rosterH():`<div class="card">${elencoH()}</div>`)}

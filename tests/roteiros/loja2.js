@@ -12,7 +12,7 @@ module.exports = async Bot => {
   // loja
   b.ev(`ljAdd(5000,"teste")`); b.tap("ljOpen"); if (b.scr() !== "loja") { b.fail("loja", "não abriu"); return b; }
   const n = b.ev(`LJC.filter(x=>x.k==="kit"&&!x.old).length`); if (n < 60) b.fail("catálogo", n + " camisas");
-  const h = b.html(); for (const t of ["Vitrine da semana", "Passe", "Kits", "Vestiário", "Moedas", "Ofertas do dia"]) if (!h.includes(t)) b.fail("loja", "sem " + t);
+  const h = b.html(); for (const t of ["Vitrine da semana", "Patrocínio da temporada", "Kits", "Vestiário", "Moedas", "Ofertas do dia"]) if (!h.includes(t)) b.fail("loja", "sem " + t);
   // vitrine com desconto
   const v = b.ev("vitrine().id"), pv = b.ev("vtPreco(vitrine())"), p0 = b.ev("vitrine().p"); if (!(pv < p0)) b.fail("vitrine", `preço ${pv} não é menor que ${p0}`);
   const mo0 = b.ev("ljLoad().mo"); b.click({ act: "ljBuyV", v }); if (!b.ev(`ljOwn("${v}")`) || b.ev("ljLoad().mo") !== mo0 - pv) b.fail("vitrine", "compra com desconto não bateu");

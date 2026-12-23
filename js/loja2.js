@@ -98,10 +98,10 @@ const PSFREE=Array.from({length:PSN},(_,i)=>i%5===4?{it:["bola-cls","esc-onda","
 const PSPREM=Array.from({length:PSN},(_,i)=>{const L=["k2-b8","k2-c0","bola-neon","esc-sol","k2-c9","com-fum","mold-prata","k2-d4","mos-leao","k2-d7","esc-asas","k2-f6","bola-gal","mold-holo","k2-f7","com-sinal","k2-c11","mos-noite","k2-f8","esc-drag","k2-d9","bola-cromo","mold-diam","k2-f9","mos-taca","com-cach","k2-f10","esc-diam","k2-f11","mold-gal"];return i%3===1?{mo:40}:{it:L[i]}});
 function psSt(){const L=ljLoad(),id=psId();if(!L.ps||L.ps.id!==id)L.ps={id,xp:0,prem:false,f:[],p:[]};if(L.prem&&!L.ps.prem)L.ps.prem=true;return L.ps} /* correção de 03/12: o Premium inclui a trilha Premium do Passe */
 const psNivel=()=>Math.min(PSN,Math.floor(psSt().xp/PSXP));
-function psXp(n){const P=psSt(),a=psNivel();P.xp+=n;ljSave();const b=psNivel();return b>a?"Passe: nível "+b+"!":""}
-function psPega(tr,i){const P=psSt(),L=ljLoad(),R=(tr==="p"?PSPREM:PSFREE)[i];if(!R||i>=psNivel())return "Nível ainda não alcançado.";if(tr==="p"&&!P.prem)return "Esse é da trilha Premium do Passe.";
+function psXp(n){const P=psSt(),a=psNivel();P.xp+=n;ljSave();const b=psNivel();return b>a?"Patrocínio da temporada: nível "+b+"!":""}
+function psPega(tr,i){const P=psSt(),L=ljLoad(),R=(tr==="p"?PSPREM:PSFREE)[i];if(!R||i>=psNivel())return "Nível ainda não alcançado.";if(tr==="p"&&!P.prem)return "Esse é da trilha paga do Patrocínio.";
   const got=P[tr];if(got.includes(i))return "Já pegou.";got.push(i);if(R.mo)ljAdd(R.mo,"passe nível "+(i+1));if(R.it&&!L.own.includes(R.it)){L.own.push(R.it)}ljSave();return ""}
-{const _pb=payBuy;payBuy=function(what){if(what==="passe"){const P=psSt();P.prem=true;ljSave();return "Passe Premium ativado nesta temporada (teste, sem cobrança)."}return _pb.apply(this,arguments)}}
+{const _pb=payBuy;payBuy=function(what){if(what==="passe"){const P=psSt();P.prem=true;ljSave();return "Trilha paga liberada nesta temporada (teste, sem cobrança)."}return _pb.apply(this,arguments)}}
 {const _m=ljMatch;ljMatch=function(S2,M2,kind,extra){let msg=_m.apply(this,arguments);const w=M2&&(M2.win===true||M2.gf>M2.ga);const x=psXp(10+(w?10:0));return [msg,x].filter(Boolean).join(" ")}}
 
 /* ---- Vestiário: camisas da coleção e camisas lendárias conquistadas (título vira quadro com placa) ---- */
