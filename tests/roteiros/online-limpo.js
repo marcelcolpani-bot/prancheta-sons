@@ -15,6 +15,12 @@ module.exports = Bot => {
     const h = b.ev(`(()=>{htab='${t}';return V.hub()})()`);
     BAN.forEach(r => { if (r.test(h)) hits.push(t + ": " + r.source); });
   }
+  // 23/dez: a tela de fim de temporada também (antes só aparecia no teste perto do dia 24)
+  b.ev("(()=>{for(let i=0;i<60&&S.car.phase!=='end';i++){try{olPlayOne(S)}catch(e){}}})()");
+  if (b.ev("S.car.phase") !== "end") b.fail("online", "não chegou no fim da temporada");
+  { const h = b.ev("(()=>{htab='jogo';return V.hub()})()");
+    BAN.concat([/Ídolos e/, /Vender o clube/, /Clubes para somar/, /para o seu bolso/, /Clubes à venda/, /ownDraw|ownSell|grpBuy|ownBuy/, /Dinheiro no ano/]).forEach(r => { if (r.test(h)) hits.push("fim: " + r.source); });
+    if (!/Como o clube fechou/.test(h)) hits.push("fim: faltou como o clube fechou"); }
   if (hits.length) b.fail("online", "resto da Carreira offline no online: " + hits.join("; "));
   // e o offline continua com tudo
   b.note = "abas conferidas: jogo, elenco, mercado, tabela, clube, calendário, campeões";
