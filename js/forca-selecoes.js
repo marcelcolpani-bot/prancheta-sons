@@ -1,0 +1,21 @@
+/* 23/dez (feedback da Copa): força das seleções pela campanha de cada Copa.
+   A base dava nota de campeã pra Inglaterra em todas as Copas (11 das 20 mais fortes) e deixava campeãs como Brasil 1970 no 35º lugar.
+   T = nota da seleção (sorteio e fase em que ela aparece como adversária). O elenco inteiro sobe ou desce junto até a média combinar com ela.
+   Os nomes continuam inventados. Quem não está na lista fica como era. */
+(function(){if(typeof TEAMS==="undefined"||typeof ROST==="undefined")return;
+ const T={1950:"Uruguai 89,Brasil 89,Suécia 84,Espanha 85,Inglaterra 82,Estados Unidos 76,Iugoslávia 83",1954:"Alemanha 89,Hungria 91,Áustria 85,Uruguai 86,Brasil 85,Inglaterra 83,Suíça 78,Escócia 75,Turquia 77,Iugoslávia 83",
+ 1958:"Brasil 91,Suécia 87,França 87,Alemanha 85,Inglaterra 82,Escócia 76,País de Gales 81,Irlanda do Norte 80,Iugoslávia 82,União Soviética 82",1962:"Brasil 90,Tchecoslováquia 86,Chile 84,Iugoslávia 85,Inglaterra 83,Itália 83,Espanha 83,Hungria 83",
+ 1966:"Inglaterra 89,Alemanha 88,Portugal 87,União Soviética 85,Argentina 84,Hungria 83,Brasil 84,Uruguai 82,Coreia do Norte 77,Espanha 82,Itália 83",1970:"Brasil 91,Itália 89,Alemanha 89,Uruguai 85,Inglaterra 87,Peru 82,União Soviética 82,México 80",
+ 1974:"Alemanha 90,Holanda 91,Polônia 87,Brasil 86,Argentina 83,Escócia 81,Itália 85,Alemanha Oriental 80",1978:"Argentina 89,Holanda 88,Brasil 87,Itália 87,Escócia 81,Alemanha 85,Peru 80,Áustria 80,Polônia 84",
+ 1982:"Itália 90,Alemanha 88,Brasil 90,França 88,Polônia 86,Inglaterra 85,Escócia 79,Argentina 86,Irlanda do Norte 79",1986:"Argentina 91,Alemanha 88,França 89,Bélgica 84,Brasil 87,Inglaterra 86,México 82,Espanha 85,Dinamarca 85,Escócia 78,Itália 84,Irlanda do Norte 76,União Soviética 84",
+ 1990:"Alemanha 90,Argentina 87,Itália 89,Inglaterra 87,Camarões 82,Irlanda 80,Tchecoslováquia 82,Iugoslávia 85,Holanda 86,Escócia 77,Brasil 85",1994:"Brasil 90,Itália 89,Suécia 86,Bulgária 85,Alemanha 87,Romênia 85,Holanda 87,Espanha 86,Irlanda 79,Estados Unidos 78,Noruega 80,Argentina 86",
+ 1998:"França 91,Brasil 90,Croácia 86,Holanda 89,Argentina 87,Alemanha 86,Itália 87,Dinamarca 84,Inglaterra 86,Escócia 76,Estados Unidos 76,Espanha 84",2002:"Brasil 91,Alemanha 87,Turquia 85,Coreia do Sul 82,Espanha 87,Inglaterra 86,Senegal 81,Estados Unidos 81,Irlanda 81,Argentina 87,França 87,Itália 87",
+ 2006:"Itália 90,França 89,Alemanha 88,Portugal 87,Brasil 89,Argentina 88,Inglaterra 86,Ucrânia 80,Espanha 87,Estados Unidos 78",2010:"Espanha 91,Holanda 89,Alemanha 88,Uruguai 86,Argentina 87,Brasil 87,Gana 82,Paraguai 80,Inglaterra 84,França 82,Itália 83,Estados Unidos 80",
+ 2014:"Alemanha 91,Argentina 89,Holanda 88,Brasil 86,Colômbia 84,Bélgica 86,França 87,Costa Rica 80,Inglaterra 82,Espanha 86,Itália 83",2018:"França 91,Croácia 87,Bélgica 89,Inglaterra 86,Brasil 88,Uruguai 85,Rússia 80,Suécia 81,Alemanha 84,Espanha 86,Argentina 85",2022:"Argentina 91,França 90,Croácia 86,Marrocos 84,Holanda 87,Inglaterra 88,Brasil 88,Portugal 87,Alemanha 84,Espanha 86,Bélgica 83"};
+ /* clássicas que ficaram na história: elenco um degrau acima da nota (média dos 11 melhores) */
+ const HIST={"Brasil 1970":96,"Brasil 1958":95,"Brasil 1982":94,"Brasil 2002":94.5,"Brasil 1962":94,"Hungria 1954":95,"Holanda 1974":95,"Alemanha 1974":94.5,"Argentina 1986":94,"França 1998":94,"Espanha 2010":95.5,"Itália 1982":93.5,"Alemanha 2014":94,"França 2018":94,"Argentina 2022":94,"Uruguai 1950":93,"Alemanha 1954":93,"Alemanha 1990":94,"Brasil 1994":93.5,"Inglaterra 1966":93,"Argentina 1978":93,"Itália 2006":94};
+ const alvo=t=>t<=86?1.434*t-34.7:88.6+(t-86)*1.05,media=k=>{const L=(LEG[k]||[]).map(x=>x[2]).concat((ROST[k]||[]).map(x=>x[2]||0)).sort((a,b)=>b-a).slice(0,11);return L.reduce((a,b)=>a+b,0)/Math.max(1,L.length)},cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+ for(const y in T)T[y].split(",").forEach(x=>{const m=x.match(/^(.*) (\d+)$/),k=m[1]+" "+y,t=TEAMS.find(z=>z[0]===m[1]&&z[1]===+y);if(!t||!ROST[k])return;t[2]=+m[2];
+  const q=HIST[k]||alvo(t[2]);for(let i=0;i<6;i++){const d=Math.round((q-media(k))*10)/10;if(Math.abs(d)<.45)break;const s=d>0?Math.max(1,Math.round(d)):Math.min(-1,Math.round(d));ROST[k].forEach(p=>{if(p[2])p[2]=cl(p[2]+s,60,97)});(LEG[k]||[]).forEach(l=>{l[2]=cl(l[2]+(s>0?Math.ceil(s/2):s),78,99)})}});
+ globalThis.FORCASEL={media,HIST,T};
+})();

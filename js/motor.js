@@ -100,7 +100,7 @@ function mkOppFrom(t,base){
   const bench=[["ZAG","LAT"],["ZAG","LAT"],["VOL","MEI"],["VOL","MEI"],["ATA","PON"]].map(g=>{const c=slots.filter(x=>g.includes(x.pos));const ps=c.length?pick(c).pos:g[0];const r=rostPick(t,ps,ru,true);return mkPlayer(t,ps,false,clamp(base+R(-5,0),60,97),r||{used:un})});
   return {name:t[0]+" "+t[1],key:t[0]+t[1],form,slots,hist,plan,ins,star:ss.p,ent:4,opp:true,bench,fixed:[],subs:0,form0:form,ref:0};
 }
-let OPPB=-3.5,OPPS=0.6;
+let OPPB=-2.5,OPPS=0.6;
 
 /* ============ PERFIL DO TIME ============ */
 function mult(T,s){const p=s.p;return (p.hurt?0.6:1)*(0.72+0.28*p.sta/100)*(1+vMor(p.moral||0,T.pm)+(p.en||0)*(T.enk||1)*0.01+((p.pil||0)>0?0.02:0)-(p.sad?0.04:0))*(canPlay(p,s.pos)?1:0.94)*(1+((T.ent||0)+(T.hb||0)+(T.ab||0)+(T.db||0)+(T.sab||0)+(typeof capLb==="function"?capLb(T):(T.lb||0))+(T.fnb||0))/100)*(1+(p.idb||0)/100)}

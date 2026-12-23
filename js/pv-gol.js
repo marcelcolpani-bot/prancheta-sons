@@ -103,7 +103,7 @@ function desenha(o,t){const{w,h,d,n,us,C,L,noite,cheia}=o,sai=1-Math.min(1,Math.
 /* abre a cena; devolve quantos ms ela dura (0 = não abriu). pula = o que fazer no toque */
 globalThis.pvGol=function(e,m,pula){try{const n=PV.nivel(e,m);
   if(PV.P.gol==="0"||PV.rm()||document.hidden)return 0;if(typeof scr!=="undefined"&&scr!=="match")return 0;if(!pronto())return 0;fecha(true);css();
-  const us=!!e.us,cur=PV.P.gol==="k",d=us?(cur?1.7:n===3?5:n===2?3.8:3):(cur?1.2:1.7),me=typeof meuNome==="function"?meuNome(S):"",op=m.opp&&m.opp.name||"Adversário",C=PV.cores(us?me:op),L=PV.luz(C),lev=PV.leve();
+  const us=!!e.us,rap=typeof fast!=="undefined"&&fast&&n!==3,cur=PV.P.gol==="k"||rap,d=us?(rap?1.5:cur?1.7:n===3?5:n===2?3.8:3):(rap?.95:cur?1.2:1.7),me=typeof meuNome==="function"?meuNome(S):"",op=m.opp&&m.opp.name||"Adversário",C=PV.cores(us?me:op),L=PV.luz(C),lev=PV.leve();
   const cl=PV.clima?PV.clima():"dia";
   el=document.createElement("div");el.className="elGol"+(us?"":" s");el.dataset.n=n;el.setAttribute("role","status");el.style.setProperty("--l","rgb("+L.map(x=>Math.round(x*255))+")");
   const tit=!us?"Gol deles":n===3?"GOL NA FINAL!":n===2?(m.sgf===m.sga?"EMPATOU!":"VIROU!"):"GOL!";

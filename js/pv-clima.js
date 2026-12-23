@@ -13,7 +13,7 @@
  PV.cheia=()=>Math.min(.98,Math.max(.42+.5*(fora()?.7:fan()),.5+.48*peso()));
  /* card do confronto (Início e pré-jogo): foto do clima do jogo, mais clara */
  function cards(){document.querySelectorAll("#app .mup").forEach(m=>{if(m.dataset.pvC)return;m.dataset.pvC=1;const bg=m.style.backgroundImage||"",b=m.querySelectorAll(".mT b"),op=b.length>1?b[1].textContent.trim():"";if(!/fundo-/.test(bg))return;const fin=/fundo-final/.test(bg),c=PV.climaDe(op,fin),sol=c==="dia";
-   m.style.backgroundImage=`linear-gradient(180deg,rgba(11,16,22,${sol?.30:.25}),rgba(11,16,22,${sol?.52:.45}) 45%,rgba(11,16,22,.86)),url(img/gol/fundo-${fin?"final":ARQ[c]}.webp)`;m.classList.add("pvMup")})}
+   m.style.backgroundImage=`linear-gradient(180deg,rgba(11,16,22,${sol?.30:.25}),rgba(11,16,22,${sol?.52:.45}) 45%,rgba(11,16,22,.86)),url(img/gol/fundo-${fin?"final":ARQ[c]}.webp)`;m.classList.add("pvMup");if(!m.querySelector(".pvViv")){const v=document.createElement("i");v.className="pvViv k-"+(fin?"noite":c);v.setAttribute("aria-hidden","true");v.innerHTML="<b></b><b></b>"+Array.from({length:14},()=>`<u style="left:${PV.rnd()*100|0}%;bottom:${PV.rnd()*55|0}%;--x:${(PV.rnd()*50-25)|0}px;--d:${(5+PV.rnd()*6).toFixed(1)}s;animation-delay:${(-PV.rnd()*10).toFixed(1)}s"></u>`).join("");m.prepend(v)}})}
  let g,cv,A,morto=!PV.real,id=0,t=0,ult=0,cena=null,emo=0,alvo=0,ug="",um=null,festa=0;
  const FS=PV.TORC+`uniform vec2 R;uniform float t,cheia,pulo,sol,tarde,chuva,D;uniform vec3 c1,c2;out vec4 o;
 void main(){vec2 f=gl_FragCoord.xy/D;float H=R.y/D,W=R.x/D;float y=H-f.y,x=f.x;float px=1./D;float noite=1.-max(sol,tarde);
@@ -48,6 +48,14 @@ void main(){vec2 f=gl_FragCoord.xy/D;float H=R.y/D,W=R.x/D;float y=H-f.y,x=f.x;f
   const sd=((M.sgf||0)-(M.sga||0))*(fora()?-1:1);alvo=Math.max(0,Math.min(.62,.10+.26*(fora()?.6:fan())+.26*cena.peso+(sd>0?.12:sd<0?-.16:0)));if(PV.leve()||PV.rm())emo=PV.rm()?0:festa>0?.8:alvo;
   tv.classList.add("pvTv");tv.dataset.k=cena.k;tv.prepend(cv);const W=tv.clientWidth,d=PV.leve()?1:Math.min(2,devicePixelRatio||1);if(W>0){const w=Math.round(W*d),h=Math.round(ALT*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}cena.d=d;try{pinta();toca()}catch(e){morto=true;cv.remove();tv.classList.remove("pvTv")}}}
  if(PV.real){const s=document.createElement("style");s.textContent=`
+html body .pvMup{position:relative;overflow:hidden;isolation:isolate}
+.pvMup>.pvViv{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit}
+.pvViv>b{--c:200,230,255;position:absolute;top:-12%;width:90%;height:150%;transform-origin:50% 0;mix-blend-mode:screen;background:conic-gradient(from 162deg at 50% 0,transparent 0,rgba(var(--c),.5) 18deg,transparent 36deg);-webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 78%);mask-image:linear-gradient(180deg,#000 10%,transparent 78%)}
+.pvViv>b:first-child{left:-34%;animation:pvR 7s ease-in-out infinite alternate}.pvViv>b:nth-child(2){right:-34%;animation:pvR 8.5s ease-in-out infinite alternate-reverse}
+.pvViv.k-dia>b{--c:255,232,170}.pvViv.k-tarde>b{--c:255,176,104}
+.pvViv>u{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.85);opacity:0;animation:pvP var(--d) linear infinite}.pvViv.k-dia>u{background:#FFE9AE}.pvViv.k-tarde>u{background:#FFC58A}
+@keyframes pvR{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}@keyframes pvP{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}80%{opacity:.5}100%{opacity:0;transform:translate(var(--x),-120px)}}
+html[data-pvl="1"] .pvViv>*,html[data-rm="1"] .pvViv>*{animation:none}html[data-pvl="1"] .pvViv>u{display:none}@media (prefers-reduced-motion:reduce){.pvViv>*{animation:none}.pvViv>u{display:none}}
 html body .pvMup{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.55)}html body .pvMup .mAp{color:#F0EEE2}html body .pvMup .mL{background:rgba(11,16,22,.78)}
 html body .pbTv.pvTv{padding-top:62px;background:linear-gradient(180deg,#12301D 0,#12301D 110px,#0C1712 75%,#0B0E13)}
 .pbTv.pvTv[data-k=noite],.pbTv.pvTv[data-k=chuva]{background:linear-gradient(180deg,#0A1D13 0,#0B1D14 110px,#0B1310 75%,#0B0E13)!important}

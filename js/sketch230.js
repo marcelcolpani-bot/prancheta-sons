@@ -9,13 +9,38 @@ var M230={};
  if(typeof M211==="undefined")return;
  const PER=1100;
  function modeOn(){try{return M205&&M205.tqMode?M205.tqMode():1}catch(e){return 1}}
- function on(Sx,Mx){if(typeof S==="undefined"||typeof M==="undefined"||Sx!==S||Mx!==M)return false;if(!Sx||!Mx||Mx.done||(Sx.mode==="duel"?!Sx.dlOpp:!Sx.car))return false;return modeOn()>0}
+ function on(Sx,Mx){if(typeof S==="undefined"||typeof M==="undefined"||Sx!==S||Mx!==M)return false;if(!Sx||!Mx||Mx.done||(Sx.mode==="duel"?!Sx.dlOpp:!Sx.car&&!["copa","temp","nat"].includes(Sx.mode))/* 23/dez: vale também na Copa e na Temporada */)return false;return modeOn()>0}
  M230.on=on;
+ /* defender: só com goleiro nosso em campo */
+ M230.onD=(Sx,Mx)=>on(Sx,Mx)&&!Sx.tut2&&!!(Sx.slots||[]).find(z=>z.pos==="GOL"&&z.p&&!z.out);
  const val=c=>{const t=((Date.now()-(c.t0||0))%(2*PER))/PER;return (t<1?t:2-t)*100};
  /* o motor (sketch211) guarda a cobrança em M.pkC; aqui ela vira pausa "pk" */
  const _st=stepTick;stepTick=function(Sx,Mx){const r=_st.apply(this,arguments);
   try{if(Mx&&Mx.pkC){const c=Mx.pkC;if(Mx.done||!c.sh||!c.sh.p||c.sh.out){Mx.pkC=null}else if(Mx.paused!=="pk"){if(Mx.paused&&Mx.paused!=="tq")Mx.pkNext=Mx.paused;Mx.paused="pk";c.t0=Date.now()-Math.random()*PER}}}catch(e){logE(e)}return r};
  function gkOf(c){return c.gk&&c.gk.p&&!c.gk.out?c.gk.p:null}
+ function ovD(){const c=M.pkC,p=c.sh.p,g=gkOf(c);
+  return `<div class="tq211 pk230 pk230D" id="pkOv"><div class="tqSc"><span>${esc(S.car&&S.car.me?S.car.me:typeof M258!=="undefined"&&M258.meu?M258.meu():"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div>
+   <div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">Pênalti contra!</b><span class="tqSub">${esc(p.name)} vai bater · finalização ${p.a.FIN} · seu goleiro ${g?esc(g.short||g.name)+" ("+g.a.GOL+")":"improvisado"}</span></div>
+   <div class="pk230Box"><div class="pkGoal gk pk230G">${[0,1,2].map(z=>`<button class="pkZ" data-act="pkD230" data-v="${z}">${["Esquerda","Meio","Direita"][z]}</button>`).join("")}<span class="pkKeeper" id="pk230K"></span><i class="pkBall" id="pk230B"></i><i class="pkNet" id="pk230Net"></i><div class="pkFx" id="pk230Fx"></div><div class="tqRes" id="pk230R"></div></div></div>
+   <p class="tqHint">Pra onde o seu goleiro pula? Batedor costuma ir no canto. Acertar o lado deixa a defesa bem mais provável.</p>
+   <button class="tqAuto" data-act="pkD230" data-v="auto">Deixar no automático</button></div>`}
+ /* a conta é a mesma da disputa (pensKick com o canto do goleiro) */
+ function calcD(c,z){const sc=[0,0,1,2,2][Math.floor(Math.random()*5)],g=c.gk&&c.gk.p&&!c.gk.out?c.gk.p.a.GOL:45,pr=sc===z?c.xg-0.25*clamp(g/80,0.7,1.2):Math.min(0.97,c.xg+0.06),ok=Math.random()<pr;
+  return {ok,col:sc,res:ok?"gol":sc===z?"defesa":"fora"}}
+ function tailD(X,c,R){const n=X.log.length;M211.tail(c.A,c.D,c.pa,c.pd,X,false,c.m,"penalti","",null,c.sh,c.xg,c.gk,c.K,undefined,R?(R.ok?0:0.9999):undefined);
+  if(R&&R.res==="fora"){const l=X.log[0];if(X.log.length>n&&/^Defesaça/.test(l.t))l.t=c.sh.p.name+" mandou o pênalti pra fora";if(c.gk&&c.gk.p){c.gk.p.nota-=0.4;c.gk.p.ms.sv--}}
+  if(R&&R.res==="defesa"){const l=X.log[0];if(X.log.length>n&&/^Defesaça/.test(l.t))l.t=(c.gk&&c.gk.p?c.gk.p.name:"O goleiro")+" defendeu o pênalti!"}}
+ function closeD(c,R){const Mx=M;if(!Mx||Mx.pkC!==c)return;Mx.sgf=Mx.gf;Mx.sga=Mx.ga;Mx.ev=Mx.ev||[];const gn=Mx.goals.length,e0=Mx.ev.length;Mx.pkC=null;Mx.paused=Mx.pkNext||null;Mx.pkNext=null;tailD(Mx,c,R);
+  const ng=Mx.goals.slice(gn);ng.forEach(g=>{g.hid=true});let gi=0;const q=Mx.ev.slice(e0).filter(e=>e.goal).map(e=>Object.assign({},e,{g:ng[gi++]||null}));Mx.ev=[];
+  const after=()=>{try{fx=null}catch(e){}try{Mx.sgf=Mx.gf;Mx.sga=Mx.ga;ng.forEach(g=>{g.hid=false});if(Mx.paused){loop();return}render();loop()}catch(e){logE(e)}};
+  if(q.length&&typeof playFx==="function")playFx(q,after);else after()}
+ function dive(z){const c=M.pkC;if(!c||c.busy)return;c.busy=true;const R=calcD(c,z),hi=Math.random()<0.4;
+  document.querySelectorAll(".pk230D .pkZ").forEach((b,i)=>{b.classList.toggle("on",i===z)});
+  anim(R.col+(hi?0:3),R.res,{gc:z});
+  setTimeout(()=>{const r=document.getElementById("pk230R");if(r){r.className="tqRes on "+(R.ok?"b":"g pop");r.textContent=R.ok?"Gol deles":R.res==="defesa"?"DEFENDEU!":"Pra fora!"}},470);
+  try{navigator.vibrate&&navigator.vibrate(R.ok?30:[40,40,80])}catch(e){}
+  if(!R.ok){try{if(typeof sfxUuuh==="function")sfxUuuh(false)}catch(e){}}
+  setTimeout(()=>{try{closeD(c,R)}catch(e){logE(e);try{M.pkC=null;M.paused=null;loop()}catch(x){}}},R.ok?1500:2000)}
  function ovH(){const c=M.pkC,p=c.sh.p,g=gkOf(c),w=typeof penW==="function"?penW(p):8;
   return `<div class="tq211 pk230" id="pkOv"><div class="tqSc"><span>${esc(S.car&&S.car.me?S.car.me:typeof M258!=="undefined"&&M258.meu?M258.meu():"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div>
    <div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">Pênalti!</b><span class="tqSub">${esc(p.name)} vai bater · finalização ${p.a.FIN} · goleiro ${g?esc(g.short||g.name)+" ("+g.a.GOL+")":"improvisado"}</span></div>
@@ -25,7 +50,7 @@ var M230={};
    </div>
    <p class="tqHint">Toque no canto quando a agulha estiver na faixa verde. Ângulo de cima rende mais e arrisca mais.</p>
    <button class="tqAuto" data-act="pk230" data-v="auto">Deixar no automático</button></div>`}
- if(V.match){const _vm=V.match;V.match=function(){let h=_vm.apply(this,arguments);try{if(M&&M.paused==="pk"&&M.pkC&&!(globalThis.fxBusy237&&globalThis.fxBusy237()))h+=ovH()}catch(e){logE(e)}return h}}
+ if(V.match){const _vm=V.match;V.match=function(){let h=_vm.apply(this,arguments);try{if(M&&M.paused==="pk"&&M.pkC&&!(globalThis.fxBusy237&&globalThis.fxBusy237()))h+=M.pkC.us?ovH():ovD()}catch(e){logE(e)}return h}}
  function tick(){try{const c=M&&M.pkC,n=document.getElementById("pk230N");if(!c||M.paused!=="pk"||!n||c.busy)return;n.style.left=val(c).toFixed(1)+"%";requestAnimationFrame(tick)}catch(e){}}
  {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document!=="undefined"&&document.getElementById&&M&&M.pkC&&M.paused==="pk"&&!M.pkC.busy)requestAnimationFrame(tick)}catch(e){}return r}}
  /* fecha pelo mesmo caminho do lance jogável: vira um lance de pênalti sem campinho */
@@ -71,11 +96,13 @@ var M230={};
  M230.kick=kick;M230.anim=anim;
  /* simulação sem tela (testes): canto e força bons ou automático */
  M230.sim=function(X,mode){const c=X.pkC;if(!c)return null;X.pkC=null;X.paused=X.pkNext||null;X.pkNext=null;
+  if(!c.us){const R=mode==="auto"?null:calcD(c,mode==="bad"?1:0);tailD(X,c,R);return {res:R?R.res:"auto",them:1}}
   const T=M211.tail;if(mode==="auto"){T(c.A,c.D,c.pa,c.pd,X,true,c.m,"penalti","",null,c.sh,c.xg,c.gk,c.K,undefined,undefined);return {res:"auto"}}
   const g=c.gk&&c.gk.p?c.gk.p.a.GOL:45,A=penAim(c.sh.p,g,mode==="bad"?4:0,mode==="bad"?20:PKC,0);T(c.A,c.D,c.pa,c.pd,X,true,c.m,"penalti","",null,c.sh,c.xg,c.gk,c.K,undefined,A.ok?0:0.9999);return {res:A.ok?"gol":"perdeu"}};
  {const _c=clubAct;clubAct=function(a,v,b){
+   if((a==="pkD230"||a==="pk230")&&typeof M!=="undefined"&&M&&M.pkC&&!M.pkC.us){const c=M.pkC;if(c.busy)return true;if(v==="auto"||a==="pk230"){c.busy=true;closeD(c,null)}else dive(+v);return true}
    if(a==="pk230"&&typeof M!=="undefined"&&M&&M.pkC){if(v==="auto"){const c=M.pkC;if(c.busy)return true;c.busy=true;close(c,"auto")}else kick(+v);return true}
-   if(a==="resume"&&typeof M!=="undefined"&&M&&M.pkC&&M.paused==="pk"){const c=M.pkC;if(!c.busy){c.busy=true;close(c,"auto")}return true}
+   if(a==="resume"&&typeof M!=="undefined"&&M&&M.pkC&&M.paused==="pk"){const c=M.pkC;if(!c.busy){c.busy=true;if(c.us)close(c,"auto");else closeD(c,null)}return true}
    return _c.apply(this,arguments)}}
  try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=`
  .pk230 .pk230Box{width:100%;max-width:430px}
@@ -88,6 +115,7 @@ var M230={};
  .pk230 .pkZ{border:1px dashed rgba(159,216,255,.45);background:rgba(46,230,196,.04)}
  .pk230 .pkZ:active,.pk230 .pkZ.on{background:rgba(46,230,196,.35);border-style:solid;border-color:#2EE6C4}
  .pk230 .pk230G{overflow:visible;margin-bottom:46px}
+ .pk230D .pkGoal.gk{grid-template-columns:repeat(3,1fr);grid-template-rows:156px!important;border-color:#FF9A8F}.pk230D .pkZ{color:#E9EEF3;font:700 14px 'Space Grotesk',system-ui;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;z-index:3;text-shadow:0 1px 6px #000}.pk230D .tqTit{color:#FF9A8F}.pk230D .pkGoal .pkKeeper{display:block!important;opacity:1!important;z-index:2}.pk230D .pkBall{z-index:4}.pk230D .pkZ{background:transparent}.pk230D .pkFx i{background:#FF6B5E!important;box-shadow:0 0 8px #FF6B5E!important}.pk230D .pk230G.gol{box-shadow:0 0 0 2px #FF6B5E,0 0 34px rgba(255,107,94,.45)!important}
  html body .pk230 .pkKeeper{z-index:2;transition:left .4s cubic-bezier(.15,.8,.25,1),transform .4s cubic-bezier(.15,.8,.25,1),bottom .4s cubic-bezier(.15,.8,.25,1);transform-origin:50% 90%;animation:pkSway 1.6s ease-in-out infinite;width:36%!important;margin-left:-18%!important;height:96%!important}
  html body .pk230 .pkKeeper.set{animation:none;transform:scaleY(.93) translateY(3%)}
  html body .pk230 .pkKeeper.up{animation:none}

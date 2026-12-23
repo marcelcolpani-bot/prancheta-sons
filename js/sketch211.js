@@ -63,6 +63,8 @@ var M211={};
   xg=clamp(xg*vShot(sh.p,r,m)*vGk(gk),0.02,0.95); // sketch 48: perfil e moral nos lances (js/vestiario.js)
   if(us&&!forced&&r==="penalti"&&M.tick<18&&!M.tqC&&!M.pkC&&typeof M230!=="undefined"&&M230.on&&M230.on(A,M)){/* sketch 230: pênalti no jogo, você bate */
    M.pkC={A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K};return}
+  if(!us&&!forced&&r==="penalti"&&M.tick<18&&!M.tqC&&!M.pkC&&typeof M230!=="undefined"&&M230.onD&&M230.onD(D,M)){/* 23/dez: pênalti contra, você escolhe o canto do goleiro */
+   M.pkC={A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K};return}
   if(us&&!forced&&!sp&&r!=="penalti"&&M.tick<18&&!M.tqC&&xg>=(M.tu2===1?0.02:TQMIN)&&on211(A,M)){
    M.tqC={A,D,pa,pd,us,m,r,sp,tk,sh,xg:M.tu2===1?Math.max(xg,0.2):xg,gk,K,n:0};M.tq211n=(M.tq211n||0)+1;if(M.tu2===1)M.tutL=1;return}
   const crO=undefined,roll=null;
@@ -253,8 +255,8 @@ var M211={};
   try{if(typeof crowdSet==="function")crowdSet(.3,.8)}catch(e){}
   const after=()=>{try{if(Mx.paused){loop();return}render();loop()}catch(e){logE(e)}};
   if(q.length&&typeof playFx==="function"&&typeof timer!=="undefined"){/* gol do lance: festa direto, sem o "Chance!" repetido */
-   const e=q[0];let pv=0;const fimG=()=>{try{fx=null;Mx.sgf=Mx.gf;Mx.sga=Mx.ga}catch(x){}after()};try{fx={ev:e,ph:"res"};if(typeof sfxGoal==="function")sfxGoal(true,e);Mx.sgf++;if(e.g)e.g.hid=false;render();if(!fast){pv=typeof pvGol==="function"?pvGol(e,Mx,()=>{clearTimeout(timer);timer=setTimeout(fimG,350)}):0;if(!pv){if(typeof fxShake==="function")fxShake(true);if(typeof confete==="function")confete(70)}}}catch(x){}
-   clearTimeout(timer);timer=setTimeout(fimG,fast?400:Math.max(pv?pv+1100:0,typeof rmOn==="function"&&rmOn()?1800:3000))}
+   const e=q[0];let pv=0;const fimG=()=>{try{fx=null;Mx.sgf=Mx.gf;Mx.sga=Mx.ga}catch(x){}after()};try{fx={ev:e,ph:"res"};if(typeof sfxGoal==="function")sfxGoal(true,e);Mx.sgf++;if(e.g)e.g.hid=false;render();{pv=typeof pvGol==="function"?pvGol(e,Mx,()=>{clearTimeout(timer);timer=setTimeout(fimG,350)}):0;if(!pv&&!fast){if(typeof fxShake==="function")fxShake(true);if(typeof confete==="function")confete(70)}}}catch(x){}
+   clearTimeout(timer);timer=setTimeout(fimG,fast?(pv?pv+120:400):Math.max(pv?pv+1100:0,typeof rmOn==="function"&&rmOn()?1800:3000))}
   else if(q.length&&typeof playFx==="function")playFx(q,after);else{try{if(typeof fx!=="undefined")fx=null}catch(e){}after()}}
  /* simulação sem tela (testes e calibragem): mira boa, mira ruim ou automático */
  M211.sim=function(X,mode){const c0=X.tqC;if(c0&&mode==="pass"){if(!c0.geo)c0.geo=geo211(c0);if(c0.xgCur==null)c0.xgCur=c0.xg;const g=c0.geo,H=holderOf(c0);let bi=-1,bv=0;g.T.forEach((t,i)=>{const v=af(t)/af(H);if(v>bv){bv=v;bi=i}});

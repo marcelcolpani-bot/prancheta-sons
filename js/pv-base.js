@@ -1,7 +1,7 @@
 /* Pacote visual (22/dez): base comum do momento do gol, do clima do estádio e do brilho.
    Só visual. Sorteio próprio (nunca Math.random: a partida usa ele com semente). Se faltar WebGL2, nada liga e fica o visual de antes. */
 (function(){
- const K="elastico-pv",P={gol:"c",lev:"a",auto:0,inc:0};try{Object.assign(P,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+ const K="elastico-pv",P={gol:"c",lev:"a",auto:0,inc:0};try{Object.assign(P,JSON.parse(localStorage.getItem(K)||"{}"));const h=new Date().toDateString();if(P.auto&&P.dia!==h)P.auto=0;P.dia=h}catch(e){}
  const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}};
  let r=2463534242;const rnd=()=>{r^=r<<13;r^=r>>>17;r^=r<<5;return(r>>>0)/4294967296};
  const real=typeof document!=="undefined"&&!!document.body&&typeof document.body.appendChild==="function"&&typeof window!=="undefined"&&typeof window.WebGL2RenderingContext==="function"&&typeof requestAnimationFrame==="function";
@@ -42,8 +42,8 @@ vec3 torcida(vec2 q,float rows,float asp,float t,float cheia,float pulo,vec3 c1,
  return col*(.62+.38*q.y);}
 `;
  /* botões de ajuste */
- const GT={c:"Gol: completo",k:"Gol: curto","0":"Gol: sem festa"},LT=()=>P.lev==="1"?"Gráficos leves: sim":P.lev==="0"?"Gráficos leves: não":"Gráficos leves: auto";
- const bt=()=>`<button class="chip" data-pv="gol">${GT[P.gol]||GT.c}</button><button class="chip" data-pv="lev">${LT()}</button>`;PV.bt=bt;
+ const GT={c:"Gol: completo",k:"Gol: curto","0":"Gol: sem festa"},LT=()=>P.lev==="1"?"Gráficos leves: sim":P.lev==="0"?"Gráficos leves: não":"Gráficos leves: auto"+(P.auto?" (ligado)":"");
+ const bt=()=>`<button class="chip" data-pv="gol">${GT[P.gol]||GT.c}</button><button class="chip" data-pv="lev">${LT()}</button>`+(PV.rm()?`<span class="small muted" style="flex-basis:100%;text-align:center">Menos movimento está ligado (aqui ou nos ajustes do celular): o gol em cena, a torcida e o brilho ficam parados.</span>`:"");PV.bt=bt;
  if(typeof V!=="undefined"&&real){
   if(V.home){const _h=V.home;V.home=function(){let h=_h.apply(this,arguments);return h.replace(/(<button class="chip" data-act="rmT"[^>]*>Menos movimento<\/button>)/,(m)=>m+'</div><div class="row pvCh" style="justify-content:center;margin:-4px 0 12px">'+bt()+(PV.incOk&&PV.incOk()?`<button class="chip" data-pv="inc">Brilho ao inclinar: ${P.inc?"sim":"não"}</button>`:""))}}
   document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-pv]");if(!b)return;e.stopPropagation();const k=b.dataset.pv;
