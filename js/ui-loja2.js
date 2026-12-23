@@ -15,7 +15,7 @@ function itImg(it,g){g=g||"sm";const k=it.k,cl="itI itI-"+g;
   if(k==="bola"&&ART15.has("bolas"))return spr("bolas",it.i,4,4,cl+" itRound");
   if(k==="mos"&&ART15.has("mosaicos"))return spr("mosaicos",it.i,4,3,cl+" itWide");
   if((k==="tec"||k==="nar")&&ART15.has("loja-pecas"))return spr("loja-pecas",it.i,4,4,cl);
-  if(k==="som")return `<span class="${cl}">${typeof somCapaH==="function"?somCapaH({"som-natal":0,"som-carna":1,"som-eletro":2,"som-orq":3}[it.id]||0):""}</span>`;
+  if(k==="som")return `<span class="${cl}">${typeof somCapaH==="function"?somCapaH(SOMIX[it.id]||0):""}</span>`;
   if(k==="bola")return `<span class="${cl} itRound bolaF" style="--b1:${["#FFFFFF","#8A5A2B","#D4AF37","#E8F21D","#2A1B5C","#FF6A2E","#BFE6F5","#111111","#E5484D","#303C4A","#FFFFFF","#5B2A86","#B3202A","#D8DCE0","#2F80ED","#F28C28"][it.i||0]}"></span>`;
   if(k==="mos"||k==="tec"||k==="nar")return `<span class="${cl} itPh">${k==="mos"?icoH(3):k==="nar"?icoH(0):icoH(14)}</span>`;
   return `<span class="${cl} itOld">${swH(it)}</span>`}

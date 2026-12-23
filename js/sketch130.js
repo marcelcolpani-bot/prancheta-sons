@@ -30,7 +30,7 @@ const rescUsed=car=>(car.resc&&car.resc.y===car.year)?car.resc:(car.resc={y:car.
 function rescDo(S,k){const car=S.car,u=rescUsed(car);if(!car.fire||u[k])return;
   const give=()=>{u[k]=1;car.fire=null;car.hold=HOLDR+(k==="buy"?1:0);car.hot=ULTHOT;
     if(k==="ad"){squad(S).forEach(p=>{p.moral=clamp((p.moral||0)+1.5,-5,5)});fmsg="A diretoria te deu mais "+car.hold+" jogos. O grupo sentiu o recado e a moral subiu."}
-    if(k==="buy"){const v=Math.round(Math.max(car.cota||0,(car.cash0||car.cash||0)*0.12));car.cash+=v;fmsg="Verba de emergência: "+money(v)+" no caixa e mais "+car.hold+" jogos pra virar. A janela aberta é a hora de reforçar."}
+    if(k==="buy"){const v=LJOK.verba(car);car.cash+=v;fmsg="Verba de emergência: "+money(v)+" no caixa e mais "+car.hold+" jogos pra virar. A janela aberta é a hora de reforçar."}
     if(k==="fato"){squad(S).forEach(p=>{p.moral=clamp((p.moral||0)+(p.trait==="Sensível"?1:2),-5,5)});fmsg="Fato novo no vestiário: concentração fechada e conversa franca. Moral lá em cima e mais "+car.hold+" jogos."}
     bibNews(car,"Fica! A diretoria do "+car.me+" banca o técnico por mais "+car.hold+" jogos");if(typeof save==="function")save();render()};
   if(k==="ad"&&typeof rwAd==="function"){rwAd("salve",give);return}give()}
@@ -70,7 +70,7 @@ function midJoin(S,o){const car=S.car,T=S.season,r0=car.job?car.job.r0+car.job.w
 function fireH(S){const car=S.car,u=rescUsed(car),f=car.fire,prem=typeof ljLoad==="function"&&ljLoad().prem;
   return `<div class="card main l frC"><h3>A diretoria decidiu te demitir</h3><p style="margin:0 0 8px">${car.gpc} jogos no comando, ${f.pos}º lugar com meta de ${f.goal}º. O presidente chamou pra uma conversa. Ainda dá pra virar a mesa:</p>
    <div class="frO">${!u.ad?`<button class="btn" data-act="rescAd">${prem?"Premium: ganhar mais "+HOLDR+" jogos":"Assistir anúncio: mais "+HOLDR+" jogos e moral do grupo"}</button>`:""}
-   ${!u.buy?`<button class="btn alt" data-act="rescBuy">Verba de emergência: dinheiro no caixa e mais ${HOLDR+1} jogos</button><p class="small muted" style="margin:2px 0 6px">No app isso é uma compra. No teste sai de graça.</p>`:""}
+   ${!u.buy?`${LJOK.verbaH(car)}`:""}
    ${!u.fato?`<button class="btn alt" data-act="rescFato">Fato novo no vestiário: moral lá em cima e mais ${HOLDR} jogos</button>`:""}
    <button class="btn alt" data-act="rescNo">Aceitar a demissão</button></div></div>`}
 function ultH(S){const car=S.car;return `<div class="card ultC"><b>Ultimato da diretoria.</b> <span class="small">A paciência acabou: mais derrotas e a conversa vai ser outra. Você está no comando há ${car.gpc} jogos (a partir de ${FIREMIN} a demissão pode acontecer).</span></div>`}

@@ -11,7 +11,8 @@ var M258={};
 (function(){
  if(typeof M206==="undefined"||!M206.olGet||typeof V==="undefined")return;
  const isO=X=>!!(X&&X.car&&X.car.ol),clube=()=>{const g=M206.olGet();return g?g.S:null};
- M258.meu=()=>{try{if(S&&S.dlOpp&&S.dlOpp.rk){const X=clube();if(X)return X.car.me}const t=typeof dlMe==="function"?dlMe():null;if(t&&t.o&&t.o.n)return t.o.n}catch(e){}return "Você"};
+ /* 23/dez (Silvinho): o clube do online aparecia na jogadinha do Desafio do dia, da Taça e da Copa. Agora é o mesmo nome do placar. */
+ M258.meu=()=>{try{if(S&&S.dlOpp&&S.dlOpp.rk){const X=clube();if(X)return X.car.me}if(S&&S.mode==="nat")return S.nat&&S.nat.gb?S.nat.gb.n:"Brasil";if(S)return meuNome(S)}catch(e){}return "Você"};
  /* ---------- 1. camisas ---------- */
  const lj=(car,j)=>{if(j===0)return ljEq("kit");const k=(car.kits||[])[j-1];return k&&k.lj&&ljOwn(k.lj)?ljItem(k.lj):null};
  const cor=(car,j)=>{const it=lj(car,j);return it?it.c.slice():kitsOf(car)[j]};M258.cor=cor;

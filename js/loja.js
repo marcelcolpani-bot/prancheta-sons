@@ -32,7 +32,11 @@ const LJC=[
  {id:"som-natal",k:"som",n:"Natal no estádio",p:150},
  {id:"som-carna",k:"som",n:"Carnaval na arquibancada",p:150},
  {id:"som-eletro",k:"som",n:"Pista eletrônica",p:150},
- {id:"som-orq",k:"som",n:"Orquestra de final",prem:1}
+ {id:"som-orq",k:"som",n:"Orquestra de final",prem:1},
+ /* 23/dez: 5 só do Patrocínio (um por temporada, a partir de 28/dez) e 3 por moedas */
+ {id:"som-samba",k:"som",n:"Samba de arquibancada",r:2,pass:1},{id:"som-decisao",k:"som",n:"Noite de decisão",r:2,pass:1},{id:"som-baile",k:"som",n:"Baile da torcida",r:2,pass:1},
+ {id:"som-verao",k:"som",n:"Verão na praia",r:2,pass:1},{id:"som-forro",k:"som",n:"Forró da vitória",r:2,pass:1},
+ {id:"som-rock",k:"som",n:"Rock de estádio",p:150},{id:"som-flip",k:"som",n:"Fliperama",p:150},{id:"som-lofi",k:"som",n:"Lo-fi do treinador",p:150}
 ];
 const LJK={kit:"Camisas",mold:"Molduras de card",esc:"Escudo",com:"Comemoração de gol",som:"Pacote de som"};
 const ljItem=id=>LJC.find(x=>x.id===id);

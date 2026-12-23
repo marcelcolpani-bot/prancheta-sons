@@ -2,13 +2,13 @@
    Folhas: img/l13/cenas.webp (12 cenas 4x3), img/l13/icones.webp (24 ícones 6x4), img/l14/paises.webp (15 cartões 5x3),
    img/l14/som.webp (4 capas de pacote de som + 4 ícones, 4x2). Uma imagem por folha; a peça sai por posição.
    Carrega por último: passa por cima de cada tela (V.*) e põe cena, ícone e cartão de país onde cabem. */
-const ART={cena:"img/l13/cenas.webp",ico:"img/l13/icones.webp",pais:"img/l14/paises.webp",som:"img/l14/som.webp"};
+const ART={cena:"img/l13/cenas.webp",ico:"img/l13/icones.webp",pais:"img/l14/paises.webp",som:"img/l14/som.webp",som2:"img/l14/som2.webp"};
 const artPos=(i,c,r)=>`${((i%c)/(c-1)*100).toFixed(3)}% ${(Math.floor(i/c)/(r-1)*100).toFixed(3)}%`;
 /* cena em faixa: a peça 4:3 cobre a largura e fica centrada na altura */
 const cenaH=(i,t,s)=>`<div class="banr banS"><i class="banI" style="background-image:url(${ART.cena});background-position:${artPos(i,4,3)}"></i>${t?`<b>${t}</b>`:""}${s?`<small>${s}</small>`:""}</div>`;
 const icoH=i=>`<span class="kIc kS" style="background-image:url(${ART.ico});background-position:${artPos(i,6,4)}"></span>`;
 const somIcoH=i=>`<span class="kIc kS kS2" style="background-image:url(${ART.som});background-position:${artPos(4+i,4,2)}"></span>`;
-const somCapaH=i=>`<span class="sw swCapa" style="background-image:url(${ART.som});background-position:${artPos(i,4,2)}"></span>`;
+const somCapaH=i=>`<span class="sw swCapa" style="background-image:url(${i>7?ART.som2:ART.som});background-position:${artPos(i%8,4,2)}"></span>`;
 const PAISI={BR:0,AR:1,EN:2,ES:3,IT:4,DE:5,FR:6,PT:7,NL:8,TR:9,US:10,MX:11,KS:12,QA:13,MA:14};
 const paisH=k=>PAISI[k]==null?"":`<i class="pcI" style="background-image:url(${ART.pais});background-position:${artPos(PAISI[k],5,3)}"></i>`;
 /* título de cartão -> ícone */
