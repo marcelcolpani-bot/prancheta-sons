@@ -253,8 +253,8 @@ var M211={};
   try{if(typeof crowdSet==="function")crowdSet(.3,.8)}catch(e){}
   const after=()=>{try{if(Mx.paused){loop();return}render();loop()}catch(e){logE(e)}};
   if(q.length&&typeof playFx==="function"&&typeof timer!=="undefined"){/* gol do lance: festa direto, sem o "Chance!" repetido */
-   const e=q[0];try{fx={ev:e,ph:"res"};if(typeof sfxGoal==="function")sfxGoal(true,e);Mx.sgf++;if(e.g)e.g.hid=false;render();if(!fast){if(typeof fxShake==="function")fxShake(true);if(typeof confete==="function")confete(70)}}catch(x){}
-   clearTimeout(timer);timer=setTimeout(()=>{try{fx=null;Mx.sgf=Mx.gf;Mx.sga=Mx.ga}catch(x){}after()},fast?400:(typeof rmOn==="function"&&rmOn()?1800:3000))}
+   const e=q[0];let pv=0;const fimG=()=>{try{fx=null;Mx.sgf=Mx.gf;Mx.sga=Mx.ga}catch(x){}after()};try{fx={ev:e,ph:"res"};if(typeof sfxGoal==="function")sfxGoal(true,e);Mx.sgf++;if(e.g)e.g.hid=false;render();if(!fast){pv=typeof pvGol==="function"?pvGol(e,Mx,()=>{clearTimeout(timer);timer=setTimeout(fimG,350)}):0;if(!pv){if(typeof fxShake==="function")fxShake(true);if(typeof confete==="function")confete(70)}}}catch(x){}
+   clearTimeout(timer);timer=setTimeout(fimG,fast?400:Math.max(pv?pv+1100:0,typeof rmOn==="function"&&rmOn()?1800:3000))}
   else if(q.length&&typeof playFx==="function")playFx(q,after);else{try{if(typeof fx!=="undefined")fx=null}catch(e){}after()}}
  /* simulação sem tela (testes e calibragem): mira boa, mira ruim ou automático */
  M211.sim=function(X,mode){const c0=X.tqC;if(c0&&mode==="pass"){if(!c0.geo)c0.geo=geo211(c0);if(c0.xgCur==null)c0.xgCur=c0.xg;const g=c0.geo,H=holderOf(c0);let bi=-1,bv=0;g.T.forEach((t,i)=>{const v=af(t)/af(H);if(v>bv){bv=v;bi=i}});
