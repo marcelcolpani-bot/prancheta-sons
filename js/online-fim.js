@@ -15,7 +15,7 @@
   h=h.replace(/<div class="card[^"]*">\s*<h3[^>]*>(?:(?!<\/h3>)[\s\S])*?Ídolos(?: e [Ss]eleção)?\s*<\/h3>\s*<\/div>/g,"").replace("<h3>Ídolos e Seleção</h3>","<h3>Ídolos</h3>");
   h=h.replace(/<div class="kv">Convocados do seu elenco no ano:[^<]*<\/div>/g,"").replace(/<div class="kv">Copa Nacional: (?:(?!<\/div>)[\s\S])*<\/div>/g,"").replace(/<div class="kv"><b>Vaga na Copa Continental(?:(?!<\/div>)[\s\S])*<\/div>/g,"");
   const k=h.indexOf("<h3>Você é o dono</h3>"),i=k<0?-1:h.lastIndexOf('<div class="card',k);
-  if(i>=0){const h2=M208.cutAt(h,i),b=h.slice(i,i+h.length-h2.length),p=(b.match(/<p style="margin:0 0 8px;font-weight:400">[\s\S]*?<\/p>/)||[""])[0],av=S.car.end&&S.car.end.own&&S.car.end.own.warn?`<p class="small planst" style="margin:8px 0 0"><b>Caixa no vermelho.</b> Se a próxima temporada também fechar no vermelho, o clube quebra e você perde ele. Dá pra evitar: venda jogador na janela ou enxugue a folha.</p>`:"";
+  if(i>=0){const h2=M208.cutAt(h,i),b=h.slice(i,i+h.length-h2.length),p=(b.match(/<p style="margin:0 0 8px;font-weight:400">[\s\S]*?<\/p>/)||[""])[0],av=S.car.end&&S.car.end.own&&S.car.end.own.warn?`<p class="small planst" style="margin:8px 0 0"><b>Caixa no vermelho.</b> O clube continua seu, mas você não contrata até o caixa voltar ao azul. Dá pra vender jogador na janela ou enxugar a folha.</p>`:"";
    h=h2.slice(0,i)+(p?`<div class="card"><h3>Como o clube fechou</h3>${p.replace("margin:0 0 8px","margin:0")}${av}</div>`:"")+h2.slice(i)}
   return tempo(h)}
  {const _h=V.hub;V.hub=function(){let h=_h.apply(this,arguments);try{if(OL()){h=topo(h);if(S.car.phase==="end")h=limpa(h)}}catch(e){logE(e)}return h}}

@@ -567,7 +567,7 @@ function carPayEnd(S,o){const car=S.car,pf=car.pfin=car.pfin||{},out={pay:null,o
   const bon=base*((o.pos<=o.goal?SALB.goal:0)+(o.up?SALB.up:0)+(o.pos===1?SALB.liga:0)+(o.cup?SALB.cup:0)+(o.kc?SALB.kc:0)+(o.km?SALB.km:0));
   car.wal+=nat+natc+bon;pf.nat=nat;pf.natc=natc;pf.bon=bon;out.pay={sal:pf.sal||0,nat,natc,bon,ncall:names.size,ng};
   if(o.owner){const c=carClub(car),price=clubPrice(car,c,o.nd),profit=car.cash0!=null?car.cash-car.cash0:0;
-    if(car.cash<0&&car.own.warn){const debt=-car.cash,get=Math.max(0,price*BROKEK-debt);car.wal+=get;car.own=null;car.cash=0;car.hist[car.hist.length-1].broke=true;out.broke=true;out.own={broke:true,get,debt}}
+    if(car.cash<0&&car.own.warn&&!car.ol){const debt=-car.cash,get=Math.max(0,price*BROKEK-debt);car.wal+=get;car.own=null;car.cash=0;car.hist[car.hist.length-1].broke=true;out.broke=true;out.own={broke:true,get,debt}}
     else{car.own.warn=car.cash<0?car.year:0;out.own={profit,draw:car.cash>0&&profit>0?Math.min(OWNDRAW*profit,car.cash):0,warn:car.own.warn,price}}}
   if(!isOwner(car))out.sale=saleList(car,o.nd,!o.fired&&!out.broke);
   return out}
