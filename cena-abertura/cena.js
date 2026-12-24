@@ -183,6 +183,10 @@ void main(){vec2 u=gl_FragCoord.xy/uRes;vec4 a=texture(uA,u);vec4 v=texture(uV,u
 const suave=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 function semente(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 /* batidas do pré-jogo (0,615 s): um refletor por batida e o nome na virada, em 5,0 s */
+/* o drible: a bola sai de leve pra direita, quase para, e volta estalando pra esquerda. Assenta no centro */
+const MOLA=(x,a,b)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const bolaX=t=>{const sai=MOLA(t,4.22,4.62),v=Math.min(1,Math.max(0,(t-4.68)/.24)),volta=v*v*(3-2*v),as=t>4.92?1-Math.exp(-(t-4.92)*3.4):0;return .56*sai-.90*volta+.34*as};
+const bolaRol=x=>{const a=x/.112,c=Math.cos(a),s=Math.sin(a);return[c,-s,0,s,c,0,0,0,1]};
 const BAT=.615,VIRADA=5.0,LIGA=[1,2,3,4,5,6].map(k=>VIRADA-BAT*(8-k));
 
 const ZR=new Float32Array(80);
@@ -216,7 +220,8 @@ function criar(cv,o){o=Object.assign({modo:"abertura",cor:[.18,.90,.77],chuva:1,
   /* sol: nasce atrás da arquibancada e passa da borda na virada */
   const se=((V?17:13.5)+((V?29.5:23.5)-(V?17:13.5))*(fundo?1:suave(1.2,VIRADA+.5,t)))*Math.PI/180,sa=(V?.085:.20),sol=[Math.sin(sa)*Math.cos(se),Math.sin(se),Math.cos(sa)*Math.cos(se)];
   const soma=pw.reduce((a,b)=>a+b,0)/6;
-  return{B:pos.flatMap((p,i)=>[...p,pw[i]]),cam:[Math.sin(t*.5)*.02+.0,y,z],M:[...r,...u,...f],foc:V?.86:1.42,dof:fundo?.8:.30+.5*k,exp:1.9-.72*Math.min(1,soma),hit,std:V?1.12:.74,amb:fundo?1:.35+.65*suave(LIGA[0],VIRADA,t),soma,...(dia?{dia:1,sol,sat:1.22,exp:(fundo?1.0:.95+.05*suave(3.4,VIRADA+.3,t))*(1+.35*hit),amb:1,dof:fundo?.6:.38+.24*k}:{})}}
+  const bola={};if(!fundo&&o.drible!==false&&t>4.0){const x=bolaX(t),ra=[];for(let i=0;i<20;i++){const q=t-.30*(1-i/19);ra.push(bolaX(q),.05,-.02,Math.pow(i/19,1.4))}bola.bola=[x,.126,0];bola.rol=bolaRol(x);bola.ra=ra;const vel=Math.abs(bolaX(t+.01)-bolaX(t-.01))/.02;bola.rl=Math.min(1.5,vel*.75)}else if(!fundo&&o.drible!==false){bola.bola=[bolaX(0),.126,0];bola.rol=bolaRol(bolaX(0))}
+  return{...bola,B:pos.flatMap((p,i)=>[...p,pw[i]]),cam:[Math.sin(t*.5)*.02+.0,y,z],M:[...r,...u,...f],foc:V?.86:1.42,dof:fundo?.8:.30+.5*k,exp:1.9-.72*Math.min(1,soma),hit,std:V?1.12:.74,amb:fundo?1:.35+.65*suave(LIGA[0],VIRADA,t),soma,...(dia?{dia:1,sol,sat:1.22,exp:(fundo?1.0:.95+.05*suave(3.4,VIRADA+.3,t))*(1+.35*hit),amb:1,dof:fundo?.6:.38+.24*k}:{})}}
  function comum(p,e,w,h){gl.useProgram(p.p);gl.uniform2f(p.u("uRes"),W,H);gl.uniform1f(p.u("uT"),e.t);gl.uniform1f(p.u("uFoc"),e.foc);gl.uniform1f(p.u("uExp"),e.exp);gl.uniform1f(p.u("uHit"),e.hit);gl.uniform1f(p.u("uStd"),e.std);gl.uniform1f(p.u("uAmb"),e.amb);gl.uniform3fv(p.u("uCam"),e.cam);gl.uniform3fv(p.u("uCor"),o.cor);gl.uniformMatrix3fv(p.u("uM"),false,e.M);gl.uniform4fv(p.u("uB"),e.B);gl.uniform3fv(p.u("uBola"),e.bola||[0,.126,0]);gl.uniformMatrix3fv(p.u("uRol"),false,e.rol||[1,0,0,0,1,0,0,0,1]);gl.uniform4fv(p.u("uRa"),e.ra||ZR);gl.uniform1f(p.u("uRL"),e.rl||0);gl.uniform1f(p.u("uDia"),e.dia||0);gl.uniform1f(p.u("uMolh"),e.chuva==null?(o.chuva>0?1:0):(e.chuva>0?1:0));gl.uniform3fv(p.u("uSol"),e.sol||[0,.5,.866]);tex(p,"uNz",7,nzT)}
  const TX=new Map(),textura=im=>{if(!TX.has(im)){const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,...q));TX.set(im,x)}return TX.get(im)};
  const vai=a=>{gl.bindFramebuffer(gl.FRAMEBUFFER,a?a.f:null);gl.viewport(0,0,a?a.w:W,a?a.h:H);gl.drawArrays(gl.TRIANGLES,0,3)};
@@ -227,6 +232,8 @@ function criar(cv,o){o=Object.assign({modo:"abertura",cor:[.18,.90,.77],chuva:1,
   passa(A.a,A.fob,2,0,-1);passa(A.fob,A.fo,1,1,-1);if(e.dia){passa(A.fo,A.fob,1,0,0);passa(A.fob,A.fo,1,1,0)}passa(A.a,A.g1b,4,0,1.1);passa(A.g1b,A.g1,1,1);passa(A.g1,A.g2b,4,0);passa(A.g2b,A.g2,1,1);passa(A.g2,A.g2b,1,0);passa(A.g2b,A.g2,1,1);
   passa(A.g1,A.g3,2,0);for(let i=0;i<3;i++){passa(A.g3,A.g3b,1,0);passa(A.g3b,A.g3,1,0)}
   const p=P.fim;comum(p,e);tex(p,"uA",0,A.a.t);tex(p,"uV",1,A.v.t);tex(p,"uG1",2,A.g1.t);tex(p,"uG2",3,A.g2.t);tex(p,"uG3",4,A.g3.t);tex(p,"uF",5,A.fo.t);gl.uniform1f(p.u("uDof"),e.dof);gl.uniform1f(p.u("uChuva"),e.chuva==null?o.chuva:e.chuva);gl.uniform1f(p.u("uBranco"),e.branco||0);gl.uniform1f(p.u("uSat"),e.sat||o.sat);vai(null);return e}
+ /* onde a bola está na tela, em pixels */
+ ELCena.bolaTela=t=>{const e=estado(t),b=e.bola||[0,.126,0],d=b.map((v,i)=>v-e.cam[i]),q=k=>d[0]*e.M[k]+d[1]*e.M[k+1]+d[2]*e.M[k+2],z=q(6);return[W/2+H*e.foc*q(0)/z,H/2-H*e.foc*q(3)/z]};
  return{desenhar,estado,gl,opcoes:o,destruir(){mata();const x=gl.getExtension("WEBGL_lose_context");x&&x.loseContext()}}}
-window.ELCena={criar,VIRADA,BAT,LIGA,DUR:8};
+window.ELCena={criar,bolaX,VIRADA,BAT,LIGA,DUR:8};
 })();

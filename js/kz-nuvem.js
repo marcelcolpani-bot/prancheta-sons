@@ -63,7 +63,7 @@ const CSS=`#kzL{position:fixed;inset:0;z-index:99999;background:#0B0E13;color:#E
 function el(h){const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild}
 function telaEntrar(){
   const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
-  const L=el(`<div id="kzL"><form class="bx" autocomplete="on"><h1>Elástico <span style="color:#2EE6C4">FC</span></h1><p>Entre com o seu e-mail pra jogar. O seu progresso fica guardado na sua conta e aparece em qualquer aparelho.</p>
+  const L=el(`<div id="kzL"><form class="bx" autocomplete="on"><h1 style="margin:0 0 10px"><img style="width:min(330px,96%);height:auto;display:block;margin:0 auto" src="img/ui/letreiro.webp" alt="Elástico FC" width="960" height="173"></h1><p>Entre com o seu e-mail pra jogar. O seu progresso fica guardado na sua conta e aparece em qualquer aparelho.</p>
   <label for="kzE">E-mail</label><input id="kzE" type="email" autocomplete="email" required>
   <label for="kzS">Senha (mínimo 6 caracteres)</label><input id="kzS" type="password" autocomplete="current-password" minlength="6" required>
   <button class="p" type="submit" data-k="in">Entrar</button><button class="s" type="button" data-k="up">Criar conta</button>

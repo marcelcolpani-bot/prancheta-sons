@@ -3,7 +3,7 @@
 @font-face{font-family:"JetBrains Mono";font-weight:600 900;src:url(../fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
 canvas{grid-area:1/1;max-width:100vw;max-height:100vh}</style></head><body>
 <canvas id="cena"></canvas><canvas id="logo"></canvas>
-<script src="cena.js"></script><script src="logo-config.js"></script><script>if(new URLSearchParams(location.search).get("luz")==="dia")LOGO.papel=["#FFD23F","#F4FBFF","#2EE6C4","#1FA85A"]</script><script src="logo.js"></script>
+<script src="cena.js"></script><script src="logo-config.js"></script><script>if(new URLSearchParams(location.search).get("luz")==="dia")LOGO.papel=["#FFD23F","#F4FBFF","#2EE6C4","#1FA85A"]</script><script src="letreiro-forma.js"></script><script src="letreiro.js"></script><script src="logo.js"></script>
 <script>
 /* ?w=1080&h=1920 tamanho · ?logo=0 sem nome · ?modo=fundo refletores já acesos · ?luz=dia sol · ?chuva=1 chuva · ?parado=1 só desenha quando chamam quadro(t) */
 const q=new URLSearchParams(location.search),V=innerHeight>innerWidth,W=+q.get("w")||(V?540:960),H=+q.get("h")||(V?960:540),comLogo=q.get("logo")!=="0";

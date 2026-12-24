@@ -7,7 +7,7 @@
  if(typeof navigator!=="undefined"&&navigator.webdriver&&!window.__abTeste)return;
  if(typeof rmOn==="function"&&rmOn())return;
  if(sessionStorage.getItem("pbAb"))return;sessionStorage.setItem("pbAb","1");
- const antiga=()=>{try{window.pbCine&&pbCine("abertura.webp","","",{inner:'<span class="lgW">ELÁSTICO</span><span class="lgF">FC</span>'})}catch(e){}};
+ const antiga=()=>{try{window.pbCine&&pbCine("abertura.webp","","",{inner:'<img src="img/ui/letreiro.webp" alt="Elástico FC" style="width:min(90vw,560px);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))">'})}catch(e){}};
  const h=new Date().getHours(),luz=h>=6&&h<18?"dia":"noite",v=window.innerWidth>window.innerHeight?"h":"v",som=(()=>{try{return localStorage.getItem("prancheta-som")!=="0"}catch(e){return true}})();
  const st=document.createElement("style");st.textContent=`.abV{position:fixed;inset:0;z-index:100000;background:#05070A;transition:opacity .35s}.abV video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
  .abV button{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;min-height:40px;padding:7px 16px;border-radius:999px;border:1px solid rgba(46,230,196,.6);background:rgba(11,14,19,.6);color:#E9EEF3;font:700 .8rem "JetBrains Mono",monospace;letter-spacing:.08em}`;document.head.appendChild(st);
