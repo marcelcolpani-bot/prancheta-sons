@@ -174,7 +174,12 @@ var M205={};
    if(g>7){const above=st.slice(0,mi).filter(r=>r.w>0);const x=above[Math.floor(Math.random()*above.length)];if(!x||!flip(x,me))break}
    else{const below=st.slice(mi+1).filter(r=>r.l>0);const x=below[Math.floor(Math.random()*below.length)];if(!x||!flip(me,x))break}}}
  M205.chFit=chFit;M205.chTune=chTune;M205.chGap=chGap;
- {const _cs2=carSeason;carSeason=function(S2){const r=_cs2.apply(this,arguments);try{if(S2&&S2.car&&S2.car.ch&&!S2.car.ch.tuned&&S2.season){chTune(S2);S2.car.ch.tuned=1;S2.car.ch.gap=CH.find(x=>x.id===S2.car.ch.id).id==="fortaleza"?null:chGap(S2)}}catch(e){logE(e)}return r}}
+ {const _cs2=carSeason;carSeason=function(S2){const r=_cs2.apply(this,arguments);try{if(S2&&S2.car&&S2.car.ch&&!S2.car.ch.tuned&&S2.season){chTune(S2);S2.car.ch.tuned=1;S2.car.ch.gap=CH.find(x=>x.id===S2.car.ch.id).id==="fortaleza"?null:chGap(S2);chMeta(S2)}}catch(e){logE(e)}return r}}
+ /* 24/dez (Silvinho): no desafio só existe uma meta, a do desafio. A manchete, o resumo e o bônus do patrocinador falam dela */
+ function chMeta(S2){const car=S2.car,T=S2.season,st=standing(T),pos=st.findIndex(r=>r.me)+1,n=st.length,u=UPN3(),id=car.ch.id,m={queda:n-u,acesso:u,terceira:u,semgasto:6,campeao:1}[id];if(m)car.goal=m;
+  const o=car.ch.d.replace(/^Faltam 10 rodadas[^.]*\. */,"");car.ch.o=o;
+  T.last=["Desafio da semana: "+car.ch.t+". Você assumiu o "+car.me+" em "+pos+"º, com "+T.tab.find(r=>r.me).pts+" pontos. "+o];
+  try{bibNews(car,"Novo técnico no "+car.me+" aceita o desafio: "+car.ch.t)}catch(e){logE(e)}}
  function chEval(S2){const car=S2.car,T=S2.season,st=standing(T),pos=st.findIndex(r=>r.me)+1,c=CH.find(x=>x.id===car.ch.id);if(!c||car.ch.st!=="run")return;
   const ok=!!c.ok(pos,T.tab.length,car);car.ch.st=ok?"ok":"no";car.ch.pos=pos;
   try{const P=lsGet("elastico-desafios",{});P[car.ch.wk+":"+c.id]={ok,pos,t:Date.now()};lsSet("elastico-desafios",P)}catch(e){}
@@ -184,7 +189,7 @@ var M205={};
  const _cr2=carRec;carRec=function(S2,Mx){try{const car=S2.car;if(car&&car.ch&&Mx&&Mx.league&&Mx.home===true&&Mx.gf<Mx.ga)car.chHL=(car.chHL||0)+1}catch(e){}return _cr2.apply(this,arguments)};
  function chHomeH(){const c=chNow(),sv=loadSave("des"),cur=sv&&sv.S&&sv.S.car&&sv.S.car.ch,same=cur&&cur.wk===c.wk&&cur.id===c.id;
   let done=null;try{done=lsGet("elastico-desafios",{})[c.wk+":"+c.id]}catch(e){}
-  return `<div class="card chHome"><small class="muted">Desafio da semana · muda toda segunda</small><h3 style="margin:2px 0 4px">${esc(c.t)}</h3><p class="small" style="margin:0 0 8px">${esc(c.d)}</p>
+  return `<div class="card chHome"><small class="muted">Desafio da semana · muda toda segunda</small><h3 style="margin:2px 0 4px">${esc(c.t)}</h3><p class="small" style="margin:0 0 8px">${esc(same&&cur.st==="run"?DICA.rod(c.d,sv.S):c.d)}</p>
    ${done?`<p class="small planst" style="margin:0 0 6px">${done.ok?"Você cumpriu este desafio (terminou em "+done.pos+"º).":"Você tentou e terminou em "+done.pos+"º. Dá pra tentar de novo."}</p>`:""}
    <div class="row" style="gap:6px;flex-wrap:wrap">${same&&cur.st==="run"?`<button class="btn" data-act="resumeSave" data-v="des">Continuar o desafio</button>`:""}<button class="${same&&cur.st==="run"?"chip":"btn"}" data-act="chGo">${same?"Começar de novo":"Aceitar o desafio"}</button></div>
    <p class="small muted" style="margin:6px 0 0">As 10 últimas rodadas de uma temporada, em save separado. Não mexe na sua carreira.</p></div>`}

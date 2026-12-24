@@ -16,7 +16,7 @@ function desenhar(g,x,y,larg,o){o=o||{};const f=F(),W=f.W,e=esc(f,larg),t=o.t,vi
  cada((p,i,F)=>{g.fillStyle=F?fc:nm;g.fill(p,f.regra||"evenodd");g.save();g.clip(p,f.regra||"evenodd");
   const pl=(a,b,c,op)=>{g.globalAlpha=op;g.fillStyle=c;g.beginPath();g.moveTo(a,130);g.lineTo(b,130);g.lineTo(b+88,-40);g.lineTo(a+42,-40);g.fill()};
   if(!F)faixas.forEach(([a,b,op])=>pl(f.N*a,f.N*b,"#2A93A6",op));else{const w=W-f.FX;pl(f.FX+w*.30,f.FX+w*.72,"#0F9C93",.30)}
-  g.restore()});
+  g.restore();if(i===2&&f.tri){g.fillStyle="#39E0C8";g.fill(f.ptri=f.ptri||new Path2D(f.tri))}});
  const T=g.createLinearGradient(W*f.s0,0,W*f.s1,0);T.addColorStop(0,"rgba(57,224,200,.25)");T.addColorStop(.35,"#39E0C8");T.addColorStop(1,"#9FF7E8");traco(T);
  if(vivo&&t<.8){const v=out((t-dobra)/volta),u=t<dobra?f.s0+(f.s1-f.s0)*out(t/ida):f.s1-.62*v,X=u*W,Y=f.risco(u),k=1-cl((t-.48)/.30);g.save();g.globalCompositeOperation="lighter";g.translate(X,Y);[[36,.36,"57,224,200"],[12,.95,"235,255,251"]].forEach(([r,op,c])=>{const q=g.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,`rgba(${c},${op*k})`);q.addColorStop(1,`rgba(${c},0)`);g.save();if(f.q)g.rotate(-.05);g.scale(2.2,.5);g.fillStyle=q;g.fillRect(-r,-r,r*2,r*2);g.restore()});g.restore()}
  g.restore()}

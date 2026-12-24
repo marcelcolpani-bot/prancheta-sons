@@ -59,8 +59,8 @@ function midJoin(S,o){const car=S.car,T=S.season,r0=car.job?car.job.r0+car.job.w
     else{const s0=T.step;seasonEvent(T,S);if(T.step===s0)T.step++}}
   const pos=standing(T).findIndex(x=>x.me)+1,n=T.tab.length;car.goal=Math.max(1,Math.min(n-3,pos-2));car.midJ=null;
   car.midG={y:car.year,goal:car.goal,from:pos};
-  T.last=["Você assumiu o "+car.me+" com a temporada andando: "+pos+"º com "+T.tab[0].pts+" pontos. Meta até o fim do ano: terminar em "+car.goal+"º ou melhor. Se cumprir, o contrato é renovado. As copas deste ano já tinham passado pra ele."];
-  bibNews(car,"Novo técnico no "+car.me+": chega com a missão de subir pro "+car.goal+"º lugar")}}catch(e){logE(e)}return r}}
+  if(!car.ch){T.last=["Você assumiu o "+car.me+" com a temporada andando: "+pos+"º com "+T.tab[0].pts+" pontos. Meta até o fim do ano: terminar em "+car.goal+"º ou melhor. Se cumprir, o contrato é renovado. As copas deste ano já tinham passado pra ele."];
+  bibNews(car,"Novo técnico no "+car.me+": chega com a missão de terminar em "+car.goal+"º lugar ou melhor")}}}catch(e){logE(e)}return r}}
 
 /* convite no meio do ano quando um rival demite */
 {const _bn=bibNews;bibNews=function(car,t){const r=_bn.apply(this,arguments);try{if(car&&!car.ol&&!car.job&&!car.midOff&&/demite|manda .* embora|Fim da linha/.test(t)&&!/\(/.test(t)&&(car.rep||0)>=2&&Math.random()<0.3){

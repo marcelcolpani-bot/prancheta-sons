@@ -35,7 +35,7 @@ function next(){if(on||!Q.length)return;on=true;css();const c=Q.shift(),el=docum
   el.querySelector(".cnSk").addEventListener("click",e=>{e.stopPropagation();close()});
   document.body.appendChild(el);try{if(v){const p=v.play();p&&p.catch&&p.catch(()=>{})}}catch(e){}
   try{if(typeof sfxInaug==="function"&&c.snd)sfxInaug()}catch(e){}}
-window.pbCine=function(v,t,s,opt){try{if(typeof rmOn==="function"&&rmOn())return;if(typeof navigator!=="undefined"&&navigator.webdriver)return;Q.push({v,t,s,snd:opt&&opt.snd,inner:opt&&opt.inner});next()}catch(e){}};
+window.pbCine=function(v,t,s,opt){try{if(typeof rmOn==="function"&&rmOn())return;if(typeof navigator!=="undefined"&&navigator.webdriver)return;try{if(s&&typeof ARTIGOS!=="undefined")s=ARTIGOS.corrige(s,typeof M!=="undefined"&&M&&M.opp&&M.opp.name)}catch(e){}Q.push({v,t,s,snd:opt&&opt.snd,inner:opt&&opt.inner});next()}catch(e){}};
 const seen=k=>{try{const K="pbCine1",o=JSON.parse(localStorage.getItem(K)||"{}");if(o[k])return true;o[k]=1;const ks=Object.keys(o);if(ks.length>300)delete o[ks[0]];localStorage.setItem(K,JSON.stringify(o));return false}catch(e){return false}};
 /* abertura: escudo de vidro com a marca, uma vez por sessão */
 try{if(!sessionStorage.getItem("pbAb")){sessionStorage.setItem("pbAb","1");setTimeout(()=>pbCine("abertura.webp","","",{inner:'<img src="img/ui/letreiro.webp" alt="Elástico FC" style="width:min(90vw,560px);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))">'}),400)}}catch(e){}

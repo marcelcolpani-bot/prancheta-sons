@@ -26,7 +26,7 @@ def letras(w,S,H):
     F=rr(0,0,w,100,tl=0).difference(rr(S,m1,w+9,b,tl=q,bl=q)).difference(rr(S,-9,w+9,m0-1,tl=q)).difference(box(w-w*.10,-1,w+9,b))
     return E,L,A,Sg,T,I,C,O,F,C
 def forma(w,S,H,incl,queda,pe,g,esp):
-    G=letras(w,S,H);x=0;L=[];ac=P([(w*.52,111),(w*.80,111),(w*1.02,133),(w*.66,133)]);kern={2:S*.17,3:g*.2,4:-S*.05,5:g*.25,6:g*.15,9:0};pos=[]
+    G=letras(w,S,H);x=0;L=[];c=w*.56;ac=P([(c-9,110),(c+10,110),(c+21,125.5),(c+4,125.5)]);kern={2:-S*.05,3:g*.2,4:-S*.05,5:g*.25,6:g*.15,9:0};pos=[]
     for i,p in enumerate(G):
         if i==8:n=x-g;x+=esp
         x+=kern.get(i,0);pos.append(x);x+=p.bounds[2]+g
@@ -51,8 +51,11 @@ def forma(w,S,H,incl,queda,pe,g,esp):
 
 orig=letras
 def letras(w,S,H):
-    G=list(orig(w,S,H));il=lambda y:-6+S*1.12+y*(w*.42+6)/100;ir=lambda y:w*1.10-S*1.08-y*w*.24/100;ap=(w*1.10-S*2.20+6)/((w*.66+6)/100)
-    G[2]=P([(-6,0),(w*.42,100),(w*.86,100),(w*1.10,0)]).difference(P([(il(-1),-1),(il(ap),ap),(ir(-1),-1)]));return G
+    G=list(orig(w,S,H));b=w*1.12;c=b/2;k=(c-S*.62)/100;ap=(c-S*1.12)/k   # A simétrico: a ponta fica no meio da base
+    A=P([(0,0),(k*100,100),(b-k*100,100),(b,0)]).difference(P([(S*1.12-k,-1),(c,ap),(b-S*1.12+k,-1)]))
+    G[2]=A;return G
+TRI=True   # triângulo turquesa dentro do A (escolha do Marcel, 24/dez)
 f=forma(92,22,20,0,0,0,9,30);W=f["W"]
 f.update(t1=f"M0 121L{W*.5:.1f} 119.3L{W} 121L{W*.5:.1f} 122.7Z",cy=47,q=0,s0=0,s1=1,dy=21,cx=.5,lg=1.05,reto=1)
+if TRI:c=f["L"][2]["x"]+f["L"][2]["w"]/2;f["tri"]=f"M{c-8.5:.1f} 92L{c+8.5:.1f} 92L{c:.1f} 75.5Z"
 open(sys.argv[1],"w").write("/* gerado por tools/letreiro/gera-forma.py */\nwindow.ELForma="+json.dumps(f,separators=(",",":"))+";\n")

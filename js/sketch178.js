@@ -31,7 +31,7 @@ try{if(typeof document!=="undefined"&&document.head&&document.createElement){con
 .retro .kv{display:flex!important;justify-content:space-between;gap:10px}.retro .kv b{text-align:right}.cf178 summary{cursor:pointer;color:#2EE6C4;font-weight:800;min-height:40px;display:flex;align-items:center}.cgStrip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}.cgStrip::-webkit-scrollbar{display:none}.cgStrip .cgM{flex:0 0 100%;scroll-snap-align:start}.cgHint{display:block;text-align:center;color:#7E8C82;font-size:.72rem;margin:4px 0 8px}.tag178{display:inline-block;background:#232D39;color:#2EE6C4;font-weight:800;font-size:.75rem;border-radius:99px;padding:4px 10px;margin-right:8px}
 `;document.head.appendChild(st)}}catch(e){}
 /* abertura do dia: oferta do dia na lista (venda) */
-try{const _ar=ab168Rows;ab168Rows=function(){const R=_ar.apply(this,arguments);try{const O=ljOffers173().filter(x=>!ljOwn(x.id));if(O.length){const it=O[0];R.splice(1,0,["ljOpen","",`Oferta do dia: ${it.n}`,`${LJK[it.k]} com ${LJOFF173}% de desconto · acaba em ${untilMid173()}`,"Ver"])}}catch(e){}return R}}catch(e){}
+try{const _ar=ab168Rows;ab168Rows=function(){const R=_ar.apply(this,arguments);try{const O=ljOffers173().filter(x=>!ljOwn(x.id));if(O.length){const it=O[0];R.splice(1,0,["ljOpen","",`Oferta do dia: ${it.n}`,`${LJK[it.k]} de ${it.p} por ${ofPr173(it)} moedas · acaba em ${untilMid173()}`,"Ver"])}}catch(e){}return R}}catch(e){}
 /* camisas sem arte própria (as de evento e as antigas): desenhadas sobre a base certa, nas cores delas.
    "Listras de giz" aparecia como um quadradinho preto no Vestiário (Marcel). */
 const KITB179={"kit-giz":3,"kit-sol":7,"kit-ouro":1,"kit-neon":5,"kit-creme":8,"kit-mar":4,"kit-grena":0};
