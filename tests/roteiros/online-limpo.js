@@ -16,7 +16,7 @@ module.exports = Bot => {
     BAN.forEach(r => { if (r.test(h)) hits.push(t + ": " + r.source); });
   }
   // 23/dez: a tela de fim de temporada também (antes só aparecia no teste perto do dia 24)
-  b.ev("(()=>{for(let i=0;i<60&&S.car.phase!=='end';i++){try{olPlayOne(S)}catch(e){}}})()");
+  b.ev("(()=>{for(let i=0;i<60&&S.car.phase!=='end';i++){try{olPlayOne(S)}catch(e){}}})()"); b.ev("render()");
   if (b.ev("S.car.phase") !== "end") b.fail("online", "não chegou no fim da temporada");
   { const h = b.ev("(()=>{htab='jogo';return V.hub()})()");
     BAN.concat([/Ídolos e/, /Vender o clube/, /Clubes para somar/, /para o seu bolso/, /Clubes à venda/, /ownDraw|ownSell|grpBuy|ownBuy/, /Dinheiro no ano/]).forEach(r => { if (r.test(h)) hits.push("fim: " + r.source); });
