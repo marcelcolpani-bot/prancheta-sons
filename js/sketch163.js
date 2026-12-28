@@ -6,7 +6,7 @@ function retroData(S){const car=S.car,T=S.season;if(!car||!T)return null;const s
   const sq=squad(S),art=sq.slice().sort((a,b)=>(b.sg||0)-(a.sg||0))[0],best=sq.filter(p=>p.ss&&p.ss.j>=5).sort((a,b)=>ssMed(b)-ssMed(a))[0];
   let big=null;(T.cal||[]).forEach(e=>{if(!e.my)return;const [gf,ga,op]=e.my;if(gf>ga&&(!big||gf-ga>big.gf-big.ga||(gf-ga===big.gf-big.ga&&gf>big.gf)))big={gf,ga,op}});
   const e=car.end||{},rb=e.repB;
-  return {club:car.me,year:car.year,div:(typeof divNm==="function"?divNm(car.pais,car.div):DIVN[car.div])||"",pos,n:st.length,w:me.w||0,d:me.d||0,l:me.l||0,gf:me.gf||0,ga:me.ga||0,pts:me.pts||0,
+  return {club:car.me,year:car.year,div:((hd=>typeof divNm==="function"?divNm(car.pais,hd):DIVN[hd])((h=>h&&h.y===e.y&&h.d!=null?h.d:car.div)((car.hist||[]).slice(-1)[0])))||"",pos,n:st.length,w:me.w||0,d:me.d||0,l:me.l||0,gf:me.gf||0,ga:me.ga||0,pts:me.pts||0,
     art:art&&(art.sg||0)>0?{n:art.name,g:art.sg}:null,best:best?{n:best.name,m:ssMed(best)}:null,big,rep:rb?rb.d:null,up:!!(e.up||(car.hist||[]).slice(-1)[0]&&(car.hist||[]).slice(-1)[0].up),champ:pos===1}}
 function retroH(S){const R=retroData(S);if(!R)return "";const f1=x=>String(Math.round(x*10)/10).replace(".",",");
   return `<div class="card retro"><p class="small muted" style="margin:0">Retrospectiva · ano ${R.year}</p><h3 style="margin:2px 0 10px">${esc(R.club)}</h3>

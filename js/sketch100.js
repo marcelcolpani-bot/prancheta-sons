@@ -54,7 +54,7 @@ function galaH(G){const rev=GALA&&GALA.rev,W=G.w,me=W.some(x=>x.me);
   const fin=W.map((x,i)=>`<div class="glF${rev&&i===0?" win":""}${x.me?" me":""}"><b>${esc(x.n)}</b><small>${esc(x.c)}, ${x.ovr}${x.sg?", "+pl(x.sg,"gol","gols"):""}</small>${rev?`<i>${i+1}º</i>`:""}</div>`);
   const ord=rev?fin:[fin[1],fin[0],fin[2]];
   const cont=[["Melhor das Américas",G.am],["Melhor da Europa",G.eu]].filter(x=>x[1]).map(([t,x])=>`<div class="kv${x.me?" me":""}"><span><b>${t}:</b> ${esc(x.n)} <small class="muted">${esc(x.c)}, ${x.ovr}</small></span></div>`).join("");
-  return `<div class="card glC"><div class="glH"><small>Gala de fim de ano</small><h3>Bola de Ouro: o Melhor do Mundo</h3></div>
+  return `<div class="card glC"><img class="glO" src="img/medalhas/u-bolaouro.webp" alt=""><div class="glH"><small>Gala de fim de ano</small><h3>Bola de Ouro: o Melhor do Mundo</h3></div>
    ${rev?`<p class="small" style="margin:0 0 8px">${W[0].me?"<b>É do seu time!</b> ":""}O melhor jogador do mundo no ano é <b>${esc(W[0].n)}</b>, do ${esc(W[0].c)}.</p>`:`<p class="small" style="margin:0 0 8px">Os 3 finalistas${me?", com gente do seu time":""}. Quem leva?</p>`}
    <div class="glFs">${ord.join("")}</div>${rev?"":`<button class="btn" data-act="galaRev" style="margin-top:10px">Revelar o vencedor</button>`}
    ${rev?`<div class="glCo">${cont}</div>${G.ligas.length?`<details><summary class="small"><b>O melhor de cada liga</b>${G.ligas.some(x=>x.me)?" (tem gente sua)":""}</summary>${G.ligas.map(x=>`<div class="kv small${x.me?" me":""}"><span><b>${esc(x.lg)}:</b> ${esc(x.n)} <span class="muted">${esc(x.c)}, ${x.ovr}</span></span></div>`).join("")}</details>`:""}`:""}</div>`}

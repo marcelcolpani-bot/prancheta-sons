@@ -5,7 +5,7 @@
 /* arte da Leva 19: folhas 4x4 (conq1, conq2, fama) */
 const G19={"../l20/cqc":3};
 const ic19=(sh,i,px,cls)=>`<i class="i19${cls?" "+cls:""}" aria-hidden="true" style="width:${px||28}px;height:${px||28}px;background-image:url(img/l19/${sh}.webp);background-size:${(G19[sh]||4)*100}% auto;background-position:${typeof artPos==="function"?artPos(i,G19[sh]||4,G19[sh]||4):"0 0"}"></i>`;
-const cqIc=(k,px,off)=>{const x=CQN[k];return x?ic19(x[4],x[5],px,off?"off":""):""};
+const cqIc=(k,px,off)=>CQN[k]?`<img class="md3${off?" off":""}" src="img/medalhas/m-${k}.webp" width="${px||52}" height="${px||52}" alt="" loading="lazy" decoding="async">`:"";
 const PFI={A:8,M:9,V:10,L:11,E:12};
 const famIc=(p,px)=>ic19("fama",fameOf(p),px||22);
 const pfIc=(p,px)=>ic19("fama",PFI[pfOf(p)],px||22);

@@ -46,7 +46,7 @@ function drawPend(S){const car=S.car,T=S.season;if(!car||!T||!T.ko||car.ol)retur
 function drawH(S,d){const car=S.car,K=d.K,nm=(KN[d.k]||[d.k])[0],P=[];for(let j=0;j<K.br.length;j+=2)P.push([K.br[j],K.br[j+1]]);
   const mine=P.findIndex(p=>p.some(e=>e&&e.n===car.me)),o=P[mine],op=o?(o[0].n===car.me?o[1]:o[0]):null;
   const rest=P.filter((p,i)=>i!==mine).slice(0,15);
-  return `<div class="drwO"><div class="drwB"><div class="drwT">Sorteio · ${esc(nm)}</div><div class="drwF">${PHN(K.br.length)}</div>
+  return `<div class="drwO"><div class="drwB"><div class="drwT">${typeof TIT!=="undefined"&&TIT.img?TIT.img(TIT.taca(nm)):""}Sorteio · ${esc(nm)}</div><div class="drwF">${PHN(K.br.length)}</div>
    <div class="drwPot">${[0,1,2,3,4,5].map(i=>`<span class="drwBall" style="animation-delay:${i*0.12}s"></span>`).join("")}</div>
    ${op?`<div class="drwMe" style="animation-delay:.9s"><b>${esc(car.me)}</b><i>x</i><b>${esc(op.n)}</b></div>`:""}
    <div class="drwL">${rest.map((p,i)=>`<div class="drwP" style="animation-delay:${1.3+i*0.12}s">${esc(p[0].n)} <i>x</i> ${p[1]?esc(p[1].n):"passa direto"}</div>`).join("")}${P.length-1>rest.length?`<div class="drwP muted" style="animation-delay:${1.3+rest.length*0.12}s">e mais ${P.length-1-rest.length} confrontos</div>`:""}</div>

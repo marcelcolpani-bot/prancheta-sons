@@ -28,7 +28,7 @@ function css(){if(document.getElementById("cine236"))return;const s=document.cre
 @keyframes cineK{from{transform:scale(1.14) translateY(2%)}to{transform:scale(1.02) translateY(0)}}@keyframes cineSw{from{transform:translateX(-60%)}to{transform:translateX(60%)}}@keyframes cinePt{from{background-position:0 0;opacity:0}20%{opacity:1}to{background-position:0 -260px;opacity:.6}}
 @keyframes cineZ{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes cineIn{from{opacity:0}to{opacity:1}}@keyframes cineT{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}@keyframes cineL{from{width:0}to{width:96px}}
 `;document.head.appendChild(s)}
-function next(){if(on||!Q.length)return;on=true;css();const c=Q.shift(),el=document.createElement("div");el.className="cine";el.setAttribute("role","dialog");el.setAttribute("aria-label",c.t);
+function next(){if(on||!Q.length)return;try{if(typeof TIT!=="undefined"&&TIT.espera&&TIT.espera())return}catch(e){}on=true;css();const c=Q.shift(),el=document.createElement("div");el.className="cine";el.setAttribute("role","dialog");el.setAttribute("aria-label",c.t);
   const isImg=/\.webp$/.test(c.v);el.innerHTML=(isImg?`<img class="cnImg" src="img/cine/${c.v}" alt=""><i class="cnSw"></i><i class="cnPt"></i>`:`<video src="img/cine/${c.v}.mp4" poster="img/cine/${c.v}.jpg" autoplay muted playsinline loop preload="auto"></video>`)+`${c.inner?`<div class="cnIn ${c.v==="compra.webp"?"it":"br"}">${c.inner}</div>`:""}<button class="cnSk" type="button">PULAR</button>${c.t?`<div class="cnTx"><b>${c.t}</b><i></i><span>${c.s||""}</span></div>`:""}`;
   let done=false;const close=()=>{if(done)return;done=true;el.style.transition="opacity .3s";el.style.opacity="0";setTimeout(()=>{el.remove();on=false;next()},300)};
   const v=el.querySelector("video");v&&v.addEventListener("error",()=>setTimeout(close,2500));setTimeout(close,3800);
@@ -36,6 +36,7 @@ function next(){if(on||!Q.length)return;on=true;css();const c=Q.shift(),el=docum
   document.body.appendChild(el);try{if(v){const p=v.play();p&&p.catch&&p.catch(()=>{})}}catch(e){}
   try{if(typeof sfxInaug==="function"&&c.snd)sfxInaug()}catch(e){}}
 window.pbCine=function(v,t,s,opt){try{if(typeof rmOn==="function"&&rmOn())return;if(typeof navigator!=="undefined"&&navigator.webdriver)return;try{if(s&&typeof ARTIGOS!=="undefined")s=ARTIGOS.corrige(s,typeof M!=="undefined"&&M&&M.opp&&M.opp.name)}catch(e){}Q.push({v,t,s,snd:opt&&opt.snd,inner:opt&&opt.inner});next()}catch(e){}};
+pbCine.go=()=>next();
 const seen=k=>{try{const K="pbCine1",o=JSON.parse(localStorage.getItem(K)||"{}");if(o[k])return true;o[k]=1;const ks=Object.keys(o);if(ks.length>300)delete o[ks[0]];localStorage.setItem(K,JSON.stringify(o));return false}catch(e){return false}};
 /* abertura: escudo de vidro com a marca, uma vez por sessão */
 try{if(!sessionStorage.getItem("pbAb")){sessionStorage.setItem("pbAb","1");setTimeout(()=>pbCine("abertura.webp","","",{inner:'<img src="img/ui/letreiro.webp" alt="Elástico FC" style="width:min(90vw,560px);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))">'}),400)}}catch(e){}
@@ -49,13 +50,10 @@ const _r=render;render=function(){const r=_r.apply(this,arguments);try{
   if(typeof scr!=="undefined"&&scr==="pre"&&typeof M!=="undefined"&&M&&typeof koFinal==="function"){let f=false;try{f=koFinal()}catch(e){}if(f&&!seen("en"+(M.opp&&M.opp.name)+"|"+(S.car?S.car.year:Date.now()%1e6)))pbCine("entrada.webp","É FINAL","contra "+esc(M.opp.name))}
   if(typeof scr!=="undefined"&&scr==="sumula"&&typeof M!=="undefined"&&M&&M.win===true&&typeof koFinal==="function"){let f=false;try{f=koFinal()}catch(e){}if(!f&&!seen("vi"+(M.opp&&M.opp.name)+"|"+(S.car?S.car.year+"|"+(S.season&&S.season.step):"")+"|"+M.gf+M.ga)&&(S.mode==="copa"||M.gf-M.ga>=3))pbCine(M.gf-M.ga>=3?"classico.webp":"vitoria.webp",M.gf-M.ga>=3?"GOLEADA":"VITÓRIA","venceu o "+esc(M.opp.name)+" por "+M.gf+" x "+M.ga)}
   if(typeof scr!=="undefined"&&scr==="cfim"&&S&&S.car&&S.car.end){const e=S.car.end,k=(S.car.me||"")+"|"+e.y;
-    const champ=e.pos===1||e.cup||e.kc||e.km;
-    if(e.km&&!seen("mu"+k))pbCine("mundial.webp","CAMPEÃO DO MUNDO","o mundo é seu");
-    else if(e.kc&&!seen("co"+k))pbCine("continental.webp","CAMPEÃO CONTINENTAL","a taça do continente é sua");
+    /* 336: título e acesso têm cerimônia própria, na hora (js/titulos.js). Aqui ficam só os outros momentos do ano */
     if(e.fired&&!seen("fi"+k))pbCine("demitido.webp","DEMITIDO","o "+esc(S.car.me||"clube")+" decidiu seguir sem você");
     else if(e.down&&!seen("dn"+k))pbCine("rebaixamento.webp","REBAIXADO","o time cai de divisão. Hora de reconstruir");
     if((S.car._apo||[]).length&&!seen("ap"+k)){const a=S.car._apo;pbCine("aposentadoria.webp","ADEUS, ÍDOLO",esc(a[0])+(a.length>1?" e mais "+(a.length-1):"")+" pendurou as chuteiras");S.car._apo=[]}
-    if((champ||e.up)&&!seen("tt"+k))pbCine("titulo",champ?"CAMPEÃO!":"ACESSO!",champ&&e.up?"título e acesso conquistados":champ?(e.pos===1?"campeão da liga":"taça conquistada"):"subiu de divisão",{snd:1});
     const tu=e.tup||[];if(tu.length&&!seen("ev"+k)){const top=tu.find(x=>x.to==="lenda")||tu[tu.length-1],sq=squad(S),p=sq.find(q=>q.id===top.id);
       pbCine("evolucao",top.to==="lenda"?"LENDA":"EVOLUÇÃO",(p?esc(p.name):"Seu jogador")+" subiu pra "+(TIERN[top.to]||top.to).toLowerCase()+(tu.length>1?" e mais "+(tu.length-1):""))}}
  }catch(e){}return r};

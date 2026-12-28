@@ -11,7 +11,7 @@ var M214={};
  M214.stampOf=stampOf;
  function scene(done){if(typeof document==="undefined"||!document.body||!document.createElement||typeof M==="undefined"||!M){done();return}
   let fired=false;const fin=()=>{if(fired)return;fired=true;try{ov.classList.add("out");setTimeout(()=>{try{ov.remove()}catch(e){}},260)}catch(e){}done()};
-  const st=stampOf(M);if(!st){done();return}
+  const st=stampOf(M);if(!st||typeof TIT!=="undefined"&&TIT.apito&&TIT.apito(true)){done();return}
   const sb=document.querySelector("#app .sb, #app .sb2");const ov=document.createElement("div");ov.className="ft214 "+st[1];
   ov.innerHTML=`<div class="ftIn"><p class="ftK">Fim de jogo</p><div class="ftSb"></div><div class="ftSt">${st[0]}</div>${M.pens?`<p class="ftP">Pênaltis: ${M.pens}</p>`:""}<p class="ftT">toque pra continuar</p></div>`;
   if(sb){const c=sb.cloneNode(true);c.querySelectorAll(".tl,.tline,[class*=prog],[class*=bar]").forEach(x=>x.remove());ov.querySelector(".ftSb").appendChild(c)}
