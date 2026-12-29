@@ -144,9 +144,9 @@ var M211={};
  function hintN(){try{return +(localStorage.getItem("elastico-tqh")||0)}catch(e){return 9}}
  function hintUp(){try{localStorage.setItem("elastico-tqh",String(hintN()+1))}catch(e){}}
  function ovH(){const c=M.tqC,H=holderOf(c),g=c.geo;
-  return `<div class="tq211${c.fresh?" fr":""}" id="tqOv"><div class="tqSc"><span>${esc(typeof S!=="undefined"&&S&&S.car&&S.car.me?S.car.me:typeof M258!=="undefined"&&M258.meu?M258.meu():"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div><div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">${g.passes?"Lance!":({lado:"Cruzamento!",contra:"Contra-ataque!",longa:"Bola longa!",roubada:"Roubada!"}[c.r]||"Lance!")}</b><span class="tqSub">${esc(H.s.p.name)} ${g.cross&&!g.passes?"na linha de fundo":"com a bola"}${g.passes?" · "+g.passes+(g.passes>1?" passes":" passe"):""}</span></div>
+  return `<div class="tq211${c.fresh?" fr":""}" id="tqOv"><div class="tqSc"><span>${esc(typeof S!=="undefined"&&S&&S.car&&S.car.me?S.car.me:typeof M258!=="undefined"&&M258.meu?M258.meu():"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div><div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">${c.fresh?"Chute já!":g.passes?"Lance!":({lado:"Cruzamento!",contra:"Contra-ataque!",longa:"Bola longa!",roubada:"Roubada!"}[c.r]||"Lance!")}</b><span class="tqSub">${esc(H.s.p.name)} ${g.cross&&!g.passes?"na linha de fundo":"com a bola"}${g.passes?" · "+g.passes+(g.passes>1?" passes":" passe"):""}</span></div>
    <div class="tqPitch">${svg211(c)}<div class="tqLbl" id="tqLbl"></div><div class="tqRes" id="tqRes"></div></div>
-   <p class="tqHint">${g.cross&&!g.passes?`Arraste até um ponto da <b>área</b> pra cruzar. Quem estiver perto cabeceia ou chuta de primeira.`:c.fresh?`De primeira! Chute logo, antes do goleiro se ajeitar.`:hintN()<2?`Arraste até o <b>gol</b> pra chutar (perto da linha: colocado; no fundo da rede: forte)${g.passes<2?" ou até um <b>companheiro</b> pra passar":""}. Solte pra executar.`:`Arraste até o gol ou até um companheiro e solte.`}</p>
+   <p class="tqHint">${g.cross&&!g.passes?`Arraste até um ponto da <b>área</b> pra cruzar. Quem estiver perto cabeceia ou chuta de primeira.`:c.fresh?`<b>Goleiro fora do lugar!</b> Quanto antes chutar, mais gol aberto. Mira no lado que ele deixou.`:hintN()<2?`Arraste até o <b>gol</b> pra chutar (perto da linha: colocado; no fundo da rede: forte)${g.passes<2?" ou até um <b>companheiro</b> pra passar":""}. Solte pra executar.`:`Arraste até o gol ou até um companheiro e solte.`}</p>
    <button class="tqAuto" data-act="tqGo" data-v="auto">Deixar no automático</button></div>`}
  if(typeof V!=="undefined"&&V.match){const _vm=V.match;V.match=function(){let h=_vm.apply(this,arguments);try{if(M&&M.paused==="tq"&&M.tqC&&M.tqC.geo&&!(globalThis.fxBusy237&&globalThis.fxBusy237()))h+=ovH()}catch(e){logE(e)}return h}}
  /* ---------- toque ---------- */
@@ -191,7 +191,7 @@ var M211={};
  const eo=t=>1-Math.pow(1-t,3);
  function anim(dur,fn,done){if(typeof requestAnimationFrame!=="function"){fn(1);done();return}const t0=performance.now();const f=now=>{const t=cl((now-t0)/dur,0,1);fn(t);if(t<1)requestAnimationFrame(f);else done()};requestAnimationFrame(f)}
  function sndKick(strong){try{if(typeof sndOn!=="undefined"&&sndOn&&typeof ac==="function"&&ac()){const t=AC.currentTime;hit(t,{f:strong?170:130,f2:55,d:.13,g:strong?.32:.22});hit(t,{nz:1,f:2400,d:.04,g:.06})}}catch(e){}}
- function shotCalc(c,a){const H=holderOf(c),fresh=c.fresh&&(typeof performance!=="undefined"?performance.now():Date.now())-c.fresh<1500,hd=fresh&&c.head,f=((H.s.p.a||{})[hd?"AER":"FIN"]||60)/100,kx=fresh&&c.kOld!=null?c.kOld:c.geo.k.x;
+ function shotCalc(c,a){const H=holderOf(c),fresh=c.fresh&&(typeof performance!=="undefined"?performance.now():Date.now())-c.fresh<FRT,hd=fresh&&c.head,f=((H.s.p.a||{})[hd?"AER":"FIN"]||60)/100,kx=c.geo.k.x;
   if(fresh){a=Object.assign({},a,{x0:a.x0+(Math.random()-0.5)*2*2.2*(1.1-f)});if(hd)a.pw=0.6}/* de primeira: goleiro ainda fora de posição, mas a mira treme mais; cabeceio usa o jogo aéreo */
   const inside=a.x0>=GX0&&a.x0<=GX1;
   if(!inside)return {res:"fora",xg:c.xgCur,roll:1,k:0};
@@ -208,8 +208,16 @@ var M211={};
  function segD(p,a,b){const vx=b.x-a.x,vy=b.y-a.y,L=vx*vx+vy*vy||1,t=cl(((p.x-a.x)*vx+(p.y-a.y)*vy)/L,0,1);return Math.hypot(a.x+t*vx-p.x,a.y+t*vy-p.y)}
  function passCalc(c,a){const H=holderOf(c),R0=mateAt(c,a.i),pas=((H.s.p.a||{}).PAS||60)/100;let p=0.04;
   c.geo.D.forEach(d=>{const dd=segD(d,H,R0);p=Math.max(p,dd<2.5?0.7:dd<5?0.3:0.04)});p*=(1.25-pas);if(Math.hypot(R0.x-H.x,R0.y-H.y)>35)p+=0.08;return {cut:Math.random()<cl(p,0.02,0.85),R0,H}}
+ const FRP=900,FRT=2000;/* de primeira: goleiro parado, depois correndo */
  function fresh(c,kNew){const now=typeof performance!=="undefined"?performance.now():Date.now();c.fresh=now;c.kOld=c.geo.k.x;const kn=kNew!=null?kNew:50+(holderOf(c).x-50)*0.12;
-  setTimeout(()=>{try{if(M&&M.tqC===c&&!c.busy&&c.fresh===now){c.geo.k.x=kn;c.fresh=0;render()}}catch(e){}},1500)}
+  /* 28/dez (Silvinho, com razão): aqui havia um render() aos 1,5 s. Ele redesenhava o lance e derrubava a mira de quem já estava com o dedo na tela.
+     Agora o goleiro CORRE até o lugar à vista de todos, sem redesenhar nada: parado no canto velho por 0,9 s, chega em 2 s.
+     O chute vale contra a posição em que ele estiver na hora de soltar. */
+  const x0=c.kOld,fim=()=>{c.geo.k.x=kn;c.fresh=0;try{const o=document.getElementById("tqOv");if(o){o.classList.remove("fr");const t=o.querySelector(".tqTit"),h=o.querySelector(".tqHint");if(t)t.textContent="Lance!";if(h)h.textContent="O goleiro se ajeitou. Escolha bem o canto."}}catch(e){}};
+  if(typeof requestAnimationFrame!=="function"){setTimeout(()=>{if(M&&M.tqC===c&&!c.busy&&c.fresh===now)fim()},FRT);return}
+  const passo=()=>{try{if(!M||M.tqC!==c||c.busy||c.fresh!==now)return;const t=performance.now()-now,k=cl((t-FRP)/(FRT-FRP),0,1),x=x0+(kn-x0)*(k<.5?2*k*k:1-Math.pow(2-2*k,2)/2);c.geo.k.x=x;
+    const K=document.getElementById("tqK"),L=document.getElementById("tqLK");if(K)K.setAttribute("x",(x-2.6).toFixed(2));if(L)L.style.left=((x-GX0)/(GX1-GX0)*100).toFixed(1)+"%";
+    if(k>=1){fim();return}requestAnimationFrame(passo)}catch(e){logE(e)}};requestAnimationFrame(passo)}
  function exec(c,a){c.busy=true;const svg=document.getElementById("tq211"),ball=svg&&svg.querySelector("#tqBall"),kp=svg&&svg.querySelector("#tqK"),H=holderOf(c);
   const bx=+ball.getAttribute("cx"),by=+ball.getAttribute("cy");
   if(a.k==="cross"){const g=c.geo;let bi=-1,bd=9;g.T.forEach((t,i)=>{const d=Math.hypot(t.x-a.T.x,t.y-a.T.y);if(d<bd){bd=d;bi=i}});
@@ -296,7 +304,9 @@ var M211={};
  .tq211 .tp.us circle{fill:#dfe9e4}.tq211 .tp.us.off{opacity:.45}.tq211 .tp.hold circle{fill:#fff}
  .tq211 .tp.th circle{fill:#b8473f}.tq211 .tp.gk rect{fill:#e08b3a;stroke:rgba(0,0,0,.5);stroke-width:.4}
  .tq211 .tp text{font-size:3.1px;fill:#fff;fill-opacity:.82;text-anchor:middle;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:.5}
- .tq211.fr .tqRing{stroke:#8fe3a8;animation:tqFr 1.5s linear both}@keyframes tqFr{from{opacity:1;transform:scale(1.9)}to{opacity:.2;transform:scale(.8)}}
+ .tq211.fr .tqRing{stroke:#8fe3a8;animation:tqFr 2s linear both}@keyframes tqFr{from{opacity:1;transform:scale(1.9)}to{opacity:.2;transform:scale(.8)}}
+ .tq211.fr .tqTit{color:#FFC24D;text-shadow:0 0 18px rgba(255,194,77,.45)}.tq211.fr .tp.gk rect{stroke:#FFC24D;stroke-width:.9}.tq211.fr .tqHint{opacity:1;font-size:14px}.tq211.fr .tqHint b{color:#FFC24D}
+ .tq211.fr,.tq211.fr .tqHd,.tq211.fr .tqPitch{animation:none}
  .tq211 .tqRing{transform-box:fill-box;transform-origin:center;animation:tqRing 1.2s ease-out infinite}
  .tq211 #tqGoal.hit{animation:tqNet .5s ease-out}
  .tq211 .tqLbl{position:absolute;left:50%;top:10px;transform:translateX(-50%) translateY(-6px);opacity:0;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);font-size:13px;font-weight:700;white-space:nowrap;transition:opacity .15s,transform .2s cubic-bezier(.2,.9,.3,1.3)}
@@ -304,7 +314,7 @@ var M211={};
  .tq211 .tqLbl.shake{animation:tqShake .35s}
  .tq211 .tqRes{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;opacity:0;pointer-events:none;text-shadow:0 4px 20px rgba(0,0,0,.8)}
  .tq211 .tqRes.on{animation:tqRes .5s cubic-bezier(.2,.9,.3,1.45) both}.tq211 .tqRes.g{color:#2EE6C4;font-size:52px}.tq211 .tqRes.n{color:#fff}.tq211 .tqRes.b{color:#ffb1a6}
- .tq211 .tqHint{max-width:430px;text-align:center;font-size:13px;line-height:1.4;opacity:.75;margin:0}
+ .tq211 .tqHint{max-width:430px;text-align:center;font-size:13px;line-height:1.4;opacity:.75;margin:0;min-height:40px}
  .tq211 .tqAuto{background:transparent;border:1px solid rgba(255,255,255,.18);color:inherit;opacity:.8;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px}
  .tq211 .tqAuto:active{transform:scale(.96)}
  @keyframes tqFade{from{opacity:0}to{opacity:1}}
