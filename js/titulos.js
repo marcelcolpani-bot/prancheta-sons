@@ -99,12 +99,12 @@ var TIT={on:false};
   const h=new Date().getHours(),luz=x.liga||x.acesso?"sol":"noite",ini=placar&&!par?1500:0,ms={t:ini+250,a:ini+1950};
   const el=document.createElement("div");el.className="ttF "+luz+(par?" par":"")+(x.acesso?" ac":"");el.setAttribute("role","dialog");el.setAttribute("aria-label",(x.acesso?"Acesso: ":"Campeão: ")+x.n);
   el.style.setProperty("--c1",C[0]);el.style.setProperty("--c2",C[1]);el.style.setProperty("--t0",ini+"ms");
-  const T=S&&S.season,L1=x.acesso?"Vaga garantida na":x.nat?"Com a Seleção":clube?e0(clube):"Seu time";
+  const T=S&&S.season,L1=x.acesso?(clube?e0(clube):"Seu time"):x.nat?"Com a Seleção":clube?e0(clube):"Seu time";
   const quando=x.liga||x.acesso?(x.ant>0?"com "+rot(x.ant)+" de antecedência":"na última rodada"):x.p?"final: "+e0(x.p):"",cp=camp(S,x),inf=[x.pt!=null?pts(x.pt)+(cp?": "+cp:""):"",x.sobe?"E o time sobe de divisão":""].filter(Boolean);
   el.innerHTML=`<img class="ttBz" src="img/festa/${luz}.webp" alt=""><div class="ttBg"><img src="img/festa/${luz}.webp" alt=""><i class="ttCm"></i></div><i class="ttEs"></i><i class="ttFa"></i>
    ${placar?`<div class="ttPl"><p>Fim de jogo</p><div class="ttSb"></div></div>`:""}
    <canvas class="ttPp"></canvas>
-   <div class="ttCt"><p class="ttSu">${L1}</p>${letras(x.acesso?"ACESSO":"CAMPEAO")}<p class="ttNo">${e0(x.n)}</p>${quando?`<p class="ttQd">${quando}</p>`:""}</div>
+   <div class="ttCt"><p class="ttSu">${L1}</p>${letras(x.acesso?"ACESSO":"CAMPEAO")}<p class="ttNo">${x.acesso?"Vaga na "+e0(x.n)+" garantida":e0(x.n)}</p>${quando?`<p class="ttQd">${quando}</p>`:""}</div>
    <div class="ttTa"><i class="ttHa"></i><div class="ttSl">${x.acesso?`<div class="ttBr">${brasao(clube)}</div>`:`<img src="${TIT.src(x.k)}" alt=""><canvas width="380" height="380"></canvas>`}</div></div>
    <div class="ttPe">${inf.length?`<p class="ttIn">${inf.join("<br>")}</p>`:""}<button type="button" class="btn">${x.acesso?"Comemorar":"Guardar a taça"}</button></div>`;
   if(placar){const sb=document.querySelector("#app .sb, #app .sb2");if(sb){const c=sb.cloneNode(true);c.querySelectorAll(".tl,.tline,[class*=prog],[class*=bar]").forEach(z=>z.remove());el.querySelector(".ttSb").appendChild(c)}else el.querySelector(".ttSb").innerHTML=`<b>${M.gf} x ${M.ga}</b>`}

@@ -119,13 +119,14 @@ var M211={};
  function nm(s){return esc((s.p.short||s.p.name||"").split(" ")[0])}
  function svg211(c){const g=c.geo,H=holderOf(c),others=[{s:c.sh,x:g.h.x,y:g.h.y,i:-1}].concat(g.T.map((t,i)=>Object.assign({i},t))).filter(o=>o.i!==g.hold);
   const ALL=[{x:H.x,y:H.y}].concat(others,g.D);const up=o=>ALL.some(q=>q!==o&&Math.abs(q.x-o.x)<9&&q.y>o.y&&q.y-o.y<7);
-  const pl=(o,cls,d)=>`<g class="tp ${cls}" style="animation-delay:${d}s"><circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="2.6"/>${o.s?`<text x="${o.x.toFixed(1)}" y="${(up(o)?o.y-3.8:o.y+5.6).toFixed(1)}">${nm(o.s)}</text>`:""}</g>`;
+  const B=typeof BON!=="undefined"&&BON.fig?BON:null;/* 338: bonequinhos (js/bonecos.js); sem eles, volta a bolinha */
+  const pl=(o,cls,d,pp)=>`<g class="tp ${cls}" style="animation-delay:${d}s">${B?B.fig(o,cls,pp||(o.s&&o.s.p)):`<circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="2.6"/>`}</g>`,lb=o=>o.s?`<text x="${o.x.toFixed(1)}" y="${(up(o)&&!B?o.y-3.8:o.y+5.6).toFixed(1)}">${nm(o.s)}</text>`:"";
   return `<svg id="tq211" viewBox="6 -16 88 68" preserveAspectRatio="xMidYMid meet">
    <defs><linearGradient id="tqG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5c37"/><stop offset="1" stop-color="#123a24"/></linearGradient>
    <radialGradient id="tqL" cx="${(H.x).toFixed(1)}%" cy="${((H.y+16)/68*100).toFixed(1)}%" r="45%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
    <filter id="tqGlow" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="1.1"/></filter>
    <pattern id="tqNet" width="2" height="2" patternUnits="userSpaceOnUse"><path d="M0 0L2 2M2 0L0 2" stroke="#fff" stroke-opacity=".22" stroke-width=".18"/></pattern></defs>
-   <rect x="0" y="0" width="100" height="60" fill="url(#tqG)"/>${[0,1,2,3,4,5].map(i=>i%2?`<rect x="0" y="${i*10}" width="100" height="10" fill="#fff" fill-opacity=".025"/>`:"").join("")}
+   ${B?B.fundo():""}<rect x="0" y="0" width="100" height="60" fill="url(#tqG)"/>${[0,1,2,3,4,5].map(i=>i%2?`<rect x="0" y="${i*10}" width="100" height="10" fill="#fff" fill-opacity=".025"/>`:"").join("")}
    <rect x="0" y="0" width="100" height="60" fill="url(#tqL)"/>
    <g fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".35"><line x1="0" y1="0" x2="100" y2="0"/><rect x="18" y="0" width="64" height="24"/><rect x="34" y="0" width="32" height="8"/><path d="M40 24 A11 11 0 0 0 60 24"/></g>
    <circle cx="50" cy="16" r=".5" fill="#fff" fill-opacity=".5"/>
@@ -133,10 +134,11 @@ var M211={};
    <rect id="tqZone" x="${GX0-6}" y="-15" width="${GX1-GX0+12}" height="16" fill="#2EE6C4" fill-opacity="0" rx="1.5"/>
    <line id="tqAim" x1="0" y1="0" x2="0" y2="0" stroke="#2EE6C4" stroke-width=".7" stroke-dasharray="1.6 1.2" stroke-linecap="round" opacity="0"/>
    <ellipse id="tqTgt" cx="0" cy="0" rx="2.4" ry="2.4" fill="#2EE6C4" fill-opacity=".16" stroke="#2EE6C4" stroke-width=".5" opacity="0"/>
-   ${g.D.map((d,i)=>pl(d,"th",0.15*i)).join("")}
-   <g class="tp gk" style="animation-delay:.4s"><rect id="tqK" x="${(g.k.x-2.6).toFixed(1)}" y="${(g.k.y-1.4).toFixed(1)}" width="5.2" height="2.8" rx="1.3"/></g>
+   ${(()=>{const Z=(c.D&&c.D.slots||[]).filter(s=>s.p&&!s.out&&s.pos!=="GOL").reverse();return g.D.map((d,i)=>[d,i]).sort((a,b)=>a[0].y-b[0].y).map(([d,i])=>pl(d,"th",0.15*i,Z[i]&&Z[i].p)).join("")})()}
+   <g class="tp gk" style="animation-delay:.4s">${B?B.gol(g.k,c.gk&&c.gk.p):`<rect id="tqK" x="${(g.k.x-2.6).toFixed(1)}" y="${(g.k.y-1.4).toFixed(1)}" width="5.2" height="2.8" rx="1.3"/>`}</g>
    ${others.map((o,i)=>pl(o,"us"+(g.passes>=2?" off":""),0.1+0.12*i)).join("")}
-   <g class="tp us hold"><circle cx="${H.x.toFixed(1)}" cy="${H.y.toFixed(1)}" r="2.6"/><text x="${H.x.toFixed(1)}" y="${(H.y+5.6).toFixed(1)}">${nm(H.s)}</text></g>
+   <g class="tp us hold">${B?B.fig(H,"us hold",H.s.p):`<circle cx="${H.x.toFixed(1)}" cy="${H.y.toFixed(1)}" r="2.6"/>`}</g>
+   <g class="tp">${others.map(lb).join("")}<text x="${H.x.toFixed(1)}" y="${(H.y+5.6).toFixed(1)}">${nm(H.s)}</text></g>
    <circle class="tqRing" cx="${H.x.toFixed(1)}" cy="${(H.y-3).toFixed(1)}" r="2.2" fill="none" stroke="#2EE6C4" stroke-width=".4"/>
    <circle cx="${H.x.toFixed(1)}" cy="${(H.y-3).toFixed(1)}" r="1.6" fill="#fff" filter="url(#tqGlow)" opacity=".8"/>
    <circle id="tqBall" cx="${H.x.toFixed(1)}" cy="${(H.y-3).toFixed(1)}" r="1.15" fill="#fff"/>
@@ -144,7 +146,7 @@ var M211={};
  function hintN(){try{return +(localStorage.getItem("elastico-tqh")||0)}catch(e){return 9}}
  function hintUp(){try{localStorage.setItem("elastico-tqh",String(hintN()+1))}catch(e){}}
  function ovH(){const c=M.tqC,H=holderOf(c),g=c.geo;
-  return `<div class="tq211${c.fresh?" fr":""}" id="tqOv"><div class="tqSc"><span>${esc(typeof S!=="undefined"&&S&&S.car&&S.car.me?S.car.me:typeof M258!=="undefined"&&M258.meu?M258.meu():"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div><div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">${c.fresh?"Chute já!":g.passes?"Lance!":({lado:"Cruzamento!",contra:"Contra-ataque!",longa:"Bola longa!",roubada:"Roubada!"}[c.r]||"Lance!")}</b><span class="tqSub">${esc(H.s.p.name)} ${g.cross&&!g.passes?"na linha de fundo":"com a bola"}${g.cross&&!g.passes?"":", "+(c.fresh&&c.head?"jogo aéreo ":"finalização ")+Math.round(forca(c))}</span></div>
+  return `<div class="tq211${c.fresh?" fr":""}" id="tqOv"><div class="tqSc"><span>${esc(typeof S!=="undefined"&&S&&S.car&&S.car.me?S.car.me:typeof M258!=="undefined"&&M258.meu?M258.meu():"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div><div class="tqHd">${typeof BON!=="undefined"&&BON.rosto?BON.rosto(H.s.p):""}<span class="tqMin">${c.m}'</span><b class="tqTit">${c.fresh?"Chute já!":g.passes?"Lance!":({lado:"Cruzamento!",contra:"Contra-ataque!",longa:"Bola longa!",roubada:"Roubada!"}[c.r]||"Lance!")}</b><span class="tqSub">${esc(H.s.p.name)} ${g.cross&&!g.passes?"na linha de fundo":"com a bola"}${g.cross&&!g.passes?"":", "+(c.fresh&&c.head?"jogo aéreo ":"finalização ")+Math.round(forca(c))}</span></div>
    <div class="tqPitch">${svg211(c)}<div class="tqLbl" id="tqLbl"></div><div class="tqRes" id="tqRes"></div></div>
    <p class="tqHint">${g.cross&&!g.passes?`Arraste até um ponto da <b>área</b> pra cruzar. Quem estiver perto cabeceia ou chuta de primeira.`:c.fresh?`<b>Goleiro fora do lugar!</b> Quanto antes chutar, mais gol aberto. Mira no lado que ele deixou.`:hintN()<2?`Arraste até o <b>gol</b> pra chutar (a bola cai dentro do <b>círculo</b>: quanto melhor o chutador, menor ele é)${g.passes<2?" ou até um <b>companheiro</b> pra passar":""}. Solte pra executar.`:`Arraste até o gol ou até um companheiro e solte.`}</p>
    <button class="tqAuto" data-act="tqGo" data-v="auto">Deixar no automático</button></div>`}
@@ -173,7 +175,7 @@ var M211={};
      (atravessar o gol vira ~150px de dedo em vez de ~68) e aparece uma lupa do gol em cima do campo com o goleiro e a bola. */
   const ZM=2.3;let fine=null;
   const pit=ov.querySelector(".tqPitch");let lupa=document.getElementById("tqLupa");
-  if(pit&&!lupa){pit.insertAdjacentHTML("beforeend",`<div class="tqLupa" id="tqLupa"><div class="lG"><i class="lM"></i><i class="lK" id="tqLK"></i><i class="lR" id="tqLR"></i><i class="lB" id="tqLB"></i></div><small>a bola cai dentro do círculo</small></div>`);lupa=document.getElementById("tqLupa")}
+  if(pit&&!lupa){pit.insertAdjacentHTML("beforeend",`<div class="tqLupa" id="tqLupa"><div class="lG"><i class="lM"></i><i class="lK${typeof BON!=="undefined"&&BON.golLupa?" bnL":""}" id="tqLK">${typeof BON!=="undefined"&&BON.golLupa?BON.golLupa(c.gk&&c.gk.p):""}</i><i class="lR" id="tqLR"></i><i class="lB" id="tqLB"></i></div><small>a bola cai dentro do círculo</small></div>`);lupa=document.getElementById("tqLupa")}
   const gxP=x=>((x-GX0)/(GX1-GX0)*100).toFixed(1)+"%";
   const aimPt=e=>{const P=pt(svg,e);
    if(!fine&&P.y<=1.2)fine={r:{x:P.x,y:P.y},a:{x:P.x,y:P.y}};else if(fine&&P.y>4)fine=null;
@@ -246,7 +248,7 @@ var M211={};
     c.busy=false;render()});return}
   const r=shotCalc(c,a);c.out=r;sndKick(a.pw>0.6);try{navigator.vibrate&&navigator.vibrate(a.pw>0.85?35:20)}catch(e){}
   const tx=r.res==="fora"?r.x+(r.x<50?-2:2):r.res==="trave"?(r.x<50?GX0:GX1):r.x,ty=r.res==="cima"?-15:r.res==="defesa"?1:r.res==="gol"?-4.5:r.res==="trave"?0:-8;
-  const k0=+kp.getAttribute("x")+2.6,kt=r.res==="defesa"?tx:r.res==="gol"?k0+(tx-k0)*0.55:k0+(tx-k0)*0.3;
+  const k0=+kp.getAttribute("x")+2.6,kt=r.res==="defesa"?tx:r.res==="gol"?k0+(tx-k0)*0.55:k0+(tx-k0)*0.3;if(typeof BON!=="undefined"&&BON.pula)setTimeout(()=>BON.pula(kp,kt-k0,r.res==="defesa"),70);
   anim(a.pw>0.85?300:a.pw<0.3?620:430,t=>{const e=eo(t);ball.setAttribute("cx",bx+(tx-bx)*e);ball.setAttribute("cy",by+(ty-by)*e);if(r.res==="cima")ball.setAttribute("r",1.15+e*0.9);
     const kd=eo(cl((t-0.12)/0.88,0,1));kp.setAttribute("x",(k0+(kt-k0)*kd-2.6).toFixed(2))},()=>{
     if(r.res==="gol"){const n=svg.querySelector("#tqGoal");n&&n.classList.add("hit");try{const t=AC&&AC.currentTime;if(t!=null&&sndOn)hit(t,{nz:1,f:700,d:.35,g:.12})}catch(e){}}

@@ -115,8 +115,8 @@ function vRisk(X,Mm,L,k,kind){try{if(!k||k==="nada")return "";const res=kind==="
 /* Raio-X: a saída da crise */
 function crisisH(X){try{if(!X||!X.car)return "";const nw=(X.vs&&X.vs.nw)||0,mor=squad(X).reduce((a,p)=>a+(p.moral||0),0)/Math.max(1,squad(X).length);if(nw<3&&mor>-1)return "";
   const sen=squad(X).filter(p=>pKnown(p)&&perfOf(p)==="Sensível").length;
-  return `<div class="card main l"><h3>Como sair da crise</h3><p class="small" style="margin:0 0 6px">${pl(nw,"jogo","jogos")} sem vencer, moral média ${mor.toFixed(1)}.</p>
-  <p class="small" style="margin:0 0 4px">• Apoiar e Acalmar seguram a moral depois de derrota; Elogiar irrita.${sen?" Cobrar o grupo derruba os "+sen+" sensíveis: cobre a sós quem merece.":""}</p>
+  return `<div class="card main l"><h3>Como sair da crise</h3><p class="small" style="margin:0 0 6px">${pl(nw,"jogo","jogos")} sem vencer, moral média ${mor.toFixed(1).replace(".",",")}.</p>
+  <p class="small" style="margin:0 0 4px">• Apoiar e Acalmar seguram a moral depois de derrota; Elogiar irrita.${sen?" Cobrar o grupo derruba "+(sen>1?"os "+sen+" sensíveis":"o jogador sensível")+": cobre a sós quem merece.":""}</p>
   <p class="small" style="margin:0 0 4px">• Uma vitória quebra a espiral: escolha o plano pelo encaixe contra o adversário, não pelo hábito.</p>
   <p class="small" style="margin:0 0 4px">• Poupe quem está cansado e use o banco: titular abaixo de 70% de fôlego rende menos.</p>
   ${nw>=5?`<p class="small" style="margin:0">• Com 5 jogos sem vencer, o Fato novo fica disponível na aba Jogo.</p>`:""}</div>`}catch(e){return ""}}
