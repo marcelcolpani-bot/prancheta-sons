@@ -12,7 +12,7 @@ const CMSTEPS=[
  {id:"posse",when:()=>cmT()&&scr==="tut2"&&TC.step==="abre"&&!TC.plan,sel:'[data-act="tcPlan"][data-v="area"]',t:"Vamos começar cruzando na área. Toque em <b>Bola na área</b>."},
  {id:"kick",when:()=>cmT()&&scr==="tut2"&&TC.step==="abre"&&!!TC.plan,sel:'[data-act="tcKick"]',t:"Plano escolhido. Agora é com o time: <b>comece o jogo</b>."},
  {id:"sb",when:()=>cmM()&&!M.paused&&!fx&&M.min<=10,sel:".sb",ok:"Bora",pause:1,t:"Aqui fica o placar. O jogo roda sozinho e para em 3 momentos pra você decidir: aos 25 minutos, no intervalo e aos 70."},
- {id:"grito",when:()=>cmM()&&M.paused==="p1"&&!(M.shP&&Object.keys(M.shP).some(k=>/^p1/.test(k))),sel:'.shG.best',t:"Parada técnica. Dá pra dar um grito pro time, e ele vale nos 10 minutos seguintes. Toque no grito <b>indicado</b> pro placar de agora."},
+ {id:"grito",when:()=>cmM()&&M.paused==="p1"&&!(M.shP&&Object.keys(M.shP).some(k=>/^p1/.test(k))),sel:'.shG.best',t:"Parada técnica. Dá pra dar um grito pro time, e ele vale até a próxima parada. Toque no grito <b>indicado</b> pro placar de agora."},
  {id:"volta1",when:()=>cmM()&&M.paused==="p1",sel:'[data-act="resume"]',t:"Grito dado. <b>Volte pro jogo</b>."},
  {id:"tat",when:()=>cmM()&&M.paused==="ht"&&tab!=="tat"&&!TC.cmPl,sel:'[data-act="tab"][data-v="tat"]',t:"Intervalo, e vocês estão perdendo. Eles se fecharam e os cruzamentos morrem na zaga. <b>Quem está atrás vai pra cima</b>: toque em <b>Tática</b>."},
  {id:"ret",when:()=>cmM()&&M.paused==="ht"&&tab==="tat"&&!TC.cmPl,sel:'[data-act="plan"][data-v="posse"]',t:"Contra time fechado, o que funciona é trocar passe até abrir espaço. Toque em <b>Posse de bola</b>."},

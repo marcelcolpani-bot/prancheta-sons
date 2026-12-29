@@ -15,6 +15,8 @@
    Lógica em M204 (sem tela) pra poder ser testada em 200 temporadas. */
 var M204={};
 (function(){
+ /* 338 (29/dez): dono de clube não tem presidente, reunião, veto nem confiança da diretoria (decisão do Marcel em 17/nov). */
+ const temBd=c=>!!c&&!c.ol&&!c.ch&&!(typeof isOwner==="function"&&isOwner(c));
  if(typeof carSeason!=="function")return;
  const PF={amb:"Ambicioso",pao:"Pão-duro",pac:"Paciente",vai:"Vaidoso",for:"Formador",tor:"Torcedor"},PFK=Object.keys(PF);
  const PFD={amb:"quer título e vaga",pao:"olha caixa e folha",pac:"pensa no projeto de longo prazo",vai:"gosta de jogo grande, manchete e estrela",for:"quer garoto da base jogando e sendo vendido",tor:"vive o humor da arquibancada"};
@@ -31,7 +33,7 @@ var M204={};
  /* salário do técnico: o jogo já paga salOf (sketch 38) toda rodada no seu bolso; o contrato da diretoria é um multiplicador sobre ele */
  function salBase(car){try{return salOf(car)}catch(e){return 1}}
  const salNow=car=>salBase(car)*((bd(car).sal||{}).k||1);M204.salNow=salNow;
- M204.bd=bd;M204.PF=PF;
+ M204.bd=bd;M204.temBd=temBd;M204.PF=PF;
  const mood=c=>c>=70?["satisfeito","😊"]:c>=45?["atento","🙂"]:c>=25?["desconfiado","😐"]:["irritado","😠"];
  M204.mood=mood;
  /* ---------- poder de barganha e decisão ---------- */
@@ -185,10 +187,10 @@ var M204={};
  M204.settle=settle;
  /* ---------- ganchos ---------- */
  const _cs=carSeason;carSeason=function(S){const r=_cs.apply(this,arguments);
-  try{const car=S.car;if(car&&!car.ol&&!car.ch){const B=bd(car);B.goals=B.goals.filter(g=>g.y>=car.year-1&&g.done);B.goals=B.goals.concat(mkGoals(S));B.fans0=(carClub(car)||{}).fans||1;B.s0=B.sold||0;
+  try{const car=S.car;if(car&&temBd(car)){const B=bd(car);B.goals=B.goals.filter(g=>g.y>=car.year-1&&g.done);B.goals=B.goals.concat(mkGoals(S));B.fans0=(carClub(car)||{}).fans||1;B.s0=B.sold||0;
     B.conf=clamp(Math.round(B.conf*0.6+60*0.4),0,100);openMt(S,"pre")}}catch(e){try{logE(e)}catch(x){}}return r};
  const _cr=carRec;carRec=function(S,M){const r=_cr.apply(this,arguments);
-  try{const car=S.car;if(!car||car.ol||car.ch||!M)return r;const B=bd(car);
+  try{const car=S.car;if(!car||!temBd(car)||!M)return r;const B=bd(car);
    if(B.cur&&B.cur.k==="pre"&&(car.played||0)>=1)closeMt(S);
    setConf(S,B.conf+confDelta(S,M));
    const win=M.gf>M.ga,big=(typeof isBigM==="function"&&isBigM(M))||(M.opp&&standing(S.season).slice(0,4).some(x=>x.name===M.opp.name));
@@ -207,9 +209,9 @@ var M204={};
    if(mt.mid==="open"&&B.cur&&B.cur.k==="mid"&&((!(k&&(k.endsWith(":b")))&&!B.cur.early)||(B.cur.early&&(car.played||0)-B.cur.at>=2)))closeMt(S)
   }catch(e){try{logE(e)}catch(x){}}return r};
  /* salário do contrato: a diferença sobre o salário-base entra no bolso a cada rodada da liga */
- if(typeof carRound==="function"){const _rd=carRound;carRound=function(S,T){const r=_rd.apply(this,arguments);try{const car=S.car;if(car&&!car.ol&&!car.ch&&car.bd&&car.bd.sal&&car.bd.sal.k&&car.bd.sal.k!==1&&!isOwner(car)){const x=salOf(car)*(car.bd.sal.k-1)/(T.nr||30);car.wal=(car.wal||0)+x;const pf=car.pfin=car.pfin||{};pf.sal=(pf.sal||0)+x}}catch(e){}return r}}
+ if(typeof carRound==="function"){const _rd=carRound;carRound=function(S,T){const r=_rd.apply(this,arguments);try{const car=S.car;if(car&&temBd(car)&&car.bd&&car.bd.sal&&car.bd.sal.k&&car.bd.sal.k!==1&&!isOwner(car)){const x=salOf(car)*(car.bd.sal.k-1)/(T.nr||30);car.wal=(car.wal||0)+x;const pf=car.pfin=car.pfin||{};pf.sal=(pf.sal||0)+x}}catch(e){}return r}}
  /* venda conta pro objetivo "vender um jogador" */
- const _ba=bidAns;bidAns=function(S,i,ok){const car=S.car,b=(car&&car.bids||[])[i];const r=_ba.apply(this,arguments);try{if(ok&&b&&car&&!car.ol&&!car.ch){const B=bd(car);B.sold=(B.sold||0)+1}}catch(e){}return r};
+ const _ba=bidAns;bidAns=function(S,i,ok){const car=S.car,b=(car&&car.bids||[])[i];const r=_ba.apply(this,arguments);try{if(ok&&b&&car&&temBd(car)){const B=bd(car);B.sold=(B.sold||0)+1}}catch(e){}return r};
  /* ---------- fechamento: boletim, salário, eleição ---------- */
  function boletim(S){const car=S.car,B=bd(car),G=B.goals.filter(g=>g.y===car.year);G.forEach(g=>{if(!g.done)settle(S,g,prog(S,g).ok)});
   const W=G.reduce((a,g)=>a+(g.w||1),0)||1,ok=G.filter(g=>g.done===1).reduce((a,g)=>a+(g.w||1),0);return {G,perf:ok/W}}
@@ -233,9 +235,9 @@ var M204={};
    setConf(S,B.conf-(off.length?8:10));return off.length?P+": \"Se quiser ir, a porta está aberta.\" A proposta dele fica igual. (confiança −8)":P+": \"Que proposta? Não tem ninguém atrás de você.\" (confiança −10)"}
   return ""}
  M204.renew=renew;
- const _ce=carEnd;carEnd=function(S){const car=S.car;let bol=null;try{if(car&&!car.ol&&!car.ch){bol=boletim(S)}}catch(e){}
+ const _ce=carEnd;carEnd=function(S){const car=S.car;let bol=null;try{if(car&&temBd(car)){bol=boletim(S)}}catch(e){}
   const r=_ce.apply(this,arguments);
-  try{if(car&&!car.ol&&!car.ch&&bol){const B=bd(car),y=car.year;
+  try{if(car&&temBd(car)&&bol){const B=bd(car),y=car.year;
    /* paga o ano: salário + bônus por meta */
    const nOk=bol.G.filter(g=>g.done===1).length,bonus=salNow(car)*(B.sal.bon||0)*nOk;car.wal=(car.wal||0)+bonus;B.paid={y,v:salNow(car)+bonus,b:bonus,n:nOk};
    B.bol={y,perf:bol.perf,G:bol.G.map(g=>({t:g.txt,ok:g.done===1,now:prog(S,g).now}))};B.sal.yrs=Math.max(0,B.sal.yrs-1);
@@ -251,17 +253,17 @@ var M204={};
  /* coletiva: credibilidade mexe um pouco na confiança; promessa na coletiva vira objetivo */
  if(typeof cvAnswer==="function"){const _ca=cvAnswer;cvAnswer=function(S,M,k){let mv=null;try{const C=M&&M.cv,Q=C&&C.qs[C.i];mv=Q&&Q.A[k]?(cvAns(Q,k)||{}).m:null}catch(e){}
   const c0=S.car&&typeof prCred==="function"?prCred(S).cred:null;const r=_ca.apply(this,arguments);
-  try{const car=S.car;if(car&&!car.ol&&!car.ch){const B=bd(car);if(c0!=null){const dc=prCred(S).cred-c0;if(dc)setConf(S,B.conf+dc*0.3)}
+  try{const car=S.car;if(car&&temBd(car)){const B=bd(car);if(c0!=null){const dc=prCred(S).cred-c0;if(dc)setConf(S,B.conf+dc*0.3)}
    if(mv==="prometer")B.goals.push({id:"cv"+(car.played||0),k:"next",txt:"Promessa na coletiva: vencer o próximo jogo",w:1,y:car.year,done:0,prom:1,any:1})}}catch(e){}
   return r}}
  /* promessa da coletiva: o próximo jogo, qualquer que seja */
- const _cr2=carRec;carRec=function(S,M){const car=S.car;let pend=[];try{if(car&&!car.ol&&!car.ch&&car.bd)pend=car.bd.goals.filter(g=>!g.done&&g.any&&g.y===car.year)}catch(e){}
+ const _cr2=carRec;carRec=function(S,M){const car=S.car;let pend=[];try{if(car&&temBd(car)&&car.bd)pend=car.bd.goals.filter(g=>!g.done&&g.any&&g.y===car.year)}catch(e){}
   const r=_cr2.apply(this,arguments);try{pend.forEach(g=>settle(S,g,M.gf>M.ga||M.win===true))}catch(e){}return r};
 
  /* trocou de clube: diretoria nova (outro presidente, confiança do zero, sem histórico) */
  if(typeof carJoin==="function"){const _cj=carJoin;carJoin=function(S){const old=S.car&&S.car.me;const r=_cj.apply(this,arguments);try{if(S.car&&S.car.me!==old){const sal=S.car.bd&&S.car.bd.sal;delete S.car.bd;bd(S.car).sal={k:1,yrs:2,bon:0}}}catch(e){}return r}}
  /* verba da janela e teto da folha valem de verdade */
- const _cb=carBuy;carBuy=function(S,src,id){const car=S.car,B=car&&!car.ol&&!car.ch?bd(car):null,y=car&&car.year;
+ const _cb=carBuy;carBuy=function(S,src,id){const car=S.car,B=car&&temBd(car)?bd(car):null,y=car&&car.year;
   try{if(B&&B.semref===y&&src!=="free"&&typeof winInfo==="function"&&winInfo(S).open)return "Você combinou com o presidente: sem reforço nesta janela.";
    if(B&&B.verba!=null&&B.vy===y&&src!=="free"){const it=mkList(S,src).find(x=>x.p.id===id);if(it&&B.verba>0&&B.conf<70){const inc=vendasJan(car,B),lim=B.verba*2.5+inc;if((B.spent||0)+it.price>lim)return "O presidente vetou: com essa compra a janela passa de "+money(lim)+" (2,5 vezes a verba de "+money(B.verba)+(inc>0?" mais "+money(inc)+" que entrou de vendas":"")+"). Venda alguém, negocie mais barato ou suba a confiança pra 70."}}}catch(e){}
   const c0=car?car.cash:0,n0=car?squad(S).length:0,r=_cb.apply(this,arguments);
@@ -282,7 +284,7 @@ var M204={};
   if(pf==="tor"){const f=(carClub(car)||{}).fans||1;if(f<(B.fans0||f)*0.95&&B.fanW!==car.year){B.fanW=car.year;t="O presidente "+P+" (torcedor) sentiu a arquibancada: \"A torcida está indo embora. Preciso de vitória.\""}}
   if(pf==="pac"&&lose&&(car.lossRun||0)>=3)t="O presidente "+P+" (paciente) ligou: \"Calma. O projeto é maior que essa fase.\"";
   if(t){B.msgAt=pl;car.note=(car.note||"")+" "+t;try{bibNews(car,t)}catch(e){}}}
- const _cr3=carRec;carRec=function(S,M){const car=S.car;try{if(car&&!car.ol&&!car.ch)car.lossRun=M.gf<M.ga?(car.lossRun||0)+1:0}catch(e){}const r=_cr3.apply(this,arguments);try{if(car&&!car.ol&&!car.ch&&car.bd)msgP(S,M)}catch(e){}return r};
+ const _cr3=carRec;carRec=function(S,M){const car=S.car;try{if(car&&!car.ol&&!car.ch)car.lossRun=M.gf<M.ga?(car.lossRun||0)+1:0}catch(e){}const r=_cr3.apply(this,arguments);try{if(car&&temBd(car)&&car.bd)msgP(S,M)}catch(e){}return r};
  /* ---------- telas ---------- */
  const bar=c=>`<div style="height:8px;border-radius:6px;background:var(--line,#2C3845);overflow:hidden;margin:4px 0 2px"><div style="height:100%;width:${c}%;background:${c>=70?"#3BB273":c>=45?"#2EE6C4":c>=25?"#9FD8FF":"#E2786B"}"></div></div>`;
  function headH(car){const B=bd(car),m=mood(B.conf);return `<p class="small" style="margin:0"><b>${esc(B.pres.n)}</b>, presidente (${PF[B.pres.pf]}: ${PFD[B.pres.pf]}). Humor: ${m[0]}. Eleição no ano ${B.pres.ele}.</p><p class="small" style="margin:6px 0 0">Confiança da diretoria: <b>${B.conf}</b>/100</p>${bar(B.conf)}`}
@@ -299,7 +301,7 @@ var M204={};
    <button class="btn alt" data-act="bdEnd" style="margin-top:10px">Encerrar a reunião</button></div>`}
  function bdCardSmall(S){const car=S.car,B=bd(car);return `<div class="card bdC"><h3 style="margin:0 0 6px">Diretoria</h3>${headH(car)}${goalsH(S)}${B.paid?`<p class="small muted" style="margin:6px 0 0">Seu salário: ${money(salNow(car))} por ano (${pl(B.sal.yrs,"ano","anos")} de contrato, bônus de ${Math.round((B.sal.bon||0)*100)}% por meta batida).</p>`:`<p class="small muted" style="margin:6px 0 0">Seu salário: ${money(salNow(car))} por ano.</p>`}</div>`}
  M204.mtH=mtH;
- {const _vh=V.hub;V.hub=function(){let h=_vh.apply(this,arguments);try{if(!S||!S.car||S.car.ol||S.car.ch||S.car.job||!S.season)return h;const car=S.car,B=bd(car);
+ {const _vh=V.hub;V.hub=function(){let h=_vh.apply(this,arguments);try{if(S&&S.car&&S.season&&htab==="car"&&!S.car.ol&&!S.car.ch&&!temBd(S.car))return nvTop128(h,`<div class="card bdC"><h3 style="margin:0 0 6px">Você é o dono</h3><p class="small" style="margin:0">Sem presidente, sem veto e sem demissão: compra, venda e obra são decisão sua. O risco também: dois fins de ano seguidos no vermelho e o clube é vendido pra pagar a dívida.</p></div>`);if(!S||!S.car||!temBd(S.car)||S.car.job||!S.season)return h;const car=S.car,B=bd(car);
    if(htab==="jogo"&&B.cur)h=nvTop128(h,mtH(S));else if(htab==="car")h=nvTop128(h,bdCardSmall(S))}catch(e){try{logE(e)}catch(x){}}return h}}
  {const _ca=clubAct;clubAct=function(a,v,b){if(!S||!S.car||!["bdAsk","bdAns","bdEnd","bdRen"].includes(a))return _ca.apply(this,arguments);
   if(a==="bdAsk"){const [k,p]=String(v).split(":");fmsg=ask(S,k,p==="p")}
@@ -307,7 +309,7 @@ var M204={};
   if(a==="bdRen"){const [how,arg]=String(v).split(":");fmsg=renew(S,how,arg)}
   if(typeof save==="function")save();render();return true}}
  /* fechamento no fim do ano */
- {const _vf=V.cfim;V.cfim=function(){let h=_vf.apply(this,arguments);try{const car=S&&S.car;if(!car||car.ol||car.ch||!car.bd||!car.bd.bol||car.bd.bol.y!==car.year||(car.end&&car.end.fired))return h;const B=car.bd,R=B.ren,o=R?R.o:null,e=car.end||{};
+ {const _vf=V.cfim;V.cfim=function(){let h=_vf.apply(this,arguments);try{const car=S&&S.car;if(!car||!temBd(car)||!car.bd||!car.bd.bol||car.bd.bol.y!==car.year||(car.end&&car.end.fired))return h;const B=car.bd,R=B.ren,o=R?R.o:null,e=car.end||{};
    const args=[["metas","metas batidas"],["titulo","título"],["proposta","proposta de outro clube"],["torcida","torcida"]];
    const c=`<div class="card main bdC"><h3 style="margin:0 0 6px">Fechamento do ano com a diretoria</h3>${headH(car)}
     <p class="small" style="margin:8px 0 2px"><b>Boletim</b> (${Math.round(B.bol.perf*100)}% das metas)</p>${B.bol.G.map(g=>`<div class="kv small">${g.ok?"✔":"✘"} ${esc(g.t)} <span class="muted">· ${esc(g.now)}</span></div>`).join("")}

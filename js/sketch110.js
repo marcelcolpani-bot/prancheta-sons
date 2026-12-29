@@ -18,7 +18,7 @@ function rumTick(S){const car=S.car,T=S.season,out=[];if(!winInfo(S).open)return
 
 /* ---------- 2. pedido de reforço ---------- */
 const POSNM={GOL:"goleiro",ZAG:"zagueiro",LAT:"lateral",VOL:"volante",MEI:"meia",PON:"ponta",ATA:"atacante"};
-function askMake(S){const car=S.car,xi=S.slots.filter(z=>z.p);if(xi.length<11)return null;const avg=xi.reduce((a,z)=>a+ovrAt(z.p,z.pos),0)/xi.length;
+function askMake(S){if(typeof isOwner==="function"&&isOwner(S.car))return null;/* 338: dono não recebe pedido de diretoria */const car=S.car,xi=S.slots.filter(z=>z.p);if(xi.length<11)return null;const avg=xi.reduce((a,z)=>a+ovrAt(z.p,z.pos),0)/xi.length;
   const w=xi.map(z=>({pos:z.pos,v:ovrAt(z.p,z.pos)})).sort((a,b)=>a.v-b.v)[0];if(!w||w.v>avg-3)return null;
   return {y:car.year,pos:w.pos,min:Math.round(Math.max(w.v+3,avg)),done:false,ok:null,ids:squad(S).map(p=>p.id)}}
 function askCheck(S){const car=S.car,a=car.ask;if(!a||a.y!==car.year||a.done)return null;

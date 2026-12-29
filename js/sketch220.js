@@ -6,7 +6,7 @@
    caminho; todas as metas ficam no Clube. */
 var M220={};
 (function(){
- function strip(S){try{const car=S.car;if(!car||car.ol||car.ch||typeof M204==="undefined"||!M204.bd||!M204.prog)return "";const B=M204.bd(car),G=(B.goals||[]).filter(g=>g.y===car.year&&!g.done);if(!G.length)return "";
+ function strip(S){try{const car=S.car;if(!car||car.ol||car.ch||typeof M204==="undefined"||!M204.bd||!M204.prog)return "";if(M204.temBd&&!M204.temBd(car)){const v=car.goal,pos=standing(S.season).findIndex(r=>r.me)+1;return v?`<div class="ms220 ${pos<=v?"ok":"no"}"><span class="msL">Sua meta como dono</span><b>Terminar a liga em ${v}º ou melhor</b><span class="msN">agora: ${pos}º · ${pos<=v?"no caminho":"abaixo"}</span></div>`:""}const B=M204.bd(car),G=(B.goals||[]).filter(g=>g.y===car.year&&!g.done);if(!G.length)return "";
   const g=G.find(x=>x.k==="liga")||G[0],p=M204.prog(S,g),n=G.length,ok=G.filter(x=>{try{return M204.prog(S,x).ok}catch(e){return false}}).length;
   return `<div class="ms220 ${p.ok?"ok":"no"}"><span class="msL">Meta do ano</span><b>${esc(g.txt.replace(/^Promessa: /,""))}</b><span class="msN">agora: ${esc(String(p.now))} · ${p.ok?"no caminho":"abaixo"}${n>1?` · ${ok} de ${n} metas em dia`:""}</span></div>`}catch(e){return ""}}
  if(typeof V!=="undefined"&&V.hub){const _h=V.hub;V.hub=function(){let h=_h.apply(this,arguments);try{if(typeof htab!=="undefined"&&htab==="jogo"&&S&&S.car){const c=strip(S);if(c){const k=h.indexOf('<div class="card');h=k>=0?h.slice(0,k)+c+h.slice(k):c+h}}}catch(e){logE(e)}return h}}

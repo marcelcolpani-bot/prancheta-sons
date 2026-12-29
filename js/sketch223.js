@@ -5,7 +5,7 @@ var M223={};
 (function(){
  const has=()=>typeof document!=="undefined"&&document.body&&document.createElement;
  function snap(){try{if(!S||!S.car||S.car.ol)return null;const car=S.car,T=S.season,me=T&&T.tab?T.tab.find(r=>r.me):null,pos=T&&typeof standing==="function"?standing(T).findIndex(r=>r.me)+1:null;
-   let conf=null;try{conf=M204.bd(car).conf}catch(e){}let cq=0;try{cq=Object.keys(cqLoad()).length}catch(e){}
+   let conf=null;try{conf=M204.temBd&&!M204.temBd(car)?null:M204.bd(car).conf}catch(e){}let cq=0;try{cq=Object.keys(cqLoad()).length}catch(e){}
    const R=M223.r||{w:0,d:0,l:0};return {k:car.me+":"+car.year,pl:car.played||0,w:R.w,d:R.d,l:R.l,lg:me?me.w+me.d+me.l:0,pos,conf,cq}}catch(e){return null}}
  if(typeof carRec==="function"){const _cr=carRec;carRec=function(Sx,Mx){try{if(Mx&&!(Sx.car&&Sx.car.ol)){const R=M223.r=M223.r||{w:0,d:0,l:0};if(Mx.gf>Mx.ga)R.w++;else if(Mx.gf<Mx.ga)R.l++;else R.d++}}catch(e){}return _cr.apply(this,arguments)}}
  const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof scr!=="undefined"&&scr==="hub"){const s=snap();if(s&&(!M223.a||M223.a.k!==s.k))M223.a=s}}catch(e){}return r};

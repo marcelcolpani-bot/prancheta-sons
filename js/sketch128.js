@@ -105,7 +105,7 @@ function shoutDo(k){if(!M||M.done||M.paused||(M.shCd||0)>M.tick)return;const d=M
   if(k==="cob"){b=d<0?0.025:d===0?0.012:-0.004;L.forEach(p=>{if(p.trait==="Sensível")p.moral=(p.moral||0)-1;if(p.trait==="Chinelinho")p.moral=(p.moral||0)+0.5});t=d>0?"Você cobrou mesmo ganhando. Teve jogador que não gostou.":"Você cobrou forte da beira do campo. O time acordou."}
   if(k==="calm"){b=d>0?0.01:0.004;L.forEach(p=>{if(p.trait==="Esquentado")p.pil=-1});t="Você pediu calma. Os mais esquentados baixaram a cabeça e a bola voltou a rodar."}
   if(k==="up"||k==="seg"){const m0=S.ins.ment||0,mv=k==="up"?Math.min(1,m0+1):Math.max(-1,m0-1);if(mv===m0){t=k==="up"?"O time já está todo no ataque.":"O time já está todo atrás.";M.log.unshift({m:M.min,t:"Beira do campo: "+t});render();return}
-    S.ins.ment=mv;M.shM={m0,mv};t=k==="up"?"Você mandou o time pra cima por 10 minutos.":"Você mandou segurar o resultado por 10 minutos."}
+    S.ins.ment=mv;M.shM={m0,mv};t=k==="up"?"Você mandou o time pra cima.":"Você mandou segurar o resultado."}
   M.sh={k,b,u:M.tick+2};M.shCd=M.tick+3;M.log.unshift({m:M.min,c:"good",t:"Beira do campo: "+t});render()}
 function shoutEnd(){try{if(M&&M.shM&&(M.done||!M.sh||M.tick>=M.sh.u)){if(S.ins.ment===M.shM.mv)S.ins.ment=M.shM.m0;M.shM=null}if(M&&M.sh&&M.tick>=M.sh.u)M.sh=null}catch(e){}}
 

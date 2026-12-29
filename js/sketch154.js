@@ -4,7 +4,7 @@
    - "Pra cima" e "Segurar" travados explicam o porquê (o plano já está no máximo).
    - Efeito mais forte e visível: incentivar +3% (perdendo ou empatando), cobrar +4% perdendo, +2% empatando,
      -1% ganhando; acalmar +2% ganhando. Dez minutos depois, o jogo conta o que aconteceu: chances e gols no período. */
-const SHTX={inc:"Mais confiança. Rende mais perdendo ou empatando.",cob:"Acorda o time quando está perdendo. Ganhando, irrita.",calm:"Segura o ritmo quando está ganhando.",up:"Todo mundo pra frente por 10 minutos: ataca mais, defende menos.",seg:"Fecha atrás por 10 minutos: defende mais, ataca menos."};
+const SHTX={inc:"Mais confiança. Rende mais perdendo ou empatando.",cob:"Acorda o time quando está perdendo. Ganhando, irrita.",calm:"Segura o ritmo quando está ganhando.",up:"Todo mundo pra frente: ataca mais, defende menos.",seg:"Fecha atrás: defende mais, ataca menos."};
 function shBest(){const d=M.gf-M.ga;return d<0?(M.min>=70?"up":"cob"):d===0?"inc":(M.min>=70?"seg":"calm")}
 function shLock(k){const m=(S.ins&&S.ins.ment)||0;if(k==="up"&&m>=1)return "Seu plano já está no máximo de ataque.";if(k==="seg"&&m<=-1)return "Seu plano já está no máximo de defesa.";return ""}
 {const _sd=shoutDo;shoutDo=function(k){if(!M||M.done)return _sd.apply(this,arguments);if(shLock(k))return;const s0=M.sh;const st=M.stats||{};
@@ -16,7 +16,7 @@ function shLock(k){const m=(S.ins&&S.ins.ment)||0;if(k==="up"&&m>=1)return "Seu 
   Mm.log.unshift({m:Mm.min,c:cu>ct||gu>gt?"good":"",t:`Depois do grito (${nm}): ${cu} ${cu===1?"chance":"chances"} nossas x ${ct} deles${gu||gt?`, ${gu} x ${gt} em gols`:""}`});Mm.shLast={nm,cu,ct,gu,gt}}}catch(e){}return r}}
 shS134=function(){M.shP=M.shP||{};const key=shKey134(),u=M.shP[key],best=shBest();
   const nm=u?(SHK.find(x=>x[0]===u)||[0,""])[1]:"";
-  const head=u?`Você gritou: ${esc(nm.toLowerCase().replace("!",""))}. Vale nos 10 minutos depois que a bola rolar.`:"Um grito por parada. Vale nos 10 minutos seguintes.";
+  const head=u?`Você gritou: ${esc(nm.toLowerCase().replace("!",""))}. Vale até a próxima parada.`:"Um grito por parada. Vale até a próxima.";
   const last=M.shLast?`<p class="small shLast">Último grito (${esc(M.shLast.nm)}): ${M.shLast.cu} x ${M.shLast.ct} em chances${M.shLast.gu||M.shLast.gt?`, ${M.shLast.gu} x ${M.shLast.gt} em gols`:""}.</p>`:"";
   const btn=([k,n])=>{const lk=shLock(k);return `<button class="shG${k===best&&!u?" best":""}" data-act="shout" data-v="${k}" aria-pressed="${u===k}" ${u||lk?"disabled":""}><b>${n}${k===best&&!u?' <i>indicado</i>':""}</b><small>${esc(lk||SHTX[k])}</small></button>`};
   return `<div class="shS shS2"><div class="shT"><b>Grito</b><span>${head}</span></div>${last}<div class="shG2">${SHK.map(btn).join("")}</div></div>`};
