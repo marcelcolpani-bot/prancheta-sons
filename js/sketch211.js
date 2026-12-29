@@ -132,7 +132,7 @@ var M211={};
    <rect id="tqGoal" x="${GX0}" y="-6" width="${GX1-GX0}" height="6" fill="url(#tqNet)" stroke="#fff" stroke-width=".6"/>
    <rect id="tqZone" x="${GX0-6}" y="-15" width="${GX1-GX0+12}" height="16" fill="#2EE6C4" fill-opacity="0" rx="1.5"/>
    <line id="tqAim" x1="0" y1="0" x2="0" y2="0" stroke="#2EE6C4" stroke-width=".7" stroke-dasharray="1.6 1.2" stroke-linecap="round" opacity="0"/>
-   <circle id="tqTgt" cx="0" cy="0" r="2.4" fill="none" stroke="#2EE6C4" stroke-width=".5" opacity="0"/>
+   <ellipse id="tqTgt" cx="0" cy="0" rx="2.4" ry="2.4" fill="#2EE6C4" fill-opacity=".16" stroke="#2EE6C4" stroke-width=".5" opacity="0"/>
    ${g.D.map((d,i)=>pl(d,"th",0.15*i)).join("")}
    <g class="tp gk" style="animation-delay:.4s"><rect id="tqK" x="${(g.k.x-2.6).toFixed(1)}" y="${(g.k.y-1.4).toFixed(1)}" width="5.2" height="2.8" rx="1.3"/></g>
    ${others.map((o,i)=>pl(o,"us"+(g.passes>=2?" off":""),0.1+0.12*i)).join("")}
@@ -144,9 +144,9 @@ var M211={};
  function hintN(){try{return +(localStorage.getItem("elastico-tqh")||0)}catch(e){return 9}}
  function hintUp(){try{localStorage.setItem("elastico-tqh",String(hintN()+1))}catch(e){}}
  function ovH(){const c=M.tqC,H=holderOf(c),g=c.geo;
-  return `<div class="tq211${c.fresh?" fr":""}" id="tqOv"><div class="tqSc"><span>${esc(typeof S!=="undefined"&&S&&S.car&&S.car.me?S.car.me:typeof M258!=="undefined"&&M258.meu?M258.meu():"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div><div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">${c.fresh?"Chute já!":g.passes?"Lance!":({lado:"Cruzamento!",contra:"Contra-ataque!",longa:"Bola longa!",roubada:"Roubada!"}[c.r]||"Lance!")}</b><span class="tqSub">${esc(H.s.p.name)} ${g.cross&&!g.passes?"na linha de fundo":"com a bola"}${g.passes?" · "+g.passes+(g.passes>1?" passes":" passe"):""}</span></div>
+  return `<div class="tq211${c.fresh?" fr":""}" id="tqOv"><div class="tqSc"><span>${esc(typeof S!=="undefined"&&S&&S.car&&S.car.me?S.car.me:typeof M258!=="undefined"&&M258.meu?M258.meu():"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div><div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">${c.fresh?"Chute já!":g.passes?"Lance!":({lado:"Cruzamento!",contra:"Contra-ataque!",longa:"Bola longa!",roubada:"Roubada!"}[c.r]||"Lance!")}</b><span class="tqSub">${esc(H.s.p.name)} ${g.cross&&!g.passes?"na linha de fundo":"com a bola"}${g.cross&&!g.passes?"":", "+(c.fresh&&c.head?"jogo aéreo ":"finalização ")+Math.round(forca(c))}</span></div>
    <div class="tqPitch">${svg211(c)}<div class="tqLbl" id="tqLbl"></div><div class="tqRes" id="tqRes"></div></div>
-   <p class="tqHint">${g.cross&&!g.passes?`Arraste até um ponto da <b>área</b> pra cruzar. Quem estiver perto cabeceia ou chuta de primeira.`:c.fresh?`<b>Goleiro fora do lugar!</b> Quanto antes chutar, mais gol aberto. Mira no lado que ele deixou.`:hintN()<2?`Arraste até o <b>gol</b> pra chutar (perto da linha: colocado; no fundo da rede: forte)${g.passes<2?" ou até um <b>companheiro</b> pra passar":""}. Solte pra executar.`:`Arraste até o gol ou até um companheiro e solte.`}</p>
+   <p class="tqHint">${g.cross&&!g.passes?`Arraste até um ponto da <b>área</b> pra cruzar. Quem estiver perto cabeceia ou chuta de primeira.`:c.fresh?`<b>Goleiro fora do lugar!</b> Quanto antes chutar, mais gol aberto. Mira no lado que ele deixou.`:hintN()<2?`Arraste até o <b>gol</b> pra chutar (a bola cai dentro do <b>círculo</b>: quanto melhor o chutador, menor ele é)${g.passes<2?" ou até um <b>companheiro</b> pra passar":""}. Solte pra executar.`:`Arraste até o gol ou até um companheiro e solte.`}</p>
    <button class="tqAuto" data-act="tqGo" data-v="auto">Deixar no automático</button></div>`}
  if(typeof V!=="undefined"&&V.match){const _vm=V.match;V.match=function(){let h=_vm.apply(this,arguments);try{if(M&&M.paused==="tq"&&M.tqC&&M.tqC.geo&&!(globalThis.fxBusy237&&globalThis.fxBusy237()))h+=ovH()}catch(e){logE(e)}return h}}
  /* ---------- toque ---------- */
@@ -160,27 +160,27 @@ var M211={};
   return {k:"none",T}}
  function mateAt(c,i){const g=c.geo;return i===-2?{s:c.sh,x:g.h.x,y:g.h.y}:g.T[i]}
  function lblFor(c,a){if(a.k==="shot"){const inside=a.x0>=GX0&&a.x0<=GX1;if(!inside)return ["Fora do gol","bad"];
-   const kx=c.geo.k.x,side=a.x0<kx?"no canto esquerdo":"no canto direito",far=Math.abs(a.x0-kx)>4.5;return [(a.pw>0.85?"Bomba ":a.pw<0.6?"Chute colocado ":"Chute forte ")+(far?side:"em cima do goleiro"),a.pw>0.85?"warn":far?"good":"warn"]}
+   const kx=c.geo.k.x,side=a.x0<kx?"no canto esquerdo":"no canto direito",far=Math.abs(a.x0-kx)>4.5,R=raio(c);if(a.x0-R*.75<GX0||a.x0+R*.75>GX1)return ["Arriscado: pode ir pra fora","warn"];if(a.pw+R*RY*.75/13>1)return ["Arriscado: pode ir por cima","warn"];return [(a.pw>0.85?"Bomba ":a.pw<0.6?"Chute colocado ":"Chute forte ")+(far?side:Math.abs(a.x0-kx)>2.6?"perto do goleiro":"em cima do goleiro"),a.pw>0.85?"warn":far?"good":"warn"]}
   if(a.k==="cross"){let bi=-1,bd=9;c.geo.T.forEach((t,i)=>{const d=Math.hypot(t.x-a.T.x,t.y-a.T.y);if(d<bd){bd=d;bi=i}});return bi>=0?["Cruzamento pra "+(c.geo.T[bi].s.p.short||c.geo.T[bi].s.p.name),"good"]:["Cruzamento sem ninguém por perto","warn"]}
   if(a.k==="pass")return ["Passe pra "+(mateAt(c,a.i).s.p.short||mateAt(c,a.i).s.p.name),"good"];return ["Solte no gol ou num companheiro",""]}
  function mount(){const ov=document.getElementById("tqOv"),svg=document.getElementById("tq211");if(!ov||!svg||svg.dataset.on)return;svg.dataset.on=1;const c=M.tqC;if(!c)return;
   if(!c.amb){c.amb=1;try{if(typeof crowdSet==="function")crowdSet(.55,.5)}catch(e){}try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
   const aim=svg.querySelector("#tqAim"),tg=svg.querySelector("#tqTgt"),zone=svg.querySelector("#tqZone"),lbl=document.getElementById("tqLbl");let down=false,last=null;
   const show=a=>{const H=holderOf(c);aim.setAttribute("x1",H.x);aim.setAttribute("y1",H.y-3);aim.setAttribute("x2",a.T.x);aim.setAttribute("y2",a.T.y);aim.setAttribute("opacity",a.k==="none"?.35:1);
-   tg.setAttribute("cx",a.T.x);tg.setAttribute("cy",a.T.y);tg.setAttribute("opacity",a.k==="none"?0:1);zone.setAttribute("fill-opacity",a.k==="shot"?.1:.04);
+   tg.setAttribute("cx",a.T.x);tg.setAttribute("cy",a.T.y);tg.setAttribute("opacity",a.k==="none"?0:1);{const R=a.k==="shot"?raio(c):2.4;tg.setAttribute("rx",R.toFixed(2));tg.setAttribute("ry",(a.k==="shot"?R*RY:R).toFixed(2))}zone.setAttribute("fill-opacity",a.k==="shot"?.1:.04);
    const L=lblFor(c,a);lbl.textContent=L[0];lbl.className="tqLbl on "+L[1]};
   /* 20/dez (Marcel): mira fina no gol. Quando o dedo entra no gol, a mira passa a andar 2,3x mais devagar que o dedo
      (atravessar o gol vira ~150px de dedo em vez de ~68) e aparece uma lupa do gol em cima do campo com o goleiro e a bola. */
   const ZM=2.3;let fine=null;
   const pit=ov.querySelector(".tqPitch");let lupa=document.getElementById("tqLupa");
-  if(pit&&!lupa){pit.insertAdjacentHTML("beforeend",`<div class="tqLupa" id="tqLupa"><div class="lG"><i class="lM"></i><i class="lK" id="tqLK"></i><i class="lB" id="tqLB"></i></div><small>mira fina: o dedo anda, a bola anda devagar</small></div>`);lupa=document.getElementById("tqLupa")}
+  if(pit&&!lupa){pit.insertAdjacentHTML("beforeend",`<div class="tqLupa" id="tqLupa"><div class="lG"><i class="lM"></i><i class="lK" id="tqLK"></i><i class="lR" id="tqLR"></i><i class="lB" id="tqLB"></i></div><small>a bola cai dentro do círculo</small></div>`);lupa=document.getElementById("tqLupa")}
   const gxP=x=>((x-GX0)/(GX1-GX0)*100).toFixed(1)+"%";
   const aimPt=e=>{const P=pt(svg,e);
    if(!fine&&P.y<=1.2)fine={r:{x:P.x,y:P.y},a:{x:P.x,y:P.y}};else if(fine&&P.y>4)fine=null;
    if(!fine)return P;return {x:cl(fine.a.x+(P.x-fine.r.x)/ZM,GX0-4,GX1+4),y:cl(fine.a.y+(P.y-fine.r.y)/ZM,-14,1.2)}};
   const lupaShow=a=>{if(!lupa)return;const on=!!fine&&a&&a.k==="shot";lupa.classList.toggle("on",on);if(!on)return;
    const B=document.getElementById("tqLB"),K=document.getElementById("tqLK");if(K)K.style.left=gxP(c.geo.k.x);
-   if(B){B.style.left=gxP(cl(a.x0,GX0-1.5,GX1+1.5));B.style.top=(cl(-a.T.y/13,0,1.08)*-100+100).toFixed(1)+"%";const L=lblFor(c,a);B.className="lB "+L[1]}};
+   if(B){B.style.left=gxP(cl(a.x0,GX0-1.5,GX1+1.5));B.style.top=(cl(-a.T.y/13,0,1.08)*-100+100).toFixed(1)+"%";const L=lblFor(c,a);B.className="lB "+L[1];const Q=document.getElementById("tqLR"),R=raio(c);if(Q){Q.style.left=B.style.left;Q.style.top=B.style.top;Q.style.width=(R*2/(GX1-GX0)*100).toFixed(1)+"%";Q.style.height=(R*RY*2/13*100).toFixed(1)+"%";Q.className="lR "+L[1]}}};
   svg.addEventListener("pointerdown",e=>{if(c.busy)return;down=true;try{svg.setPointerCapture(e.pointerId)}catch(x){}fine=null;last=readAim(c,aimPt(e));show(last);lupaShow(last);e.preventDefault()});
   svg.addEventListener("pointermove",e=>{if(!down||c.busy)return;last=readAim(c,aimPt(e));show(last);lupaShow(last);e.preventDefault()});
   const up=e=>{if(!down||c.busy)return;down=false;fine=null;lupaShow(null);const a=last;last=null;if(!a||a.k==="none"){aim.setAttribute("opacity",0);tg.setAttribute("opacity",0);zone.setAttribute("fill-opacity",0);lbl.className="tqLbl on shake";lbl.textContent="Solte no gol ou num companheiro";return}
@@ -188,23 +188,31 @@ var M211={};
   svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",()=>{down=false;fine=null;lupaShow(null)})}
  M211.mount=mount;
  /* ---------- física simples e resultado (decidido na hora de soltar; a animação só mostra) ---------- */
+ /* 28/dez (Silvinho + Marcel): a qualidade de quem chuta aparece na mira. A bola cai em algum ponto do círculo, sorteado por igual;
+    craque tem círculo pequeno, perna de pau tem círculo grande. O que se vê é o que vale: não há mais sorteio escondido de trave ou por cima.
+    Cabeceio usa o jogo aéreo. De primeira abre um pouco. A dificuldade da Carreira mexe no tamanho; online e desafios usam o tamanho normal. */
+ const DIFM=[0.8,1,1.2],RY=1.6;
+ function forca(c){const p=holderOf(c).s.p.a||{};return (c.fresh&&c.head?p.AER:p.FIN)||60}
+ function raio(c){const q=cl((forca(c)-45)/54,0,1),d=typeof S!=="undefined"&&S&&S.car&&!S.car.ol?DIFM[S.car.dif||0]||1:1;return (R0M-(R0M-R1M)*q)*d*(c.fresh?1.15:1)}
+ const R0M=3.4,R1M=0.9;
+ M211.raio=raio;M211.forca=forca;
  const eo=t=>1-Math.pow(1-t,3);
  function anim(dur,fn,done){if(typeof requestAnimationFrame!=="function"){fn(1);done();return}const t0=performance.now();const f=now=>{const t=cl((now-t0)/dur,0,1);fn(t);if(t<1)requestAnimationFrame(f);else done()};requestAnimationFrame(f)}
  function sndKick(strong){try{if(typeof sndOn!=="undefined"&&sndOn&&typeof ac==="function"&&ac()){const t=AC.currentTime;hit(t,{f:strong?170:130,f2:55,d:.13,g:strong?.32:.22});hit(t,{nz:1,f:2400,d:.04,g:.06})}}catch(e){}}
- function shotCalc(c,a){const H=holderOf(c),fresh=c.fresh&&(typeof performance!=="undefined"?performance.now():Date.now())-c.fresh<FRT,hd=fresh&&c.head,f=((H.s.p.a||{})[hd?"AER":"FIN"]||60)/100,kx=c.geo.k.x;
-  if(fresh){a=Object.assign({},a,{x0:a.x0+(Math.random()-0.5)*2*2.2*(1.1-f)});if(hd)a.pw=0.6}/* de primeira: goleiro ainda fora de posição, mas a mira treme mais; cabeceio usa o jogo aéreo */
-  const inside=a.x0>=GX0&&a.x0<=GX1;
-  if(!inside)return {res:"fora",xg:c.xgCur,roll:1,k:0};
-  const edge=Math.min(a.x0-GX0,GX1-a.x0),pl=cl(Math.abs(a.x0-kx)/7,0,1),pw=a.pw;
-  const pWide=edge<1.5?(1.5-edge)/1.5*0.5*(1.15-f):0,pOver=pw>0.85?(pw-0.85)/0.15*0.55*(1.15-f):0;
+ function shotCalc(c,a){const kx=c.geo.k.x,R=raio(c),an=Math.random()*6.2832,rr=Math.sqrt(Math.random())*R;
+  a=Object.assign({},a,{x0:a.x0+Math.cos(an)*rr,pw:Math.max(0,a.pw+Math.sin(an)*rr*RY/13)});if(c.fresh&&c.head)a.pw=Math.min(a.pw,0.8);
+  const P={x:a.x0,pw:a.pw};
+  if(Math.min(Math.abs(a.x0-GX0),Math.abs(a.x0-GX1))<0.35&&a.pw<=1)return Object.assign({res:"trave",xg:c.xgCur,roll:1,k:0},P);
+  if(a.x0<GX0||a.x0>GX1)return Object.assign({res:"fora",xg:c.xgCur,roll:1,k:0},P);
+  if(a.pw>1)return Object.assign({res:"cima",xg:c.xgCur,roll:1,k:0},P);
+  const pl=cl(Math.abs(a.x0-kx)/7,0,1),pw=a.pw;
   /* goleiro lê o canto: três chutes seguidos no mesmo lado e ele já sai pra lá */
   const side=a.x0<50?"e":"d",hist=(M&&M.tqSide)||[],read=hist.length>=2&&hist.slice(-2).every(x=>x===side);if(M){M.tqSide=hist.concat([side]).slice(-3)}
   const plR=read?pl*0.35:pl;
   /* sketch 237 (20/dez, Marcel: "erro a maioria"): o lance agora é uma chance de verdade e a mira decide.
      Base pela qualidade da chance; canto longe do goleiro com força boa ~dobra; em cima do goleiro cai pra menos da metade. */
-  const q=plR*(0.88+0.25*Math.min(pw,0.85))/* 20/dez: perto da linha = colocado (instrução da tela), não castiga mais como 'fraco' */,base=tqBase(c),xg=cl(base*(0.3+1.25*q),0.03,0.6),k=xg/Math.max(0.02,c.xgCur||c.xg||0.05);
-  if(Math.random()<pWide)return {res:"trave",xg,roll:1,k};if(Math.random()<pOver)return {res:"cima",xg,roll:1,k};
-  const roll=Math.random();return {res:roll<xg?"gol":"defesa",xg,roll,k}}
+  const q=plR*(0.88+0.25*Math.min(pw,0.85))/* 20/dez: perto da linha = colocado (instrução da tela), não castiga mais como 'fraco' */,base=tqBase(c),xg=cl(base*(0.3+1.25*q)*(0.76+0.44*cl((forca(c)-45)/54,0,1))/* batida: o goleiro pega mais o chute do ruim */,0.03,0.6),k=xg/Math.max(0.02,c.xgCur||c.xg||0.05);
+  const roll=Math.random();return Object.assign({res:roll<xg?"gol":"defesa",xg,roll,k},P)}
  function segD(p,a,b){const vx=b.x-a.x,vy=b.y-a.y,L=vx*vx+vy*vy||1,t=cl(((p.x-a.x)*vx+(p.y-a.y)*vy)/L,0,1);return Math.hypot(a.x+t*vx-p.x,a.y+t*vy-p.y)}
  function passCalc(c,a){const H=holderOf(c),R0=mateAt(c,a.i),pas=((H.s.p.a||{}).PAS||60)/100;let p=0.04;
   c.geo.D.forEach(d=>{const dd=segD(d,H,R0);p=Math.max(p,dd<2.5?0.7:dd<5?0.3:0.04)});p*=(1.25-pas);if(Math.hypot(R0.x-H.x,R0.y-H.y)>35)p+=0.08;return {cut:Math.random()<cl(p,0.02,0.85),R0,H}}
@@ -237,7 +245,7 @@ var M211={};
     const D=c.geo.D;let ni=0,nd=99;D.forEach((d,i)=>{const dd=Math.hypot(d.x-nw.x,d.y-nw.y);if(dd<nd){nd=dd;ni=i}});{const dx=nw.x-D[ni].x,dy=nw.y-2-D[ni].y,dd=Math.hypot(dx,dy);if(dd>5){D[ni].x+=dx*(1-5/dd)*0.5;D[ni].y+=dy*(1-5/dd)*0.5}}c.head=false;fresh(c,50+(nw.x-50)*0.12);
     c.busy=false;render()});return}
   const r=shotCalc(c,a);c.out=r;sndKick(a.pw>0.6);try{navigator.vibrate&&navigator.vibrate(a.pw>0.85?35:20)}catch(e){}
-  const tx=r.res==="fora"?a.x0+(a.x0<50?-4:4):r.res==="trave"?(a.x0<50?GX0:GX1):a.x0,ty=r.res==="cima"?-15:r.res==="defesa"?1:r.res==="gol"?-4.5:r.res==="trave"?0:-8;
+  const tx=r.res==="fora"?r.x+(r.x<50?-2:2):r.res==="trave"?(r.x<50?GX0:GX1):r.x,ty=r.res==="cima"?-15:r.res==="defesa"?1:r.res==="gol"?-4.5:r.res==="trave"?0:-8;
   const k0=+kp.getAttribute("x")+2.6,kt=r.res==="defesa"?tx:r.res==="gol"?k0+(tx-k0)*0.55:k0+(tx-k0)*0.3;
   anim(a.pw>0.85?300:a.pw<0.3?620:430,t=>{const e=eo(t);ball.setAttribute("cx",bx+(tx-bx)*e);ball.setAttribute("cy",by+(ty-by)*e);if(r.res==="cima")ball.setAttribute("r",1.15+e*0.9);
     const kd=eo(cl((t-0.12)/0.88,0,1));kp.setAttribute("x",(k0+(kt-k0)*kd-2.6).toFixed(2))},()=>{
@@ -272,7 +280,7 @@ var M211={};
     const nw=P.R0,f0=((H.s.p.a||{}).FIN||60),f1=((nw.s.p.a||{}).FIN||60);c0.xgCur=cl(c0.xgCur*cl(Math.pow(af(nw)/af(H),0.7),0.6,1.6)*Math.pow(f1/f0,0.8),0.03,0.85);c0.crO=H.s;g.hold=bi;g.passes++}mode="best"}
   const c=X.tqC;if(!c)return null;if(!c.sh||!c.sh.p){X.tqC=null;X.paused=X.tqNext||null;return null}if(!c.geo)c.geo=geo211(c);if(c.xgCur==null)c.xgCur=c.xg;const H=holderOf(c);let out={res:"auto",k:1};
   if(mode==="auto")tqTail(c.A,c.D,c.pa,c.pd,X,true,c.m,c.r,c.sp,c.tk,H.s,c.xgCur,c.gk,c.K,c.crO,undefined);
-  else{const kx=c.geo.k.x,last=(X.tqSide||[]).slice(-1)[0],far=kx<50?GX1-1.6:GX0+1.6,alt=last==="d"?GX0+1.6:last==="e"?GX1-1.6:far,a=mode==="best"?{x0:(Math.abs(alt-kx)>=4?alt:far),pw:0.7}:mode==="human"?{x0:cl((Math.abs(alt-kx)>=4?alt:far)+(Math.random()-0.5)*6,GX0-1,GX1+1),pw:cl(0.45+Math.random()*0.45,0.2,1)}:{x0:kx,pw:0.2};/* human: mira no canto com erro de dedo, pra medir *//* mira boa troca de canto (o goleiro lê quem repete) */const r=shotCalc(c,a);tqTail(c.A,c.D,c.pa,c.pd,X,true,c.m,c.r,c.sp,c.tk,H.s,r.xg,c.gk,c.K,c.crO,r.roll);out=r;(X.tqR=X.tqR||[]).push({res:r.res,k:r.k,m:c.m})}
+  else{const kx=c.geo.k.x,last=(X.tqSide||[]).slice(-1)[0],far=kx<50?GX1-1.6:GX0+1.6,alt=last==="d"?GX0+1.6:last==="e"?GX1-1.6:far,esq=(Math.abs(alt-kx)>=4?alt:far)<50,Ra=raio(c),a=mode==="olho"?{x0:cl(esq?GX0+Math.min(Ra*.8+1.2,5)+.2:GX1-Math.min(Ra*.8+1.2,5)-.2,GX0,GX1)+(Math.random()-0.5)*3,pw:cl(.55+(Math.random()-.5)*.3,.2,1)}:mode==="best"?{x0:(Math.abs(alt-kx)>=4?alt:far),pw:0.7}:mode==="human"?{x0:cl((Math.abs(alt-kx)>=4?alt:far)+(Math.random()-0.5)*6,GX0-1,GX1+1),pw:cl(0.45+Math.random()*0.45,0.2,1)}:{x0:kx,pw:0.2};/* human: mira no canto com erro de dedo, pra medir *//* mira boa troca de canto (o goleiro lê quem repete) */const r=shotCalc(c,a);tqTail(c.A,c.D,c.pa,c.pd,X,true,c.m,c.r,c.sp,c.tk,H.s,r.xg,c.gk,c.K,c.crO,r.roll);out=r;(X.tqR=X.tqR||[]).push({res:r.res,k:r.k,m:c.m})}
   X.tqC=null;X.paused=X.tqNext||null;X.tqNext=null;return out};
 
  M211.close=close211;
@@ -296,6 +304,7 @@ var M211={};
  .tq211 .tqLupa .lM{position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed rgba(255,255,255,.14)}
  .tq211 .tqLupa .lK{position:absolute;bottom:0;width:20%;height:46%;margin-left:-10%;border-radius:8px 8px 3px 3px;background:#FF9F45;opacity:.95}
  .tq211 .tqLupa .lB{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:3px solid #2EE6C4;box-shadow:0 0 10px rgba(255,255,255,.7)}
+ .tq211 .tqLupa .lR{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #2EE6C4;background:rgba(46,230,196,.22)}.tq211 .tqLupa .lR.warn{border-color:#FFC24D;background:rgba(255,194,77,.2)}.tq211 .tqLupa .lR.bad{border-color:#FF6B5E;background:rgba(255,107,94,.18)}
  .tq211 .tqLupa .lB.warn{border-color:#FFC24D}.tq211 .tqLupa .lB.bad{border-color:#FF6B5E}
  .tq211 .tqPitch{position:relative;width:100%;max-width:430px;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);animation:tqZoom .5s cubic-bezier(.2,.8,.25,1) both}
  .tq211 svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;background:#0d2a1a}
