@@ -11,6 +11,9 @@ var D338={};
  if(typeof mult!=="function"||typeof stepTick!=="function"||typeof shoutDo!=="function")return;
  const CF=D338.CF={PREP:.05,PREPMAX:9,/* no máximo até o intervalo */
   FT:6,/* a função dura 30 minutos */ FMAX:3,VEL:.055,CANS:1.35,REF:.045,TRAVA:.055,MAE:.05,
+  /* o técnico deles usa as mesmas armas (29/dez, Marcel: "vai ficar fácil demais, pode dificultar"). Índice = nível: 0 Fácil, 1 Média, 2 Difícil.
+     RP: força deles enquanto o seu plano for o pior encaixe. RT: efeito da troca deles. RH: em que minuto/5 eles mexem. */
+  RP:[0,.035,.05],RT:[.05,.055,.075],RH:[[14],[10,14],[9,12,14]],
   OK:{inc:.05,cob:.07,calm:.05,up:.03,seg:.03},NO:{inc:-.02,cob:-.05,calm:-.02,up:-.03,seg:-.03}};
  const real=()=>typeof S!=="undefined"&&S&&typeof M!=="undefined"&&M&&!M.done;
  const SET=p=>p==="GOL"?null:SECTOR[p];
@@ -36,11 +39,20 @@ var D338={};
  function entrou(){const X=M.d3;const on=S.slots.filter(z=>z.p&&!z.out),ids=on.map(z=>z.p.id);if(!X.ids){X.ids=ids;return}
   for(const z of on){if(X.ids.includes(z.p.id))continue;X.ids.push(z.p.id);if(X.f.length>=CF.FMAX)continue;const f=funcao(z.p,z.pos);if(!f||X.f.some(q=>q.k===f.k&&q.u>M.tick))continue;
    X.f.push({k:f.k,sec:f.sec,b:f.b,u:M.tick+CF.FT});M.log.unshift({m:M.min,c:"good",t:f.n+": "+nome(z.p)+" "+f.t+". O setor rende mais por 30 minutos"})}}
+ /* ---------- o técnico deles ---------- */
+ const nivel=()=>S.tut2?0:S.car?(S.car.ol?1:Math.max(0,Math.min(2,S.car.dif||0))):1;D338.nivel=nivel;
+ const meio=()=>S.car||S.mode==="duel"?1:.5;/* Copa e Temporada: metade, pra não mexer na curva delas */
+ const pior=()=>{const e=meu();return !!e&&!!COUNTER[e]&&COUNTER[e].includes(M.opp.plan)&&!encaixa(e,M.opp.plan)};
+ function rival(){const X=M.d3,n=nivel(),t=M.tick;X.r=X.r||[];const pr=pior()?CF.RP[n]*meio():0;
+  if(pr>0&&!(X.rp>0))M.log.unshift({m:M.min,c:"opp",t:"O plano deles encaixa no seu: eles rendem mais enquanto você não mudar"});X.rp=pr;
+  if(!CF.RH[n].includes(t))return;const d=M.ga-M.gf,sec=d>0?"DEF":d<0?"ATK":t>=14?"ATK":"MID";if(X.r.some(f=>f.sec===sec&&f.u>t))return;
+  X.r.push({sec,b:CF.RT[n]*meio(),u:t+CF.FT});M.log.unshift({m:M.min,c:"opp",t:"O técnico do "+M.opp.name+(sec==="ATK"?" reforçou o ataque pra buscar o jogo":sec==="DEF"?" fechou a defesa pra segurar o resultado":" ganhou o meio-campo")})}
  /* ---------- efeito no time ---------- */
- {const _m=mult;mult=function(T,s){let v=_m.apply(this,arguments);try{if(T===S&&real()&&M.d3&&s.pos!=="GOL"){const X=M.d3;if(X.p>0)v*=1+X.p;const k=SET(s.pos);for(const f of X.f)if(f.u>M.tick-1&&f.sec===k)v*=1+f.b}}catch(e){}return v}}
+ {const _m=mult;mult=function(T,s){let v=_m.apply(this,arguments);try{if(T===S&&real()&&M.d3&&s.pos!=="GOL"){const X=M.d3;if(X.p>0)v*=1+X.p;const k=SET(s.pos);for(const f of X.f)if(f.u>M.tick-1&&f.sec===k)v*=1+f.b}
+   else if(real()&&M.d3&&T===M.opp&&s.pos!=="GOL"){const X=M.d3;if(X.rp>0)v*=1+X.rp;const k=SET(s.pos);for(const f of X.r||[])if(f.u>M.tick-1&&f.sec===k)v*=1+f.b}}catch(e){}return v}}
  {const _st=stepTick;stepTick=function(X,Mx){let eu=false;try{eu=real()&&X===S&&Mx===M;
    if(eu){if(!M.d3){const ok=M.tick===0&&encaixa(meu(),M.opp.plan);M.d3={p:ok?CF.PREP:0,ok,f:[]}}
-    entrou()}}catch(e){try{logE(e)}catch(x){}}
+    entrou();rival()}}catch(e){try{logE(e)}catch(x){}}
   const ch0=eu?M.oppCh||0:0,r=_st.apply(this,arguments);
   try{if(eu&&M.d3&&M.d3.p>0&&((M.oppCh||0)>ch0||M.tick>=CF.PREPMAX)){M.d3.p=0;M.d3.fim=M.min;if(!M.done)M.log.unshift({m:M.min,c:"opp",t:"Eles reagiram ao seu plano: a vantagem da preparação acabou"})}}catch(e){}
   return r}}
@@ -68,18 +80,18 @@ var D338={};
  const nm=k=>PLANS[k][0].toLowerCase();
  function cardPre(){const q=prepAntes();if(!q)return "";const m=q.op[0],bom=q.eu&&q.ch>=m[1]-5;
   return `<div class="card d3C"><h3>Preparação</h3><p>${q.eu?`Seu plano (${esc(nm(q.eu))}) tem <b>${q.ch}% de chance</b> de encaixar no que eles costumam fazer.`:"Você está num plano só seu. Plano pronto que encaixa dá vantagem no começo."}</p>
-   <p class="small muted">Acertou: o time rende mais até o técnico deles reagir. Errou: não perde nada a mais.</p>${bom?"":`<button class="btn alt" data-act="plan" data-v="${m[0]}">Trocar pra ${esc(nm(m[0]))} (${m[1]}%)</button>`}</div>`}
+   <p class="small muted">Acertou: o time rende mais até o técnico deles reagir. ${nivel()?"Caiu no pior encaixe: quem rende mais são eles, até você mudar.":"Errou: não perde nada a mais."}</p>${bom?"":`<button class="btn alt" data-act="plan" data-v="${m[0]}">Trocar pra ${esc(nm(m[0]))} (${m[1]}%)</button>`}</div>`}
  function cardFun(){const L=[];const vag=S.slots.filter(z=>z.p&&!z.out&&z.pos!=="GOL");
   (S.bench||[]).forEach(p=>{if(!p||p.left||p.hurt||p.sus||p.pos[0]==="GOL")return;let b=null;for(const z of vag){const f=funcao(p,z.pos);if(f&&(!b||f.b>b.b))b=f}if(b)L.push([p,b])});
   const at=(M.d3&&M.d3.f||[]).filter(f=>f.u>M.tick).length;
   if(M.subs>=MAXSUB)return "";
   return `<div class="card d3C"><h3>Quem muda o jogo agora</h3>${L.length?L.sort((a,b)=>b[1].b-a[1].b).slice(0,3).map(([p,f])=>`<p><b>${esc(nome(p))}</b> <span class="d3T">${f.n}</span><br><span class="small muted">${esc(f.t)}</span></p>`).join(""):'<p class="small muted">Com este placar, ninguém do banco traz vantagem especial. Trocar cansado ainda ajuda no fôlego.</p>'}<p class="small muted">Entrando na posição dele, o setor rende mais por 30 minutos${at?`. Já ligados: ${at} de ${CF.FMAX}`:""}.</p></div>`}
- function avisoPrep(){const X=M.d3;if(!X)return "";if(X.p>0)return `<p class="d3L ok">Preparação certa: seu time rende mais até eles reagirem.</p>`;if(X.ok&&X.fim>=M.min-5)return `<p class="d3L">Eles reagiram ao seu plano. Hora de responder na Tática.</p>`;return ""}
+ function avisoPrep(){const X=M.d3;if(!X)return "";if(X.rp>0&&pior())return `<p class="d3L no">O plano deles encaixa no seu e eles estão rendendo mais. Mude na Tática.</p>`;if(X.p>0)return `<p class="d3L ok">Preparação certa: seu time rende mais até eles reagirem.</p>`;if(X.ok&&X.fim>=M.min-5)return `<p class="d3L">Eles reagiram ao seu plano. Hora de responder na Tática.</p>`;return ""}
  if(V.pre){const _p=V.pre;V.pre=function(){let h=_p.apply(this,arguments);try{if(M&&M.opp&&!S.tut2&&(ptab==="adv"||ptab==="plano")){const c=cardPre(),i=h.lastIndexOf('<div class="dock">'),j=h.indexOf('<div class="card');if(c)h=j>=0?h.slice(0,j)+c+h.slice(j):i>=0?h.slice(0,i)+c+h.slice(i):h+c}}catch(e){try{logE(e)}catch(x){}}return h}}
  if(V.match){const _v=V.match;V.match=function(){let h=_v.apply(this,arguments);try{if(real()&&["p1","ht","p2","red"].includes(M.paused)&&!S.tut2){
    if(tab==="time"){const c=cardFun(),i=h.search(/<div class="card[^"]*"><h3>Substitui/);if(c)h=i>=0?h.slice(0,i)+c+h.slice(i):h}
    if(tab==="aux"){const a=avisoPrep();if(a)h=h.replace(/(<h3>O que o auxiliar está vendo<\/h3>)/,(m)=>m+a)}}}catch(e){try{logE(e)}catch(x){}}return h}}
  try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=
   `.d3C p{margin:0 0 8px}.d3C p:last-child{margin-bottom:0}.d3C .btn{margin-top:4px}.d3T{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(46,230,196,.16);color:#2EE6C4;font-weight:700;font-size:.875rem;margin-left:4px}
-  .d3p{color:#E9EEF3}.shS .shT b.d3ok,.shS .shT b.d3no{text-transform:none;letter-spacing:0;font-size:inherit;color:#2EE6C4}.shS .shT b.d3no{color:#FF8A7A}.d3L{font-weight:700}.d3L.ok{color:#2EE6C4}`;document.head.appendChild(st)}}catch(e){}
+  .d3p{color:#E9EEF3}.shS .shT b.d3ok,.shS .shT b.d3no{text-transform:none;letter-spacing:0;font-size:inherit;color:#2EE6C4}.shS .shT b.d3no{color:#FF8A7A}.d3L{font-weight:700}.d3L.ok{color:#2EE6C4}.d3L.no{color:#FF8A7A}`;document.head.appendChild(st)}}catch(e){}
 })();

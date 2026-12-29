@@ -19,8 +19,14 @@ module.exports = Bot => {
    }
    /* improvisado não traz função; simulação paralela não mexe na partida */
    {S=JSON.parse(S0);const o=O[0];oppReset(o);M=startMatch(S,o);const gk=S.bench.find(p=>p&&p.pos[0]==="GOL");if(gk&&D338.funcao(gk,"ATA"))E("goleiro no ataque ganhou função");const k=JSON.stringify([M.d3||0,M.log.length]);simRest(S,M,null,5);if(JSON.stringify([M.d3||0,M.log.length])!==k)E("simulação mexeu na partida")}
+   /* técnico deles: pior encaixe e trocas, conforme a dificuldade; nada no tutorial */
+   {const L=[0,0,0];let rp=0;for(let q=0;q<3;q++)for(let i=0;i<12;i++){S=JSON.parse(S0);S.car.dif=q;const o=O[i%O.length];oppReset(o);M=startMatch(S,o);M.league=true;const k=Object.keys(COUNTER).find(p=>COUNTER[p].includes(M.opp.plan)&&!COUNTER[M.opp.plan].includes(p));if(k){S.ins=Object.assign({},S.ins,planIns(k));setRoles(S)}S.ent=entros(S);stepTick(S,M);
+     const z=M.opp.slots.find(z=>z.p&&z.pos==="ZAG");if(q&&M.d3.rp>0){rp++;const a1=mult(M.opp,z),v=M.d3.rp;M.d3.rp=0;const a0=mult(M.opp,z);M.d3.rp=v;if(!(a1>a0))E("pior encaixe sem efeito")}if(!q&&M.d3.rp>0)E("Fácil com pior encaixe");
+     let g=0;while(!M.done&&g++<40){M.paused=null;stepTick(S,M)}L[q]+=M.d3.r.length}
+    R.rival=L;R.rp=rp;if(!(L[0]<L[1]&&L[1]<=L[2]+4))E("trocas deles não sobem com a dificuldade: "+L);if(rp<5)E("pior encaixe quase não aparece: "+rp);
+    S=JSON.parse(S0);S.tut2=1;oppReset(O[0]);M=startMatch(S,O[0]);let g=0;while(!M.done&&g++<40){M.paused=null;stepTick(S,M)}if(D338.nivel()!==0)E("tutorial com dificuldade")}
    /* antes do jogo: aposta, sem entregar o plano sorteado */
-   scr="pre";ptab="adv";const h=V.pre();if(!/<h3>Preparação<\\/h3>/.test(h))E("pré-jogo sem preparação");
+   S=JSON.parse(S0);S.car.dif=1;oppReset(O[0]);M=startMatch(S,O[0]);scr="pre";ptab="adv";const h=V.pre();if(!/<h3>Preparação<\\/h3>/.test(h))E("pré-jogo sem preparação");
    /* dono */
    S=JSON.parse(S0);M=null;scr="hub";htab="car";if(!/presidente/.test(V.hub()))E("empregado sem diretoria");S.car.own={n:S.car.me,y:1,paid:1,warn:0};const d=V.hub();if(!/Você é o dono/.test(d))E("dono sem o cartão dele");if(/Confiança da diretoria|Abrir a reunião/.test(d))E("dono ainda vê diretoria");htab="jogo";if(/Reunião de pré-temporada/.test(V.hub()))E("dono com reunião");
    S=JSON.parse(S0);htab="jogo";return R})()`);
