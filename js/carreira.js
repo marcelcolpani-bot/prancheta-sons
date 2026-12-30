@@ -618,7 +618,7 @@ function swapTo(car,code){const old=car.pais||"BR";getExt(car);if(!car.ext[code]
 const amCol=n=>{let h=0;for(let i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;const cs=Object.values(CCOL);return cs[h%cs.length]};
 const amReg=L=>{(L||[]).forEach(e=>{if(e&&e.am&&!COL[e.n])COL[e.n]=amCol(e.n)});return L};
 function cupFill(car,L){const kt=ctOf(car),lo=DIVT[LD]-7-(3-LD)*3,pp=kt.pp||CPL0,seen=new Set(L.map(x=>x.n));let g=0;
-  if(L.length>64)L=L.filter(x=>x.n===car.me).concat(L.filter(x=>x.n!==car.me).sort((a,b)=>b.r-a.r)).slice(0,64);while(L.length<64&&g++<2000){const n=pick(["Operário","Ferroviário","União","Esportiva","Juventude","Comercial","Industrial","Recreativo"])+" "+pick(pp);if(seen.has(n))continue;seen.add(n);L.push({n,r:lo+R(-3,2),pl:kt.pl,am:1})}return amReg(L)}
+  if(L.length>64)L=L.filter(x=>x.n===car.me).concat(L.filter(x=>x.n!==car.me).sort((a,b)=>b.r-a.r)).slice(0,64);while(L.length<64&&g++<2000){const n=pick(["Alvorada","Ferroviário","União","Esportiva","Juventude","Comercial","Industrial","Recreativo"])+" "+pick(pp);if(seen.has(n))continue;seen.add(n);L.push({n,r:lo+R(-3,2),pl:kt.pl,am:1})}return amReg(L)}
 function contField(car){const co=ctOf(car).co,X=getExt(car);
   let f=Object.keys(X).filter(k=>CT[k].co===co).flatMap(k=>X[k].w[0].slice().sort((a,b)=>b.r-a.r).slice(0,coN(co)).map(c=>({n:c.n,pl:c.pl||"CR",r:c.r,sa:1})));
   if(co==="SA")f=f.concat(saList(car).flatMap(k=>k.clubs.slice().sort((a,b)=>b.r-a.r).slice(0,2)).map(c=>({n:c.n,pl:"HS",r:c.r,sa:1})));

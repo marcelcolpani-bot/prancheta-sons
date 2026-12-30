@@ -85,7 +85,7 @@ var M206={};
  function cloneFresh(S0){const X=svParse(svStr({S:S0})).S;squad(X).forEach(p=>{p.sta=100;p.unav=0;p.susp=0});X.car=null;X.mode="duel";X.rules=RULES.duel||X.rules;return X}
  const xiAvg=X=>{const L=X.slots.filter(s=>s.p);return L.length?L.reduce((a,s)=>a+ovrAt(s.p,s.pos),0)/L.length:70};
  const CEN=5,CEMAX=3,CED=[-4,-2,0,2,4],CEP=[20,25,30,40,80];
- const CEOPP=["Unidos da Serra","Real Planalto","Atlético Ventania","Grêmio Litoral","Sporting Aurora"];
+ const CEOPP=["Unidos da Serra","Real Planalto","Atlético Ventania","Estrela Litoral","Sporting Aurora"];
  function ceSt(){const x=xLoad(),c=cyc().n;if(!x.ce||x.ce.cyc!==c)x.ce={cyc:c,g:[],u:{},done:0,rest:[]};x.ce.rest=x.ce.rest||[];
   if(x.ce.base==null){try{const o=olGet();if(o){const X=cloneFresh(o.S);bestXI(X);x.ce.base=Math.round(xiAvg(X)*10)/10}}catch(e){}}return {x,ce:x.ce}}
  function cePlay(){const o=olGet();if(!o)return "Funde o Seu Clube no Campeonato online primeiro.";const {x,ce}=ceSt();if(ce.g.length>=CEN||ce.done)return "A Copa do Elenco deste ciclo acabou.";

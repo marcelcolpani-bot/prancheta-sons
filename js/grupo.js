@@ -147,7 +147,7 @@ function grpGoal(S,k){const car=S.car,g=grpOf(car);if(!GGOAL[k]||ownedN(car)<2||
 const GPOUP=1.5,GMVY=3,GMVAGE=23;
 const gCupPrize=(k,s)=>18*wage({ovr:CT[k].T[0]})*0.9*KN.nac[2][s];
 function gCupField(car,k){const W=car.ext[k].w,T=CT[k].T,last=T.length-1,lo=T[last]-7-(3-last)*3,pp=CT[k].pp||CPL0,L=W.flatMap((D,d)=>D.map(c=>({n:c.n,r:c.r,pl:c.pl||"CR",d}))),seen=new Set(L.map(x=>x.n));let q=0;
-  while(L.length<64&&q++<2000){const n=pick(["Operário","Ferroviário","União","Esportiva","Juventude","Comercial","Industrial","Recreativo"])+" "+pick(pp);if(seen.has(n))continue;seen.add(n);L.push({n,r:lo+R(-3,2),pl:CT[k].pl,am:1})}return shuf(amReg(L))}
+  while(L.length<64&&q++<2000){const n=pick(["Alvorada","Ferroviário","União","Esportiva","Juventude","Comercial","Industrial","Recreativo"])+" "+pick(pp);if(seen.has(n))continue;seen.add(n);L.push({n,r:lo+R(-3,2),pl:CT[k].pl,am:1})}return shuf(amReg(L))}
 const gCupK=(S,G)=>{const car=S.car,me=car.pais||"BR",T=S.season;return (G.k||me)===me?(T&&T.ko&&T.ko.nac):(car.grp.cups||{})[G.k]};
 function gCupTxt(G){const cp=G.cup;if(!cp)return "";const N=KN.nac[1],l=cp.log[cp.log.length-1];return cp.won?"campeão":cp.alive?"na disputa"+(l?", vai jogar a fase \""+N[Math.min(5,l.st+1)]+"\"":""):l?"eliminado na fase \""+N[l.st]+"\"":"fora"}
 /* elenco de um clube do grupo: na liga do clube treinado é o time da tabela; fora dela é o c.sq */

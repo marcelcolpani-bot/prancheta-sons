@@ -8,7 +8,7 @@
 (function(){
  if(typeof NMB==="undefined")return;
  NMB.BR.c=["Pedra Branca","Mar do Sul","Serra Alta","Barra Nova","Santa Aurora","Lagoa Funda","Morro Azul","Campina Velha","Cachoeira","Ribeirão Dourado","Porto Azul","Taboca","Mirante","Arraial","Tabuleiro","Areia Branca","Três Barras","Salto Grande","Bom Retiro","Varjão","Itaguaçu","Vila Serrana","Lagoa Verde","Pontal","Rio Bonito","Serra Dourada","Sertãozinho Novo","Água Clara","Monte Belo","Vale Verde","Costa Azul","Ilha Grande","Boa Esperança","Brejo Alto","Canavial","Pedra Lisa","Rio Fundo","Santa Clara","São Bento","Terra Roxa"];
- NMB.BR.t=["Atlético {c}","{c} Futebol Clube","{c} Esporte Clube","União {c}","Grêmio {c}","Operário {c}","Esporte Clube {c}","Ferroviário {c}","Comercial {c}","Independente {c}","Bandeirante {c}","{c} FC","Sport {c}","Nacional {c}","Real {c}"];
+ NMB.BR.t=["Atlético {c}","{c} Futebol Clube","{c} Esporte Clube","União {c}","Estrela {c}","Alvorada {c}","Esporte Clube {c}","Ferroviário {c}","Comercial {c}","Independente {c}","Bandeirante {c}","{c} FC","Sport {c}","Nacional {c}","Real {c}"];
  NMB.BR.x=NMB.BR.x.filter(n=>n.length<=22&&!/ da | do /.test(n));
  const MAX=code=>code==="BR"?24:26;
  const cityOf=(B,n)=>B.c.find(c=>n.includes(c));

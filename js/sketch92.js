@@ -47,7 +47,7 @@ olWhen=function(t){const ms=t-olNow();if(ms<=0)return "agora";const h=Math.floor
 /* ===== 3. Liga de ranking (teste com bots) ===== */
 const RKK="prancheta.rank.v1",RKF=["Bronze III","Bronze II","Bronze I","Prata III","Prata II","Prata I","Ouro III","Ouro II","Ouro I","Platina III","Platina II","Platina I","Diamante III","Diamante II","Diamante I","Lenda"],RKUP=150,RKDN=45,RKDIA=10,RKRIV=3,RKOVR=70,RKQ=20,RKMIN=5,RKREP=[[3,1],[2,0],[1,0]];
 const RKTEC=["Seu Nonato","Dona Cida","Professor Juca","Tião da Lousa","Mestre Valdir","Lu da Várzea","Carlão do Apito","Zeca Tático","Dinho Retranca","Bia Pressão","Nando Posse","Rô Contra-ataque","Tonhão","Gina da Base","Pedrão Lateral","Marquinho Ponta","Cris do Meio","Vado Zagueiro","Lena Goleira","Fábio Escalação"];
-const RKCLB=["Unidos do Morro","Atlético Beira-Rio","Ferroviária do Norte","Estrela Azul","Juventude da Serra","Operário do Vale","Real Planalto","Grêmio da Praça","Esporte Clube Cerrado","União Litoral"];
+const RKCLB=["Unidos do Morro","Atlético Beira-Rio","Ferroviária do Norte","Estrela Azul","Juventude da Serra","Alvorada do Vale","Real Planalto","Estrela da Praça","Esporte Clube Cerrado","União Litoral"];
 const rkWeek=()=>String(Math.floor((Date.now()-3*36e5-4*864e5)/(7*864e5)));
 const rkDay=()=>new Date(Date.now()-3*36e5).toISOString().slice(0,10);
 function rkLoad(){const o=lsGet(RKK,null);return o&&o.v===1?o:{v:1,me:null,f:0,pts:0,wk:rkWeek(),day:{k:rkDay(),n:0,vs:{}},hist:[],ab:0,best:0}}

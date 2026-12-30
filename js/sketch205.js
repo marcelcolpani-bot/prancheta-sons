@@ -152,7 +152,7 @@ var M205={};
  function chSave(){try{const X=S,t=Date.now(),str=svStr({S:X,uid:UID,t});mem.des=str;memI.des={t,lb:saveLabel({S:X})};try{SAVEIO.set(chKey(),str)}catch(e){}}catch(e){logE(e)}}
  const _sv=save;save=function(){try{if(typeof S!=="undefined"&&S&&!CS&&((S.car&&S.car.ch)||DESP)){chSave();return}}catch(e){}return _sv.apply(this,arguments)};
  const _cl=clearSave;clearSave=function(){try{if(S&&S.car&&S.car.ch){delete mem.des;delete memI.des;try{SAVEIO.del(chKey())}catch(e){}return}}catch(e){}return _cl.apply(this,arguments)};
- function chStart(){const c=chNow(),keep=JSON.stringify({mode:setup.mode,cpais:setup.cpais,cdiv:setup.cdiv,cclub:setup.cclub,len:setup.len,cdif:setup.cdif}),wk=setup.cworld;setup.mode="carr";setup.ins=Z();setup.cpais="BR";setup.cworld=mkWorld("BR");carCols({world:setup.cworld});
+ function chStart(){const c=chNow(),keep=JSON.stringify({mode:setup.mode,cpais:setup.cpais,cdiv:setup.cdiv,cclub:setup.cclub,len:setup.len,cdif:setup.cdif}),wk=setup.cworld;setup.mode="carr";setup.ins=Z();setup.cpais="BR";setup.cworld=(typeof MC343!=="undefined"&&MC343.puro?MC343.puro(mkWorld):mkWorld)("BR");carCols({world:setup.cworld});
   const L=setup.cworld[c.div].slice().sort((x,y)=>y.r-x.r),cl=c.pick==="last"?L[L.length-1]:L[Math.min(L.length-1,c.pick-1)];
   setup.cdiv=c.div;setup.cclub=cl.n;setup.len="curta";setup.cdif=1;DESP=true;
   let car=null;M205.chNew=true;try{car=carNew(setup.cworld,setup.cdiv,setup.cclub,"curta",1,"BR")}finally{M205.chNew=false;try{const W=setup.cworld;Object.assign(setup,JSON.parse(keep));setup.cworld=wk}catch(e){}}

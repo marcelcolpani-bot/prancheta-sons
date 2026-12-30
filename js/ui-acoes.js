@@ -110,7 +110,7 @@ $.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.d
   else if(a==="cJoin"){const o=S.car.end.offers[i];if(!o)return;S=carJoin(S,o);M=null;save();go("draft")}
   else if(a==="len"){setup.len=v;render()}
   else if(a==="startDraft"){M=null;if(setup.mode==="carr"){const car=carNew(setup.cworld,setup.cdiv,setup.cclub,setup.len,setup.cdif||0,setup.cpais||"BR");if(setup.ctec)car.tec=setup.ctec;S=newRun(setup.form,setup.ins,"carr",car.pool);S.car=car;save()}else S=newRun(setup.form,setup.ins,setup.mode);go("draft")}
-  else if(a==="prep"){const T=S.season,ev=seasonEvent(T,S),O=evTeam(S,T,ev);oppReset(O);M=startMatch(S,O);M.league=ev.type==="liga"||ev.phase==="g"||isGrp(T,ev);M.label=evLabel(ev);if(S.car){const h=carHome(S,O,ev);M.home=h;if(h!=null)M.label+=h?", em casa":", fora";vKick(S,M)}go("pre")}
+  else if(a==="prep"){prepJogo();go("pre")}
   else if(a==="cont"){if(S.mode==="nat"){natCont();return}if(S.car){devRun();carRec(S,M);carMoral(S,M)}afterMatch(S);
     if(S.mode!=="copa"){seasonApply(S.season,S,M);const more=seasonEvent(S.season,S);if(S.car&&more)carTick(S);
       if(S.mode==="carr"){if(!more&&natDue(S)){natStart();return}if(!more)carEnd(S);save();go(more?(grpAsk(S)?"grupo":"hub"):"cfim")}else{if(more)save();else clearSave();go(more?"hub":"fim")}}
@@ -165,3 +165,5 @@ $.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.d
 $.addEventListener("input",e=>{const m=e.target.closest("[data-mkq]");if(!m)return;clearTimeout(MKQT);MKQT=setTimeout(()=>{mk.q=m.value;mk.sel=null;render();const n=document.querySelector("[data-mkq]");if(n){n.focus();const L=n.value.length;try{n.setSelectionRange(L,L)}catch(x){}}},350)});let MKQT=null;
 $.addEventListener("change",e=>{if(e.target.closest("[data-bk]"))return;const m=e.target.closest("[data-mk]");if(m){mk[m.dataset.mk]=m.value;if(m.dataset.mk==="src"){mk.club="";mk.pais=""}mk.sel=null;render();return}const t=e.target.closest("[data-sel]");if(!t)return;S.takers[t.dataset.sel]=t.value?+t.value:null;if(M)M.cur=null;render()});
 render();cloudInit();
+/* 343: monta a próxima partida (usado por "Preparar o jogo" e por "Simular", js/jeito.js) */
+function prepJogo(){const T=S.season,ev=seasonEvent(T,S),O=evTeam(S,T,ev);oppReset(O);M=startMatch(S,O);M.league=ev.type==="liga"||ev.phase==="g"||isGrp(T,ev);M.label=evLabel(ev);if(S.car){const h=carHome(S,O,ev);M.home=h;if(h!=null)M.label+=h?", em casa":", fora";vKick(S,M)}}
