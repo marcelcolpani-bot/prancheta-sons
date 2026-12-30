@@ -14,7 +14,7 @@ module.exports = Bot => {
   // ficha mostra físico e encaixe
   const fh = b.ev("fichaH(squad(S)[0])"); if (!/Físico:/.test(fh) || !/Encaixe no seu plano/.test(fh)) b.fail("ficha", "sem físico/encaixe");
   // treino de habilidade
-  b.ev("(()=>{const p=squad(S).find(x=>habOf(x).length<3&&x.pos[0]!=='GOL');window.__hp=p.id;habTrain(p.id,HABK.find(k=>HAB[k].ps.includes(p.pos[0])&&!habOf(p).includes(k)))})()");
+  b.ev("(()=>{const p=squad(S).find(x=>habOf(x).length<HABMAX&&x.pos[0]!=='GOL'&&HABK.some(k=>HAB[k].ps.includes(x.pos[0])&&!habOf(x).includes(k)&&E340.apto(x,k)));window.__hp=p.id;habTrain(p.id,HABK.find(k=>HAB[k].ps.includes(p.pos[0])&&!habOf(p).includes(k)&&E340.apto(p,k)))})()");
   if (!b.ev("!!squad(S).find(p=>p.id===window.__hp).chT")) b.fail("treino", "não começou o treino de habilidade");
   // planejador e termômetro e mentores
   b.ev("htab='plnj';render()"); if (!/Planejador de elenco/.test(b.html())) b.fail("planejador", "não abriu");

@@ -31,11 +31,11 @@ const HAB={
  big:{n:"Cresce em jogo grande",ps:["GOL","ZAG","LAT","VOL","MEI","PON","ATA"],a:{},d:"rende mais em mata-mata, final e clássico"},
  ref:{n:"Reflexo",ps:["GOL"],a:{GOL:2},d:"defesa difícil de perto"},
  pes:{n:"Jogo com os pés",ps:["GOL"],a:{PAS:6},x:i=>i.saida<0?{PAS:3}:null,d:"começa a jogada com qualidade, ajuda a saída curta"}};
-const HABK=Object.keys(HAB),HABMAX=3,HABRD=8,HABTR=3;let HABSEL=null;
+const HABK=Object.keys(HAB),HABMAX=2,HABRD=30,HABTR=2/* 339: eram 3, 8 e 3; ver js/marcas.js */;let HABSEL=null;
 if(typeof document!=="undefined")document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.habp){HABSEL=+t.value;render()}});
 const HABC=new WeakMap();
 function habOf(p){if(!p||!p.pos)return [];if(p.chx)return p.chx;const c=HABC.get(p);if(c&&c.o===p.ovr)return c.l;
-  const pos=p.pos[0],h=h128((p.name||"")+"|"+pos),o=p.ovr||60,n=o>=83?2+(h%2):o>=74?1+(h%2):o>=66?(h%3===0?1:0):(h%7===0?1:0);
+  const pos=p.pos[0],h=h128((p.name||"")+"|"+pos),o=p.ovr||60,n=o>=88?1+(h%2):o>=80?(h%3?1:0):o>=72?(h%3===0?1:0):(h%7===0?1:0);/* 339: habilidade é coisa rara */
   const ok=HABK.filter(k=>HAB[k].ps.includes(pos)),l=[];let x=h;for(let i=0;i<n&&ok.length;i++){x=Math.imul(x^(x>>>13),2654435761)>>>0;const k=ok[x%ok.length];if(!l.includes(k))l.push(k)}
   HABC.set(p,{o:p.ovr,l});return l}
 const habHas=(p,k)=>habOf(p).includes(k);
@@ -92,8 +92,9 @@ const familTxt=v=>v>=95?"o time sabe o plano de cor":v>=80?"o time conhece bem o
   if(F.sig==null||F.sig===g){F.v=Math.min(100,F.v+12)}else{const a=F.sig.split(","),b=g.split(",");const n=a.filter((x,k)=>x!==b[k]).length;F.v=Math.max(35,F.v-13*n)}F.sig=g}}catch(e){logE(e)}return r}}
 /* efeito por jogador: encaixe ±2,5%, familiaridade até -2,6% (plano novo), mentor, grito e jogo grande */
 {const _mu=mult;mult=function(T,s){let v=_mu.apply(this,arguments);try{const p=s&&s.p;if(!p)return v;
-  if(typeof S!=="undefined"&&S&&T===S){v*=1+clamp((fitOf(p,s.pos,S.ins)-72)/27,-1,1)*0.025;
-    if(S.car&&S.car.fam)v*=1+(S.car.fam.v-100)/100*0.04;
+  if(typeof S!=="undefined"&&S&&T===S){const n9=typeof E339!=="undefined"&&E339.on&&E339.on();/* 339: encaixe e treino novos em js/identidade.js */
+    if(!n9)v*=1+clamp((fitOf(p,s.pos,S.ins)-72)/27,-1,1)*0.025;
+    if(!n9&&S.car&&S.car.fam)v*=1+(S.car.fam.v-100)/100*0.04;
     const mn=mentAct(S.car);if(mn&&MSEC[mn.st]&&MSEC[mn.st].includes(s.pos))v*=1+0.006+0.004*mn.lv;
     if(typeof M!=="undefined"&&M&&!M.done&&M.sh&&M.tick<M.sh.u)v*=1+M.sh.b}
   if(habHas(p,"big")&&bigNow128())v*=1.03}catch(e){}return v}}
@@ -175,15 +176,16 @@ function habTrain(id,k){const p=squad(S).find(x=>x.id===id);if(!p||!HAB[k])retur
   if(squad(S).filter(x=>x.chT).length>=HABTR&&!p.chT){fmsg="Só dá pra treinar habilidade com "+HABTR+" jogadores ao mesmo tempo.";return}
   if(habOf(p).length>=HABMAX){fmsg=p.name+" já tem "+HABMAX+" habilidades. Tire uma antes.";return}
   if(!HAB[k].ps.includes(p.pos[0])){fmsg=HAB[k].n+" não combina com a posição dele.";return}
+  if(typeof E340!=="undefined"&&E340.apto&&!E340.apto(p,k)){fmsg=p.name+" não leva jeito pra "+HAB[k].n+": falta "+E340.falta(k)+".";return}
   p.chT={k,n:0};fmsg=p.name+" começou a treinar "+HAB[k].n+". Leva umas "+HABRD+" rodadas.";if(typeof save==="function")save()}
 const habRd=car=>{let n=1;try{const lv=(car.st||{}).ct||(car.lv||{}).ct||0;if(lv>=8)n=1.5}catch(e){}return n};
 {const _cr=carRound;carRound=function(S,T,M,ev){const r=_cr.apply(this,arguments);try{const car=S&&S.car;if(car&&ev&&ev.type==="liga"){squad(S).forEach(p=>{if(!p.chT)return;p.chT.n+=habRd(car);
   if(p.chT.n>=HABRD){const k=p.chT.k;delete p.chT;if(habOf(p).length<HABMAX&&!habOf(p).includes(k)){p.chx=habOf(p).concat(k);(T.last=T.last||[]).push(p.name+" aprendeu "+HAB[k].n+" no treino.");(car.habNew=car.habNew||[]).push(p.name+" aprendeu "+HAB[k].n)}}})}}catch(e){logE(e)}return r}}
 {const _th=trainH;trainH=function(){let h=_th.apply(this,arguments);try{const sq=squad(S),tr=sq.filter(p=>p.chT),opts=sq.filter(p=>!p.chT&&habOf(p).length<HABMAX).sort((a,b)=>b.ovr-a.ovr);
-  const allK=HABK;const add=`<div class="habTC"><h3 style="margin:14px 0 6px">Treino de habilidade</h3><p class="small muted" style="margin:0 0 8px">Até ${HABTR} jogadores ao mesmo tempo, umas ${HABRD} rodadas cada. Cada um pode ter até ${HABMAX} habilidades. Pra tirar uma, toque no jogador e use "Tirar" na ficha.</p>
+  const allK=HABK;const add=`<div class="habTC"><h3 style="margin:14px 0 6px">Treino de habilidade</h3><p class="small muted" style="margin:0 0 8px">Leva cerca de uma temporada (${HABRD} rodadas, ou ${Math.ceil(HABRD/1.5)} com Centro de Treinamento 8 ou mais). Até ${HABTR} jogadores ao mesmo tempo e ${HABMAX} habilidades por jogador. Só aprende quem já leva jeito.</p>
     ${tr.map(p=>`<div class="kv"><b>${esc(p.name)}</b> treinando ${esc(HAB[p.chT.k].n)} <span class="muted small">${Math.min(HABRD,Math.floor(p.chT.n))} de ${HABRD} rodadas</span> <button class="chip" data-act="habStop" data-id="${p.id}">Parar</button></div>`).join("")}
-    ${tr.length<HABTR&&opts.length?(()=>{const sp=opts.find(p=>p.id===HABSEL)||opts[0],ok=HABK.filter(k=>HAB[k].ps.includes(sp.pos[0])&&!habOf(sp).includes(k));return `<div class="lb" style="margin-top:6px">Jogador</div><select data-habp="1">${opts.map(p=>`<option value="${p.id}" ${p.id===sp.id?"selected":""}>${esc(p.name)} (${p.pos[0]}, ${p.ovr})${habOf(p).length?" · "+habOf(p).length+" hab.":""}</option>`).join("")}</select>
-     <div class="lb" style="margin-top:8px">O que ele pode aprender</div><div class="row" style="gap:6px;flex-wrap:wrap">${ok.map(k=>`<button class="chip xs" data-act="habTr" data-id="${sp.id}" data-v="${k}" title="${esc(HAB[k].d)}">${esc(HAB[k].n)}</button>`).join("")}</div>`})():""}</div>`;
+    ${tr.length<HABTR&&opts.length?(()=>{const sp=opts.find(p=>p.id===HABSEL)||opts[0],ok=HABK.filter(k=>HAB[k].ps.includes(sp.pos[0])&&!habOf(sp).includes(k)&&(typeof E340==="undefined"||E340.apto(sp,k)));return `<div class="lb" style="margin-top:6px">Jogador</div><select data-habp="1">${opts.map(p=>`<option value="${p.id}" ${p.id===sp.id?"selected":""}>${esc(p.name)} (${p.pos[0]}, ${p.ovr})${habOf(p).length?" · "+habOf(p).length+" hab.":""}</option>`).join("")}</select>
+     <div class="lb" style="margin-top:8px">O que ele leva jeito pra aprender</div><div class="row" style="gap:6px;flex-wrap:wrap">${ok.length?"":'<span class="small muted">Nada por enquanto: ele não se destaca em nenhum atributo que essas habilidades pedem.</span>'}${ok.map(k=>`<button class="chip xs" data-act="habTr" data-id="${sp.id}" data-v="${k}" title="${esc(HAB[k].d)}">${esc(HAB[k].n)}</button>`).join("")}</div>`})():""}</div>`;
   const k=h.lastIndexOf("</div>");h=k>=0?h.slice(0,k)+add+h.slice(k):h+add}catch(e){logE(e)}return h}}
 
 /* ---------- ficha: altura, pé, habilidades, encaixe ---------- */

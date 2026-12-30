@@ -40,7 +40,7 @@ module.exports = Bot => {
   if (b.scr() === "match") {
     if (/data-act="tutOk"/.test(b.html())) b.fail("tutorial", "dica dentro da partida");
     b.ev(`(()=>{const mine=planOf(S.ins,S,true)||"posse";M.opp.plan=COUNTER[mine][0];tab="aux";render()})()`);
-    if (!b.ev("M.alert||M.paused===\"red\"") && !/Trocar pra/.test(b.html())) b.fail("auxiliar", "sem botão de plano sugerido");
+    if (!b.ev("M.alert||M.paused===\"red\"") && !/Trocar pra|Ver a tática/.test(b.html())) b.fail("auxiliar", "sem leitura do auxiliar");
   }
   b.note = "duelo limpo, Scouting, leal, lenda, venda confirmada, posse, auxiliar";
   return b;
