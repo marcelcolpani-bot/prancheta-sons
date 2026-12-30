@@ -105,7 +105,7 @@ calScrH=function(S){const car=S.car,T=S.season;if(!T||!T.cal)return "";if(T.cal.
       cells+=`<div class="cgD${sel[k]?" sel":""}${now?" now":""}${past?" past":""}"${tt?` title="${esc(tt)}"`:""}><span>${d}</span>${e?`<i style="background:${col(e[0])}">${lab(e[0])}</i>`:""}${res?`<b>${esc(res)}</b>`:""}</div>`}
     return `<div class="cgM"><div class="cgMn">${MESF[m]}</div><div class="cgG">${["S","T","Q","Q","S","S","D"].map(x=>`<div class="cgH">${x}</div>`).join("")}${cells}</div></div>`};
   return `<div class="card calC"><h3>Calendário ${CALY0+(car.year||1)}</h3>${nx}<div class="cgL">${types.map(k=>`<span><i style="background:${CALC[k][0]}"></i>${CALC[k][1]}</span>`).join("")}</div>
-   ${months.map(grid).join("")}<p class="small muted" style="margin:4px 0 0">R = rodada da liga. Nas semanas de seleção os clubes não jogam. Pausa do meio do ano: ${BRKW} semanas, pré-temporada: ${PREW}.</p></div>`};
+   ${months.map(grid).join("")}<p class="small muted" style="margin:4px 0 0">R = rodada da liga. Nas semanas de seleção os clubes não jogam. Pausa no meio da temporada: ${BRKW} semanas, pré-temporada: ${PREW}.</p></div>`};
 
 /* ---------- datas: seleção com 2 semanas livres ---------- */
 {const _cd=calDates;calDates=function(S){_cd.apply(this,arguments);try{const car=S.car,T=S.season;if(!car||!T||!T.cal)return;

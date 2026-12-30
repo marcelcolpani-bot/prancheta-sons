@@ -38,7 +38,7 @@ function brkOf(car,T){if(!T||!car)return null;const ev=T.cal[T.step];if(!ev||ev.
   if(!car.brk||car.brk.y!==car.year)car.brk={y:car.year,w:0};return car.brk.w<BRKW?car.brk:null}
 {const _wi=winInfo;winInfo=function(S){const car=S&&S.car,T=S&&S.season;try{
   if(car&&T){const p=preOf(car,T);if(p)return {open:true,txt:"Pré-temporada: janela aberta. Semana "+(p.w+1)+" de "+PREW+"."};
-   const b=brkOf(car,T);if(b)return {open:true,txt:"Pausa do meio do ano: janela aberta. Semana "+(b.w+1)+" de "+BRKW+"."}}}catch(e){logE(e)}
+   const b=brkOf(car,T);if(b)return {open:true,txt:"Pausa no meio da temporada: janela aberta. Semana "+(b.w+1)+" de "+BRKW+"."}}}catch(e){logE(e)}
   const r=_wi.apply(this,arguments);try{if(r&&r.txt&&T&&T.brkW!=null)r.txt=r.txt.replace(/rodada (\d+)/,(m,x)=>"rodada "+x)}catch(e){}return r}}
 /* uma semana sem jogo: o mercado anda */
 function weekTick(S){const car=S.car,news=[];
@@ -54,7 +54,7 @@ function passWeek(S,kind){const car=S.car,T=S.season,o=kind==="pre"?preOf(car,T)
   return (kind==="pre"?"Passou a semana "+o.w+" da pré-temporada. ":"Passou a semana "+o.w+" da pausa. ")+(n.length?n.join(". ")+". ":"Mercado calmo. ")+(left>0?pl(left,"semana","semanas")+" até "+(kind==="pre"?"a estreia.":"a volta."):"Agora é jogo.")}
 function weekCardH(S){const car=S.car,T=S.season,p=preOf(car,T),b=!p&&brkOf(car,T);if(!p&&!b)return "";const k=p?"pre":"brk",o=p||b,N=p?PREW:BRKW;
   const ev=T.cal[T.step];
-  return `<div class="card wkC"><div class="wkT"><small>${p?"Pré-temporada":"Pausa do meio do ano"}</small><b>Semana ${o.w+1} de ${N}</b><span>${p?"Estreia":"Volta"} ${evDate(ev)}. Janela aberta: o mercado anda a cada semana que passa.</span></div>
+  return `<div class="card wkC"><div class="wkT"><small>${p?"Pré-temporada":"Pausa no meio da temporada"}</small><b>Semana ${o.w+1} de ${N}</b><span>${p?"Estreia":"Volta"} ${evDate(ev)}. Janela aberta: o mercado anda a cada semana que passa.</span></div>
    <div class="wkD">${Array.from({length:N},(_,i)=>`<i class="${i<o.w?"done":i===o.w?"now":""}"></i>`).join("")}</div>
    <div class="row" style="gap:8px;margin-top:10px"><button class="btn alt" data-act="wkPass" data-v="${k}" style="flex:1">Passar uma semana</button><button class="btn alt" data-act="wkSkip" data-v="${k}" style="flex:1">Pular pro jogo</button></div></div>`}
 {const _c=clubAct;clubAct=function(a,v,b){
@@ -73,7 +73,7 @@ function calScrH(S){const car=S.car,T=S.season;if(!T||!T.cal)return "";if(T.cal.
   return `<div class="card calC"><h3>Calendário ${CALY0+(car.year||1)}</h3><div class="calLg">${leg}</div>
    ${ks.map(k=>`<div class="calM"><div class="calMn">${MESF[k%12]}</div>${by[k].map(([e,i])=>{const c=CALC[e.type]||CALC.liga,now=i===T.step,past=i<T.step;
      return `<div class="calE${now?" now":""}${past?" past":""}"><span class="calD">${dTxt(e.t)}</span><i style="background:${c[0]}"></i><span class="calN">${e.type==="liga"?"Rodada "+(e.r+1)+(opp(e)?" · "+esc(opp(e)):""):esc(evLabel(e))}</span><b>${res(e)}</b></div>`}).join("")}</div>`).join("")}
-   <p class="small muted" style="margin:8px 0 0">A pausa do meio do ano tem ${BRKW} semanas com a janela aberta. A pré-temporada tem ${PREW}.</p></div>`}
+   <p class="small muted" style="margin:8px 0 0">A pausa no meio da temporada tem ${BRKW} semanas com a janela aberta. A pré-temporada tem ${PREW}.</p></div>`}
 /* guarda o placar de cada jogo pro calendário */
 {const _cr=carRound;carRound=function(S,T,M,ev){const r=_cr.apply(this,arguments);try{const car=S&&S.car;if(car&&M&&ev){const i=T.cal.indexOf(ev);car.calRes=car.calRes||{};
   Object.keys(car.calRes).forEach(k=>{if(!k.startsWith(car.year+"-"))delete car.calRes[k]});car.calRes[car.year+"-"+i]=(M.gf!=null?M.gf+"x"+M.ga:"")}}catch(e){logE(e)}return r}}

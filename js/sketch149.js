@@ -26,7 +26,7 @@ function v2Inicio(root){if(!S||!S.car||!S.season||htab!=="jogo"||scr!=="hub")ret
   const info=[];if(myRow&&(myRow.fm||[]).length)info.push(`Você ${fm(myRow.fm)}`);if(oRow&&(oRow.fm||[]).length)info.push(`Eles ${fm(oRow.fm)}`);if(plan)info.push(`plano deles: <b>${esc(plan.toLowerCase())}</b>`);
   hero.appendChild(mup);
   const hi=v2El(`<div class="v2HI">${info.length?`<div class="v2Form">${info.join(" · ")}</div>`:""}</div>`);
-  const wkC=q(".card.wkC");if(wkC){const sk=wkC.querySelector('[data-act="wkSkip"]');const t=wkC.querySelector(".wkT b");if(t)hi.insertBefore(v2El(`<p class="small muted" style="margin:0">Pré-temporada · ${esc(t.textContent.toLowerCase())}. A janela anda a cada semana.</p>`),hi.firstChild);if(sk){sk.className="btn alt";sk.style.flex="";hi.appendChild(sk)}wkC.remove()}
+  const wkC=q(".card.wkC");if(wkC){const sk=wkC.querySelector('[data-act="wkSkip"]');const t=wkC.querySelector(".wkT b"),tn=wkC.querySelector(".wkT small");if(t)hi.insertBefore(v2El(`<p class="small muted" style="margin:0">${esc(tn?tn.textContent:"Pré-temporada")} · ${esc(t.textContent.toLowerCase())}. A janela anda a cada semana.</p>`),hi.firstChild);if(sk){sk.className="btn alt";sk.style.flex="";hi.appendChild(sk)}wkC.remove()}
   if(adv){const d=document.createElement("details");d.innerHTML="<summary>Ver o adversário</summary>";d.appendChild(adv);hi.appendChild(d)}
   hero.appendChild(hi);
   /* pendências: no máximo 3 visíveis */
