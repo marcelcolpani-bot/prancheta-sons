@@ -49,7 +49,7 @@ function subUndo(b) {
   return { ok: after === before, why: `substituições antes ${before}, depois de trocar ${mid}, depois de desfazer ${after}` };
 }
 
-const PREF = ["adSkip", "spon", "pkSeg", "rescNo", "jobTake", "pkGo", "pkKick", "pkZone", "pkGk", "pkPick", "pkEnd", "natYes", "natPlay", "fdGo", "wSkip", "wkSkip", "wkPass", "renAll", "renGo", "renOk", "cStay", "cJoin", "bidNo", "mSellOk", "prep", "kick", "tqGo", "pk230", "resume", "cont"];
+const PREF = ["adSkip", "spon", "pkSeg", "rescNo", "jobTake", "pkGo", "pkKick", "pkZone", "pkGk", "pkPick", "pkEnd", "natYes", "natPlay", "fdGo", "wSkip", "wkSkip", "wkPass", "renAll", "renGo", "renOk", "cStay", "cJoin", "bidNo", "mSellOk", "prep", "kick", "tqGo", "pkGo230", "pk230", "resume", "cont"];
 /* dá um passo pra frente no jogo; devolve false se não achou como avançar */
 function step(b) {
   // janela da base sem opção de pular: escolhe um garoto e põe numa vaga livre (ou no lugar de alguém)

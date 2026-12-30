@@ -65,6 +65,8 @@ var M211={};
    M.pkC={A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K};return}
   if(!us&&!forced&&r==="penalti"&&M.tick<18&&!M.tqC&&!M.pkC&&typeof M230!=="undefined"&&M230.onD&&M230.onD(D,M)){/* 23/dez: pênalti contra, você escolhe o canto do goleiro */
    M.pkC={A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K};return}
+  if(us&&sp==="fkd"&&!A.tut2&&!M.tu2&&M.tick<18&&!M.tqC&&!M.pkC&&typeof F342!=="undefined"&&F342.arma&&M230.on&&M230.on(A,M)){/* 342: falta direta, você bate (js/falta.js) */
+   M.pkC=F342.arma({A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K});return}
   if(us&&!forced&&!sp&&r!=="penalti"&&M.tick<18&&!M.tqC&&xg>=(M.tu2===1?0.02:TQMIN)&&on211(A,M)){
    M.tqC={A,D,pa,pd,us,m,r,sp,tk,sh,xg:M.tu2===1?Math.max(xg,0.2):xg,gk,K,n:0};M.tq211n=(M.tq211n||0)+1;if(M.tu2===1)M.tutL=1;return}
   const crO=undefined,roll=null;

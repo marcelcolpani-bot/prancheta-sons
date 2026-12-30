@@ -7,7 +7,11 @@
 var M230={};
 (function(){
  if(typeof M211==="undefined")return;
- const PER=1100;
+ const PER=typeof PKPER!=="undefined"?PKPER:1100;/* 342: mesma velocidade da disputa */
+ const NVAZ="Escolha o canto primeiro";
+ /* 342 (Silvinho): mesmos dois passos da disputa de pênaltis. 1. canto, 2. Chutar no verde */
+ const medidor=M230.medidor=(w,ok)=>`<div class="pkStep"><div class="pkMeter"><i class="pkG" style="left:${PKC-w}%;width:${2*w}%"></i><i class="pkRed l" style="width:${PKLO}%"></i><i class="pkRed r" style="left:${PKHI}%;width:${100-PKHI}%"></i><b id="pk230N" style="left:0%"></b><span class="pkLab l">fraco</span><span class="pkLab r">forte</span></div><button class="btn pkKick" data-act="pkGo230" id="pk230Go" ${ok?"":"disabled"}>${ok?"Chutar agora":NVAZ}</button></div>`;
+ function escolhe(z){const c=M.pkC;if(!c||c.busy||!(z>=0&&z<=5))return;c.z=z;try{document.querySelectorAll(".pk230G .pkZ").forEach((b,i)=>{b.classList.toggle("on",i===z);b.setAttribute("aria-pressed",String(i===z))});const g=document.getElementById("pk230Go");if(g){g.disabled=false;g.textContent="Chutar agora"}if(c.fk)F342.muda(c)}catch(e){logE(e)}}
  function modeOn(){try{return M205&&M205.tqMode?M205.tqMode():1}catch(e){return 1}}
  function on(Sx,Mx){if(typeof S==="undefined"||typeof M==="undefined"||Sx!==S||Mx!==M)return false;if(!Sx||!Mx||Mx.done||(Sx.mode==="duel"?!Sx.dlOpp:!Sx.car&&!["copa","temp","nat"].includes(Sx.mode))/* 23/dez: vale também na Copa e na Temporada */)return false;return modeOn()>0}
  M230.on=on;
@@ -41,26 +45,29 @@ var M230={};
   try{navigator.vibrate&&navigator.vibrate(R.ok?30:[40,40,80])}catch(e){}
   if(!R.ok){try{if(typeof sfxUuuh==="function")sfxUuuh(false)}catch(e){}}
   setTimeout(()=>{try{closeD(c,R)}catch(e){logE(e);try{M.pkC=null;M.paused=null;loop()}catch(x){}}},R.ok?1500:2000)}
- function ovH(){const c=M.pkC,p=c.sh.p,g=gkOf(c),w=typeof penW==="function"?penW(p):8;
+ function ovH(){const c=M.pkC;if(c.fk)return F342.tela(c);const p=c.sh.p,g=gkOf(c),w=typeof penW==="function"?penW(p):8;
   return `<div class="tq211 pk230" id="pkOv"><div class="tqSc"><span>${esc(S.car&&S.car.me?S.car.me:typeof M258!=="undefined"&&M258.meu?M258.meu():"Você")}</span><b>${M.gf} x ${M.ga}</b><span>${esc(M.opp&&M.opp.name||"")}</span></div>
    <div class="tqHd"><span class="tqMin">${c.m}'</span><b class="tqTit">Pênalti!</b><span class="tqSub">${esc(p.name)} vai bater · finalização ${p.a.FIN} · goleiro ${g?esc(g.short||g.name)+" ("+g.a.GOL+")":"improvisado"}</span></div>
    <div class="pk230Box">
-    <div class="pkMeter"><i class="pkG" style="left:${PKC-w}%;width:${2*w}%"></i><i class="pkRed l" style="width:${PKLO}%"></i><i class="pkRed r" style="left:${PKHI}%;width:${100-PKHI}%"></i><b id="pk230N" style="left:0%"></b><span class="pkLab l">fraco</span><span class="pkLab r">forte</span></div>
-    <div class="pkGoal pk230G">${[0,1,2,3,4,5].map(z=>`<button class="pkZ" data-act="pk230" data-v="${z}" aria-label="${["alto à esquerda","alto no meio","alto à direita","baixo à esquerda","baixo no meio","baixo à direita"][z]}"></button>`).join("")}<span class="pkKeeper" id="pk230K"></span><i class="pkBall" id="pk230B"></i><i class="pkNet" id="pk230Net"></i><div class="pkFx" id="pk230Fx"></div><div class="tqRes" id="pk230R"></div></div>
+    <div class="pkGoal pk230G">${[0,1,2,3,4,5].map(z=>`<button class="pkZ${z===c.z?" on":""}" data-act="pk230" data-v="${z}" aria-pressed="${z===c.z}" aria-label="${["alto à esquerda","alto no meio","alto à direita","baixo à esquerda","baixo no meio","baixo à direita"][z]}"></button>`).join("")}<span class="pkKeeper" id="pk230K"></span><i class="pkBall" id="pk230B"></i><i class="pkNet" id="pk230Net"></i><div class="pkFx" id="pk230Fx"></div><div class="tqRes" id="pk230R"></div></div>${medidor(w,c.z!=null)}
    </div>
-   <p class="tqHint">Toque no canto quando a agulha estiver na faixa verde. Ângulo de cima rende mais e arrisca mais.</p>
+   <p class="tqHint"><b>1.</b> Toque no canto do gol. <b>2.</b> Toque em Chutar quando o ponteiro estiver no verde.</p>
    <button class="tqAuto" data-act="pk230" data-v="auto">Deixar no automático</button></div>`}
  if(V.match){const _vm=V.match;V.match=function(){let h=_vm.apply(this,arguments);try{if(M&&M.paused==="pk"&&M.pkC&&!(globalThis.fxBusy237&&globalThis.fxBusy237()))h+=M.pkC.us?ovH():ovD()}catch(e){logE(e)}return h}}
  function tick(){try{const c=M&&M.pkC,n=document.getElementById("pk230N");if(!c||M.paused!=="pk"||!n||c.busy)return;n.style.left=val(c).toFixed(1)+"%";requestAnimationFrame(tick)}catch(e){}}
  {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document!=="undefined"&&document.getElementById&&M&&M.pkC&&M.paused==="pk"&&!M.pkC.busy)requestAnimationFrame(tick)}catch(e){}return r}}
  /* fecha pelo mesmo caminho do lance jogável: vira um lance de pênalti sem campinho */
  function close(c,res,roll){const Mx=M;
-  const t={A:c.A,D:c.D,pa:c.pa,pd:c.pd,us:true,m:c.m,r:"penalti",sp:"",tk:null,sh:c.sh,xg:c.xg,gk:c.gk,K:c.K,n:0,
+  const t={A:c.A,D:c.D,pa:c.pa,pd:c.pd,us:true,m:c.m,r:c.fk?c.r:"penalti",sp:c.fk?c.sp:"",tk:c.fk?c.tk:null,sh:c.sh,xg:c.xg,gk:c.gk,K:c.K,n:0,
    geo:{h:{x:50,y:12},T:[],D:[],k:{x:50,y:2},hold:-1,passes:0},xgCur:c.xg,hc:1};
   if(res!=="auto")t.out={xg:c.xg,roll,k:1,res};
   Mx.pkC=null;Mx.tqC=t;Mx.tqNext=Mx.pkNext||null;Mx.pkNext=null;Mx.paused="tq_pk";
   M211.close(t,res==="auto"?"auto":res)}
- function kick(z){const c=M.pkC;if(!c||c.busy)return;c.busy=true;const v=val(c),g=gkOf(c);
+ const QM={certo:"Força na medida",forte:"Bateu forte demais","forte+":"Bateu um pouco forte",fraco:"Bateu fraco demais","fraco+":"Bateu um pouco fraco"};
+ function kickF(c,z,v){const R=F342.bate(c,z,c.cv||0,v),n=document.getElementById("pk230N"),go=document.getElementById("pk230Go"),d=document.getElementById("fkD");if(n)n.style.left=v.toFixed(1)+"%";if(go)go.disabled=true;if(d)d.textContent=QM[R.q]+".";
+  F342.anima(c,z,c.cv||0,R);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}if(!R.ok){try{if(typeof sfxUuuh==="function")sfxUuuh(true)}catch(e){}}
+  setTimeout(()=>{try{F342.log(c,R,M);close(c,R.res,R.ok?0:0.9999)}catch(e){logE(e);try{M.pkC=null;M.paused=null;loop()}catch(x){}}},R.ok?2000:1800)}
+ function kick(z){const c=M.pkC;if(!c||c.busy)return;c.busy=true;if(c.fk)return kickF(c,z,val(c));const v=val(c),g=gkOf(c);const go=document.getElementById("pk230Go");if(go)go.disabled=true;
   const bk=typeof penCapB==="function"?penCapB(S,c.sh.p):0;
   const A=penAim(c.sh.p,g?g.a.GOL:45,z,v,bk);const res=A.ok?"gol":A.how==="fora"?"fora":"defesa";
   const n=document.getElementById("pk230N");if(n)n.style.left=v.toFixed(1)+"%";
@@ -96,12 +103,15 @@ var M230={};
  M230.kick=kick;M230.anim=anim;
  /* simulação sem tela (testes): canto e força bons ou automático */
  M230.sim=function(X,mode){const c=X.pkC;if(!c)return null;X.pkC=null;X.paused=X.pkNext||null;X.pkNext=null;
+  if(c.fk){const t=(ro,x)=>M211.tail(c.A,c.D,c.pa,c.pd,X,true,c.m,c.r,c.sp,c.tk,c.sh,x,c.gk,c.K,undefined,ro);if(mode==="auto"){t(undefined,c.xg);return {res:"auto",fk:1}}
+   let bz=0,be=0,bp=-1;for(let z=0;z<6;z++)for(const e of [-1,0,1]){const q=F342.chance(c,z,e,true);if(q>bp){bp=q;bz=z;be=e}}const R=mode==="bad"?F342.bate(c,4,0,40):F342.bate(c,bz,be,PKC);F342.log(c,R,X);t(R.ok?0:0.9999,c.xg);return {res:R.res,fk:1,p:R.p}}
   if(!c.us){const R=mode==="auto"?null:calcD(c,mode==="bad"?1:0);tailD(X,c,R);return {res:R?R.res:"auto",them:1}}
   const T=M211.tail;if(mode==="auto"){T(c.A,c.D,c.pa,c.pd,X,true,c.m,"penalti","",null,c.sh,c.xg,c.gk,c.K,undefined,undefined);return {res:"auto"}}
   const g=c.gk&&c.gk.p?c.gk.p.a.GOL:45,A=penAim(c.sh.p,g,mode==="bad"?4:0,mode==="bad"?20:PKC,0);T(c.A,c.D,c.pa,c.pd,X,true,c.m,"penalti","",null,c.sh,c.xg,c.gk,c.K,undefined,A.ok?0:0.9999);return {res:A.ok?"gol":"perdeu"}};
  {const _c=clubAct;clubAct=function(a,v,b){
    if((a==="pkD230"||a==="pk230")&&typeof M!=="undefined"&&M&&M.pkC&&!M.pkC.us){const c=M.pkC;if(c.busy)return true;if(v==="auto"||a==="pk230"){c.busy=true;closeD(c,null)}else dive(+v);return true}
-   if(a==="pk230"&&typeof M!=="undefined"&&M&&M.pkC){if(v==="auto"){const c=M.pkC;if(c.busy)return true;c.busy=true;close(c,"auto")}else kick(+v);return true}
+   if(a==="pk230"&&typeof M!=="undefined"&&M&&M.pkC){if(v==="auto"){const c=M.pkC;if(c.busy)return true;c.busy=true;close(c,"auto")}else escolhe(+v);return true}
+   if(a==="pkGo230"){const c=typeof M!=="undefined"&&M&&M.pkC;if(c&&c.us&&c.z!=null)kick(c.z);return true}
    if(a==="resume"&&typeof M!=="undefined"&&M&&M.pkC&&M.paused==="pk"){const c=M.pkC;if(!c.busy){c.busy=true;if(c.us)close(c,"auto");else closeD(c,null)}return true}
    return _c.apply(this,arguments)}}
  try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=`

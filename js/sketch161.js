@@ -16,7 +16,7 @@
     h=h.replace(/Toque no canto quando o medidor estiver no verde\./,"<b>1.</b> Toque no canto do gol. <b>2.</b> Toque em Chutar quando o ponteiro estiver no verde.");
     h=h.replace(/(<button class="pkZ" data-act="pkZone" data-v="(\d)")/g,(m,a,n)=>+n===z?a.replace('class="pkZ"','class="pkZ on"'):a);
     /* medidor e botão embaixo do gol */
-    const mi=h.indexOf('<div class="pkMeter">');if(mi>=0){const me=h.indexOf("</div>",mi)+6;const meter=h.slice(mi,me).replace('<span class="pkLab l">fraco</span>','<span class="pkLab l">fraco</span><span class="pkLab c">no ponto</span>');h=h.slice(0,mi)+h.slice(me);
+    const mi=h.indexOf('<div class="pkMeter">');if(mi>=0){const me=h.indexOf("</div>",mi)+6;const meter=h.slice(mi,me).replace('<span class="pkLab l">fraco</span>','<span class="pkLab l">fraco</span>');h=h.slice(0,mi)+h.slice(me);
       const gi=h.indexOf('<div class="pkGoal">');const ge=gi>=0?h.indexOf('<span class="pkKeeper"></span></div>',gi):-1;if(ge>0){const at=ge+'<span class="pkKeeper"></span></div>'.length;
         h=h.slice(0,at)+`<div class="pkStep">${z==null?'<p class="small" style="margin:8px 0 6px">Escolha o canto primeiro.</p>':""}${meter}<button class="btn pkKick" data-act="pkKick" ${z==null?"disabled":""}>${z==null?"Chutar":"Chutar agora"}</button></div>`+h.slice(at)}}}}catch(e){logE(e)}return h}}
 try{if(typeof document!=="undefined"&&document.head){const st=document.createElement("style");st.textContent=
