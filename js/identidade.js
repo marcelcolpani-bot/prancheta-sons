@@ -5,13 +5,13 @@
    2. O PLANO PEDE: cada plano pede três coisas do elenco. Tem, o time rende mais; não tem, rende menos. Equilibrado não pede nada.
    3. TREINO: plano e formação precisam ser treinados. Mudou pro que o time não conhece, rende menos na hora.
    4. O auxiliar diz o que vê e não entrega mais o botão pronto.
-   Vale na Carreira offline, na Copa e na Temporada (nestas duas só o que o elenco tem, com força menor). O online fica como estava:
-   lá os dois lados precisam da mesma conta. Números em E339.CF. */
+   Vale na Carreira offline, no Campeonato online (dos dois lados, desde a 339b), na Copa e na Temporada (nestas duas só o que o
+   elenco tem, com força menor). Números em E339.CF. */
 var E339={};
 (function(){
  if(typeof mult!=="function"||typeof fitOf!=="function"||typeof PLANS==="undefined")return;
- const CF=E339.CF={FIT:.05,FITW:22,RAP:.6,KP:.045,KF:.045,MIN:40,BASE:55,UP:9,TR:7,DN:1.5,MF:12};
- const on=E339.on=()=>{try{return !!(S&&S.slots&&!S.tut2&&(S.car?!S.car.ol:(S.mode==="copa"||S.mode==="temp")))}catch(e){return false}};
+ const CF=E339.CF={FIT:.05,FITW:22,RAP:.6,KP:.045,KF:.045,MIN:40,BASE:55,OUT:65,UP:9,TR:7,DN:1.5,MF:12};
+ const on=E339.on=()=>{try{return !!(S&&S.slots&&!S.tut2&&(S.car||S.mode==="copa"||S.mode==="temp"))}catch(e){return false}};
  const nome=p=>esc(p.short||p.name),nm=k=>PLANS[k][0].toLowerCase();
  /* ---------- 1. tipo do jogador ---------- */
  const TP={GOL:[["pes",["PAS"],"Goleiro que joga com os pés"]],
@@ -37,10 +37,10 @@ var E339={};
  const nota=r=>clamp(50+6*r,5,95);
  function ref(L){const q=L.filter(z=>z.pos!=="GOL");return q.length?q.reduce((a,z)=>a+(z.p.ovr||60),0)/q.length:60}
  /* time inteiro num plano: F de 5 a 95 (50 é neutro) e as três exigências, uma por uma */
- function time(k,sl){const L=vivos(sl);if(!RQ[k])return {F:50,rq:[]};const rf=ref(L);let F=0;
+ function time(k,sl,fm){const L=vivos(sl),form=fm||S&&S.form;if(!RQ[k])return {F:50,rq:[]};const rf=ref(L);let F=0;
   const rq=RQ[k].map(([n,G,A,w,f])=>{let ps=[];for(const g of G){ps=L.filter(z=>g.includes(z.pos));if(ps.length)break}
    const v=ps.length?ps.reduce((a,z)=>a+at(z.p,A)*(canPlay(z.p,z.pos)?1:.92),0)/ps.length:rf-5,s=nota(v-rf);F+=w*s;return {n,A,s,f,ps:ps.map(z=>({p:z.p,v:Math.round(at(z.p,A))}))}});
-  if(S&&S.form&&!planFits(k,S.form))F-=CF.MF;return {F:clamp(F,5,95),rq,form:!S||!S.form||planFits(k,S.form)}}
+  if(form&&!planFits(k,form))F-=CF.MF;/* online: ponto de treino em encaixe continua valendo */const fb=L.reduce((a,z)=>a+(z.p.fitB||0),0)/(L.length||1);if(fb)F+=fb*.8;return {F:clamp(F,5,95),rq,form:!form||planFits(k,form)}}
  E339.time=time;
  const plano=E339.plano=()=>{try{const q=planNear(S.ins,S,true);return q.k||q.near||(q.brk&&q.brk.k)||"equil"}catch(e){return "equil"}};
  /* melhor troca do banco pro plano (sem perder mais de 6 de nível) */
@@ -63,11 +63,19 @@ var E339={};
  let C=null;const suja=()=>{C=null};
  function fator(){if(C&&C.x===S)return C.v;const k=plano();C={x:S,v:efE(k)+efT(k,S.form)};return C.v}
  E339.suja=suja;
+ /* 339b: no Campeonato online a mesma conta vale pro outro técnico: o elenco dele também tem cara, e o plano com que ele entra é o treinado */
+ let D=null;
+ function fatorO(O){if(D&&D.o===O&&D.k===O.plan&&D.t===M.tick&&D.f===O.form)return D.v;if(!M.k0)M.k0={p:O.plan,f:O.form};const k=O.plan,F=time(k,O.slots,O.form).F,kp0=k==="equil"?100:k===M.k0.p?95:CF.OUT,kf0=O.form===M.k0.f?95:CF.OUT;
+  D={o:O,k,t:M.tick,f:O.form,v:(k==="equil"?0:clamp((F-50)/CF.FITW,-1,1)*CF.FIT)-(100-kp0)/100*CF.KP-(100-kf0)/100*CF.KF};return D.v}
+ E339.fatorO=fatorO;
  {const _p=prof;prof=function(T){if(T===S)C=null;return _p.apply(this,arguments)}}
  {const _r=render;render=function(){C=null;return _r.apply(this,arguments)}}
  E339.fator=fator;
- {const _m=mult;mult=function(T,s){const v=_m.apply(this,arguments);try{if(typeof S!=="undefined"&&S&&T===S&&on()&&s.pos!=="GOL")return v*(1+fator())}catch(e){}return v}}
- {const _am=afterMatch;afterMatch=function(X){const ok=on()&&X===S&&X.car,k=ok?plano():null,f=ok?X.form:null;if(ok)sabe(X.car);const r=_am.apply(this,arguments);
+ {const _m=mult;mult=function(T,s){const v=_m.apply(this,arguments);try{if(typeof S!=="undefined"&&S&&s.pos!=="GOL"&&on()){if(T===S)return v*(1+fator());if(S.car&&S.car.ol&&typeof M!=="undefined"&&M&&!M.done&&T===M.opp)return v*(1+fatorO(T))}}catch(e){}return v}}
+ /* 339b: o que conta como treino é o que o time usou na maior parte do jogo, não o que estava no apito final */
+ const usado=(m,c)=>{const u=m&&m.u9&&m.u9[c];return u?Object.keys(u).sort((x,y)=>u[y]-u[x])[0]:null};E339.usado=usado;
+ {const _s=stepTick;stepTick=function(X,m){try{if(X&&X===S&&X.car&&m&&!m.done&&!m.paused&&on()){const u=m.u9||(m.u9={p:{},f:{}}),k=plano(),t=m.tick;if(m.u9t!==t){m.u9t=t;u.p[k]=(u.p[k]||0)+1;u.f[X.form]=(u.f[X.form]||0)+1}}}catch(e){}return _s.apply(this,arguments)}}
+ {const _am=afterMatch;afterMatch=function(X){const ok=on()&&X===S&&X.car,k=ok?usado(M,"p")||plano():null,f=ok?usado(M,"f")||X.form:null;if(ok)sabe(X.car);const r=_am.apply(this,arguments);
   try{if(ok&&X.car){const q=sabe(X.car);const anda=(o,usa,tr)=>{Object.keys(o).concat(usa,tr||[]).filter((x,i,a)=>x&&a.indexOf(x)===i).forEach(x=>{const v=o[x]==null?CF.MIN:o[x];o[x]=clamp(v+(x===usa?CF.UP:0)+(x===tr?CF.TR:0)-(x!==usa&&x!==tr?CF.DN:0),CF.MIN,100)})};anda(q.p,k,q.tp);anda(q.f,f,q.tf)}}catch(e){logE(e)}return r}}
  /* ---------- encaixe de um jogador no plano atual (ficha, mercado, campinho) ---------- */
  {const _f=fitOf;fitOf=function(p,pos,i){if(!on())return _f.apply(this,arguments);try{pos=pos||p.pos[0];const k=i&&i!==S.ins?(planNear(i,null,true).k||"equil"):plano();if(!RQ[k])return 72;const rf=ref(vivos());let s=0,w=0;RQ[k].forEach(([n,G,A,pw])=>{if(G[0].includes(pos)){s+=pw*(at(p,A)-rf);w+=pw}});

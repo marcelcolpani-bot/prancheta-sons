@@ -103,7 +103,8 @@ function mkOppFrom(t,base){
 let OPPB=-2.5,OPPS=0.6;
 
 /* ============ PERFIL DO TIME ============ */
-function mult(T,s){const p=s.p;return (p.hurt?0.6:1)*(0.72+0.28*p.sta/100)*(1+vMor(p.moral||0,T.pm)+(p.en||0)*(T.enk||1)*0.01+((p.pil||0)>0?0.02:0)-(p.sad?0.04:0))*(canPlay(p,s.pos)?1:0.94)*(1+((T.ent||0)+(T.hb||0)+(T.ab||0)+(T.db||0)+(T.sab||0)+(typeof capLb==="function"?capLb(T):(T.lb||0))+(T.fnb||0))/100)*(1+(p.idb||0)/100)}
+function mult(T,s){const p=s.p,B=(1+vMor(p.moral||0,T.pm)+(p.en||0)*(T.enk||1)*0.01+((p.pil||0)>0?0.02:0)-(p.sad?0.04:0))*(1+((T.ent||0)+(T.hb||0)+(T.ab||0)+(T.db||0)+(T.sab||0)+(typeof capLb==="function"?capLb(T):(T.lb||0))+(T.fnb||0))/100)*(1+(p.idb||0)/100);
+  return (p.hurt?0.6:1)*(0.72+0.28*p.sta/100)*(canPlay(p,s.pos)?1:0.94)*(typeof E341!=="undefined"&&E341.freia?E341.freia(B,T):B)}
 function prof(T){
   syncRoles(T);const A=T.slots.filter(s=>s.p&&!s.out).map(s=>({s,p:s.p,pos:s.pos,m:mult(T,s),r:s.role||0})),i=T.ins;
   const av=(l,fn,d)=>l.length?l.reduce((x,y)=>x+fn(y),0)/l.length:d;
