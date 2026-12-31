@@ -17,6 +17,7 @@ var D338={};
   OK:{inc:.05,cob:.07,calm:.05,up:.03,seg:.03},NO:{inc:-.02,cob:-.05,calm:-.02,up:-.03,seg:-.03}};
  const real=()=>typeof S!=="undefined"&&S&&typeof M!=="undefined"&&M&&!M.done;
  const SET=p=>p==="GOL"?null:SECTOR[p];
+ const SETOR={DEF:"A defesa",MID:"O meio-campo",ATK:"O ataque"};
  const nome=p=>p.short||p.name;
  /* ---------- 1. preparação ---------- */
  const encaixa=(eu,eles)=>!!eu&&!!COUNTER[eles]&&COUNTER[eles].includes(eu);
@@ -30,15 +31,15 @@ var D338={};
  /* devolve {k,n,sec,b,t} ou null: o que p faz entrando na posição pos agora */
  function funcao(p,pos){if(!p||!pos||pos==="GOL"||!canPlay(p,pos))return null;const a=p.a,d=M.gf-M.ga,st=SET(pos);
   if(st==="ATK"||pos==="MEI"){const vz=med(["ZAG","LAT"],q=>q.a.VEL),cz=med(["ZAG","LAT"],q=>q.sta==null?90:q.sta);
-   if(st==="ATK"&&d<=1&&a.VEL>=vz+3){const c=cz<74;return {k:"vel",n:"Velocista",sec:"ATK",b:CF.VEL*(c?CF.CANS:1),t:c?"corre em cima da zaga deles, que está cansada":"é mais rápido que a zaga deles"}}
-   if(pos==="ATA"&&d<=0&&a.AER>=med(["ZAG"],q=>q.a.AER)+1)return {k:"ref",n:"Referência",sec:"ATK",b:CF.REF,t:"ganha pelo alto da zaga deles"}}
-  if((pos==="MEI"||pos==="VOL")&&d<=0&&a.PAS>=med(["VOL","MEI"],q=>q.a.PAS)+1)return {k:"mae",n:"Maestro",sec:"MID",b:CF.MAE,t:"passa melhor que o meio deles"};
-  if((st==="DEF"||pos==="VOL")&&d>0&&a.MAR>=med(["PON","ATA"],q=>q.a.FIN)-4)return {k:"tra",n:"Trava",sec:"DEF",b:CF.TRAVA,t:"segura o ataque deles com você na frente"};
+   if(st==="ATK"&&d<=1&&a.VEL>=vz+3){const c=cz<74;return {k:"vel",n:"Ganha na corrida",sec:"ATK",b:CF.VEL*(c?CF.CANS:1),t:c?"O ataque rende ainda mais: a zaga deles é mais lenta e está cansada.":"O ataque rende mais: a zaga deles é mais lenta."}}
+   if(pos==="ATA"&&d<=0&&a.AER>=med(["ZAG"],q=>q.a.AER)+1)return {k:"ref",n:"Ganha pelo alto",sec:"ATK",b:CF.REF,t:"O ataque rende mais: a zaga deles é pior na bola aérea."}}
+  if((pos==="MEI"||pos==="VOL")&&d<=0&&a.PAS>=med(["VOL","MEI"],q=>q.a.PAS)+1)return {k:"mae",n:"Acerta mais passes",sec:"MID",b:CF.MAE,t:"O meio-campo rende mais: o deles passa pior."};
+  if((st==="DEF"||pos==="VOL")&&d>0&&a.MAR>=med(["PON","ATA"],q=>q.a.FIN)-4)return {k:"tra",n:"Segura o placar",sec:"DEF",b:CF.TRAVA,t:"A defesa rende mais pra segurar a vantagem."};
   return null}
  D338.funcao=funcao;
  function entrou(){const X=M.d3;const on=S.slots.filter(z=>z.p&&!z.out),ids=on.map(z=>z.p.id);if(!X.ids){X.ids=ids;return}
   for(const z of on){if(X.ids.includes(z.p.id))continue;X.ids.push(z.p.id);if(X.f.length>=CF.FMAX)continue;const f=funcao(z.p,z.pos);if(!f||X.f.some(q=>q.k===f.k&&q.u>M.tick))continue;
-   X.f.push({k:f.k,sec:f.sec,b:f.b,u:M.tick+CF.FT});M.log.unshift({m:M.min,c:"good",t:f.n+": "+nome(z.p)+" "+f.t+". O setor rende mais por 30 minutos"})}}
+   X.f.push({k:f.k,n:f.n,sec:f.sec,b:f.b,u:M.tick+CF.FT});M.log.unshift({m:M.min,c:"good",t:f.n+": "+nome(z.p)+" entrou. "+SETOR[f.sec]+" rende mais por 30 minutos"})}}
  /* ---------- o técnico deles ---------- */
  const nivel=()=>S.tut2?0:S.car?(S.car.ol?1:Math.max(0,Math.min(2,S.car.dif||0))):1;D338.nivel=nivel;
  const meio=()=>S.car||S.mode==="duel"?1:.5;/* Copa e Temporada: metade, pra não mexer na curva delas */
@@ -81,17 +82,23 @@ var D338={};
  function cardPre(){const q=prepAntes();if(!q)return "";const m=q.op[0],bom=q.eu&&q.ch>=m[1]-5;
   return `<div class="card d3C"><h3>Preparação</h3><p>${q.eu?`Seu plano (${esc(nm(q.eu))}) tem <b>${q.ch}% de chance</b> de encaixar no que eles costumam fazer.`:"Você está num plano só seu. Plano pronto que encaixa dá vantagem no começo."}</p>
    <p class="small muted">Acertou: o time rende mais até o técnico deles reagir. ${nivel()?"Caiu no pior encaixe: quem rende mais são eles, até você mudar.":"Errou: não perde nada a mais."}</p>${bom?"":`<button class="btn alt" data-act="plan" data-v="${m[0]}">Trocar pra ${esc(nm(m[0]))} (${m[1]}%)</button>`}</div>`}
- function cardFun(){const L=[];const vag=S.slots.filter(z=>z.p&&!z.out&&z.pos!=="GOL");
-  (S.bench||[]).forEach(p=>{if(!p||p.left||p.hurt||p.sus||p.pos[0]==="GOL")return;let b=null;for(const z of vag){const f=funcao(p,z.pos);if(f&&(!b||f.b>b.b))b=f}if(b)L.push([p,b])});
-  const at=(M.d3&&M.d3.f||[]).filter(f=>f.u>M.tick).length;
-  if(M.subs>=MAXSUB)return "";
-  return `<div class="card d3C"><h3>Quem muda o jogo agora</h3>${L.length?L.sort((a,b)=>b[1].b-a[1].b).slice(0,3).map(([p,f])=>`<p><b>${esc(nome(p))}</b> <span class="d3T">${f.n}</span><br><span class="small muted">${esc(f.t)}</span></p>`).join(""):'<p class="small muted">Com este placar, ninguém do banco traz vantagem especial. Trocar cansado ainda ajuda no fôlego.</p>'}<p class="small muted">Entrando na posição dele, o setor rende mais por 30 minutos${at?`. Já ligados: ${at} de ${CF.FMAX}`:""}.</p></div>`}
+ /* 346 (Silvinho): etiqueta que diz o que o jogador faz, explicada uma vez por efeito, com posição e no lugar de quem entra.
+    Só texto e apresentação: quem aparece e o efeito são os mesmos da 338. Quem sai é sugestão: o de menor nota na posição, contando o fôlego. */
+ function cardFun(){if(M.subs>=MAXSUB)return "";const X=M.d3||{},F=X.f||[],on=F.filter(f=>f.u>M.tick),L=[],G=[],us=[];
+  const vag=S.slots.filter(z=>z.p&&!z.out&&z.pos!=="GOL"),vale=z=>ovrAt(z.p,z.pos)-(100-(z.p.sta==null?100:z.p.sta))*.3;
+  const card=h=>`<div class="card d3C"><h3>Quem muda o jogo agora</h3>${h}${on.some(f=>!G.some(g=>g.f.k===f.k))?`<p class="small" style="margin-top:8px">Valendo agora: ${on.filter(f=>!G.some(g=>g.f.k===f.k)).map(f=>esc(f.n||"")).join(", ")}.</p>`:""}</div>`;
+  if(F.length>=CF.FMAX)return card(`<p class="small muted">Você já usou os ${CF.FMAX} efeitos desta partida. Trocar cansado ainda ajuda no fôlego.</p>`);
+  (S.bench||[]).forEach(p=>{if(!p||p.left||p.hurt||p.sus||p.pos[0]==="GOL")return;let b=null,zs=[];for(const z of vag){const f=funcao(p,z.pos);if(!f)continue;if(!b||f.b>b.b){b=f;zs=[z]}else if(f.k===b.k)zs.push(z)}if(b)L.push([p,b,zs])});
+  if(!L.length)return card('<p class="small muted">Com este placar, ninguém do banco traz efeito especial. Trocar cansado ainda ajuda no fôlego.</p>');
+  L.sort((a,b)=>b[1].b-a[1].b).slice(0,3).forEach(([p,f,zs])=>{const o=zs.slice().sort((a,b)=>vale(a)-vale(b)),z=o.find(q=>!us.includes(q))||o[0];us.push(z);let g=G.find(q=>q.f.k===f.k);if(!g)G.push(g={f,l:[]});g.l.push([p,z])});
+  return card(`<p class="small muted">Cada reserva pode ter um efeito diferente se entrar agora. O efeito dura 30 minutos.</p>`+G.map(g=>{const ja=on.some(f=>f.k===g.f.k);
+   return `<div class="d3G"><p><span class="d3T">${g.f.n}</span> <span class="small">${esc(g.f.t)}</span></p>${g.l.map(([p,z])=>`<p class="d3J"><b>${esc(nome(p))}</b><span class="small muted">${POSN[z.pos]}, no lugar de ${esc(nome(z.p))}</span></p>`).join("")}${ja?'<p class="small muted">Esse já está valendo. Outro igual não soma.</p>':g.l.length>1?'<p class="small muted">Basta um: dois iguais não somam.</p>':""}</div>`}).join(""))}
  function avisoPrep(){const X=M.d3;if(!X)return "";if(X.rp>0&&pior())return `<p class="d3L no">O plano deles encaixa no seu e eles estão rendendo mais. Mude na Tática.</p>`;if(X.p>0)return `<p class="d3L ok">Preparação certa: seu time rende mais até eles reagirem.</p>`;if(X.ok&&X.fim>=M.min-5)return `<p class="d3L">Eles reagiram ao seu plano. Hora de responder na Tática.</p>`;return ""}
  if(V.pre){const _p=V.pre;V.pre=function(){let h=_p.apply(this,arguments);try{if(M&&M.opp&&!S.tut2&&(ptab==="adv"||ptab==="plano")){const c=cardPre(),i=h.lastIndexOf('<div class="dock">'),j=h.indexOf('<div class="card');if(c)h=j>=0?h.slice(0,j)+c+h.slice(j):i>=0?h.slice(0,i)+c+h.slice(i):h+c}}catch(e){try{logE(e)}catch(x){}}return h}}
  if(V.match){const _v=V.match;V.match=function(){let h=_v.apply(this,arguments);try{if(real()&&["p1","ht","p2","red"].includes(M.paused)&&!S.tut2){
    if(tab==="time"){const c=cardFun(),i=h.search(/<div class="card[^"]*"><h3>Substitui/);if(c)h=i>=0?h.slice(0,i)+c+h.slice(i):h}
    if(tab==="aux"){const a=avisoPrep();if(a)h=h.replace(/(<h3>O que o auxiliar está vendo<\/h3>)/,(m)=>m+a)}}}catch(e){try{logE(e)}catch(x){}}return h}}
  try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=
-  `.d3C p{margin:0 0 8px}.d3C p:last-child{margin-bottom:0}.d3C .btn{margin-top:4px}.d3T{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(46,230,196,.16);color:#2EE6C4;font-weight:700;font-size:.875rem;margin-left:4px}
+  `.d3C p{margin:0 0 8px}.d3C p:last-child{margin-bottom:0}.d3C .btn{margin-top:4px}.d3T{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(46,230,196,.16);color:#2EE6C4;font-weight:700;font-size:.875rem;margin-right:4px}.d3G{border-top:1px solid rgba(255,255,255,.1);padding-top:10px;margin-top:10px}.d3C .d3J{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
   .d3p{color:#E9EEF3}.shS .shT b.d3ok,.shS .shT b.d3no{text-transform:none;letter-spacing:0;font-size:inherit;color:#2EE6C4}.shS .shT b.d3no{color:#FF8A7A}.d3L{font-weight:700}.d3L.ok{color:#2EE6C4}.d3L.no{color:#FF8A7A}`;document.head.appendChild(st)}}catch(e){}
 })();
