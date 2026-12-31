@@ -46,9 +46,9 @@ function fxCard(car){const L=car.lastFin;if(!L)return "";const A=car.fxA&&car.fx
 {const _vh=V.hub;V.hub=function(){let h=_vh.apply(this,arguments);try{if(S&&S.car&&htab==="jogo"&&S.car.lastFin){const i=h.indexOf('<div class="card"><h3>Caixa da última rodada</h3>');if(i>=0){const j=h.indexOf('</div></div>',i)+12;h=h.slice(0,i)+fxCard(S.car)+h.slice(j)}}}catch(e){logE(e)}return h}}
 /* resumo do ano no fim da temporada */
 {const _ce=carEnd;carEnd=function(S){const car=S&&S.car,f=car&&Object.assign({},car.fin||{}),B=car&&car.fxB&&car.fxB.y===car.year?Object.assign({},car.fxB):null;const r=_ce.apply(this,arguments);
-  try{if(car&&car.end){car.end.fx={f,b:B};car.fxHist={y:car.year,f}}}catch(e){logE(e)}return r}}
+  try{if(car&&car.end){f.lg=car.end.prize||0;car.end.fx={f,b:B};car.fxHist={y:car.year,f}}}catch(e){logE(e)}return r}}
 {const _vf=V.cfim;V.cfim=function(){const h=_vf.apply(this,arguments),e=S&&S.car&&S.car.end;if(!e||!e.fx||!e.fx.f)return h;const f=e.fx.f;
-  const K=[["tv","TV","#3a6ea5"],["sp","Patrocínio","#2e8b57"],["bi","Bilheteria","#2EE6C4"],["so","Sócios","#c05a2c"],["mk","Loja","#8a5ab5"],["cp","Prêmios de copa","#6d7a3a"]];
+  const K=[["tv","TV","#3a6ea5"],["sp","Patrocínio","#2e8b57"],["bi","Bilheteria","#2EE6C4"],["so","Sócios","#c05a2c"],["mk","Loja","#8a5ab5"],["cp","Prêmios de copa","#6d7a3a"],["lg","Prêmio da liga","#c9a13a"]];
   const tot=K.reduce((a,[k])=>a+Math.max(0,f[k]||0),0);if(!tot)return h;
   const bar=`<div class="fxBar">${K.filter(([k])=>(f[k]||0)>0).map(([k,n,c])=>`<i style="width:${(f[k]/tot*100).toFixed(1)}%;background:${c}" title="${n}"></i>`).join("")}</div>
    <div class="fxLg">${K.filter(([k])=>(f[k]||0)>0).map(([k,n,c])=>`<span><i style="background:${c}"></i>${n} ${money(f[k])}</span>`).join("")}</div>`;

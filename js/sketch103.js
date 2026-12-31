@@ -32,7 +32,7 @@ const NVOFF=["match","draft"];
 function preStakeH(S){const car=S.car,T=S.season;if(!T)return "";const ev=seasonEvent(T,S);if(!ev)return "";const st=standing(T),me=st.findIndex(c=>c.me)+1;
   let opp=null;try{opp=ev.type==="liga"?T.tab[eventOpp(T,ev)]:null}catch(e){}const op=opp?st.indexOf(opp)+1:0,hm=isHome(S,ev),f=fanOf(car),s=car.fxS||0;
   const L=[];if(op){const dp=(opp.pts||0)-(st[me-1].pts||0);L.push(me===1&&dp>=-3?"Ganhar abre vantagem na ponta.":dp>0&&dp<=3?"Vencendo, você passa o "+opp.name+".":op<=4&&me>4?"Jogo contra quem está em cima: dá pra encostar.":me>st.length-4?"Ponto aqui vale muito na briga lá embaixo.":"Três pontos que contam na tabela.")}
-  else L.push(evLabel(ev)+": "+(T.ko&&T.ko[ev.type]?"passar de fase vale "+money(koPrize(car,ev.type,ev.stage))+".":"jogo de copa."));
+  else L.push(evLabel(ev)+": "+(T.ko&&T.ko[ev.type]?PREM.frase(car,T,ev).replace(/^./,c=>c.toLowerCase())+".":"jogo de copa."));
   if(hm===true)L.push("Em casa, com a torcida "+fanTxt(f).toLowerCase()+".");else if(hm===false)L.push("Fora de casa: o empurrão é deles.");
   if(s>=3)L.push("Seu time vem de "+pl(s,"vitória","vitórias")+" seguidas.");else if(s<=-3)L.push("Seu time vem de "+pl(-s,"derrota","derrotas")+": a pressão é grande.");
   const out=squad(S).filter(p=>p.unav>0);if(out.length)L.push("Fora: "+out.map(p=>p.name+" ("+p.why+")").join(", ")+".");

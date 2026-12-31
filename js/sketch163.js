@@ -20,12 +20,12 @@ function shareImg(lines,title,sub,big,name){if(typeof document==="undefined"||!d
   const ff='"Space Grotesk",system-ui,sans-serif';x.textAlign="center";x.fillStyle="#8E9AA7";x.font="600 44px "+ff;x.fillText(sub,W/2,200);
   x.fillStyle="#E9EEF3";x.font="900 76px "+ff;wrapT(x,title,W/2,400,W-200,86);
   x.fillStyle="#2EE6C4";x.font="900 260px "+ff;x.fillText(big,W/2,780);
-  x.textAlign="left";let y=930;lines.forEach(([k,v])=>{x.fillStyle="#8E9AA7";x.font="500 44px "+ff;x.fillText(k,120,y);x.fillStyle="#E9EEF3";x.font="800 52px "+ff;wrapT(x,v,120,y+64,W-240,60,"left");y+=170});
+  x.textAlign="left";let y=930;lines.forEach(([k,v])=>{x.fillStyle="#8E9AA7";x.font="500 44px "+ff;x.fillText(k,120,y);x.fillStyle="#E9EEF3";x.font="800 52px "+ff;y+=170+60*wrapT(x,v,120,y+64,W-240,60,"left")});
   x.textAlign="center";x.fillStyle="#6F8175";x.font="600 40px "+ff;x.fillText("Elástico FC",W/2,H-120);
   c.toBlob(b=>{if(!b)return;const file=typeof File!=="undefined"?new File([b],name+".png",{type:"image/png"}):null;
     try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:title}).catch(()=>{});return}}catch(e){}
     const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)},"image/png")}
-function wrapT(x,t,cx,y,maxW,lh,al){const w=String(t).split(" ");let l="",yy=y;w.forEach(p=>{const tt=l?l+" "+p:p;if(x.measureText(tt).width>maxW&&l){x.fillText(l,cx,yy);l=p;yy+=lh}else l=tt});if(l)x.fillText(l,cx,yy)}
+function wrapT(x,t,cx,y,maxW,lh,al){const w=String(t).split(" ");let l="",yy=y;w.forEach(p=>{const tt=l?l+" "+p:p;if(x.measureText(tt).width>maxW&&l){x.fillText(l,cx,yy);l=p;yy+=lh}else l=tt});if(l)x.fillText(l,cx,yy);return Math.round((yy-y)/lh)}
 function shareRetro(S){const R=retroData(S);if(!R)return;const L=[["Campanha",`${R.w} vitórias, ${R.d} empates, ${R.l} derrotas · ${R.gf} gols`]];if(R.art)L.push(["Artilheiro",`${R.art.n}, ${R.art.g} gols`]);if(R.big)L.push(["Maior vitória",`${R.big.gf} x ${R.big.ga} no ${R.big.op}`]);if(R.best)L.push(["Melhor nota",`${R.best.n}, ${String(Math.round(R.best.m*10)/10).replace(".",",")}`]);
   shareImg(L,R.club,`Temporada · ano ${R.year} · ${R.div}`,`${R.pos}º`,"temporada-ano-"+R.year)}
 function shareMatch(){if(!M||!S)return;const me=meuNome(S),gs=(M.goals||[]).filter(g=>g.us).map(g=>`${g.name} ${g.min}'`);const L=[["Contra",M.opp.name]];if(gs.length)L.push(["Gols",gs.join(", ")]);if(M.label)L.push(["Jogo",M.label]);
