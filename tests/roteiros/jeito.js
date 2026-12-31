@@ -16,7 +16,7 @@ module.exports = Bot => {
   for (let i = 0; i < 40 && !(b.scr() === "hub" && (b.has("prep"))); i++) { if (b.has("wkSkip")) b.tap("wkSkip"); else if (b.scr() === "sumula") b.tap("cont"); else if (!L.step(b)) break; }
   const r = b.ev(`(()=>{const R={err:[]},E=m=>R.err.push(m);const at=o=>{for(let i=0;i<5&&!M;i++);};
    /* telas e escolha */
-   prepJogo();scr="pre";ptab="adv";J343.set(0);let h=V.pre();if(!/Simular a partida/.test(h)||!/Mudar as ordens/.test(h))E("pré-jogo sem simular");if(/undefined|NaN/.test(h.replace(/<svg[\\s\\S]*?<\\/svg>/g,"").replace(/<h2>undefined/,"")))E("texto quebrado");
+   prepJogo();scr="pre";ptab="adv";J343.set(0);let h=V.pre();if(!/Simular a partida/.test(h)||(h.match(/Ver as ordens/g)||[]).length!==1||/Jeito de jogar<\\/h3>/.test(h))E("pré-jogo sem simular");if(/undefined|NaN/.test(h.replace(/<svg[\\s\\S]*?<\\/svg>/g,"").replace(/<h2>undefined/,"")))E("texto quebrado");
    J343.set(1);if(J343.jeito()!==1||M205.tqMode()!==0)E("Técnico ligou os lances");h=V.pre();if(!/data-act="kick"/.test(h)||/Simular a partida/.test(h))E("Técnico sem começar");
    J343.set(2);if(J343.jeito()!==2||!M205.tqMode())E("craque sem lances");
    h=V.j3ord();if(!/Ordens pro auxiliar/.test(h)||!/j3OrdSave/.test(h)||!/j3gr/.test(h))E("tela de ordens");

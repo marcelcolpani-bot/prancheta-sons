@@ -1,7 +1,7 @@
 /* 343 (30/dez, Marcel): TRÊS JEITOS DE JOGAR na Carreira offline.
    0 Simular: um toque e o auxiliar joga com o seu plano e as suas ordens (as mesmas do online). Rende bem menos (SIM).
    1 Técnico: a partida como sempre, com paradas, gritos, trocas e plano. Lances, faltas e pênaltis saem sozinhos.
-   2 Técnico e craque: o de cima e você ainda bate os lances, as faltas e os pênaltis com o dedo.
+   2 Técnico + chutes: o de cima e você ainda bate os lances, as faltas e os pênaltis com o dedo.
    1 e 2 são a opção "Lances no jogo" de antes (tqMode 0 / 1 ou 2). Online, tutorial, Copa e Temporada não mudam. */
 var J343={};
 (function(){
@@ -35,13 +35,13 @@ var J343={};
  /* chamado no meio: resolveu, a simulação continua */
  {const _l=loop;loop=function(){if(M&&M.j3&&!M.done&&!M.paused){clearTimeout(timer);segue();return}return _l.apply(this,arguments)}}
  /* ---------- telas ---------- */
- const N=[["Simular","O auxiliar joga com o seu plano e as suas ordens. Mais rápido, mas o time rende bem menos sem você."],["Técnico","Você acompanha, grita, troca e muda o plano. Lances e pênaltis saem sozinhos."],["Técnico e craque","Tudo do Técnico, e você bate os lances, as faltas e os pênaltis."]];
- const barra=()=>{const j=jeito();return `<div class="j3B" role="group" aria-label="Jeito de jogar">${N.map((x,i)=>`<button data-act="j3Set" data-v="${i}" class="${i===j?"on":""}" aria-pressed="${i===j}">${x[0]}</button>`).join("")}</div>`};
- const cartao=()=>{const j=jeito(),t=M205.tqMode();return `<div class="card j3C"><h3>Jeito de jogar</h3><p class="small" style="margin:0">${N[j][1]}</p>${j===0?`<p class="small" style="margin:8px 0 0"><b>Suas ordens:</b> ${esc(J343.txt())}</p><button class="btn alt" data-act="j3Ord" style="margin-top:10px">Mudar as ordens</button>`:j===2?`<div class="row" style="gap:6px;margin-top:8px"><button class="chip" data-act="tqMode" data-v="2" aria-pressed="${t===2}">Em todo jogo</button><button class="chip" data-act="tqMode" data-v="1" aria-pressed="${t===1}">Lances só em jogo grande</button></div>`:""}</div>`};
+ /* 344 (Silvinho): a escolha mora num lugar só, em cima do botão de começar. Cada frase se explica sozinha. */
+ const N=[["Simular","O auxiliar joga por você, seguindo as suas ordens. É mais rápido, mas o time rende menos."],["Técnico","Você assiste e comanda: grito, troca e plano. Os chutes saem sozinhos."],["Técnico + chutes","Você comanda e ainda chuta com o dedo: lances, faltas e pênaltis."]];
+ const barra=()=>{const j=jeito(),t=M205.tqMode();return `<div class="j3B" role="group" aria-label="Jeito de jogar">${N.map((x,i)=>`<button data-act="j3Set" data-v="${i}" class="${i===j?"on":""}" aria-pressed="${i===j}">${x[0]}</button>`).join("")}</div><div class="j3T"><p>${N[j][1]}</p>${j===0?`<button data-act="j3Ord">Ver as ordens</button>`:j===2?`<button data-act="tqMode" data-v="${t===2?1:2}" aria-label="Lances com o dedo: ${t===2?"em todo jogo":"só em jogo grande"}. Tocar para trocar.">Lances: ${t===2?"todo jogo":"jogo grande"}</button>`:""}</div>`};
  if(V.pre){const _p=V.pre;V.pre=function(){let h=_p.apply(this,arguments);try{if(!off()||!M||!M.opp)return h;const j=jeito();
    h=h.replace(/<div style="margin-top:8px"><div class="row tqSet"[\s\S]*?<\/div><\/div>/,"");
    const i=h.lastIndexOf('<div class="dock">');if(i<0)return h;let d=h.slice(i),a=h.slice(0,i);d=d.replace('<div class="dock">','<div class="dock j3D">'+barra());if(j===0)d=d.replace(/data-act="kick"([^>]*)>[^<]*</,'data-act="j3Go"$1>Simular a partida<');
-   if(ptab==="adv"){const k=a.indexOf('<div class="card');a=k>=0?a.slice(0,k)+cartao()+a.slice(k):a+cartao()}return a+d}catch(e){logE(e)}return h}}
+   return a+d}catch(e){logE(e)}return h}}
  if(V.hub){const _h=V.hub;V.hub=function(){let h=_h.apply(this,arguments);try{if(off()&&jeito()===0)h=h.replace(/<div class="dock">\s*<button class="btn"([^>]*)data-act="prep"([^>]*)>[^<]*<\/button>\s*<\/div>/,'<div class="dock j3H"><button class="btn alt" data-act="prep">Preparar</button><button class="btn" data-act="j3Sim">Simular o jogo</button></div>')}catch(e){logE(e)}return h}}
  if(V.sumula){const _s=V.sumula;V.sumula=function(){let h=_s.apply(this,arguments);try{if(M&&M.j3){const c=`<p class="small j3S" style="margin:8px 2px"><b>Partida simulada pelo auxiliar.</b> Com você no banco o time rende mais.</p>`,k=h.indexOf('<div class="card');h=k>=0?h.slice(0,k)+c+h.slice(k):h+c}}catch(e){logE(e)}return h}}
  V.j3ord=function(){const o=ordOf(S.car);let h=V.olord();
@@ -55,6 +55,6 @@ var J343={};
    return _c.apply(this,arguments)}}
  try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=`
  .j3B{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:4px;background:#19222D;border-radius:12px;padding:4px;margin:0 0 8px}.j3B button{min-height:44px;border:0;border-radius:9px;background:transparent;color:#B4C0CB;font:inherit;font-size:.9rem;padding:4px 6px;line-height:1.15}.j3B button.on{background:#2C3845;color:#E9EEF3;font-weight:700;box-shadow:inset 0 0 0 1.5px #2EE6C4}
- .dock.j3H{display:grid!important;grid-template-columns:1fr 1.6fr;gap:8px}.dock.j3H .btn{margin:0!important;width:100%}#app:has(.j3D){padding-bottom:190px}
+ .dock.j3H{display:grid!important;grid-template-columns:1fr 1.6fr;gap:8px}.dock.j3H .btn{margin:0!important;width:100%}#app:has(.j3D){padding-bottom:240px}.j3T{display:flex;align-items:center;gap:10px;margin:0 2px 8px;min-height:44px}.j3T p{flex:1;margin:0;font-size:14px;line-height:1.3;color:#C9D3DC;text-align:left}.j3T button{flex:0 0 auto;max-width:38%;min-height:44px;padding:4px 10px;border:1px solid #2C3845;border-radius:10px;background:#19222D;color:#2EE6C4;font:inherit;font-size:13px;line-height:1.2}
  `;document.head.appendChild(st)}}catch(e){}
 })();
