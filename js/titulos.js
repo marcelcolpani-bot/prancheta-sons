@@ -106,7 +106,7 @@ var TIT={on:false};
    <canvas class="ttPp"></canvas>
    <div class="ttCt"><p class="ttSu">${L1}</p>${letras(x.acesso?"ACESSO":"CAMPEAO")}<p class="ttNo">${x.acesso?"Vaga na "+e0(x.n)+" garantida":e0(x.n)}</p>${quando?`<p class="ttQd">${quando}</p>`:""}</div>
    <div class="ttTa"><i class="ttHa"></i><div class="ttSl">${x.acesso?`<div class="ttBr">${brasao(clube)}</div>`:`<img src="${TIT.src(x.k)}" alt=""><canvas width="380" height="380"></canvas>`}</div></div>
-   <div class="ttPe">${inf.length?`<p class="ttIn">${inf.join("<br>")}</p>`:""}${typeof PREM!=="undefined"?PREM.selo(PREM.de(x)):""}<button type="button" class="btn">${x.acesso?"Comemorar":"Guardar a taça"}</button></div>`;
+   <div class="ttPe">${inf.length?`<p class="ttIn">${inf.join("<br>")}</p>`:""}${typeof PREM!=="undefined"?PREM.festa(x):""}<button type="button" class="btn">${x.acesso?"Comemorar":"Guardar a taça"}</button></div>`;
   if(placar){const sb=document.querySelector("#app .sb, #app .sb2");if(sb){const c=sb.cloneNode(true);c.querySelectorAll(".tl,.tline,[class*=prog],[class*=bar]").forEach(z=>z.remove());el.querySelector(".ttSb").appendChild(c)}else el.querySelector(".ttSb").innerHTML=`<b>${M.gf} x ${M.ga}</b>`}
   document.body.appendChild(el);const ov=document.documentElement.style.overflow;document.documentElement.style.overflow="hidden";
   let vivo=true,pronto=par,t0=0;const im=el.querySelector(".ttSl img"),cv=el.querySelector(".ttSl canvas");
