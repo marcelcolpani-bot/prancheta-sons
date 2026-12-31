@@ -23,7 +23,7 @@ function playFx(q,done){
 }
 function pkStart(){pk={P:pensInit(S,M),phase:"pick",cur:null};go("pens")}
 /* sketch 65: medidor de força dos pênaltis (vai e volta em PKPER ms); o valor sai do relógio, não do desenho */
-let PKAUTO=false;const PKPER=1500;
+let PKAUTO=false;const PKPER=1100;/* 345: igual ao pênalti do jogo (PER, sketch230) */
 const pkVal=()=>{const t=((Date.now()-(pk.t0||0))%(2*PKPER))/PKPER;return (t<1?t:2-t)*100};
 function pkTick(){if(!pk||pk.phase!=="aim")return;const n=document.getElementById("pkNeedle");if(n)n.style.left=pkVal().toFixed(1)+"%";if(typeof requestAnimationFrame==="function")requestAnimationFrame(pkTick)}
 function pkRun(){clearTimeout(timer);const P=pk.P;if(P.done){pk.phase="done";pk.cur=null;render();return}

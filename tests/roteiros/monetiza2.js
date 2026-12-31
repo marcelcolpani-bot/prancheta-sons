@@ -16,7 +16,7 @@ module.exports = Bot => {
   b.ev("(()=>{const x=S.car.ren[0];window.__r0=x.raise})()"); b.ev("clubAct('renDisc','',{dataset:{id:String(S.car.ren[0].id)}})");
   if (!(b.ev("S.car.ren[0].raise") < b.ev("window.__r0"))) b.fail("renovação", "desconto não aplicou");
   // pênalti: simula P com a cobrança que elimina
-  const pr = b.ev("(()=>{M={label:'Copa Nacional, Final',opp:{name:'X'}};const P={kicks:[],nu:4,su:3,nt:4,st:4,done:false,win:null,gkT:70,gkU:70,opp:squad(S).slice(0,5),order:act(S).map(z=>z.p.id)};pk={P,phase:'aim',cur:{us:true,name:'A',ph:'aim'},t0:Date.now()-PKPER*0.5};const o=Math.random;Math.random=()=>0.999;try{clubAct('pkZone','1',{dataset:{}});clubAct('pkKick','',{dataset:{}})}finally{Math.random=o}return {ph:pk.phase,rt:!!P.rt}})()");
+  const pr = b.ev("(()=>{M={label:'Copa Nacional, Final',opp:{name:'X'}};const P={kicks:[],nu:4,su:3,nt:4,st:4,done:false,win:null,gkT:70,gkU:70,opp:squad(S).slice(0,5),order:act(S).map(z=>z.p.id)};pk={P,phase:'aim',cur:{us:true,name:'A',ph:'aim'},t0:Date.now()-PKPER*0.5};const o=Math.random;Math.random=()=>0.999;try{clubAct('pkZone','1',{dataset:{}});}finally{Math.random=o}return {ph:pk.phase,rt:!!P.rt}})()");
   if (pr.ph !== "retry" || !pr.rt) b.fail("pênalti", "não ofereceu bater de novo: " + JSON.stringify(pr));
   b.ev("clubAct('pkRetry','',{dataset:{}})"); const pr2 = b.ev("({ph:pk.phase,nu:pk.P.nu,done:pk.P.done})");
   if (pr2.ph !== "aim" || pr2.nu !== 4 || pr2.done) b.fail("pênalti", "não voltou pra cobrança: " + JSON.stringify(pr2));
