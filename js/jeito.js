@@ -55,6 +55,13 @@ var J343={};
    return _c.apply(this,arguments)}}
  try{if(typeof document!=="undefined"&&document.head&&document.createElement){const st=document.createElement("style");st.textContent=`
  .j3B{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:4px;background:#19222D;border-radius:12px;padding:4px;margin:0 0 8px}.j3B button{min-height:44px;border:0;border-radius:9px;background:transparent;color:#B4C0CB;font:inherit;font-size:.9rem;padding:4px 6px;line-height:1.15}.j3B button.on{background:#2C3845;color:#E9EEF3;font-weight:700;box-shadow:inset 0 0 0 1.5px #2EE6C4}
- .dock.j3H{display:grid!important;grid-template-columns:1fr 1.6fr;gap:8px}.dock.j3H .btn{margin:0!important;width:100%}#app:has(.j3D){padding-bottom:240px}.j3T{display:flex;align-items:center;gap:10px;margin:0 2px 8px;min-height:44px}.j3T p{flex:1;margin:0;font-size:14px;line-height:1.3;color:#C9D3DC;text-align:left}.j3T button{flex:0 0 auto;max-width:38%;min-height:44px;padding:4px 10px;border:1px solid #2C3845;border-radius:10px;background:#19222D;color:#2EE6C4;font:inherit;font-size:13px;line-height:1.2}
+ .dock.j3H{display:grid!important;grid-template-columns:1fr 1.6fr;gap:8px}.dock.j3H .btn{margin:0!important;width:100%}.j3T{display:flex;align-items:center;gap:10px;margin:0 2px 8px;min-height:44px}.j3T p{flex:1;margin:0;font-size:14px;line-height:1.3;color:#C9D3DC;text-align:left}.j3T button{flex:0 0 auto;max-width:38%;min-height:44px;padding:4px 10px;border:1px solid #2C3845;border-radius:10px;background:#19222D;color:#2EE6C4;font:inherit;font-size:13px;line-height:1.2}
+ /* 347 (Silvinho): rodapé do pré-jogo baixo e encostado na borda. Aqui não tem o menu de baixo, então sai o vão de 68px que o .dock guarda pra ele; o toque passa um pouco do desenho.
+    calc() de propósito: é a exceção pedida ao mínimo de 14px do clareza.js */
+ body.nv #app:has(.j3D),#app:has(.j3D){padding-bottom:0;margin-bottom:calc(-1*env(safe-area-inset-bottom,0px))}
+ body.nv .dock.j3D,.dock.j3D{bottom:0;margin-top:8px;padding:12px 14px calc(max(env(safe-area-inset-bottom,0px),4px) + 4px)}
+ .j3D .j3B{padding:3px;gap:3px;margin:0 0 4px;border-radius:10px}.j3D .j3B button{position:relative;min-height:34px;padding:2px 4px;font-size:.84rem;border-radius:8px;white-space:nowrap}.j3D .j3B button::after{content:"";position:absolute;inset:-9px 0 -3px}
+ .j3D .j3T{gap:8px;margin:0 2px 5px;min-height:32px}#app .j3D .j3T p{font-size:calc(12.5px)!important;line-height:1.25;letter-spacing:-.01em}#app .j3D .j3T button{position:relative;max-width:none;min-height:32px;padding:2px 7px;border-radius:9px;font-size:calc(12.5px)!important;white-space:nowrap}.j3D .j3T button::after{content:"";position:absolute;inset:-4px 0 -4px}
+ #app .dock.j3D .btn{min-height:46px;padding-top:6px;padding-bottom:6px;font-size:1.06rem;margin:0}
  `;document.head.appendChild(st)}}catch(e){}
 })();
