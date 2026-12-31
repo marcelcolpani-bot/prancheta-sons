@@ -72,7 +72,7 @@
  if(typeof tmCardH==="function"){const _tc=tmCardH;tmCardH=function(Sx,name){let h=_tc.apply(this,arguments);
   try{const car=Sx.car,t=typeof coachInfo==="function"?coachInfo(car,name):null;if(t&&h){const st=styOf(t),prev=t.h.filter(x=>x.c!==name&&x.c!=="(sem clube)").map(x=>x.c),tt=(t.tit||[]).length+(t.cup||[]).length;
    const p=`<p class="small" style="margin:6px 0 0">Técnico: <b>${esc(t.n)}</b>, ${st?st[0]:""} · reputação ${t.rep}${tt?" · "+tt+" título"+(tt>1?"s":""):""}${prev.length?" · passou por "+esc(prev.slice(-2).join(", ")):""}</p>`;
-   const k=h.lastIndexOf("</div>");h=k>=0?h.slice(0,k)+p+h.slice(k):h+p}}catch(e){}
+   h=h.replace(/<p class="small muted"[^>]*>Técnico: [^<]*<\/p>/,"");const k=h.lastIndexOf("</div>");h=k>=0?h.slice(0,k)+p+h.slice(k):h+p}}catch(e){}
   return h}}
 })();
 

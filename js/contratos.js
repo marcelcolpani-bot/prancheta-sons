@@ -5,7 +5,7 @@
  const lista=S=>squad(S).filter(p=>p.ct!=null&&p.ct<=1&&!p.lin).sort((a,b)=>b.ovr-a.ovr),on=S=>!!(S.car&&S.car.ol);
  const pode=S=>lista(S).filter(p=>!p.sad&&renEOk(S,p)),dif=(S,L)=>L.reduce((a,p)=>a+wage(p)*renRaise(renEAsk(S,p)),0);
  V.contr=function(){const car=S.car,L=lista(S),P=pode(S),d=dif(S,P);
-  return `<div class="top"><h2>Contratos</h2><button class="chip" data-act="ctVolta">Voltar</button></div>
+  return `<div class="top"><h2>Contratos</h2><button class="back" data-act="ctVolta">Voltar</button></div>
   <div class="card" style="margin-top:0"><div class="mkT"><div><small>Folha de salários por ano</small><b>${money(payroll(S))}</b></div><div><small>Caixa</small><b class="${car.cash<0?"neg":""}">${car.cash<0?"-":""}${money(Math.abs(car.cash))}</b></div></div>
   <p class="small" style="margin:10px 0 0">${!L.length?"Nenhum contrato acaba no fim "+(on(S)?"da temporada":"do ano")+". Tudo resolvido.":on(S)?"No online, a conversa de renovação acontece no fechamento da temporada, no dia 28. Estes são os jogadores que vão sentar com você:":"Renovar agora sai mais barato do que esperar a virada do ano. Quem ficar sem acordo decide no fim do ano."}</p>${fmsg?`<p class="small planst">${esc(fmsg)}</p>`:""}
   ${P.length>1?`<button class="btn alt" data-act="ctTodos" style="margin-top:10px">Renovar os ${P.length}: folha ${d<0?"cai":"sobe"} ${money(Math.abs(d))} por ano</button>`:""}</div>

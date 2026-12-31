@@ -5,7 +5,7 @@
 function sugPlans(S,M){const O=M&&M.opp;if(!O||!O.plan||!COUNTER[O.plan])return [];const mine=planOf(S.ins,S,true);if(mine&&COUNTER[O.plan].includes(mine))return [];
   return COUNTER[O.plan].filter(k=>PLANS[k])}
 {const _m=V.match;V.match=function(){const h=_m.apply(this,arguments);try{if(!M||!M.paused||M.tick<3||S.mode==="duel"&&!S.olM)return h;const L=sugPlans(S,M);if(!L.length)return h;
-  const bt=`<div class="card aux sugP"><p class="small" style="margin:0 0 8px">O auxiliar sugere trocar o plano:</p><div class="row" style="gap:6px;flex-wrap:wrap">${L.map(k=>`<button class="chip" data-act="plan" data-v="${k}">Trocar pra ${PLANS[k][0].toLowerCase()}</button>`).join("")}</div><p class="muted small" style="margin:8px 0 0">Vale só neste jogo. O plano do time fica no hub.</p></div>`;
+  const bt=`<div class="card aux sugP"><p class="small" style="margin:0 0 8px">O auxiliar sugere trocar o plano:</p><div class="row" style="gap:6px;flex-wrap:wrap">${L.map(k=>`<button class="chip" data-act="plan" data-v="${k}">Trocar pra ${PLANS[k][0].toLowerCase()}</button>`).join("")}</div><p class="muted small" style="margin:8px 0 0">Vale só neste jogo. O plano do time continua o mesmo em Time, Tática.</p></div>`;
   const k=h.indexOf('<div class="card aux">');return k>=0?h.slice(0,k)+bt+h.slice(k):h.replace(/(<div class="dock">)/,bt+"$1")}catch(e){return h}}}
 
 /* ---- 13. dicas do tutorial fora da partida: as de pré-jogo, parada e súmula aparecem no hub ---- */

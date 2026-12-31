@@ -20,7 +20,7 @@ function v2Seg(root){if(!S||!S.car||scr!=="hub")return;const D=V2DEF[htab];if(!D
   const sub=root.querySelector(".nvSub");const first=used.flat().sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1)[0];
   if(sub)sub.after(bar);else if(first)first.before(bar)}
 function v2Help(root){if(scr!=="hub")return;root.querySelectorAll(".card p.small,.card p.muted").forEach(p=>{if(p.dataset.v2h||p.closest(".v2Dec,.v2Hero,.nvNd,.mk2W,.v2Tip"))return;const t=p.textContent.trim();
-  if(t.length<150||!p.classList.contains("muted")&&!/^(Toque|Toda|Preset|O que você|Só os|Até|Cada|Com mais|Titular de rival)/.test(t))return;p.dataset.v2h=1;
+  if(t.length<150||!p.classList.contains("muted")&&!/^(Toque|Toda|Plano pronto|O que você|Só os|Até|Cada|Com mais|Titular de rival)/.test(t))return;p.dataset.v2h=1;
   const b=document.createElement("button");b.type="button";b.className="v2HelpB";b.textContent="Como funciona";b.addEventListener("click",()=>{p.classList.toggle("v2Off");b.textContent=p.classList.contains("v2Off")?"Como funciona":"Fechar"});
   p.classList.add("v2Off");p.before(b)})}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(typeof document!=="undefined"){const root=document.getElementById("app");if(root&&root.querySelector&&root.children&&S&&S.car&&scr==="hub"){

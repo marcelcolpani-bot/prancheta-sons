@@ -4,7 +4,7 @@
    - Botão desabilitado fica neutro (não amarelo apagado).
    - Abas com ícone (pré-jogo, partida) iguais às outras abas.
    - Textos longos de explicação viram "Como funciona" em qualquer tela, não só no Início.
-   - Parágrafo repetido some (o "Preset é um atalho" aparecia duas vezes na Copa).
+   - Parágrafo repetido some (o "Plano pronto é um atalho" aparecia duas vezes na Copa).
    - Começo da carreira: países numa faixa que desliza, só a escolhida mostra a descrição.
    - "Precisa de você": pendências da mesma aba viram um item só.
    - Filtros das Conquistas legíveis. */

@@ -75,7 +75,7 @@ var M205={};
  function advice(S,O){try{const us=prof(S),po=prof(O),P=[["a velocidade no ataque",us.atkVEL-po.zagVEL],["a bola aérea no ataque",us.atkAER-po.zagAER],["o meio-campo",us.MID-po.MID],["a saída de bola",us.build-po.fisAll]],N=[["a velocidade deles no ataque",po.atkVEL-us.zagVEL],["o jogo aéreo deles",po.atkAER-us.zagAER]];
    P.sort((a,b)=>b[1]-a[1]);N.sort((a,b)=>b[1]-a[1]);const s1=P[0][1]>2?"Explore "+P[0][0]+": é onde a gente é mais forte.":"Não tem um ponto onde a gente seja muito melhor; paciência pra criar.";
    const s2=N[0][1]>2?" Cuidado com "+N[0][0]+".":" Atrás, dá pra jogar tranquilo.";
-   let s3="";try{if(typeof embTxt==="function"&&embTxt(O)){const t=embTxt(O).replace(/\.$/,"");s3=" Momento deles: "+t.charAt(0).toLowerCase()+t.slice(1)+"."}}catch(e){}
+   let s3="";try{if(typeof embTxt==="function"&&embTxt(O)){const t=embTxt(O).replace(/\.$/,"").replace(/^Momento normal: /,"");s3=" Momento deles: "+t.charAt(0).toLowerCase()+t.slice(1)+"."}}catch(e){}
    try{const ci=S.car&&typeof coachInfo==="function"?coachInfo(S.car,O.name):null,st=ci&&typeof window!=="undefined"&&typeof window.coachSty==="function"?window.coachSty(ci):null;
     if(ci&&ci.n&&st){const tip={ofensivo:"vai deixar espaço atrás: contra-ataque rende",equilibrado:"não dá brecha fácil: paciência",retranqueiro:"vai se fechar: bola parada e chute de fora ajudam","contra-ataque":"vai esperar você subir: cuidado com a perda de bola no meio"}[st[0]]||"";s3+=" O técnico deles, "+ci.n+", é "+st[0]+" ("+st[1]+")"+(tip?": "+tip:"")+"."}}catch(e){}
    return s1+s2+s3}catch(e){return ""}}

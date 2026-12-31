@@ -432,7 +432,7 @@ function pensKick(S,P,aim){
   else if(P.nu<=5&&P.nt<=5){if(P.su>P.st+(5-P.nt)){P.done=true;P.win=true}else if(P.st>P.su+(5-P.nu)){P.done=true;P.win=false}}
   return r}
 function pensEnd(S,M,P){M.pens=P.su+" a "+P.st;M.win=P.win;M.pensPending=false;verdict(S,M);
-  M.main=(P.win?"Classificação":"Eliminação")+" nos pênaltis, "+M.pens+". No jogo, você criou chances para "+f1(M.xgf)+" gol e eles para "+f1(M.xga)+"."}
+  M.main=(P.win?"Classificação":"Eliminação")+" nos pênaltis, "+M.pens+". No jogo, você criou chances para "+f1(M.xgf)+(M.xgf>=1.95?" gols":" gol")+" e eles para "+f1(M.xga)+"."}
 function talk(S,M,kind){
   const d=M.gf-M.ga;M.talk=kind;let good=0,bad=0;
   act(S).forEach(s=>{const p=s.p;let v=0;
@@ -535,11 +535,11 @@ function verdict(S,M){
   const top=ps[ps.length-1];
   M.extra=[["Técnica","No apito inicial: sua defesa "+rd(a.DEF)+" contra ataque "+rd(o.ATK)+", meio "+rd(a.MID)+" contra "+rd(o.MID)+", ataque "+rd(a.ATK)+" contra defesa "+rd(o.DEF)+". Entrosamento rendeu +"+f1(S.ent)+"%."],
     ["Individual","Abaixo: "+ps.slice(0,2).map(s=>s.p.name+" "+f1(s.p.nota)+" ("+why(s)+")").join(", ")+". Melhor em campo: "+top.p.name+" "+f1(top.p.nota)+"."],
-    ["Sorte","Você criou chances para "+f1(M.xgf)+" gol e fez "+M.gf+". Eles criaram para "+f1(M.xga)+" e fizeram "+M.ga+". "+(luck>0.9?"O placar foi cruel com você.":luck<-0.9?"O placar foi generoso com você.":"O placar bate com o que foi o jogo.")]];
+    ["Sorte","Você criou chances para "+f1(M.xgf)+(M.xgf>=1.95?" gols":" gol")+" e fez "+M.gf+". Eles criaram para "+f1(M.xga)+" e fizeram "+M.ga+". "+(luck>0.9?"O placar foi cruel com você.":luck<-0.9?"O placar foi generoso com você.":"O placar bate com o que foi o jogo.")]];
   {const mine=planOf(S.ins,S,true),nm=k=>PLANS[k][0].toLowerCase(),adjT=mine&&planDist(S.ins,S,true,mine)>1e-9?" com ajustes seus":"";
-   M.extra.unshift(["Encaixe dos planos",mine?(COUNTER[O.plan].includes(mine)?"Você terminou no "+nm(mine)+adjT+", que é o melhor encaixe contra o "+nm(O.plan)+" deles.":COUNTER[mine].includes(O.plan)?"Você terminou no "+nm(mine)+adjT+", que é o pior encaixe contra o "+nm(O.plan)+" deles. Rendia mais "+COUNTER[O.plan].map(nm).join(" ou ")+".":"Seu "+nm(mine)+" contra o "+nm(O.plan)+" deles é um encaixe neutro. Rendia mais "+COUNTER[O.plan].map(nm).join(" ou ")+"."):"Você jogou com ajuste próprio contra o "+nm(O.plan)+" deles. Os planos que mais rendem contra isso são "+COUNTER[O.plan].map(nm).join(" ou ")+"."])}
+   M.extra.unshift(["Encaixe dos planos",mine?(COUNTER[O.plan].includes(mine)?"Você terminou com "+nm(mine)+adjT+", o melhor encaixe contra o plano deles ("+nm(O.plan)+").":COUNTER[mine].includes(O.plan)?"Você terminou com "+nm(mine)+adjT+", o pior encaixe contra o plano deles ("+nm(O.plan)+"). Rendia mais "+COUNTER[O.plan].map(nm).join(" ou ")+".":PLANS[mine][0]+" contra "+nm(O.plan)+" é um encaixe neutro. Rendia mais "+COUNTER[O.plan].map(nm).join(" ou ")+"."):"Você jogou com ajuste próprio contra o plano deles ("+nm(O.plan)+"). Os planos que mais rendem contra isso são "+COUNTER[O.plan].map(nm).join(" ou ")+"."])}
   if(M.talkNote)M.extra.push(["Vestiário",M.talkNote]);if(S.car&&S.trn)M.extra.push(["Treino da semana",S.trn]);
-  if(M.win===null){M.main="Empate. Você criou chances para "+f1(M.xgf)+" gol e eles para "+f1(M.xga)+". "+(M.xgf-M.xga>0.7?"Pelo que criou, dava para ter vencido.":M.xga-M.xgf>0.7?"Pelo que eles criaram, o ponto saiu no lucro.":"Resultado justo pelo que foi o jogo.")}
+  if(M.win===null){M.main="Empate. Você criou chances para "+f1(M.xgf)+(M.xgf>=1.95?" gols":" gol")+" e eles para "+f1(M.xga)+". "+(M.xgf-M.xga>0.7?"Pelo que criou, dava para ter vencido.":M.xga-M.xgf>0.7?"Pelo que eles criaram, o ponto saiu no lucro.":"Resultado justo pelo que foi o jogo.")}
   else if(M.win){const r=topRoute(S.st,"g");M.main=S.st[r].g&&S.st[r].g<M.gf&&S.st[r].g<2?"O que decidiu: seus gols vieram de jeitos diferentes: "+golsPor(S.st)+".":S.st[r].g?"O que decidiu: "+pl(S.st[r].g,"gol seu","gols seus")+" em "+(NOPRE.includes(r)?"":"jogada ")+RN[r]+" ("+MUT[r](mu(r,a,o))+").":"Decidido nos pênaltis, com o jogo travado.";}
   else{const r=topRoute(O.st,"g");M.main=O.st[r].g&&O.st[r].g<M.ga&&O.st[r].g<2?"Principal motivo: os gols deles vieram de jeitos diferentes: "+golsPor(O.st)+". "+fixOf(S,r):O.st[r].g?"Principal motivo: "+pl(O.st[r].g,"gol deles","gols deles")+" em "+(NOPRE.includes(r)?"":"jogada ")+RN[r]+" ("+MUT[r](mu(r,o,a))+"). "+fixOf(S,r):"Decidido nos pênaltis. O jogo em si ficou igual.";
     if(luck>1.2)M.main+=" E faltou pontaria: você criou mais do que o placar mostra.";}

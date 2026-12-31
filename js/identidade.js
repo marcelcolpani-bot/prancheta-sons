@@ -93,13 +93,13 @@ var E339={};
  function detalhe(k){if(!RQ[k])return `<p class="small muted">Equilibrado não pede nada especial do elenco: não ajuda nem atrapalha, e o time já sabe de cor.</p>`;const t=time(k),x=troca(k);
   return `<h4>O que ${esc(nm(k))} pede</h4>${t.rq.map(r=>{const w=pal(r.s);return `<div class="i9Q"><span class="i9D ${w[1]}"></span><div><b>${r.n}: ${w[0]}</b><small>${r.ps.length?r.ps.sort((a,b)=>b.v-a.v).slice(0,5).map(q=>nome(q.p)+" "+q.v).join(", ")+" em "+r.A.map(a=>FRM[a]).join(" e "):"ninguém nessa função na formação atual"}${w[1]==="no"?". Sem isso, "+r.f:""}</small></div></div>`}).join("")}
    ${t.form?"":`<p class="small i9W">O ${esc(S.form)} não ajuda esse plano.</p>`}
-   ${x?`<p class="small i9X"><b>Peça que muda isso:</b> ${nome(x.in)} (${esc((tipo(x.in,x.pos)||{}).n||"")}, ${ovrAt(x.in,x.pos)}) no lugar de ${nome(x.out)} (${esc((tipo(x.out,x.pos)||{}).n||"")}, ${ovrAt(x.out,x.pos)}).</p>`:""}`}
+   ${x?`<p class="small i9X"><b>Peça que muda isso:</b> ${nome(x.in)} (${esc((tipo(x.in,x.pos)||{}).n||"")}, ${Math.round(ovrAt(x.in,x.pos))}) no lugar de ${nome(x.out)} (${esc((tipo(x.out,x.pos)||{}).n||"")}, ${Math.round(ovrAt(x.out,x.pos))}).</p>`:""}`}
  function formas(){if(!S.car)return "";const f=S.form,v=kf(f);return `<p class="small"><b>${esc(f)}:</b> ${v>=90?"o time joga de olho fechado.":v>=70?"o time está pegando as posições.":"o time quase não treinou assim. Vai se perder até pegar o jeito."} (${Math.round(v)}%)</p>`}
  function cartao(){const jogo=typeof scr!=="undefined"&&scr==="match";return `<div class="i9 famC"><h3>A cara do seu time</h3><p class="small muted">${jogo?"Mudar agora vale na hora, pro bem e pro mal.":"Nenhum elenco serve pra tudo. Toque num plano pra usar."}</p>${tabela()}${detalhe(plano())}${formas()}</div>`}
  E339.cartao=cartao;
  {const _t=tactic;tactic=function(){let h=_t.apply(this,arguments);try{if(!on()||scr==="setup")return h;
    if(/<div class="famC small">/.test(h))h=h.replace(/<div class="famC small">[\s\S]*?<\/div>/,()=>cartao());else h+=cartao();
-   h=h.replace(/<div class="grid2">(?:<button class="chip" data-act="plan"[^>]*>[^<]*<\/button>)+/,'<div class="grid2">').replace(/<div class="lb">Presets de plano de jogo<\/div><p class="muted small"[^>]*>[^<]*<\/p>/,"");
+   h=h.replace(/<div class="grid2">(?:<button class="chip" data-act="plan"[^>]*>[^<]*<\/button>)+/,'<div class="grid2">').replace(/<div class="lb">Planos prontos<\/div><p class="muted small"[^>]*>[^<]*<\/p>/,"");
    if(S.car)h=h.replace(/(data-act="reform" data-v="([^"]+)" aria-pressed="[^"]+">)([^<]+)<\/button>/g,(m,a,f,t)=>`${a}${t}<small class="i9F ${trT(kf(f))[1]}">${Math.round(kf(f))}%</small></button>`);
    /* a tabela vem logo depois da formação */
    const i=h.indexOf('<div class="i9 famC">'),j=h.indexOf('<div class="grid2">');if(i>0&&j>=0&&j<i){const e=h.lastIndexOf("</div>")+6,c=cartao();h=h.replace(c,"");const jj=h.indexOf('<div class="grid2">');h=h.slice(0,jj)+c+h.slice(jj)}}catch(e){logE(e)}return h}}

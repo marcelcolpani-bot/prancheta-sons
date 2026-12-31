@@ -5,7 +5,7 @@
    - Efeito mais forte e visível: incentivar +3% (perdendo ou empatando), cobrar +4% perdendo, +2% empatando,
      -1% ganhando; acalmar +2% ganhando. Dez minutos depois, o jogo conta o que aconteceu: chances e gols no período. */
 const SHTX={inc:"Mais confiança. Rende mais perdendo ou empatando.",cob:"Acorda o time quando está perdendo. Ganhando, irrita.",calm:"Segura o ritmo quando está ganhando.",up:"Todo mundo pra frente: ataca mais, defende menos.",seg:"Fecha atrás: defende mais, ataca menos."};
-function shBest(){const d=M.gf-M.ga;return d<0?(M.min>=70?"up":"cob"):d===0?"inc":(M.min>=70?"seg":"calm")}
+function shBest(){const d=M.gf-M.ga;const b=d<0?(M.min>=70?"up":"cob"):d===0?"inc":(M.min>=70?"seg":"calm");return !shLock(b)?b:d<0?"cob":"calm"/* 348: nunca indicar grito travado */}
 function shLock(k){const m=(S.ins&&S.ins.ment)||0;if(k==="up"&&m>=1)return "Seu plano já está no máximo de ataque.";if(k==="seg"&&m<=-1)return "Seu plano já está no máximo de defesa.";return ""}
 {const _sd=shoutDo;shoutDo=function(k){if(!M||M.done)return _sd.apply(this,arguments);if(shLock(k))return;const s0=M.sh;const st=M.stats||{};
   const r=_sd.apply(this,arguments);
@@ -13,7 +13,7 @@ function shLock(k){const m=(S.ins&&S.ins.ment)||0;if(k==="up"&&m>=1)return "Seu 
     M.shX={k,u:M.sh.u,shU:st.shU||0,shT:st.shT||0,gf:M.gf,ga:M.ga,m:M.min}}}catch(e){logE(e)}return r}}
 {const _st=stepTick;stepTick=function(X,Mm){const r=_st.apply(this,arguments);try{if(Mm&&Mm.shX&&Mm.tick>=Mm.shX.u&&X===S){const x=Mm.shX,s=Mm.stats||{};Mm.shX=null;
   const nm=(SHK.find(z=>z[0]===x.k)||[0,"Grito"])[1].replace("!","").toLowerCase(),cu=(s.shU||0)-x.shU,ct=(s.shT||0)-x.shT,gu=Mm.gf-x.gf,gt=Mm.ga-x.ga;
-  Mm.log.unshift({m:Mm.min,c:cu>ct||gu>gt?"good":"",t:`Depois do grito (${nm}): ${cu} ${cu===1?"chance":"chances"} nossas x ${ct} deles${gu||gt?`, ${gu} x ${gt} em gols`:""}`});Mm.shLast={nm,cu,ct,gu,gt}}}catch(e){}return r}}
+  Mm.log.unshift({m:Mm.min,c:cu>ct||gu>gt?"good":"",t:`Depois do grito (${nm}): ${cu} ${cu===1?"chance nossa":"chances nossas"} x ${ct} deles${gu||gt?`, ${gu} x ${gt} em gols`:""}`});Mm.shLast={nm,cu,ct,gu,gt}}}catch(e){}return r}}
 shS134=function(){M.shP=M.shP||{};const key=shKey134(),u=M.shP[key],best=shBest();
   const nm=u?(SHK.find(x=>x[0]===u)||[0,""])[1]:"";
   const head=u?`Você gritou: ${esc(nm.toLowerCase().replace("!",""))}. Vale até a próxima parada.`:"Um grito por parada. Vale até a próxima.";

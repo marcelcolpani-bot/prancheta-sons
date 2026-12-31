@@ -82,7 +82,7 @@ $.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.d
   else if(a==="mSel"){mk.sel=mk.sel===+b.dataset.id?null:+b.dataset.id;fmsg="";render();if(mk.sel)toSel()}
   else if(a==="mBuy"||a==="mSellOk"){const buy=a==="mBuy",it=buy?mkList(S,mk.src).find(x=>x.p.id===mk.sel):null,p=buy?it&&it.p:squad(S).find(x=>x.id===mk.sel);if(!p)return;
     const val=buy?it.price:cval(p)*0.7,err=buy?carBuy(S,it.s||mk.src,p.id):carSell(S,p.id);
-    if(err&&buy&&/recusou|também quer/.test(err))save();fmsg=err||(buy?p.name+" chegou por "+money(val)+". Veja no Álbum se ele ficou entre os relacionados.":p.name+" foi vendido por "+money(val)+"."+(S.car.note||""));S.car.note="";if(!err){mk.sel=null;save()}render();window.scrollTo(0,0)}
+    if(err&&buy&&/recusou|também quer/.test(err))save();fmsg=err||(buy?p.name+" chegou por "+money(val)+". Veja em Time, Elenco, se ele ficou entre os relacionados.":p.name+" foi vendido por "+money(val)+"."+(S.car.note||""));S.car.note="";if(!err){mk.sel=null;save()}render();window.scrollTo(0,0)}
   else if(a==="wSel"){wsel=wsel===+b.dataset.id?null:+b.dataset.id;fmsg="";render()}
   else if(a==="wOut"||a==="wFree"||a==="wSkip"){const w=S.car.win,pk=w.packs[w.i];
     if(a!=="wSkip"){const p=pk.pl.find(x=>x.id===wsel);if(!p)return;const out=a==="wOut"?squad(S).find(x=>x.id===+b.dataset.id):null;

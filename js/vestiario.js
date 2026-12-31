@@ -115,7 +115,7 @@ function vestCard(S,M,kind){const V=kind==="int"?(M.vi=M.vi||{ind:{}}):(M.vp=M.v
   const D=vDicas(S,M,L,V.k,kind),sel=L.find(p=>String(p.id)===String(V.sel));
   const rows=L.map(p=>({p,s:vSelos(p,M)})).sort((x,y)=>(y.s.length?1:0)-(x.s.length?1:0)||(y.p.nota||6)-(x.p.nota||6));
   return `<div class="card main vest"><h3>${kind==="int"?"Conversa de intervalo":"Vestiário"}</h3><p class="small muted" style="margin:-4px 0 8px">A fala pro grupo vale pra todos que jogaram${kind==="int"?" e entra no segundo tempo":""}. Toque num jogador pra falar só com ele.</p>
- ${(c=>c?`<p class="small" style="margin:0 0 8px"><i class="armT">C</i> <b>${esc(c.name)}</b> está com a braçadeira${c.id!==S.cap?" (o capitão saiu)":""}: ${esc(capTxt(c))}.</p>`:"")(capOn(S))} ${D.map(t=>`<p class="small planst" style="margin:0 0 8px"><b>Dica:</b> ${esc(t)}</p>`).join("")}
+ ${(c=>c?`<p class="small" style="margin:0 0 8px"><i class="armT">C</i> <b>${esc(c.name)}</b> está com a braçadeira${c.id!==S.cap?" (o capitão saiu)":""}: ${esc(capTxt(c))}.</p>`:"")(capOn(S))} ${D.map(t=>`<p class="small planst" style="margin:0 0 8px"><b>Dica:</b> ${esc(t.replace(/^(Derrota|Vitória|Empate): (.)/,(m,r,c)=>(r==="Empate"?"depois do empate, ":r==="Derrota"?"depois da derrota, ":"depois da vitória, ")+c.toLowerCase()))}</p>`).join("")}
  <div class="grid2 vf">${VFALAS.concat([["nada","Não falar nada"]]).map(([k,n])=>`<button class="chip" data-act="${a}" data-v="${k}" aria-pressed="${(V.k||"nada")===k}">${n}${typeof vRisk==="function"?vRisk(S,M,L,k,kind):""}</button>`).join("")}</div>
  <h4 class="vh">Quem jogou <span class="muted small">${ids.length?pl(ids.length,"conversa a sós","conversas a sós"):""}</span></h4>
  ${(()=>{const rowH=({p,s})=>{const f=V.ind[p.id],j=ids.indexOf(String(p.id));return `<button class="vrow${String(V.sel)===String(p.id)?" on":""}" data-act="${a}p" data-v="${p.id}"><b class="ov">${f1(p.nota||6)}</b><span class="eln"><b>${esc(p.name)}${p.id===S.cap?' <i class="armT">C</i>':p.id===S.vcap?' <i class="armT v">V</i>':""}</b><small>${esc(perfTxt(p))} · moral ${moralTxt(p.moral||0)}${s.length?" · "+s.join(", "):""}</small></span>${f?`<i class="vtag">${VFN[f]}${j>=0&&W[Math.min(j,W.length-1)]<2?" ("+(W[Math.min(j,W.length-1)]>=1?"vale menos":"vale pouco")+")":""}</i>`:""}</button>
@@ -173,7 +173,7 @@ function capB(p){if(!p)return 0;const m=p.moral||0,lid=perfOf(p)==="Líder",k=li
 function capLb(T){if(!T||T.cap==null)return T&&T.lb||0;return capB(capOn(T))}
 function capTxt(p){if(!p)return "";const b=capB(p),lid=perfOf(p)==="Líder",m=p.moral||0;
   return b<0?"moral baixa: a braçadeira pesa e o time rende 1% menos":b===0?"moral normal: por enquanto não muda o rendimento do time":
-   "time rende "+String(Math.round(b*100)/100).replace(".",",")+"% a mais"+(b<(lid?CAPMAX:CAPMAX/2)?" (teto "+(pKnown(p)?(lid?"2%":"1%"):"conforme o perfil")+(m<2.5?"; sobe com a moral nas alturas":"")+((p.capj||0)<CAPX?"; e com "+CAPX+" jogos de braçadeira, tem "+(p.capj||0):"")+")":" (no máximo)")}
+   "time rende "+String(Math.round(b*10)/10).replace(".",",")+"% a mais"+(b<(lid?CAPMAX:CAPMAX/2)?". "+(pKnown(p)?"Pode chegar a "+(lid?"2%":"1%"):"Pode subir")+" com "+[m<2.5?"a moral nas alturas":"",(p.capj||0)<CAPX?CAPX+" jogos de braçadeira (tem "+(p.capj||0)+")":""].filter(Boolean).join(" e "):", o máximo dele")}
 /* a partida começa sempre com capitão definido, em qualquer modo */
 {const _sm=startMatch;startMatch=function(S,o){capFix(S);return _sm(S,o)}}
 /* depois do jogo: quem usou a braçadeira ganha experiência */

@@ -7,7 +7,7 @@ function fichaKv179(k){const t=k.textContent.trim(),i=t.indexOf(":");return i>0?
 function v2Ficha179(root){root.querySelectorAll(".card").forEach(c=>{if(c.dataset.f179||!c.querySelector(":scope > .mkD"))return;const K=[...c.querySelectorAll(":scope > .kv")];if(K.length<4)return;c.dataset.f179=1;
   const get=l=>{const k=K.find(x=>fichaKv179(x)[0]===l);return k?fichaKv179(k)[1]:""},first=s=>(s||"").split(/[.(]/)[0].trim();
   const moral=first(get("Moral")),ctr=first(get("Contrato")).replace(/^mais /,""),ano=first(get("No ano")),pot=first(get("Potencial"));
-  const ctrV=(get("Contrato").match(/Vale (R\$ [\d,]+ mi)/)||[])[1]||"";
+  const ctrV=(get("Contrato").match(/Vale (R\$ [\d.,]+(?: (?:mil|mi|bi)\b)?)/)||[])[1]||"";
   const box=document.createElement("div");box.className="fc179";
   box.innerHTML=[["Moral",moral],["Contrato",ctr+(ctrV?`<small>vale ${ctrV}</small>`:"")],["Temporada",ano],["Potencial",pot]].filter(x=>x[1]).map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join("");
   const mk=c.querySelector(":scope > .mkD");mk.after(box);

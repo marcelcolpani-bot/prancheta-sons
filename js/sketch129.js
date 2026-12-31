@@ -70,7 +70,7 @@ function wkH(S){const L=wkNow(S);if(!L)return "";return `<section class="nvSec w
 /* ---------- manchetes ---------- */
 let MCHO=false;
 function mchH(S){const car=S.car,N=car.bibN||[];if(!N.length)return "";const nw=car.bibNew||0;
-  return `<div class="mchS${MCHO?" on":""}"><button class="mchT" data-act="mchT"><span class="mchK">${nw?"Manchete":"Mundo"}</span><span class="mchX">${esc(N[0])}</span><span class="mchN">${nw>1?"+"+(nw-1):"›"}</span></button>
+  return `<div class="mchS${MCHO?" on":""}"><button class="mchT" data-act="mchT"><span class="mchK">${nw?"Manchete":"Mundo"}</span><span class="mchX">${esc(N[0])}</span><span class="mchN">${nw>10?"9+":nw>1?"+"+(nw-1):"›"}</span></button>
    ${MCHO?`<div class="mchL">${N.slice(0,8).map((t,i)=>`<p class="${i<nw?"nw":""}">${esc(t)}</p>`).join("")}</div>`:""}</div>`}
 
 /* ---------- planejador de elenco ---------- */
@@ -79,7 +79,7 @@ function planH(S){const car=S.car,sq=squad(S),kids=(typeof s17Of==="function"&&s
   const rows=POSO.map(pos=>{const L=sq.filter(p=>p.pos[0]===pos).sort((a,b)=>b.ovr-a.ovr),K=kids.filter(k=>k.pos[0]===pos).sort((a,b)=>b.ovr-a.ovr).slice(0,2),need=pos==="GOL"?2:pos==="ATA"||pos==="MEI"||pos==="VOL"?2:pos==="ZAG"?3:2;
     const al=[];if(L.length<need)al.push("falta reposição");if(L.length&&L.every(p=>(p.age||0)>=30))al.push("setor envelhecendo");if(L.filter(p=>p.ct!=null&&p.ct<=1).length)al.push(pl(L.filter(p=>p.ct!=null&&p.ct<=1).length,"contrato acabando","contratos acabando"));
     return `<div class="plnR"><div class="plnH"><b>${POSN[pos]}</b>${al.length?`<span class="plnA">${al.join(" · ")}</span>`:`<span class="plnOk">ok</span>`}</div>
-     ${L.map(p=>`<div class="plnP"><b>${p.ovr}</b><span>${esc(p.name)}<small>${p.age} anos · ${p.ct==null?"contrato a definir":p.ct<=1?"contrato acaba no fim do ano":"contrato até +"+p.ct+" anos"}${habOf(p).length?" · "+habOf(p).map(k=>HAB[k].n).join(", "):""}</small></span><span class="fitP ${fitCls(fitOf(p))} xs">${fitOf(p)}</span></div>`).join("")||`<p class="small muted">ninguém</p>`}
+     ${L.map(p=>`<div class="plnP"><b>${p.ovr}</b><span>${esc(p.name)}<small>${p.age} anos · ${p.ct==null?"contrato a definir":p.ct<=1?"contrato acaba no fim do ano":"contrato por mais "+p.ct+" anos"}${habOf(p).length?" · "+habOf(p).map(k=>HAB[k].n).join(", "):""}</small></span><span class="fitP ${fitCls(fitOf(p))} xs">${fitOf(p)}</span></div>`).join("")||`<p class="small muted">ninguém</p>`}
      ${K.map(k=>`<div class="plnP kid"><b>${k.ovr}</b><span>${esc(k.name)}<small>sub-17, ${k.age} anos, pode chegar a ${k.pot||"?"}</small></span></div>`).join("")}</div>`}).join("");
   return `<div class="card"><h3 style="margin:0 0 6px">Planejador de elenco</h3><p class="small muted" style="margin:0 0 6px">${sq.length} no elenco. No fim do ano: ${pl(out.length,"contrato acaba","contratos acabam")}, ${pl(vet.length,"veterano de 32+","veteranos de 32+")}. O número da direita é o encaixe no seu plano.</p></div>${rows}`}
 

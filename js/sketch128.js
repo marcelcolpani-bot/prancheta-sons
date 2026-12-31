@@ -120,7 +120,7 @@ function vib(p){try{if(vibOn()&&typeof navigator!=="undefined"&&navigator.vibrat
 {const _vm=V.match;V.match=function(){let h=_vm.apply(this,arguments);try{if(!M||M.done||(typeof fx!=="undefined"&&fx))return h;
   if(!M.paused){const cd=(M.shCd||0)>M.tick,on=M.sh&&M.tick<M.sh.u;
     const oc=(M.log||[]).find(l=>l.c==="opp"&&!/^Olheiro/.test(l.t)&&l.m>=M.min-5);
-    let c=oc?`<div class="card oppF"><b>O técnico deles mexeu</b><p class="small" style="margin:4px 0 0">${esc(oc.t)}. Na próxima parada dá pra responder na aba Tática.</p></div>`:"";
+    let c=oc?`<div class="card oppF"><b>O técnico deles mexeu</b><p class="small" style="margin:4px 0 0">${esc(String(oc.t).replace(/\.$/,""))}. Na próxima parada dá pra responder na aba Tática.</p></div>`:"";
     c+=`<div class="card shC"><div class="row" style="justify-content:space-between;align-items:baseline"><b>Beira do campo</b><span class="muted small">${on?"Efeito valendo até os "+M.sh.u*5+"’":cd?"Próximo grito aos "+M.shCd*5+"’":"Um grito a cada 15 minutos"}</span></div>
      <div class="shR">${SHK.map(([k,n])=>`<button class="chip" data-act="shout" data-v="${k}" ${cd?"disabled":""}>${n}</button>`).join("")}</div>
      <button class="chip" data-act="vibT" aria-pressed="${vibOn()}" style="margin-top:8px">Vibração ${vibOn()?"ligada":"desligada"}</button></div>`;
