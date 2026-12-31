@@ -1,0 +1,37 @@
+window.__audit=()=>{
+ const W=innerWidth,H=innerHeight,out=[],de=document.documentElement;const add=(t,e,x)=>{const c=e&&e.className&&e.className.baseVal===undefined?'.'+String(e.className).trim().split(/\s+/).slice(0,2).join('.'):'';out.push([t,(e?e.tagName.toLowerCase()+c:''),(e&&e.innerText||'').trim().replace(/\s+/g,' ').slice(0,60),x])};
+ const vis=e=>{if(e.checkVisibility&&!e.checkVisibility())return false;const s=getComputedStyle(e);if(s.visibility==='hidden'||s.display==='none'||+s.opacity<.05)return false;const b=e.getBoundingClientRect();return b.width>1&&b.height>1};
+ const scx=e=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const o=getComputedStyle(p).overflowX;if((o==='auto'||o==='scroll')&&p.scrollWidth>p.clientWidth)return true;}return false};
+ const clip=e=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const o=getComputedStyle(p);if(o.overflow!=='visible'&&o.overflow!=='')return p}return null};
+ if(de.scrollWidth>W+1)add('pagina-larga',null,de.scrollWidth-W);
+ const T=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const t=n.nodeValue.trim();if(!t)continue;const e=n.parentElement;if(!e||/SCRIPT|STYLE|OPTION/.test(e.tagName)||!vis(e)||!(e.textContent||'').trim())continue;if(e.closest('[aria-hidden=true]')&&t.length<3)continue;const r=document.createRange();r.selectNodeContents(n);const R=[...r.getClientRects()].filter(b=>b.width>1);if(!R.length)continue;const cs=getComputedStyle(e),svg=!!e.closest('svg');T.push({n,e,t,R,cs,svg});
+  const f=parseFloat(cs.fontSize);
+  if(!svg&&f<12)add('letra<12',e,f);else if(!svg&&f<13.9&&t.length>28)add('frase<14',e,f);
+  if(!scx(e))for(const b of R)if(b.right>W+1||b.left<-1){add('texto-sai-da-tela',e,Math.round(b.right-W));break}
+  const p=clip(e);if(p&&!scx(e)){const q=p.getBoundingClientRect();const po=getComputedStyle(p);for(const b of R)if((po.overflowX==='hidden'&&(b.right>q.right+2||b.left<q.left-2))||(po.overflowY==='hidden'&&(b.bottom>q.bottom+4||b.top<q.top-4)))if(q.width>2&&q.height>2){add('texto-cortado',e,Math.round(Math.max(b.right-q.right,b.bottom-q.bottom)));break}}
+  if(cs.textOverflow==='ellipsis'&&e.scrollWidth>e.clientWidth+1)add('reticencias',e,e.scrollWidth-e.clientWidth);
+  /* contraste */
+  if(!svg&&cs.webkitBackgroundClip!=='text'){const pc=c=>{const m=c.match(/[\d.]+/g);return m?m.map(Number):null};let bg=null;for(let q=e;q;q=q.parentElement){const s=getComputedStyle(q);if(s.backgroundImage!=='none'){const m=s.backgroundImage.match(/rgba?\([^)]+\)/g);if(/url/.test(s.backgroundImage)||!m){bg=0;break}const c=m.map(pc).filter(c=>c.length<4||c[3]>.9);if(c.length){bg=c[0].slice(0,3).map((_,i)=>c.reduce((a,x)=>a+x[i],0)/c.length);break}}const c=pc(s.backgroundColor);if(c&&(c.length<4||c[3]>.9)){bg=c;break}}
+   if(bg){const L=c=>{const a=c.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]};const c=pc(cs.color);let op=1;for(let q=e;q;q=q.parentElement)op*=+getComputedStyle(q).opacity;const al=(c[3]==null?1:c[3])*op;const C=c.slice(0,3).map((v,i)=>v*al+bg[i]*(1-al));const a=L(C),b=L(bg),k=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);if(k<3.2&&!e.closest(':disabled'))add('contraste',e,+k.toFixed(1))}}
+ }
+ /* textos um em cima do outro */
+ for(let i=0;i<T.length;i++)for(let j=i+1;j<Math.min(T.length,i+14);j++){const a=T[i],b=T[j];if(a.e===b.e||a.e.contains(b.e)||b.e.contains(a.e))continue;let hit=0;for(const x of a.R)for(const y of b.R){const w=Math.min(x.right,y.right)-Math.max(x.left,y.left),h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);if(w>4&&h>Math.min(x.height,y.height)*.45)hit=1}if(hit){const fx=e=>{for(let p=e;p&&p!==document.body;p=p.parentElement){const s=getComputedStyle(p).position;if(s==='fixed'||s==='sticky')return p}return null};if(fx(a.e)===fx(b.e))add('texto-sobreposto',a.e,b.t.slice(0,40))}}
+ /* toque */
+ document.querySelectorAll('button,[data-act],a[href],select,input,summary').forEach(e=>{if(!vis(e)||e.closest('svg'))return;const b=e.getBoundingClientRect();const af=getComputedStyle(e,'::after');let h=b.height,w=b.width;if(af.position==='absolute'&&af.content!=='none'&&af.content!=='normal'){h=Math.max(h,parseFloat(af.height)||0);w=Math.max(w,parseFloat(af.width)||0)}if(h<36||w<30)add('toque-pequeno',e,Math.round(w)+'x'+Math.round(h));if((b.right>W+1||b.left<-1)&&!scx(e))add('botao-sai-da-tela',e,Math.round(b.right-W));if(!e.innerText.trim()&&!e.getAttribute('aria-label')&&!e.title&&e.tagName==='BUTTON')add('botao-sem-nome',e,e.dataset.act||'');
+  if(e.scrollWidth>e.clientWidth+3&&getComputedStyle(e).overflowX!=='auto'&&e.tagName==='BUTTON'&&e.clientWidth)add('botao-estoura',e,e.scrollWidth-e.clientWidth)});
+ /* frase repetida */
+ const F={};T.forEach(x=>{if(x.t.length>=28&&!x.svg)F[x.t]=(F[x.t]||0)+1});for(const k in F)if(F[k]>1)out.push(['frase-repetida','',k.slice(0,90),F[k]]);
+ const tx=document.body.innerText;const m=tx.match(/.{0,25}(undefined|NaN|\[object|null\b|—|Infinity).{0,25}/);if(m)out.push(['texto-quebrado','',m[0],0]);
+ const m2=tx.match(/.{0,20}(  ,| ,| \.(?!\d)|\.\.(?!\.)|,,|\( ).{0,15}/);if(m2&&!/\.\.\./.test(m2[0]))out.push(['pontuacao','',m2[0].replace(/\n/g,'/'),0]);
+ const m3=tx.match(/\b1 (jogos|gols|pontos|semanas|dias|vitórias|minutos|anos|vagas|trocas|partidas|reservas|jogadores|temporadas|rodadas|derrotas|empates|títulos|moedas)\b/);if(m3)out.push(['plural','',m3[0],0]);
+ /* peças coladas */
+ {const K=[...document.querySelectorAll('#app>*')].filter(e=>vis(e)&&!/fixed|sticky/.test(getComputedStyle(e).position)&&(e.innerText||'').trim());for(let i=1;i<K.length;i++){const g=K[i].getBoundingClientRect().top-K[i-1].getBoundingClientRect().bottom;if(g<5)out.push(['colado',String(K[i-1].className).slice(0,24)+' > '+String(K[i].className).slice(0,24),K[i].innerText.slice(0,30),Math.round(g)])}}
+ /* rodapé */
+ const d=[...document.querySelectorAll('.dock')].filter(vis).pop(),nav=document.querySelector('.nvNav');const nv=nav&&vis(nav);
+ if(d){const b=d.getBoundingClientRect(),B=[...d.querySelectorAll('button')].filter(vis).pop();if(B){const g=(nv?nav.getBoundingClientRect().top:H)-B.getBoundingClientRect().bottom;if(g>52)out.push(['vao-sob-rodape','',B.innerText,Math.round(g)])}if(b.height>H*.24)out.push(['rodape-alto','',d.innerText.replace(/\s+/g,' ').slice(0,60),Math.round(b.height)+'/'+H])}
+ return {out,h:de.scrollHeight,nv,dock:d?Math.round(d.getBoundingClientRect().height):0}
+};
+/* fim da rolagem: o que fica coberto e quanto sobra vazio */
+window.__fim=()=>{const vis2=e=>!e.checkVisibility||e.checkVisibility();const H=innerHeight,out=[];const nav=document.querySelector('.nvNav');let mb=0;document.querySelectorAll('#app *').forEach(e=>{if(e.children.length||!vis2(e))return;const b=e.getBoundingClientRect();if(b.width>1&&b.height>1&&(e.innerText||'').trim())mb=Math.max(mb,b.bottom)});const lim=nav&&nav.getBoundingClientRect().height?nav.getBoundingClientRect().top:H;if(lim-mb>110&&document.documentElement.scrollHeight>H+5)out.push(['vazio-no-fim','','',Math.round(lim-mb)]);
+ document.querySelectorAll('#app button').forEach(e=>{if(!vis2(e))return;const b=e.getBoundingClientRect();if(b.height<2||b.bottom>H||b.top<0||e.closest('.dock,.nvNav'))return;const q=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);if(q&&!e.contains(q)&&!q.contains(e))out.push(['botao-coberto-no-fim',q.className&&q.className.baseVal===undefined?String(q.className).slice(0,30):'',e.innerText.slice(0,40),0])});return out};
