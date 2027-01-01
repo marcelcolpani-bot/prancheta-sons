@@ -11,7 +11,7 @@ module.exports = Bot => {
   { const fs = require("fs"), path = require("path"); J("[...PKSND]").forEach(x => { ["menu", "central", "gol"].forEach(k => ok(fs.existsSync(path.join(__dirname, "../../snd/pack", x + "-" + k + ".mp3")), "sem arquivo " + x + "-" + k)); ok(b.ev(`!!ljItem("${x}")&&SOMIX["${x}"]!=null&&SOMSZ["${x}"]>5e5`), "cadastro do som " + x); }); }
   ok(/Patrocínio/.test(b.ev('ljBuy("som-samba")')) && !b.ev('ljOwn("som-samba")'), "som exclusivo saiu à venda");
   // vira a temporada sem pegar: entra sozinho; repetido vira moeda; grátis não leva o pago
-  const r = J(`(()=>{const L=ljLoad(),g=JSON.stringify(L);const n=+psId().slice(1);const f=(prem,own)=>{L.own=own||[];L.mo=0;L.ps={id:"P"+(n-1),xp:PSXP*10,prem,f:[],p:[]};psSt();return [L.own.length,L.mo,L.ps.id===psId(),!!L.psAv]};const a=f(true),c=f(false),d=f(true,LJOK.trilha(n-1).p.map(x=>x.it).filter(Boolean));
+  const r = J(`(()=>{const L=ljLoad(),g=JSON.stringify(L);const n=+psId().slice(1);const f=(prem,own)=>{L.own=own||[];L.mo=0;L.ps={id:"P"+(n-1),xp:600,prem,f:[],p:[]};psSt();return [L.own.length,L.mo,L.ps.id===psId(),!!L.psAv]};const a=f(true),c=f(false),d=f(true,LJOK.trilha(n-1).p.map(x=>x.it).filter(Boolean));
     L.psAv="";LJS=JSON.parse(g);ljSave();return {a,c,d}})()`);
   ok(r.a[0] >= 8 && r.a[1] >= 120 && r.a[2] && r.a[3], "prêmio alcançado se perdeu: " + r.a); ok(r.c[0] === 2, "grátis levou item pago: " + r.c); ok(r.d[1] > r.a[1], "repetido não virou moeda: " + r.d);
   // extrato e cobrança

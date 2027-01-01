@@ -35,7 +35,8 @@ var LJOK={};
   const it=PAGA.flatMap(([,q,L])=>fatia(L,q,t)).sort((a,b)=>rar(a)-rar(b)||(a<b?-1:1)),ex=[EXC[(2*t)%EXC.length],EXC[(2*t+1)%EXC.length]],g=fatia(GRA,6,t),som=SONS[t];if(som)it.splice(it.findIndex(x=>ljItem(x).k==="kit"),1);let j=0;
   return {p:Array.from({length:PSN},(_,i)=>i%3===1?{mo:40}:i===14?{it:ex[0]}:i===20&&som?{it:som}:i===29?{it:ex[1]}:{it:it[j++]}),f:Array.from({length:PSN},(_,i)=>i%5===4?{it:g[(i/5|0)%6]}:{mo:PSFMO})}};
  let ATU=null;const nId=id=>{const m=/^P(\d+)$/.exec(id||"");return m?+m[1]:null};
- const xpDe=n=>n>=3?220:60;/* igual a R353.CF */
+ /* 354: a regra nova vale já na temporada P2. r = pontos já convertidos pra régua nova */
+ const xpDe=(n,P)=>n>2||n===2&&(!P||P.r)?220:60;
  const monta=n=>{if(ATU===n)return;ATU=n;PSXP=xpDe(n);const T=LJOK.trilha(n);PSFREE.splice(0,PSFREE.length,...T.f);PSPREM.splice(0,PSPREM.length,...T.p)};
  LJOK.troca=id=>Math.round(RARP[(ljItem(id)||{}).r||0]/2);
  /* entrega um prêmio; item que a pessoa já tem vira moeda */
@@ -44,9 +45,9 @@ var LJOK={};
  psPega=function(tr,i){const P=psSt(),R=(tr==="p"?PSPREM:PSFREE)[i];ULT=null;if(!R||i>=psNivel())return "Nível ainda não alcançado.";if(tr==="p"&&!P.prem)return "Esse é da trilha paga do Patrocínio.";if(P[tr].includes(i))return "Já pegou.";
   P[tr].push(i);ULT=entrega(R,"patrocínio nível "+(i+1));ljSave();return ""};
  /* virou a temporada: o que foi alcançado e não foi pego entra sozinho */
- LJOK.acerta=P=>{const n=nId(P&&P.id);if(n==null)return null;const T=LJOK.trilha(n),nv=Math.min(PSN,Math.floor((P.xp||0)/xpDe(n)));let mo=0,it=0;
+ LJOK.acerta=P=>{const n=nId(P&&P.id);if(n==null)return null;const T=LJOK.trilha(n),nv=Math.min(PSN,Math.floor((P.xp||0)/xpDe(n,P)));let mo=0,it=0;
   for(let i=0;i<nv;i++)[["f",T.f],["p",T.p]].forEach(([tr,A])=>{if(tr==="p"&&!P.prem)return;P[tr]=P[tr]||[];if(P[tr].includes(i))return;P[tr].push(i);const e=entrega(A[i],"patrocínio anterior, nível "+(i+1));if(e.mo)mo+=e.mo;if(e.it)it++});return mo||it?{mo,it}:null};
- psSt=function(){const L=ljLoad(),id=psId();if(!L.ps||L.ps.id!==id){const V0=L.ps;L.ps={id,xp:0,prem:false,f:[],p:[]};if(V0&&nId(V0.id)!=null&&nId(V0.id)<nId(id)){const r=LJOK.acerta(V0);if(r)L.psAv=`A temporada do Patrocínio virou. O que você alcançou e não pegou já é seu: ${[r.it?pl(r.it,"item","itens"):"",r.mo?r.mo+" moedas":""].filter(Boolean).join(" e ")}.`}ljSave()}monta(nId(id));return L.ps};
+ psSt=function(){const L=ljLoad(),id=psId();if(!L.ps||L.ps.id!==id){const V0=L.ps;L.ps={id,xp:0,prem:false,f:[],p:[]};if(V0&&nId(V0.id)!=null&&nId(V0.id)<nId(id)){const r=LJOK.acerta(V0);if(r)L.psAv=`A temporada do Patrocínio virou. O que você alcançou e não pegou já é seu: ${[r.it?pl(r.it,"item","itens"):"",r.mo?r.mo+" moedas":""].filter(Boolean).join(" e ")}.`}ljSave()}if(!L.ps.r){if(nId(id)===2&&L.ps.xp>0)L.ps.xp=Math.round(Math.min(L.ps.xp,PSN*60)*220/60);L.ps.r=1;ljSave()}monta(nId(id));return L.ps};
  psSt();
  LJOK.agora=()=>{const nv=psNivel(),P=psSt();let it=0,mo=0;for(let i=0;i<nv;i++){const R=PSPREM[i];if(P.p.includes(i))continue;if(R.mo)mo+=R.mo;else if(ljOwn(R.it))mo+=LJOK.troca(R.it);else it++}return {nv,it,mo}};
  const agoraH=()=>{const a=LJOK.agora();return a.it||a.mo?`<li><b>Comprando agora</b> você já pega ${[a.it?pl(a.it,"item","itens"):"",a.mo?a.mo+" moedas":""].filter(Boolean).join(" e ")}, pelo nível ${a.nv}.</li>`:`<li><b>Comprando agora</b> você ainda não pega nada: está no nível ${a.nv}. Os prêmios saem conforme você joga.</li>`};

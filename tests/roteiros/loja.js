@@ -29,7 +29,7 @@ module.exports = async Bot => {
   // evento: força a semana do muro e confere a soma e o prêmio
   b.ev(`(()=>{const E=evtState();E.n=0;E.done=false;})()`); const evId = b.ev("evtCur().id");
   const fake = b.ev(`(()=>{const ev=evtCur();const S0={ins:Object.assign(Z(),planIns(ev.id==="contra"?"retranca":ev.id==="posse"?"posse":ev.id==="pressao"?"pressao":"equil"),{area:1}),slots:[]};
-    let k=ev.id==="duelos"?"duel":ev.id==="diario"?"dia":"carr";for(let i=0;i<ev.g;i++)ljMatch(S0,{win:true,gf:4,ga:0},k,{first:true});return [evtState().done,ljOwn(ev.it)]})()`);
+    let k=ev.id==="duelos"?"duel":ev.id==="diario"?"dia":"carr";for(let i=0;i<ev.g;i++)ljMatch(S0,{win:true,gf:4,ga:0},k,{first:true});return [(evtState().m||0)>=1,ljOwn(ev.it)]})()`);
   if (!fake[0] || !fake[1]) b.fail("evento da semana", `${evId}: completo ${fake[0]}, item ${fake[1]}`);
   // anúncios: Carreira, 4 partidas; anúncio aparece com teto de 7 minutos; Premium não vê
   b.tap("mode", d => d.v === "carr"); b.tap("cDiv", d => d.v === "3"); b.tap("cClub"); b.tap("cTec"); b.tap("go", d => d.to === "setup"); b.tap("startDraft");

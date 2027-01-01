@@ -40,7 +40,7 @@ module.exports = async Bot => {
   if (b.ev("kitFalta(KITS[0]).length")) b.fail("kit", "não completou"); if (b.ev("ljLoad().mo") !== m1 - kp) b.fail("kit", "preço errado");
   // passe
   b.ev("lj.sec='dest'"); b.ev("render()"); b.tap("psOpen"); if (b.scr() !== "passe") b.fail("passe", "não abriu");
-  b.ev("psXp(250)"); b.click({ act: "psPega", v: "f0" }); if (!b.ev("psSt().f.includes(0)")) b.fail("passe", "não pegou o nível 1 grátis");
+  b.ev("psXp(500)"); b.click({ act: "psPega", v: "f0" }); if (!b.ev("psSt().f.includes(0)")) b.fail("passe", "não pegou o nível 1 grátis");
   b.click({ act: "psPega", v: "p0" }); if (b.ev("psSt().p.includes(0)")) b.fail("passe", "pegou o Premium sem pagar");
   b.click({ act: "pay", v: "passe" }); if (!b.ev("psSt().prem")) b.fail("passe", "não liberou o Premium");
   b.click({ act: "psPega", v: "p1" }); if (!b.ev("psSt().p.includes(1)")) b.fail("passe", "não pegou o Premium");
