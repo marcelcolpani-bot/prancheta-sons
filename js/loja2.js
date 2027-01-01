@@ -89,7 +89,7 @@ if(!LJPK.some(x=>x[0]===2500))LJPK.push([2500,"baú"]);
 const LJBRL={120:"R$ 4,90",400:"R$ 14,90",1000:"R$ 29,90",2500:"R$ 59,90",prem:"R$ 19,90",passe:"R$ 14,90"};
 
 /* ---- Patrocínio da temporada: 30 níveis em 28 dias. XP: 10 por partida, +10 na vitória. Trilha grátis pra todos; Premium (R$ 14,90) libera a segunda ---- */
-const PSN=30,PSXP=60,PSDIAS=28;
+const PSN=30,PSDIAS=28;let PSXP=60;/* 353: 220 a partir da temporada de 25/01/2027; quem troca é a loja-certa, junto com a trilha */
 const psId=()=>"P"+Math.floor((new Date(ljDay()+"T12:00:00Z")-Date.UTC(2026,10,2))/(PSDIAS*864e5));
 const psFim=()=>{const n=+psId().slice(1),f=Date.UTC(2026,10,2)+(n+1)*PSDIAS*864e5;return Math.max(0,Math.ceil((f-new Date(ljDay()+"T12:00:00Z"))/864e5))};
 /* correção de 03/12: a trilha grátis dava 15 a 30 moedas por nível (540 no mês); agora PSFMO por nível (120 no mês). Os itens continuam iguais. */
@@ -102,7 +102,7 @@ function psXp(n){const P=psSt(),a=psNivel();P.xp+=n;ljSave();const b=psNivel();r
 function psPega(tr,i){const P=psSt(),L=ljLoad(),R=(tr==="p"?PSPREM:PSFREE)[i];if(!R||i>=psNivel())return "Nível ainda não alcançado.";if(tr==="p"&&!P.prem)return "Esse é da trilha paga do Patrocínio.";
   const got=P[tr];if(got.includes(i))return "Já pegou.";got.push(i);if(R.mo)ljAdd(R.mo,"passe nível "+(i+1));if(R.it&&!L.own.includes(R.it)){L.own.push(R.it)}ljSave();return ""}
 {const _pb=payBuy;payBuy=function(what){if(what==="passe"){const P=psSt();P.prem=true;ljSave();return "Trilha paga liberada nesta temporada (teste, sem cobrança)."}return _pb.apply(this,arguments)}}
-{const _m=ljMatch;ljMatch=function(S2,M2,kind,extra){let msg=_m.apply(this,arguments);const w=M2&&(M2.win===true||M2.gf>M2.ga);const x=psXp(10+(w?10:0));return [msg,x].filter(Boolean).join(" ")}}
+{const _m=ljMatch;ljMatch=function(S2,M2,kind,extra){let msg=_m.apply(this,arguments);const w=M2&&(M2.win===true||M2.gf>M2.ga);const x=globalThis.R353&&R353.partida?R353.partida(M2,w):psXp(10+(w?10:0));return [msg,x].filter(Boolean).join(" ")}}
 
 /* ---- Vestiário: camisas da coleção e camisas lendárias conquistadas (título vira quadro com placa) ---- */
 function vestAdd(e){const L=ljLoad();L.vest=L.vest||[];if(!L.vest.some(x=>x.t===e.t&&x.y===e.y&&x.club===e.club)){L.vest.push(e);ljSave();return true}return false}

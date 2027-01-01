@@ -6,7 +6,7 @@
    - "Como funciona" repetido lado a lado some. */
 function v2Duel176(root){if(root.dataset.d176)return;root.dataset.d176=1;const K=[...root.children],ban=K.find(k=>k.matches(".banr.banS")),dlP=K.find(k=>k.matches(".card.dlP"));
   const byH=t=>K.find(k=>k.matches(".card")&&((k.querySelector(":scope > h3")||{}).textContent||"").includes(t));
-  const note=K.find(k=>k.matches(".card")&&/Teste no aparelho/.test(k.textContent)&&!k.querySelector("h3")),time=byH("Seu time de duelo"),esc=byH("Escada de duelos"),sem=byH("Desafio da semana"),ami=byH("Jogar contra o time"),col=byH("Colar resultado"),conf=byH("Confrontos");
+  const note=K.find(k=>k.matches(".card")&&/Teste no aparelho/.test(k.textContent)&&!k.querySelector("h3")),time=byH("Seu time de duelo"),esc=byH("Escada de duelos"),sem=byH("Rival da semana"),ami=byH("Jogar contra o time"),col=byH("Colar resultado"),conf=byH("Confrontos");
   if(ban&&dlP){const hero=document.createElement("div");hero.className="dl176Hero";ban.replaceWith(hero);hero.appendChild(ban);dlP.classList.add("dl176P");hero.appendChild(dlP)}
   [esc,sem,ami].forEach(c=>{if(c)c.classList.add("dl176M")});
   const fold=(c,t)=>{if(!c)return;const d=document.createElement("details");d.className="card v2Fd";d.innerHTML=`<summary>${t}</summary>`;const h=c.querySelector(":scope > h3");if(h)h.remove();while(c.firstChild)d.appendChild(c.firstChild);c.replaceWith(d);root.appendChild(d)};

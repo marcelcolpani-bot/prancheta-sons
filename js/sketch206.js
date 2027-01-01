@@ -46,10 +46,13 @@ var M206={};
  function giftIdx(){return (cyc().day-1)%7}
  function giftTake(){const x=xLoad();if(!dayOk(x)){xSave(x);return "A data do aparelho voltou: o presente espera a data certa."}if(x.gf===today()||!gap20(x.gfT))return "O presente de hoje já foi aberto.";const v=GIFT[giftIdx()];x.gf=today();x.gfT=Date.now();xSave(x);ljAdd(v,"presente do dia");return "Presente do dia: +"+v+" moedas."}
  /* ---------- 8. evento do mês ---------- */
- const EVS=[{id:"gols",t:"Mês dos gols",d:"Marque 30 gols com o Seu Clube",goal:30,f:r=>r.gf},{id:"muro",t:"Mês da muralha",d:"Termine 8 jogos sem sofrer gol",goal:8,f:r=>r.ga===0?1:0},{id:"vit",t:"Mês das vitórias",d:"Vença 15 jogos",goal:15,f:r=>r.gf>r.ga?1:0}];
- const EVP=150;
+ const EVS=[{id:"gols",t:"Mês dos gols",d:"Marque 30 gols com o Seu Clube",goal:30,g3:[30,250,470],d3:"Marque gols com o Seu Clube",f:r=>r.gf},{id:"muro",t:"Mês da muralha",d:"Termine 8 jogos sem sofrer gol",goal:8,g3:[8,30,58],d3:"Termine jogos sem sofrer gol",f:r=>r.ga===0?1:0},{id:"vit",t:"Mês das vitórias",d:"Vença 15 jogos",goal:15,g3:[15,60,110],d3:"Vença jogos",f:r=>r.gf>r.ga?1:0}];
+ const EVP=150,EVP3=[70,40,40],EVD=10;
  function evNow(){const c=cyc();return Object.assign({cyc:c.n},EVS[((c.n%EVS.length)+EVS.length)%EVS.length])}
- function evAdd(gf,ga){const x=xLoad(),e=evNow();if(!x.ev||x.ev.cyc!==e.cyc)x.ev={cyc:e.cyc,n:0,got:0};x.ev.n+=e.f({gf,ga});if(x.ev.n>=e.goal&&!x.ev.got){x.ev.got=1;ljAdd(EVP,"evento do mês: "+e.t);x.pkP=(x.pkP||[]).concat([{k:"base",why:e.t}])}xSave(x)}
+ function evAdd(gf,ga){const x=xLoad(),e=evNow();if(!x.ev||x.ev.cyc!==e.cyc)x.ev={cyc:e.cyc,n:0,got:0};
+  /* 353: a partir de 25/01/2027 são três marcas, com 10 jogos por dia valendo */
+  if(e.cyc>=3){const d=today();if(x.ev.d!==d){x.ev.d=d;x.ev.dn=0}if(x.ev.dn>=EVD){xSave(x);return}x.ev.dn++;x.ev.n+=e.f({gf,ga});while((x.ev.got||0)<3&&x.ev.n>=e.g3[x.ev.got||0]){const j=x.ev.got||0;x.ev.got=j+1;ljAdd(EVP3[j],"evento do mês: "+e.t+", marca "+(j+1));if(!j)x.pkP=(x.pkP||[]).concat([{k:"base",why:e.t}])}xSave(x);return}
+  x.ev.n+=e.f({gf,ga});if(x.ev.n>=e.goal&&!x.ev.got){x.ev.got=1;ljAdd(EVP,"evento do mês: "+e.t);x.pkP=(x.pkP||[]).concat([{k:"base",why:e.t}])}xSave(x)}
  M206.evAdd=evAdd;M206.evNow=evNow;
  if(typeof olPlayOne==="function"){const _op=olPlayOne;olPlayOne=function(S2){const n0=(S2.car.ol.log||[]).length;const r=_op.apply(this,arguments);try{const L=S2.car.ol.log||[];if(L.length>n0||L.length===30){const g=L[L.length-1];evAdd(g[2],g[3])}}catch(e){}return r}}
  /* ---------- 6. divisões do Duelo (Liga de ranking) ---------- */
@@ -86,15 +89,17 @@ var M206={};
  const xiAvg=X=>{const L=X.slots.filter(s=>s.p);return L.length?L.reduce((a,s)=>a+ovrAt(s.p,s.pos),0)/L.length:70};
  const CEN=5,CEMAX=3,CED=[-4,-2,0,2,4],CEP=[20,25,30,40,80];
  const CEOPP=["Unidos da Serra","Real Planalto","Atlético Ventania","Estrela Litoral","Sporting Aurora"];
- function ceSt(){const x=xLoad(),c=cyc().n;if(!x.ce||x.ce.cyc!==c)x.ce={cyc:c,g:[],u:{},done:0,rest:[]};x.ce.rest=x.ce.rest||[];
+ /* 353: a partir de 25/01/2027 a Copa do Elenco é semanal, com um quarto do prêmio em cada */
+ const ceW=()=>cyc().n>=3,CEP4=[5,6,8,10,20],ceP=k=>(ceW()?CEP4:CEP)[k];
+ function ceSt(){const x=xLoad(),cy=cyc(),c=cy.n>=3?cy.n+"."+Math.floor((cy.day-1)/7):cy.n;if(!x.ce||x.ce.cyc!==c)x.ce={cyc:c,g:[],u:{},done:0,rest:[]};x.ce.rest=x.ce.rest||[];
   if(x.ce.base==null){try{const o=olGet();if(o){const X=cloneFresh(o.S);bestXI(X);x.ce.base=Math.round(xiAvg(X)*10)/10}}catch(e){}}return {x,ce:x.ce}}
- function cePlay(){const o=olGet();if(!o)return "Funde o Seu Clube no Campeonato online primeiro.";const {x,ce}=ceSt();if(ce.g.length>=CEN||ce.done)return "A Copa do Elenco deste ciclo acabou.";
+ function cePlay(){const o=olGet();if(!o)return "Funde o Seu Clube no Campeonato online primeiro.";const {x,ce}=ceSt();if(ce.g.length>=CEN||ce.done)return ceW()?"A Copa do Elenco desta semana acabou. Na semana que vem tem outra.":"A Copa do Elenco deste ciclo acabou.";
   const X=cloneFresh(o.S);squad(X).forEach(p=>{if((ce.u[p.id]||0)>=CEMAX||ce.rest.includes(p.id))p.unav=9});X.form=o.S.form;X.ins=JSON.parse(JSON.stringify(o.S.ins||{}));bestXI(X);const XI=X.slots.filter(s=>s.p&&!(s.p.unav>0));
   if(XI.length<11)return "Não há 11 jogadores com jogo sobrando (cada um entra em no máximo "+CEMAX+"). Tire alguém do descanso.";
   const ids=XI.map(s=>s.p.id),k=ce.g.length,base=ce.base!=null?ce.base:xiAvg(X),R=simVs(X,base+CED[k],CEOPP[k]);
   ids.forEach(id=>{ce.u[id]=(ce.u[id]||0)+1});const won=R.win===true;ce.g.push({o:CEOPP[k],gf:R.gf,ga:R.ga,pens:R.pens,w:won});
-  if(won)ljAdd(CEP[k],"Copa do Elenco: vitória no jogo "+(k+1));if(!won)ce.done=1;xSave(x);evAdd(R.gf,R.ga);
-  return (won?"Vitória":"Eliminado")+" contra "+CEOPP[k]+": "+R.gf+" x "+R.ga+(R.pens?" (pênaltis "+R.pens+")":"")+"."+(won?" +"+CEP[k]+" moedas.":"")}
+  if(won)ljAdd(ceP(k),"Copa do Elenco: vitória no jogo "+(k+1));if(!won)ce.done=1;xSave(x);evAdd(R.gf,R.ga);
+  return (won?"Vitória":"Eliminado")+" contra "+CEOPP[k]+": "+R.gf+" x "+R.ga+(R.pens?" (pênaltis "+R.pens+")":"")+"."+(won?" +"+ceP(k)+" moedas.":"")}
  function ceRest(id){const {x,ce}=ceSt();id=+id;ce.rest=ce.rest.includes(id)?ce.rest.filter(i=>i!==id):ce.rest.concat([id]);xSave(x)}
  function ceSquadH(o,ce){try{const L=squad(o.S).slice().sort((a,b)=>b.ovr-a.ovr);return `<details class="ceSq"><summary class="small"><b>Escalação da Copa</b> · quem ainda tem jogo (toque pra pôr ou tirar do descanso)</summary><div class="row" style="gap:4px;flex-wrap:wrap;margin-top:6px">${L.map(p=>{const u=ce.u[p.id]||0,r=ce.rest.includes(p.id),out=u>=CEMAX;return `<button class="chip${r||out?"":" on"}" data-act="ceRest" data-v="${p.id}" ${out?"disabled":""}>${esc(p.short||p.name)} ${p.pos[0]} ${CEMAX-u}/${CEMAX}${r?" · descanso":""}</button>`}).join("")}</div><p class="small muted" style="margin:6px 0 0">O time entra com o melhor de cada posição entre quem não está de descanso. A força do rival foi marcada no começo do ciclo, pelo seu melhor time: rodar o elenco custa caro.</p></details>`}catch(e){return ""}}
  M206.cePlay=cePlay;M206.ceRest=ceRest;M206.ceSt=ceSt;M206.CEMAX=CEMAX;
@@ -129,8 +134,8 @@ var M206={};
    <div class="pk2"><div><small>Dinheiro do clube</small><b>${club?money(club.cash):"sem clube"}</b><span class="small muted">mercado, salários, estrutura</span></div><div><small>Moedas da loja</small><b>${L.mo}</b><span class="small muted">visual e conforto</span></div></div></div>
   <div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div><b>Patrocinador do dia</b><br><small class="muted">${club?money(SPV[Math.min(3,club.div)])+" por dia, acumula até 3 dias":"Precisa do clube fundado"}</small></div><button class="chip" data-act="scSpon" ${club&&due?"":"disabled"}>${due?"Receber"+(due>1?" ("+due+" dias)":""):"Amanhã tem"}</button></div>
    <div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:10px"><div><b>Presente do dia</b><br><small class="muted">${GIFT.map((v,i)=>i===gi?"<b>"+v+"</b>":v).join(" · ")} moedas</small></div><button class="chip" data-act="scGift" ${x.gf===today()?"disabled":""}>${x.gf===today()?"Aberto":"Abrir"}</button></div></div>
-  <div class="card"><small class="muted">Evento do mês</small><h3 style="margin:2px 0 4px">${esc(e.t)}</h3><p class="small" style="margin:0">${esc(e.d)}. Prêmio: ${EVP} moedas e um Pacote Base.</p><div class="serB"><i style="width:${Math.min(100,ev.n/e.goal*100)}%"></i></div><p class="small muted" style="margin:4px 0 0">${ev.got?"Cumprido!":ev.n+" de "+e.goal}. Vale Campeonato, ranking e Copa do Elenco.</p></div>
-  <div class="card"><small class="muted">Copa do Elenco · modo à parte</small><h3 style="margin:2px 0 4px">${ce.done?"Eliminado neste ciclo":ce.g.length>=CEN?"Campeão da Copa do Elenco!":"Jogo "+(ce.g.length+1)+" de "+CEN}</h3>
+  <div class="card"><small class="muted">Evento do mês</small><h3 style="margin:2px 0 4px">${esc(e.t)}</h3><p class="small" style="margin:0">${e.cyc>=3?esc(e.d3)+`. ${EVD} jogos por dia contam.</p><div class="serB"><i style="width:${Math.min(100,ev.n/e.g3[2]*100)}%"></i></div><span class="r3M">${e.g3.map((k,i)=>`<span class="${(ev.got||0)>i?"ok":""}"><b>${k}</b>${i?"":"Pacote Base e "}${EVP3[i]} moedas</span>`).join("")}</span><p class="small muted" style="margin:4px 0 0">${(ev.got||0)>=3?"Completo!":ev.n+" de "+e.g3[ev.got||0]}`:esc(e.d)+`. Prêmio: ${EVP} moedas e um Pacote Base.</p><div class="serB"><i style="width:${Math.min(100,ev.n/e.goal*100)}%"></i></div><p class="small muted" style="margin:4px 0 0">${ev.got?"Cumprido!":ev.n+" de "+e.goal}`}. Vale Campeonato, ranking e Copa do Elenco.</p></div>
+  <div class="card"><small class="muted">Copa do Elenco · ${ceW()?"uma por semana":"modo à parte"}</small><h3 style="margin:2px 0 4px">${ce.done?(ceW()?"Eliminado nesta semana":"Eliminado neste ciclo"):ce.g.length>=CEN?"Campeão da Copa do Elenco!":"Jogo "+(ce.g.length+1)+" de "+CEN}</h3>
    <p class="small" style="margin:0 0 6px">Cada jogador entra em no máximo ${CEMAX} jogos: rode o elenco. Não cansa nem lesiona ninguém no Seu Clube.</p>
    ${ce.g.map((g,i)=>`<p class="small" style="margin:2px 0">${i+1}. ${esc(g.o)}: ${g.gf} x ${g.ga}${g.pens?" (pên. "+esc(g.pens)+")":""} ${g.w?"✓":"✗"}</p>`).join("")}
    ${club&&!ce.done&&ce.g.length<CEN?ceSquadH(o,ce)+`<button class="btn" data-act="scCe" style="margin-top:6px">Jogar o jogo ${ce.g.length+1}</button>`:""}</div>

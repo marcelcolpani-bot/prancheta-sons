@@ -96,7 +96,7 @@ const evtLeft=()=>{const m=wkOf();m.setDate(m.getDate()+7);return Math.max(1,Mat
 /* uma partida terminou: soma no evento da semana, conta pros anúncios e paga moedas do duelo */
 function ljMatch(S,M,kind,extra){const E=evtState(),ev=evtCur();adMatch();
   const c=Object.assign({kind,win:M.win===true||(M.gf>M.ga),gf:M.gf,ga:M.ga,plan:planOf(S.ins,S,true),area:S.ins.area||0},extra||{});let msg="";
-  if(!E.done&&ev.t(c)){E.n++;if(E.n>=ev.g){E.done=true;const L=ljLoad();if(!L.own.includes(ev.it)){L.own.push(ev.it);ljAdd(EVMO,"evento: "+ev.n);msg="Evento completo: "+ljItem(ev.it).n+" e "+EVMO+" moedas."}else{ljAdd(EVMO*2,"evento: "+ev.n);msg="Evento completo: "+EVMO*2+" moedas."}E.got.push(ev.id)}else msg=ev.n+": "+E.n+" de "+ev.g+"."}
+  if(globalThis.R353&&R353.sem&&R353.sem())msg=R353.semN(E,ev,!!ev.t(c));else if(!E.done&&ev.t(c)){E.n++;if(E.n>=ev.g){E.done=true;const L=ljLoad();if(!L.own.includes(ev.it)){L.own.push(ev.it);ljAdd(EVMO,"evento: "+ev.n);msg="Evento completo: "+ljItem(ev.it).n+" e "+EVMO+" moedas."}else{ljAdd(EVMO*2,"evento: "+ev.n);msg="Evento completo: "+EVMO*2+" moedas."}E.got.push(ev.id)}else msg=ev.n+": "+E.n+" de "+ev.g+"."}
   if(kind==="duel"&&c.win){const L=ljLoad();if(L.duW.d!==ljDay())L.duW={d:ljDay(),n:0};if(L.duW.n<3){L.duW.n++;ljAdd(5,"vitória em duelo");msg+=(msg?" ":"")+"+5 moedas pela vitória."}}
   ljSave();return msg}
 

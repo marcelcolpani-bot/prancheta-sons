@@ -131,7 +131,7 @@ const UIH=(h,old,i,px)=>h.replace(old,icUI(i,px)+" "+old);
 {const f=V.olord;V.olord=function(){return f.apply(this,arguments).replace("<h2>Plano pré-programado</h2>","<h2>"+icUI(3,30)+" Plano pré-programado</h2>")}}
 {const f=V.home;V.home=function(){return f.apply(this,arguments).replace('<div class="card olAg"><p style="margin:0">','<div class="card olAg"><p style="margin:0">'+icUI(5,24)+" ")}}
 {const f=dlEscH;dlEscH=function(){return f.apply(this,arguments).replace("<h3>Escada de duelos</h3>","<h3>"+icUI(7,26)+" Escada de duelos</h3>")}}
-{const f=dlSemH;dlSemH=function(){return f.apply(this,arguments).replace("<h3>Desafio da semana</h3>","<h3>"+icUI(8,26)+" Desafio da semana</h3>")}}
+{const f=dlSemH;dlSemH=function(){return f.apply(this,arguments).replace("<h3>Rival da semana</h3>","<h3>"+icUI(8,26)+" Rival da semana</h3>")}}
 {const f=dlPerfH;dlPerfH=function(){return f.apply(this,arguments).replace("<b>Maior rival:</b>",icUI(10,20)+" <b>Maior rival:</b>").replace("<b>Freguês:</b>",icUI(11,20)+" <b>Freguês:</b>").replace("<b>Carrasco:</b>",icUI(12,20)+" <b>Carrasco:</b>")}}
 {const f=V.pre;V.pre=function(){return f.apply(this,arguments).replace('data-act="autoXI">Escalar o melhor time','data-act="autoXI">'+icUI(13,22)+" Escalar o melhor time")}}
 {const f=V.cfim;V.cfim=function(){return f.apply(this,arguments).replace("<b>Você tem dinheiro pra comprar um clube.</b>",icUI(15,24)+" <b>Você tem dinheiro pra comprar um clube.</b>")}}
