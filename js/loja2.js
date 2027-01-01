@@ -37,7 +37,7 @@ LJC.forEach(x=>{const o=OLDMAP[x.id];if(!o)return;x.r=o[0];if(o[1]!=null)x.i=o[1
 const addIt=(k,L)=>L.forEach(([id,n,r,i,o])=>{if(!LJC.some(x=>x.id===id))LJC.push(Object.assign({id,k,n,r,i,p:o&&(o.ev||o.pass||o.prem)?undefined:RARP[r]},o||{}))});
 addIt("esc",[["esc-asas","Asas",2,6],["esc-coroa","Coroa",2,5],["esc-gelo","Cristais de gelo",1,4],["esc-corr","Corrente",1,7],["esc-rosa","Rosas e espinhos",2,8],["esc-onda","Ondas",0,9],
  ["esc-sol","Raios de sol",1,10],["esc-diam","Diamantes",3,11],["esc-oliva","Ramos de prata",0,13],["esc-neon","Circuito neon",2,14],["esc-drag","Dragão",3,15,{pass:1}]]);
-addIt("com",[["com-bal","Balões",0,4,{c:["#E5484D","#F2C230","#2F80ED","#FFFFFF"]}],["com-serp","Serpentinas",0,5,{c:["#F2C230","#E64FA1","#1FB5B0"]}],
+addIt("com",[["com-bal","Balões",0,5,{c:["#E5484D","#F2C230","#2F80ED","#FFFFFF"]}],["com-serp","Serpentinas",0,4,{c:["#F2C230","#E64FA1","#1FB5B0"]}],
  ["com-fum","Fumaça verde e amarela",1,6,{c:["#1E7A3C","#F2C230"],txt:"A TORCIDA FAZ FESTA"}],["com-sinal","Sinalizadores",2,3,{c:["#FF3B2E","#FF8A3D","#FFD23F"],txt:"FOGO NA ARQUIBANCADA"}],
  ["com-drone","Drones",3,8,{c:["#FFFFFF","#9CD3EE","#F2C230"],txt:"ESTRELA NO CÉU"}],["com-bolha","Bolhas gigantes",1,10,{c:["#BFE6F5","#F6C6D4","#FFFFFF"]}],
  ["com-cach","Mar de cachecóis",2,11,{c:["#1E5A32","#EFE6CF"],txt:"A ARQUIBANCADA CANTA",pass:1}]]);

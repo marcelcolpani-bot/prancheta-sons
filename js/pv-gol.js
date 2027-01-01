@@ -111,6 +111,8 @@ globalThis.pvGol=function(e,m,pula){try{const n=PV.nivel(e,m);
   el.prepend(cv);document.body.appendChild(el);
   const r=el.getBoundingClientRect(),dp=Math.min(lev?1:1.6,devicePixelRatio||1)*(lev?.75:1),w=cv.width=Math.round(r.width*dp),h=cv.height=Math.round(r.height*dp);
   const o={w,h,d,n,us,C,L,noite:cl==="noite"||cl==="chuva"?1:0,cheia:PV.cheia?Math.max(.7,PV.cheia()):.9,x:(PV.rnd()-.5)*.16*Math.min(1.4,w/h*1.6),np:Math.round((n===3?420:n===2?240:130)*(lev?.45:1)*(cur?.7:1))};
+  /* 352: a Festa do gol escolhida entra no lugar do papel picado da cena, atrás do placar */
+  if(us&&globalThis.FESTA)el._fe=setTimeout(f=>{if(f===el&&FESTA.cena(f,d,o.noite))o.np=0},PV.testeGol?0:280,el);if(us&&globalThis.FESTA&&FESTA.tem())o.np=0;
   let t0=0,ult=0,acc=0,id=0,on=true;const passo=T=>{if(!on)return;if(!t0){t0=ult=T}const dt=T-ult;ult=T;acc+=Math.min(dt,120)/1000;if(acc>=d){fecha();return}try{desenha(o,acc)}catch(x){fecha(true);morto=true;return}if(acc>.3)PV.ritmo(dt);id=requestAnimationFrame(passo)};
   const vis=()=>{if(document.hidden)fecha(true)};document.addEventListener("visibilitychange",vis);
   const este=el,guard=setTimeout(()=>fecha(),d*1000+1500);

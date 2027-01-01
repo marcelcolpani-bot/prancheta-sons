@@ -197,7 +197,7 @@ onlineH=function(){const d=dlLoad(),T=dlTab(d),w=T.reduce((a,t)=>a+t.w,0),n=T.re
   if(a==="ljBuyV"){lj.msg=ljBuyV(v)||"Comprado: "+ljItem(v).n+". Já está em uso.";render();return true}
   if(a==="ljKit"){const K=KITS.find(x=>x.id===v);lj.msg=ljBuyKit(v)||K.n+" na coleção e em uso.";render();return true}
   if(a==="ljMoedas"){const e=typeof document!=="undefined"&&document.getElementById&&document.getElementById("ljMo");if(e&&e.scrollIntoView)e.scrollIntoView({behavior:"smooth"});return true}
-  if(a==="ljFesta"){const it=ljItem(v);if(it){if(it.txt&&typeof comBanner==="function")comBanner(it.txt);if(typeof confete==="function"){const f=ljEq("com"),L=ljLoad(),o=L.eq.com;L.eq.com=v;try{confete(70,it.c)}finally{if(o)L.eq.com=o;else delete L.eq.com}}}return true}
+  if(a==="ljFesta"){/* 352: mostra a festa do item, comprada ou não, sem mexer na escolhida */const it=ljItem(v);if(it){if(it.txt&&typeof comBanner==="function"&&!rmOn())comBanner(it.txt);if(!(globalThis.FESTA&&FESTA.solta(it))&&typeof confete==="function")confete(69,it.c)}return true}
   if(a==="ljNar"){narPlay(v);return true}
   if(a==="psOpen"){lj.msg="";if(scr!=="loja"&&scr!=="ljVer")lj.from=scr;go("passe");return true}
   if(a==="vestOpen"){if(scr!=="loja"&&scr!=="ljVer")lj.from=scr;go("vest");return true}
