@@ -196,7 +196,7 @@ function lineupFix(S){
 }
 function nextAbs(S){const L=[];squad(S).forEach(p=>{const m=p.ms||{};
   if(m.r){if(S.rules.red)L.push(p.name+": suspenso pelo vermelho, 1 jogo")}
-  else if(S.rules.susp&&m.y&&(p.yc||0)+1>=2)L.push(p.name+": suspenso pelo segundo amarelo, 1 jogo");
+  else if(S.rules.susp&&m.y&&(p.yc||0)+1>=SUSN())L.push(p.name+": suspenso pelo "+["","","segundo","terceiro","quarto","quinto"][SUSN()]+" amarelo, 1 jogo");
   if(p.injN)L.push(p.name+": lesão, "+pl(p.injN,"jogo","jogos")+" fora")});return L}
 function startMatch(S,opp){
   if(S.base)restoreBase(S);
@@ -243,6 +243,8 @@ function defenderOf(T,r){
   const ps={lado:["LAT","ZAG"],dentro:["VOL","ZAG"],contra:["ZAG","LAT"],longa:["ZAG"],parada:["ZAG","VOL"],roubada:["ZAG","VOL"]}[r];
   const l=act(T).filter(s=>ps.includes(s.pos));return l.length?wp(l,s=>Math.pow(s.p.a.MAR/60,3)):null;
 }
+/* 359: quantos amarelos suspendem, conforme a liga (fora da Carreira offline segue 2) */
+const SUSN=()=>typeof R359!=="undefined"&&R359.su?R359.su():2;
 function card(T,s,M,isUs,m,direct){
   const K=isUs?"U":"T",id=s.p.id;
   if(direct||M.yel[id]){if(!direct)M.stats["y"+K]++;s.p.nota-=1.5;s.p.ms.r=1;M.stats["r"+K]++;
@@ -256,7 +258,7 @@ function fouls(F,V,pf,pv,M,isUs,m){
     const l=act(F).filter(s=>s.pos!=="GOL");if(!l.length)return;
     const s=wp(l,x=>({VOL:1.4,ZAG:1.2,LAT:1,MEI:.8,PON:.6,ATA:.6}[x.pos])*(x.p.trait==="Esquentado"?(2-(F.pc||0))*((x.p.pil||0)>0?1.5:(x.p.pil||0)<0?0.5:1):1)*(x.pos==="ZAG"&&x.role>0?1.4:1));
     M.stats["f"+K]++;s.p.ms.f++;
-    const q=Math.random();if(q<0.003)card(F,s,M,isUs,m,true);else if(q<0.11*((s.p.pil||0)>0?1.4:1))card(F,s,M,isUs,m);
+    const q=Math.random(),R9=typeof R359!=="undefined"&&R359.vd;if(q<(R9?R359.vd():0.003))card(F,s,M,isUs,m,true);else if(q<(R9?R359.am(M.yel[s.p.id]):0.11)*((s.p.pil||0)>0?1.4:1))card(F,s,M,isUs,m);
     if(Math.random()<0.09)attack(V,F,pv,pf,M,!isUs,m,"fk");
   }
 }
@@ -277,7 +279,7 @@ function attack(A,D,pa,pd,M,us,m,forced){
     else xg=clamp(xg*Math.pow((sp==="ck"?pa.setCK:pa.setFK)/((pa.setFK+pa.setCK)/2),0.5),0.02,0.75);
     A.sp[sp==="ck"?"ck":"fk"].n++}
   if(!sh||!sh.p)return; // sketch 89: time sem ninguém em condição de chutar (raro): o lance morre
-  xg=clamp(xg*vShot(sh.p,r,m)*vGk(gk),0.02,0.95); // sketch 48: perfil e moral nos lances (js/vestiario.js)
+  xg=clamp(xg*vShot(sh.p,r,m)*vGk(gk)*(r!=="penalti"&&typeof R359!=="undefined"&&R359.xg?R359.xg():1),0.02,0.95); // sketch 48: perfil e moral nos lances (js/vestiario.js)
   const st=A.st[r];st.n++;st.xg+=xg;if(us)M.xgf+=xg;else M.xga+=xg;
   M.stats["sh"+K]++;if(xg>0.24)M.stats["big"+K]++;
   sh.p.ms.sh++;const cr=sp?(sp!=="fkd"&&tk!==sh?tk:null):creatorOf(A,r,sh);if(cr)cr.p.ms.kp++;
@@ -557,7 +559,7 @@ function afterMatch(S){
   squad(S).forEach(p=>{const m=p.ms||{};
     p.sg=(p.sg||0)+(m.g||0);
     if(m.r){if(S.rules.red){p.unav=1;p.why="suspenso"}}
-    else if(S.rules.susp&&m.y){p.yc=(p.yc||0)+1;if(p.yc>=2){p.yc=0;if(!p.unav){p.unav=1;p.why="suspenso"}}}
+    else if(S.rules.susp&&m.y){p.yc=(p.yc||0)+1;if(p.yc>=SUSN()){p.yc=0;if(!p.unav){p.unav=1;p.why="suspenso"}}}
     if(!S.rules.inj)p.injN=0;
     if(p.injN){p.unav=Math.max(p.unav||0,p.injN);p.why="lesão";p.injN=0}
     p.en=p.enN||0;p.enN=0;p.pil=p.pilN||0;p.pilN=0;p.sa=p.saN||0;p.saN=0; // efeitos de um jogo só, vindos do vestiário

@@ -22,7 +22,7 @@ module.exports = Bot => {
    /* no máximo alguns fora ao mesmo tempo */
    S.res.slice(0,5).forEach(p=>{p.unav=3;p.why="lesão"});let n=0;for(let i=0;i<500;i++)if(LES356.pick(S))n++;E(!n,"passou do teto de lesionados juntos");
    /* duração */
-   const D={l:0,m:0,g:0};S.mq=.1;for(let i=0;i<4000;i++){const d=LES356.dur(S);D[d<=2?"l":d<=5?"m":"g"]++}E(D.l>2400&&D.m>700&&D.g>80&&D.g<400,"duração "+JSON.stringify(D));R.dur=D;
+   const D={l:0,m:0,g:0,x:0};S.mq=.1;for(let i=0;i<4000;i++){const d=LES356.dur(S);D[d<=2?"l":d<=5?"m":"g"]++;if(d>=20)D.x++}E(D.l>2100&&D.m>800&&D.g>350&&D.g<800&&D.x>5&&D.x<90,"duração "+JSON.stringify(D));R.dur=D;
    /* 4. online e outros modos ficam como eram */
    const X=svParse(base).S;X.car.ol={};E(!LES356.on(X),"valeu no online");const S9=S;S=X;E(SQN===25,"elenco online "+SQN);S=S9;X.car.ol=null;X.mode="temp";E(!LES356.on(X),"valeu na Temporada");
    /* 5. rival cansa mais em semana cheia */

@@ -35,7 +35,7 @@ var LES356={};
  const chance=(X,z)=>CF.R*fator(X,z.p,z.p.sta).f*medK(X)*(z.pos==="GOL"?CF.GK:1)/17;
  LES356.tick=X=>act(X).reduce((a,z)=>a+(z.p.hurt?0:chance(X,z)),0)*[.88,1,1.06][X.car.dif||0];
  LES356.pick=X=>{const L=act(X).filter(z=>!z.p.hurt).map(z=>[z,chance(X,z)]);let r=Math.random()*L.reduce((a,x)=>a+x[1],0);for(const [z,c] of L){r-=c;if(r<=0)return sobra(X,z)?z:null}return null};
- LES356.dur=X=>{const r=Math.random();let n=r<.66?R(1,2):r<.935?R(3,5):R(6,10);if(n>1&&Math.random()<(X.mq||0)*.6)n-=n>=6?2:1;return n};
+ LES356.dur=X=>{const r=Math.random();/* 359: 154 mil lesões reais (2012 a 2026): a cauda longa existe, com 1 em cada 20 passando de 10 jogos */let n=r<.6?R(1,2):r<.86?R(3,5):r<.955?R(6,10):r<.992?R(11,18):R(22,32);if(n>1&&Math.random()<(X.mq||0)*.6)n-=n>=11?3:n>=6?2:1;return n};
  LES356.txt=n=>n<=2?"leve":n<=5?"média":"grave";
  /* ---------- o jogo cansa ---------- */
  {const _s=startMatch;startMatch=function(X){const r=_s.apply(this,arguments);try{if(on(X))squad(X).forEach(p=>{p.s0=p.sta==null?100:p.sta})}catch(e){}return r}}

@@ -174,7 +174,7 @@ const CTOPR=3,CTOPS=0.4;
 const cotaRaw=car=>18*wage({ovr:carClub(car).r})*0.9;
 const cotaOf=car=>{const r=carClub(car).r,t=DIVT[0]+CTOPR;return car.div===0&&r>t?18*wage({ovr:t+(r-t)*CTOPS})*0.9:cotaRaw(car)};
 
-function simGoals(row,n){const L=row.team&&row.team.roster.slots;if(!L)return;for(let k=0;k<n;k++){const w=L.map(p=>p.pos[0]==="GOL"?0:Math.pow(p.a.FIN/60,3)*({ATA:3,PON:2,MEI:1.4}[p.pos[0]]||0.5));let q=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<L.length;i++){q-=w[i];if(q<=0){L[i].sg=(L[i].sg||0)+1;break}}}}
+function simGoals(row,n){const L=row.team&&row.team.roster.slots;if(!L)return;if(typeof R359!=="undefined"&&R359.gols&&R359.on(S))return R359.gols(row,n);for(let k=0;k<n;k++){const w=L.map(p=>p.pos[0]==="GOL"?0:Math.pow(p.a.FIN/60,3)*({ATA:3,PON:2,MEI:1.4}[p.pos[0]]||0.5));let q=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<L.length;i++){q-=w[i];if(q<=0){L[i].sg=(L[i].sg||0)+1;break}}}}
 function oppGoals(M){M.opp.slots.map(z=>z.p).concat(M.opp.bench||[]).forEach(p=>{if(p&&p.ms&&p.ms.g)p.sg=(p.sg||0)+p.ms.g})}
 function scorers(S,n){const T=S.season,L=squad(S).map(p=>({p,club:T.tab[0].name,me:true}));T.tab.slice(1).forEach(r=>r.team.roster.slots.concat(r.team.roster.bench).forEach(p=>L.push({p,club:r.name})));
   return L.filter(x=>x.p.sg>0).sort((a,b)=>b.p.sg-a.p.sg).slice(0,n)}

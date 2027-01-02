@@ -50,7 +50,7 @@ var T358={};
  const podeCob=T358.podeCob=(X,b,p)=>!!(on(X)&&b&&p&&b.wants&&!b.multa&&!b.prom&&(b.kind==="fora"||b.kind==="acima")&&p.raiseY!==X.car.year);
  {const _t=carTick;carTick=function(X){try{if(on(X)&&X.season&&winInfo(X).open){const car=X.car,k=M198.wkey(X);if(k&&k!=="pre"&&car.asK!==k){car.asK=k;
    if(tits(car)&&squad(X).length>MINSQ+1&&Math.random()<CF.AS){const p=squad(X).filter(p=>p.pos[0]!=="GOL"&&!M198.blind(X,p)&&!p.prV&&!p.ex&&p.cob!==car.year&&(p.age||26)<=31&&!(car.bids||[]).some(b=>b.id===p.id)).sort((a,b)=>cval(b)-cval(a)).slice(0,4);
-    if(p.length){const q=pick(p);car.bids=[{id:q.id,club:forBid(car,1),price:cval(q)*(CF.AP+Math.random()*.4),kind:"fora",sal:1.3+Math.random()*.4,rico:1}].concat(car.bids||[])}}}}}catch(e){logE(e)}return _t.apply(this,arguments)}}
+    if(p.length){const q=pick(p);const o9=plOffer(car,q,1);car.bids=[{id:q.id,club:o9.club||forBid(car,1),pais:o9.pais,price:Math.max(o9.price||0,cval(q)*CF.AP),kind:"fora",sal:1.3+Math.random()*.4,rico:1}].concat(car.bids||[])}}}}}catch(e){logE(e)}return _t.apply(this,arguments)}}
  /* quem teve a proposta coberta não é mais procurado neste ano */
  {const _m=mkBids;mkBids=function(X){const r=_m.apply(this,arguments);try{if(on(X)&&Array.isArray(r))return r.filter(b=>{const p=squad(X).find(q=>q.id===b.id);return !(p&&p.cob===X.car.year)})}catch(e){logE(e)}return r}}
  function cobrir(X,i){const car=X.car,b=(car.bids||[])[i],p=b&&squad(X).find(q=>q.id===b.id);if(!podeCob(X,b,p))return "";const x=cobre(b,p),cl=b.club;b.wants=false;bidAns(X,i,false);

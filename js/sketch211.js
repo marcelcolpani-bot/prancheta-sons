@@ -60,7 +60,7 @@ var M211={};
     else xg=clamp(xg*Math.pow((sp==="ck"?pa.setCK:pa.setFK)/((pa.setFK+pa.setCK)/2),0.5),0.02,0.75);
     A.sp[sp==="ck"?"ck":"fk"].n++}
   if(!sh||!sh.p)return; // sketch 89: time sem ninguém em condição de chutar (raro): o lance morre
-  xg=clamp(xg*vShot(sh.p,r,m)*vGk(gk),0.02,0.95); // sketch 48: perfil e moral nos lances (js/vestiario.js)
+  xg=clamp(xg*vShot(sh.p,r,m)*vGk(gk)*(r!=="penalti"&&typeof R359!=="undefined"&&R359.xg?R359.xg():1),0.02,0.95); // sketch 48: perfil e moral nos lances (js/vestiario.js)
   if(us&&!forced&&r==="penalti"&&M.tick<18&&!M.tqC&&!M.pkC&&typeof M230!=="undefined"&&M230.on&&M230.on(A,M)){/* sketch 230: pênalti no jogo, você bate */
    M.pkC={A,D,pa,pd,us,m,r,sp,tk,sh,xg,gk,K};return}
   if(!us&&!forced&&r==="penalti"&&M.tick<18&&!M.tqC&&!M.pkC&&typeof M230!=="undefined"&&M230.onD&&M230.onD(D,M)){/* 23/dez: pênalti contra, você escolhe o canto do goleiro */

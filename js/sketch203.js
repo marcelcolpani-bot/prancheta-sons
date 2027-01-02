@@ -51,7 +51,7 @@
    const dom=buy.scope!=="fora",abroad=dom?Math.random()<0.12:Math.random()<0.45;
    const sells=shuf(L.filter(c=>c!==buy&&c.r<=buy.r+2&&!(c.k==="tab"&&buy.k==="tab")&&(dom?(abroad?(c.scope==="fora"&&(c.sa||c.r<=buy.r-2)):c.scope!=="fora"):(abroad?c.scope!=="fora":c.scope==="fora")))).slice(0,36),C=[];
    sells.forEach(sc=>{const top=star(sc),pl=pol(sc.n);allOf(sc).forEach(p=>{
-     if(!p||p.rvY===y)return;const pos=opp?null:wk0.pos;if(pos&&p.pos[0]!==pos)return;const wk=opp?weakest(buy,p.pos[0]):wk0,below=sc.scope==="pais"&&sc.d!=null&&(buy.k==="tab"?car.div:buy.d)!=null&&sc.d>(buy.k==="tab"?car.div:buy.d);if(!wk||p.ovr<wk.p.ovr+(below?1:2))return;
+     if(!p||p.rvY===y)return;const pos=opp?null:wk0.pos;if(typeof R359!=="undefined"&&R359.topa&&!(sc.scope!=="fora"&&buy.scope!=="fora")&&!R359.topa(car,p,sc.scope==="fora"?sc.pais:null,buy.scope==="fora"?buy.pais:null))return;if(pos&&p.pos[0]!==pos)return;const wk=opp?weakest(buy,p.pos[0]):wk0,below=sc.scope==="pais"&&sc.d!=null&&(buy.k==="tab"?car.div:buy.d)!=null&&sc.d>(buy.k==="tab"?car.div:buy.d);if(!wk||p.ovr<wk.p.ovr+(below?1:2))return;
      let price=cval(p)*(opp?1.0:1.15)*(sc.scope!==buy.scope?1.1:1)*(0.95+Math.random()*0.2);
      if(p===top){if(pl!=="vendedor"&&Math.random()<0.75)return;price*=pl==="vendedor"?1.25:1.6}
      if(price>cb)return;C.push({sc,p,price,wk,gain:p.ovr-wk.p.ovr})})});
