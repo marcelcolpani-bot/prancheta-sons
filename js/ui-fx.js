@@ -89,7 +89,7 @@ const tabIc=k=>TABIC[k]?`<svg class="tIc" viewBox="0 0 24 24" aria-hidden="true"
 /* sketch 52: ícones desenhados da Leva 10 nas abas da central (os outros seguem com o desenho em código) */
 const TABIMG={jogo:"abas-1-1",tab:"abas-1-2",elenco:"abas-2-2",time:"abas-1-4",car:"abas-1-5",merc:"abas-1-6",tro:"abas-1-7",grp:"abas-1-8",copa:"abas-2-1",res:"abas-2-4",jog:"abas-2-2"};
 const tabIc2=(act,k)=>act==="htab"&&TABIMG[k]?`<img class="tIc img" src="img/i10/${TABIMG[k]}.webp" alt="">`:tabIc(k);
-const banH=(img,t,s)=>`<div class="banr" style="background-image:linear-gradient(90deg,rgba(21,26,33,.92),rgba(21,26,33,.35) 70%,transparent),url(img/i10/${img}.webp)"><b>${t}</b>${s?`<small>${s}</small>`:""}</div>`;
+let banH=(img,t,s)=>`<div class="banr" style="background-image:linear-gradient(90deg,rgba(21,26,33,.92),rgba(21,26,33,.35) 70%,transparent),url(img/i10/${img}.webp)"><b>${t}</b>${s?`<small>${s}</small>`:""}</div>`;
 
 /* ---- trilha (Suno, sketch 52): uma faixa por momento, troca com fade. A torcida da partida segue no ui-base. ---- */
 const TRK={menu:"menu",central:"central",mercado:"mercado",prejogo:"prejogo",titulo:"titulo",derrota:"derrota"};

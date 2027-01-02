@@ -17,7 +17,7 @@ module.exports = Bot => {
   let n = 0;
   for (let i = 0; i < 16 && !b.errors.length && b.ev("(CS||S)&&(CS||S).car?(CS||S).car.year:9") <= 2; i++) n += L.play(b, 10, {});
   const lab = b.ev("window.__lab"), last = b.ev("window.__last");
-  const nac = lab.filter(x => /Copa Nacional/.test(x));
+  const nac = lab.filter(x => /Copa (Nacional|Brasileira de Clubes)/.test(x));
   const ida = nac.filter(x => /, ida/.test(x)).length, volta = nac.filter(x => /, volta/.test(x)).length;
   const casa = nac.filter(x => /home=true/.test(x)).length, fora = nac.filter(x => /home=false/.test(x)).length, neutro = nac.filter(x => /campo neutro/.test(x)).length;
   b.note = `${n} partidas; Copa Nacional: ${nac.length} jogos, ${ida} idas, ${volta} voltas, ${casa} em casa, ${fora} fora, ${neutro} neutro`;

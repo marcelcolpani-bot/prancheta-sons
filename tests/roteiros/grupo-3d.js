@@ -29,7 +29,7 @@ module.exports = Bot => {
   let trof = "";
   for (const t of b.btns().filter(x => x.ds.act === "htab")) { b.click(t.ds); if (/Sala de troféus/.test(b.html())) trof = b.html(); }
   if (!trof) b.fail("troféus", "não achei a sala de troféus em nenhuma aba");
-  else { if (!/Serie A, Itália/.test(trof)) b.fail("troféus", "título da Itália não aparece com o nome de lá"); if (!/Copa Continental de Seleções/.test(trof)) b.fail("troféus", "sem a taça da Seleção com nome novo"); if (/Copa América|Copa do Mundo/.test(trof)) b.fail("troféus", "ainda mostra nome antigo de torneio"); }
+  else { if (!/(Serie A|Liga Itálica), Itália/.test(trof)) b.fail("troféus", "título da Itália não aparece com o nome de lá"); if (!/Copa Continental de Seleções/.test(trof)) b.fail("troféus", "sem a taça da Seleção com nome novo"); if (/Copa América|Copa do Mundo/.test(trof)) b.fail("troféus", "ainda mostra nome antigo de torneio"); }
   b.tap("htab", d => d.v === "jogo");
   L.play(b, 1, {});
   if (!toEnd(b)) { b.fail("ano 1", "não chegou no fim do ano"); return b; }
@@ -48,11 +48,11 @@ module.exports = Bot => {
   if (!b.ev("grpN(S.car)")) { b.fail("grupo", "não comprou o clube de fora"); return b; }
   // o clube de fora fica muito forte e classificado: vai longe na Continental
   b.ev(`(()=>{const G=S.car.grp.clubs[0];grpLoc(S.car,G.n).c.r=125;G.contNext=1;G.cash=9000})()`); b.check("classificado");
-  if (!/classificado para o ano que vem|Copa Continental/.test(b.html())) b.fail("fim do ano", "sem aviso de classificação");
+  if (!/classificado para o ano que vem|Copa (Continental|Novo Mundo|Velho Mundo)/.test(b.html())) b.fail("fim do ano", "sem aviso de classificação");
   b.ev("S.car.goal=16"); L.step(b); if (!toHub()) { b.fail("ano 3", "não chegou na central"); return b; }
   if (!b.ev("!!S.car.grp.clubs[0].ct&&S.car.grp.clubs[0].ct.alive&&S.car.grp.clubs[0].ct.gr.length===3")) { b.fail("continental", "o clube classificado não entrou na Continental: " + b.ev("JSON.stringify(S.car.grp.clubs[0].ct||null)")); return b; }
   b.tap("htab", d => d.v === "grp");
-  if (!/Patrocínio e estrutura/.test(b.html()) || !/Copa Continental/.test(b.html())) b.fail("aba Grupo", "faltam patrocínio e estrutura ou a Continental");
+  if (!/Patrocínio e estrutura/.test(b.html()) || !/Copa (Continental|Novo Mundo|Velho Mundo)/.test(b.html())) b.fail("aba Grupo", "faltam patrocínio e estrutura ou a Continental");
   // --- melhoria: uma por ano ---
   const c0 = car(b, "grp.clubs[0].cash");
   if (!b.tap("grpUp", d => d.i === "0" && d.v === "ct")) b.fail("estrutura", "sem botão de melhorar o centro de treinamento");
@@ -78,7 +78,7 @@ module.exports = Bot => {
   if (!saw) { b.fail("continental", "a oferta da semifinal não apareceu: " + b.ev("JSON.stringify(S.car.grp.clubs[0].ct)")); return b; }
   if (!b.ev("S.car.grp.clubs[0].ct.log.length>=4&&S.car.grp.clubs[0].fin.k>0")) b.fail("continental", "sem jogos no histórico ou sem premiação no caixa");
   b.click({ act: "grpBig", i: String(b.ev("S.car.grp.big.findIndex(x=>x.t==='cont'&&!x.res&&!x.no)")) });
-  if (b.scr() !== "nat" || !/Jogo grande/.test(b.html()) || !/Copa Continental, semifinal/.test(b.html())) { b.fail("jogo grande", "a tela do jogo grande da Continental não abriu: " + b.scr()); return b; }
+  if (b.scr() !== "nat" || !/Jogo grande/.test(b.html()) || !/Copa (Continental|Novo Mundo|Velho Mundo), semifinal/.test(b.html())) { b.fail("jogo grande", "a tela do jogo grande da Continental não abriu: " + b.scr()); return b; }
   g = 0; while (g++ < 400 && !b.errors.length && !(b.scr() === "hub" && b.ev("!CS"))) { if (!L.step(b)) break; }
   const res = JSON.parse(b.ev("JSON.stringify((S.car.grp.big.find(x=>x.t==='cont'&&x.stage===3)||{}).res||null)"));
   if (!res) { b.fail("jogo grande", "o resultado da semifinal não ficou guardado"); return b; }
@@ -91,7 +91,7 @@ module.exports = Bot => {
   if (ct.won && !ct.log.some(x => x.c === "mund")) b.fail("mundial", "campeão continental e não jogou o Mundial");
   if (ct.won && !b.ev("S.car.grp.kcs.length")) b.fail("objetivo", "o título continental do clube do grupo não contou pro objetivo");
   if (ct.alive) b.fail("continental", "a campanha não foi fechada até o fim do ano");
-  if (!/Copa Continental/.test(b.html())) b.fail("fim do ano", "sem a linha da Continental no cartão do clube");
+  if (!/Copa (Continental|Novo Mundo|Velho Mundo)/.test(b.html())) b.fail("fim do ano", "sem a linha da Continental no cartão do clube");
   if (!/Patrocínio e estrutura/.test(b.html())) b.fail("fim do ano", "sem patrocínio e estrutura no cartão do clube");
   const kb = Math.round(JSON.stringify(b.B.store).length / 1024);
   const n = L.play(b, 2, {});

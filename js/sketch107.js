@@ -6,11 +6,11 @@
    - Mundial de Clubes anual segue. Supermundial de Clubes a cada 4 anos, com 16 clubes do mundo todo, inclusive de países que não dá pra dirigir. */
 
 /* ---------- nomes ---------- */
-const NACN={BR:"Copa Nacional",AR:"Copa da Pátria",EN:"Copa do Reino",ES:"Copa da Coroa",IT:"Copa Tricolor",DE:"Copa Federal",FR:"Copa da República",PT:"Taça Lusitana",NL:"Copa das Tulipas",TR:"Copa do Crescente",US:"Copa da União",MX:"Copa do Sol",KS:"Copa dos Reis",QA:"Copa da Pérola",MA:"Copa do Atlas"};
-const praNm=co=>"Copa Continental Prata"+(co==="EU"?" Europa":co==="AA"?" Afro-Asiática":" Sul-Americana");
+const NACN={BR:"Copa Brasileira de Clubes",AR:"Copa da Pátria",EN:"Copa do Reino",ES:"Copa da Coroa",IT:"Copa Tricolor",DE:"Copa Federal",FR:"Copa da República",PT:"Taça Lusitana",NL:"Copa das Tulipas",TR:"Copa do Crescente",US:"Copa da União",MX:"Copa do Sol",KS:"Copa dos Reis",QA:"Copa da Pérola",MA:"Copa do Atlas"};
+const praNm=co=>co==="EU"?"Copa Danúbio":co==="AA"?"Copa dos Oásis":"Copa Austral";
 Object.assign(KN,{est:["Campeonato Estadual",["oitavas","quartas","semifinal","final"],[.004,.008,.04,.056]]/* 21/dez (Marcel): chegar na final paga ~14 mi e o título paga ~20 mi a mais (no fácil) */,sup:["Supercopa",["final"],[.08]],
   pra:["Copa Continental Prata",["grupo, jogo 1","grupo, jogo 2","grupo, jogo 3","quartas","semifinal","final"],[.05,.05,.05,.18,.3,.6]],smund:["Supermundial de Clubes",["oitavas","quartas","semifinal","final"],[1,1.6,2.6,4.5]]});
-{const _sc=setCtry;setCtry=function(car){const r=_sc.apply(this,arguments);try{const k=(car&&car.pais)||"BR",kt=ctOf(car);KN.nac[0]=NACN[k]||"Copa Nacional";KN.pra[0]=praNm(kt.co);KN.sup[0]="Supercopa "+(kt.n==="Brasil"?"do Brasil":kt.em.replace(/^(na|no|nos|em) /,"de "));}catch(e){}return r}}
+{const _sc=setCtry;setCtry=function(car){const r=_sc.apply(this,arguments);try{const k=(car&&car.pais)||"BR",kt=ctOf(car);KN.nac[0]=NACN[k]||"Copa Nacional";KN.pra[0]=praNm(kt.co);KN.sup[0]="Supercopa dos Campeões";}catch(e){}return r}}
 
 /* ---------- clubes do resto do mundo (não dá pra dirigir, mas jogam o Mundial e o Supermundial) ---------- */
 const WCX=[["Azul do Kanto","JP",80],["Vermelho de Kansai","JP",78],["Grená do Rio Han","JP",77],["Dourado do Rio Pérola","JP",76],["Verde-Ouro da Costa Leste","EN",75],
@@ -70,7 +70,7 @@ carCal=function(S){const car=S.car,T=S.season,lg=T.cal.filter(e=>e.type==="liga"
   est.forEach((e,k)=>{e.t=addD(F.d0,-7*(2*(est.length-k))-7).getTime();e.wk=-1});
   pre.filter(e=>e.type==="sup").forEach(e=>{e.t=addD(F.d0,-7).getTime();e.wk=-1});
   const lastL=T.cal.filter(e=>e.type==="liga").slice(-1)[0],sm=T.cal.filter(e=>e.type==="smund");sm.forEach((e,k)=>{e.t=addD(new Date(lastL.t),10+7*k).getTime();e.wk=(lastL.wk||0)+2+k})}catch(e){logE(e)}}}
-Object.assign(CALC,{est:["#C9A0F2","Estadual"],sup:["#E9EEF3","Supercopa"],pra:["#B8C2CC","Prata"],smund:["#2EE6C4","Supermundial"],cont:["#7DB7E8","Copa Elite"]});
+Object.assign(CALC,{est:["#C9A0F2","Estadual"],sup:["#E9EEF3","Supercopa"],pra:["#B8C2CC","2ª continental"],smund:["#2EE6C4","Supermundial"],cont:["#7DB7E8","Continental"]});
 /* pré-temporada: com estadual, ela acontece durante o estadual (o mercado anda junto) */
 
 /* ---------- campeões do ano: registro pras outras telas ---------- */

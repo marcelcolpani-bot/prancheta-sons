@@ -45,7 +45,7 @@ module.exports = Bot => {
       const K = it.ev("JSON.stringify(S.season.ko.cont?S.season.ko.cont.grp.teams.map(e=>e.n):null)");
       if (K === "null") it.fail("continental", "não entrou na Copa Continental Europeia");
       else if (!it.ev("S.season.ko.cont.grp.teams.slice(1).concat(S.season.ko.cont.og.flat()).every(e=>{const c=extFind(S.car,e.n);return c&&CT[c.k].co==='EU'})")) it.fail("continental", "adversário que não é clube europeu");
-      if (it.ev("KN.cont[0]") !== "Copa Elite Europa") it.fail("continental", "nome da copa errado");
+      if (it.ev("KN.cont[0]") !== "Copa Velho Mundo") it.fail("continental", "nome da copa errado");
       if (!it.ev("mundField(S.car).length===3&&mundField(S.car).every(e=>!!saFind(S.car,e.n))")) it.fail("mundial", "adversários do Mundial não montam");
       it.ev("S.car.goal=16"); if (!toEnd(it)) it.fail("Itália ano 2", "não chegou no fim do ano: " + it.scr() + " " + it.ev("JSON.stringify([S.season.step,S.season.cal.length,S.season.cal[S.season.step]])") + " " + JSON.stringify(it.errors.slice(0,2)));
     }
@@ -57,15 +57,15 @@ module.exports = Bot => {
     b.ev("S.car.goal=16"); if (!toEnd(b)) b.fail("Brasil", "não chegou no fim do ano");
     const brClub = b.ev("S.car.world[0][3].n");
     b.ev(`(()=>{const car=S.car,W=getExt(car).EN.w,c=W[2][5];car.end.fired=false;car.end.offers=[{n:c.n,d:2,rank:6,goal:8,x:"EN"}]})()`); b.check("com convite da Inglaterra");
-    if (!/Inglaterra, Liga Um/.test(b.html())) b.fail("convite", "o convite não mostra país e divisão");
+    if (!/Inglaterra, Liga das Vilas/.test(b.html())) b.fail("convite", "o convite não mostra país e divisão");
     b.tap("cJoin"); if (b.scr() !== "draft") b.fail("convite", "aceitar não levou ao sorteio");
-    if (b.ev("S.car.pais") !== "EN" || b.ev("DIVN[2]") !== "Liga Um" || !b.ev("!!S.car.ext.BR&&!S.car.ext.EN") || !b.ev(`!!extFind(S.car,${JSON.stringify(brClub)})`)) b.fail("mudança de país", "o mundo não trocou direito");
+    if (b.ev("S.car.pais") !== "EN" || b.ev("DIVN[2]") !== "Liga das Vilas" || !b.ev("!!S.car.ext.BR&&!S.car.ext.EN") || !b.ev(`!!extFind(S.car,${JSON.stringify(brClub)})`)) b.fail("mudança de país", "o mundo não trocou direito");
     L.play(b, 3, { tourAll: true });
     if (b.ev("squad(S).some(p=>p.nat==null)")) b.fail("nacionalidade", "elenco na Inglaterra com jogador sem país");
     // reabre o save lá fora
     b.ev("save()"); const r = new Bot("convite-reabre"); Object.assign(r.B.store, b.B.store); r.errors.push(...b.errors); r.clicks = b.clicks; b.seen.forEach(s => r.seen.add(s));
     r.check("ao reabrir"); if (!r.tap("resumeSave", d => d.v === "carr")) r.fail("save", "sem botão Continuar");
-    if (r.ev("S.car.pais") !== "EN" || r.ev("LD") !== 3 || r.ev("DIVN[0]") !== "Primeira Divisão") r.fail("save", "reabriu sem o país certo");
+    if (r.ev("S.car.pais") !== "EN" || r.ev("LD") !== 3 || r.ev("DIVN[0]") !== "Liga dos Lordes") r.fail("save", "reabriu sem o país certo");
     r.ev("S.car.goal=16"); if (!toEnd(r)) r.fail("Inglaterra", "não chegou no fim do ano");
     else {
       if (!/Inglaterra/.test(r.ev("JSON.stringify(S.car.hist[S.car.hist.length-1])").replace('"k":"EN"', "Inglaterra"))) r.fail("histórico", "o ano na Inglaterra não ficou marcado");

@@ -52,7 +52,7 @@ kitOf=function(car){if(K3ON&&KSLOT>0&&car&&S&&car===S.car){const K=kitsOf(car);r
 let EDT="club",EDK=null,EDMSG="";
 const EDDN={};Object.keys(CT).forEach(k=>{EDDN[k]=(CT[k].dn||DN3.slice(0,CT[k].T.length)).slice()});
 const EDNAC=Object.assign({},NACN),EDKN=KN.nac[0];
-function edApply(car){Object.keys(CT).forEach(k=>{CT[k].dn=EDDN[k].slice()});Object.assign(NACN,EDNAC);KN.nac[0]=EDKN;if(!car||!car.lgN)return;
+function edApply(car){Object.keys(CT).forEach(k=>{CT[k].dn=EDDN[k].slice()});Object.assign(NACN,EDNAC);KN.nac[0]=NACN[(car&&car.pais)||"BR"]||EDKN;if(!car||!car.lgN)return;
   Object.keys(car.lgN).forEach(key=>{const [k,d]=key.split(":"),v=car.lgN[key];if(!CT[k]||!v)return;if(d==="nac"){if(k===(car.pais||"BR"))KN.nac[0]=v;NACN[k]=v}else CT[k].dn[+d]=v});
   try{setCtry(car)}catch(e){}}
 function edCost(car){if(!ED_PAGO)return 0;return ED_PRECO}

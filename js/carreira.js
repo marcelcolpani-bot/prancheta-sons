@@ -590,7 +590,7 @@ function ownPut(S,k){const car=S.car;if(!isOwner(car))return 0;const v=(car.wal|
    as divisões de baixo guardam só a força do clube, pra o save não estourar. */
 const DN3=["1ª divisão","2ª divisão","3ª divisão"];
 /* sketch 76: continentes. AA = Copa Afro-Asiática (Arábia, Catar, Marrocos). Europa leva 3 por país, Américas 2, Afro-Ásia 8 (são só 3 países). */
-const coN=co=>co==="AA"?8:co==="EU"?3:2,coOpp=co=>co==="EU"?"SA":"EU",coNm=co=>co==="EU"?"Copa Elite Europa":co==="AA"?"Copa Elite Afro-Asiática":"Copa Elite Sul-Americana";
+const coN=co=>co==="AA"?8:co==="EU"?3:2,coOpp=co=>co==="EU"?"SA":"EU",coNm=co=>co==="EU"?"Copa Velho Mundo":co==="AA"?"Copa Oriente":"Copa Novo Mundo";
 const CT={BR:{n:"Brasil",em:"no Brasil",co:"SA",T:[84,78,73,68],dn:["Série A","Série B","Série C","Série D"],pl:"CR"},
  AR:{n:"Argentina",em:"na Argentina",co:"SA",T:[83,77],pl:"HS",pp:["do Pampa Úmido","da Patagônia","do Rio da Prata","dos Andes","de Cuyo","do Chaco","do Litoral Argentino","da Mesopotâmia","do Paraná Baixo","da Terra do Fogo","do Noroeste","das Serras de Córdoba","do Delta","da Puna","do Comahue","dos Vales Calchaquis","da Baía Branca","do Iguaçu Sul"]},
  EN:{n:"Inglaterra",em:"na Inglaterra",co:"EU",T:[88,81,75],pl:"EN",pp:["do Tâmisa","das Midlands","da Costa Norte","do Canal","dos Pântanos","das Colinas do Oeste","do Porto Velho","da Cornualha","do Vale do Severn","dos Lagos","do Estuário","das Docas","da Fronteira Norte","do Mar do Norte","dos Montes Peninos","de Kent Alto","da Baía de Leste","do Vale do Trent"]},

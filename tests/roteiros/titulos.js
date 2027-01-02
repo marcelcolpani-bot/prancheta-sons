@@ -26,7 +26,7 @@ module.exports = Bot => {
   b.note = JSON.stringify(r); if (r.err.length) b.fail("título", r.err.slice(0, 5).join(" | "));
   for (const [k, n] of [["liga", 8], ["acesso", 3], ["copa", 5], ["avisoOk", 3], ["cedo", 3], ["final", 3]]) if (r[k] < n) b.fail("cobertura", k + " só " + r[k]);
   /* sala: cada competição com a sua taça, sem repetir */
-  const t = b.ev(`["Série A","Série B","Série C","Série D","Copa Nacional","Copa Elite Sul-Americana","Copa Continental Prata","Mundial de Clubes","Supermundial de Clubes","Supercopa","Campeonato Estadual","Copa Continental de Seleções","Taça Mundial das Nações","Copa dos Campeões Continentais","Liga das Seleções","Copa do País","Supercopa do País","Taça das Divisões"].map(TIT.taca)`);
+  const t = b.ev(`["Série A","Série B","Série C","Série D","Copa Brasileira de Clubes","Copa Novo Mundo","Copa Austral","Mundial Interclubes","Supermundial de Clubes","Supercopa","Campeonato Estadual","Copa Continental de Seleções","Taça Mundial das Nações","Copa dos Campeões Continentais","Liga das Seleções","Copa do País","Supercopa do País","Taça das Divisões"].map(TIT.taca)`);
   if (new Set(t).size !== t.length) b.fail("taças", "duas competições com a mesma taça: " + t.join(" "));
   const nomes = b.ev(`Object.keys(KN).filter(k=>k!=="fifa").map(k=>[k,KN[k][0],TIT.taca(KN[k][0])])`); nomes.forEach(([k, n, x]) => { if (k !== x) b.fail("taças", `${k} (${n}) virou ${x}`); });
   return b;

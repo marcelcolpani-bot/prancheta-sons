@@ -18,7 +18,7 @@ module.exports = Bot => {
   L.step(b); L.play(b, 1, {});
   const el1 = b.ev("allPl(S).filter(x=>x.p.ovr>93&&!x.p.leg).length"); if (el1 > 14) b.fail("94+", "ano 2 com " + el1 + " acima de 93");
   b.tap("htab", d => d.v === "tab"); b.tap("htab", d => d.v === "champ");
-  if (!/Futuros craques/.test(b.html()) || !/Mundial de Clubes/.test(b.html())) b.fail("tela", "Campeões sem os blocos");
+  if (!/Futuros craques/.test(b.html()) || !/Mundial Interclubes/.test(b.html())) b.fail("tela", "Campeões sem os blocos");
   b.note = `campeões de ${Object.keys(c.liga).length} países no ano 1, 20 futuros craques, ${el0}→${el1} jogadores acima de 93, investimento rendeu`;
   return b;
 };

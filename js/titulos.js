@@ -8,9 +8,9 @@ var TIT={on:false};
  const ol=S=>!!(S&&S.car&&S.car.ol),UP=()=>typeof UPN==="number"?UPN:3;
  /* ---------- qual taça é de qual competição ---------- */
  const NT={cont:"natc",wm:"natm",ln:"natl",cc:"natcc"};
- const COP=[[/campe[õo]es continentais/i,"natcc"],[/liga das sele/i,"natl"],[/continental de sele/i,"natc"],[/mundial das na|mundial de sele|copa do mundo/i,"natm"],[/prata/i,"pra"],[/supermundial/i,"smund"],[/mundial/i,"mund"],[/taça das divis/i,"otd"],[/supercopa do pa/i,"osup"],[/copa do pa/i,"opais"],[/supercopa/i,"sup"],[/estadual/i,"est"],[/copa nacional/i,"nac"],[/copa elite|copa continental|continental/i,"cont"],[/pré-temporada|pre-temporada/i,"pre"],[/copa rápida/i,"copa"]];
+ const COP=[[/campe[õo]es continentais/i,"natcc"],[/liga das sele/i,"natl"],[/continental de sele/i,"natc"],[/mundial das na|mundial de sele|copa do mundo/i,"natm"],[/prata|copa austral|danúbio|oásis/i,"pra"],[/novo mundo|velho mundo|copa oriente/i,"cont"],[/supermundial/i,"smund"],[/mundial/i,"mund"],[/taça das divis/i,"otd"],[/supercopa do pa/i,"osup"],[/copa do pa/i,"opais"],[/supercopa/i,"sup"],[/estadual/i,"est"],[/copa nacional/i,"nac"],[/copa elite|copa continental|continental/i,"cont"],[/pré-temporada|pre-temporada/i,"pre"],[/copa rápida/i,"copa"]];
  const nivel=n=>{const q=String(n).split(",")[0].trim(),L=[];try{L.push(DIVN)}catch(e){}try{L.push(DN3)}catch(e){}try{for(const k in CT)L.push(CT[k].dn||[])}catch(e){}for(const a of L){const i=(a||[]).indexOf(q);if(i>=0)return Math.min(3,i)}return 0};
- TIT.taca=n=>{for(const[r,k]of COP)if(r.test(n))return k;return "liga"+nivel(n)};
+ TIT.taca=n=>{try{const q=String(n).split(",")[0].trim();if(DIVN.includes(q)||Object.values(CT).some(c=>(c.dn||[]).includes(q)))return "liga"+nivel(n)}catch(e){}for(const[r,k]of COP)if(r.test(n))return k;try{if(Object.values(NACN).includes(n)||n===KN.nac[0])return "nac"}catch(e){}return "liga"+nivel(n)};
  const KT={est:"est",nac:"nac",sup:"sup",pra:"pra",cont:"cont",mund:"mund",smund:"smund",opais:"opais",osup:"osup",otd:"otd"};
  TIT.src=k=>"img/tacas/"+k+".webp";
  TIT.img=(k,c)=>`<img class="ttI${c?" "+c:""}" src="${TIT.src(k)}" alt="" decoding="async">`;

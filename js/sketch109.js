@@ -66,7 +66,7 @@ function farNews(S){const car=S.car;try{const here=ctOf(car).n,L=allPl(S).filter
 {const _cs=carSeason;carSeason=function(S){try{if(S&&S.car&&!S.car.ol)S.car.elite=capElite(S)}catch(e){logE(e)}const r=_cs.apply(this,arguments);try{if(S&&S.car&&!S.car.ol)S.car.elite=capElite(S)}catch(e){logE(e)}return r}}
 
 /* ---------- tela Campeões ---------- */
-const CMPN=()=>({el:{SA:"Copa Elite Sul-Americana",EU:"Copa Elite Europa",AA:"Copa Elite Afro-Asiática"},pr:{SA:"Prata Sul-Americana",EU:"Prata Europa",AA:"Prata Afro-Asiática"}});
+const CMPN=()=>({el:{SA:coNm("SA"),EU:coNm("EU"),AA:coNm("AA")},pr:{SA:praNm("SA"),EU:praNm("EU"),AA:praNm("AA")}});
 function champScrH(S){const car=S.car,ys=Object.keys(car.champs||{}).map(Number).sort((a,b)=>b-a),me=car.pais||"BR",N=CMPN();
   const fy=Object.keys(car.fut||{}).map(Number).sort((a,b)=>b-a)[0],F=fy?car.fut[fy]:null;
   const futH=F?`<div class="card futC"><h3>Futuros craques ${CALY0+fy}</h3><p class="small muted" style="margin:-4px 0 8px">As 20 maiores promessas do mundo, até 21 anos.</p>${F.map((x,i)=>`<div class="futR${x.mine?" me":""}"><b>${i+1}</b><span><b>${esc(x.n)}</b><small>${esc(x.pos)} · ${x.age} anos · ${esc(x.club)}${x.pais?", "+esc(x.pais):""}</small></span><i>${x.ovr}<small>agora</small></i>${x.mine?"":`<button class="chip futGo" data-act="futGo" data-v="${esc(x.n)}">Ver</button>`}</div>`).join("")}</div>`:"";

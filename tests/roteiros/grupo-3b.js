@@ -35,7 +35,7 @@ module.exports = Bot => {
   if (b.ev("Object.keys(S.car.grp.cups).length") !== 1 || b.ev("Object.values(S.car.grp.cups)[0].br.length") !== 64) b.fail("copa", "a chave do país de fora não foi montada com 64 clubes");
   if (!b.ev(`S.season.ko.nac.br.some(e=>e.n===${JSON.stringify(n3)})`)) b.fail("copa", "o clube do grupo do seu país não está na chave da Copa Nacional");
   b.tap("htab", d => d.v === "grp");
-  if (!/Copa Nacional/.test(b.html()) || !/Caminho da promessa/.test(b.html())) b.fail("aba Grupo", "faltam a copa ou o caminho da promessa");
+  if (!/Copa (Nacional|Brasileira de Clubes)/.test(b.html()) || !/Caminho da promessa/.test(b.html())) b.fail("aba Grupo", "faltam a copa ou o caminho da promessa");
   // --- ordem nova ---
   if (!b.tap("grpIns", d => d.i === "1" && d.v === "poup")) b.fail("ordem", "sem o botão de poupar titulares");
   if (Math.abs(b.ev("gBon(S.car.grp.clubs[1],1)-gBon(S.car.grp.clubs[1])") - 3) > 1e-9) b.fail("ordem", "poupar titulares não mudou a força na copa e na liga");
@@ -117,7 +117,7 @@ module.exports = Bot => {
   played.forEach(p => { const lr = JSON.parse(b.ev(`JSON.stringify(S.car.grp.clubs.find(G=>G.n===${JSON.stringify(p.n)}).lr)`));
     if (!lr || lr.gf !== p.res.gf || lr.ga !== p.res.ga || lr.opp !== p.opp.n) b.fail("última rodada", "o placar que você jogou não entrou na rodada: " + JSON.stringify([lr, p])); });
   if (!toEnd(b)) { b.fail("ano 3", "não chegou no fim do ano"); return b; }
-  if (!/Copa Nacional: /.test(b.html()) || !b.has("grpCoach")) b.fail("fim do ano 3", "sem a linha da copa ou sem o botão de treinar outro clube");
+  if (!/Copa (Nacional|Brasileira de Clubes): /.test(b.html()) || !b.has("grpCoach")) b.fail("fim do ano 3", "sem a linha da copa ou sem o botão de treinar outro clube");
   // --- troca o clube treinado para o clube de fora ---
   const ids0 = JSON.parse(b.ev("JSON.stringify(squad(S).map(p=>p.id))")), cash0 = car(b, "cash"), gc = car(b, "grp.clubs[0].cash"), pais0 = car(b, "pais") || "BR";
   b.tap("grpCoach", d => d.i === "0");

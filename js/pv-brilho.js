@@ -5,7 +5,7 @@
  const RAR=it=>{try{const n=String(ljRar(it)[0]);return /lend|mít/i.test(n)?3:/épic|ouro/i.test(n)?2:/rar/i.test(n)?1:0}catch(e){return 0}};
  const vis=new Set(),io=typeof IntersectionObserver==="function"?new IntersectionObserver(E=>E.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)),{threshold:.05}):null;
  function poe(el,n,masc){if(!n||el.dataset.pvB)return;el.dataset.pvB=n;const i=document.createElement("i");i.className="pvF n"+n+(masc?" pvMs":"");i.setAttribute("aria-hidden","true");if(masc)for(const k in masc)i.style.setProperty(k,masc[k]);i.style.setProperty("--dl",(-PV.rnd()*4.2).toFixed(2)+"s");i.innerHTML="<i></i>"+(n>1?Array.from({length:n===3?4:3},()=>`<u style="left:${8+PV.rnd()*84|0}%;top:${6+PV.rnd()*62|0}%;--s:${(.7+PV.rnd()*.8).toFixed(2)};animation-delay:${(-PV.rnd()*4).toFixed(2)}s"></u>`).join(""):"");el.appendChild(i);if(io)io.observe(i);else vis.add(i)}
- const TR=n=>/Mundial|Elite|Continental/i.test(n)?3:/Série A|Copa Nacional|1ª|Primeira/i.test(n)?2:1;
+ const TR=n=>/Mundial|Elite|Continental|Novo Mundo|Velho Mundo|Copa Oriente/i.test(n)?3:(/Série A|Copa Nacional|1ª|Primeira/i.test(n)||Object.values(NACN).includes(n)||Object.values(CT).some(c=>c.dn&&c.dn[0]===n))?2:1;
  function varre(){for(const v of vis)if(!v.isConnected){vis.delete(v);io&&io.unobserve(v)}
   const A=document.getElementById("app");if(!A)return;
   A.querySelectorAll("[data-brilho]").forEach(e=>poe(e,+e.dataset.brilho));
