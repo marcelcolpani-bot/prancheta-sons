@@ -367,11 +367,12 @@ function stepTick(S,M){
   fouls(S,O,pa,po,M,true,m);fouls(O,S,po,pa,M,false,m);
   if(Math.random()<clamp(0.13*pa.ATK/po.DEF,0.05,0.3))corner(S,O,pa,po,M,true,m);
   if(Math.random()<clamp(0.13*po.ATK/pa.DEF,0.05,0.3))corner(O,S,po,pa,M,false,m);
-  if(S.rules.inj&&Math.random()<0.014*(S.mz==null?1:S.mz)&&M.tick<18){
-    const c=[];act(S).forEach(s=>{if(s.pos!=="GOL"&&!s.p.hurt)c.push(s,...(s.p.sta<50?[s,s]:[]))});const s=pick(c);
-    if(s){s.p.hurt=true;s.p.injN=Math.random()<(S.mq||0)?1:R(1,2);M.log.unshift({m,c:"bad",t:s.p.name+" sentiu lesão. Em campo ele rende bem menos e a lesão pode piorar"});M.redNow=true;M.alert={k:"inj",t:s.p.name+" sentiu lesão. Em campo ele rende bem menos e a lesão pode piorar."}}
+  const L6=typeof LES356!=="undefined"&&LES356.on(S)?LES356:null;/* 356: risco por jogador na Carreira offline */
+  if(S.rules.inj&&M.tick<18&&Math.random()<(L6?L6.tick(S):0.014*(S.mz==null?1:S.mz))){
+    const c=[];act(S).forEach(s=>{if(s.pos!=="GOL"&&!s.p.hurt)c.push(s,...(s.p.sta<50?[s,s]:[]))});const s=L6?L6.pick(S):pick(c);
+    if(s){s.p.hurt=true;s.p.injN=L6?L6.dur(S):Math.random()<(S.mq||0)?1:R(1,2);M.log.unshift({m,c:"bad",t:s.p.name+" sentiu lesão. Em campo ele rende bem menos e a lesão pode piorar"});M.redNow=true;M.alert={k:"inj",t:s.p.name+" sentiu lesão. Em campo ele rende bem menos e a lesão pode piorar."}}
   }
-  if(S.rules.inj&&Math.random()<0.008){const s=pick(act(O).filter(x=>x.pos!=="GOL"&&!x.p.hurt));
+  if(S.rules.inj&&Math.random()<(L6?L6.CF.OM:0.008)){const s=pick(act(O).filter(x=>x.pos!=="GOL"&&!x.p.hurt));
     if(s){const bi=O.subs<4?O.bench.findIndex(b=>b&&SECTOR[b.pos[0]]===SECTOR[s.pos]):-1;
       if(bi>=0){const out=s.p;s.p=O.bench[bi];O.bench[bi]=null;O.subs++;M.log.unshift({m,t:"Lesão no "+O.name+": sai "+out.name+", entra "+s.p.name})}
       else{s.p.hurt=true;M.log.unshift({m,t:"Lesão no "+O.name+": "+s.p.name+" segue no sacrifício"})}}}

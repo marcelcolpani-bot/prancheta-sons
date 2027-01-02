@@ -15,7 +15,7 @@ var M207={};
  /* pago só fora do teste: a mesma chave da cobrança (PAY.modo); no link de teste fica liberado */
  const EDIT_PAGO=()=>typeof PAY!=="undefined"&&PAY.modo!=="teste";
  const PR={les:40,mor:15,ren:30};
- const KITS=[{id:"med",n:"Kit Médico",d:"3 tratamentos intensivos: o lesionado volta na hora",k:"les",q:3,p:100},
+ const KITS=[{id:"med",n:"Kit Médico",d:"3 tratamentos intensivos: a lesão dura até 3 jogos a menos",k:"les",q:3,p:100},
   {id:"paz",n:"Vestiário em paz",d:"3 churrascos do grupo: moral +1 pro elenco, sem anúncio",k:"mor",q:3,p:35},
   {id:"ren",n:"Kit Renovação",d:"3 renovações com desconto: o empresário aceita 10% a menos, sem anúncio",k:"ren",q:3,p:75}];
  const PINI={mo:500,kits:["med","paz"],brl:"R$ 9,90"};

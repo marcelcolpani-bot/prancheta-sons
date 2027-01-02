@@ -21,7 +21,7 @@ function dirRep(S,p,c0){const car=S.car;if(!p||!p.dir||p.dir>=100)return;const d
 {const _cr=carRec;carRec=function(S,M){const r=_cr.apply(this,arguments);try{const car=S&&S.car;if(!car)return r;const n=car.played||0,y=car.year;if(n<8||n%3)return r;
   const sq=squad(S),med=sq.map(p=>p.ovr).sort((a,b)=>a-b)[Math.floor(sq.length/2)],open=winInfo(S).open;
   sq.forEach(p=>{const g=(p.gp||0)-(p.gp0||0),a=p.age||26,pf=typeof pfOf==="function"?pfOf(p):"E";
-    if(p.qs!==y&&g/n<0.3&&p.ovr>=med&&a>=20&&a<=31&&pf!=="L"&&pf!=="V"){p.qs=y;p.moral=clamp((p.moral||0)-1,-5,5);
+    if(p.qs!==y&&g/n<0.3&&p.ovr>=med&&a>=(car.ol?20:22)&&a<=31&&pf!=="L"&&pf!=="V"){p.qs=y;p.moral=clamp((p.moral||0)-1,-5,5);
       car.note=(car.note||"")+" "+p.name+" quer sair: jogou "+g+" de "+pl(n,"jogo","jogos")+".";
       if(open&&!(car.bids||[]).some(b=>b.id===p.id)&&typeof forBid==="function"){car.bids=(car.bids||[]).concat([{id:p.id,club:forBid(car),price:cval(p)*(0.95+Math.random()*0.2),kind:"fora",wants:true}]).slice(-5)}}
     const m=ssMed(p);if(m!=null&&p.ss.j>=6&&m<5.8&&p.vaia!==y){p.vaia=y;p.moral=clamp((p.moral||0)-1,-5,5);car.note=(car.note||"")+" A torcida pega no pé de "+p.name+" (nota "+m.toFixed(1).replace(".",",")+"): a moral dele caiu."}})}catch(e){logE(e)}return r}}

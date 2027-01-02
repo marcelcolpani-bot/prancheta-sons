@@ -92,7 +92,7 @@ var M253={};
   T.last=[];const left=T.cal.slice(T.step).filter(e=>e.type==="liga").length;o.entrou={r:olcRod(X)+1,pos:best.pos,left,d:OL246.cy(now()).day};
   if(!T.cal[T.step])o.end=1;save()};
  /* ---------- plano automático: descansar cansado ---------- */
- {const _vo=V.olord;V.olord=function(){let h=_vo.apply(this,arguments);try{const r=restOf(S.car);h=h.replace(/(<p class="small muted"[^>]*>Entra sempre o melhor do banco)/,`<div class="ordR"><span>Antes do jogo, descansar titular com menos de</span>${ordSel("orst",[[0,"(ninguém descansa)"],[50,"50% de fôlego"],[60,"60% de fôlego"],[70,"70% de fôlego"]],r)}</div>$1`)
+ {const _vo=V.olord;V.olord=function(){let h=_vo.apply(this,arguments);try{const r=restOf(S.car);h=h.replace(/(<p class="small muted"[^>]*>Entra sempre o melhor do banco)/,`<div class="ordR"><span>Antes do jogo, descansar titular com menos de</span>${ordSel("orst",[[0,"(ninguém descansa)"],[50,"50% de fôlego"],[60,"60% de fôlego"],[70,"70% de fôlego"],[80,"80% de fôlego"]],r)}</div>$1`)
     .replace("A rodada roda sozinha no horário combinado, com ou sem você. Estas ordens dizem ao time o que fazer durante o jogo. Quem programa melhor leva vantagem.","Vale quando você não entra pra jogar ao vivo. Estas ordens dizem ao time o que fazer durante o jogo.")}catch(e){logE(e)}return h}}
  {const _rd=ordReadDom;ordReadDom=function(car){const o=_rd.apply(this,arguments);try{const e=document.getElementById("orst");if(e)o.rest=+e.value}catch(x){}return o}}
  {const _ot=ordTxt;ordTxt=function(car){const t=_ot.apply(this,arguments);try{const r=restOf(car);return r?t.replace(/\.$/,"")+"; quem está com menos de "+r+"% de fôlego descansa.":t}catch(e){return t}}}

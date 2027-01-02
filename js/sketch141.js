@@ -16,7 +16,7 @@ const s17Mark=(car,p)=>{if(p.ovr0==null){p.ovr0=p.ovr;p.age0=p.age;p.y0=car.year
 
 /* crescimento novo: ~5 por ano no nível 1 */
 s17Grow=function(car){const s=s17Of(car);if(!s)return;const v=s17Lv(car),yr=5+0.4*(v.lb-1)+0.45*(v.co-1)+0.45*v.rede;
-  s.kids.forEach(p=>{s17Mark(car,p);if(p.ovr>=p.pot)return;p.g17=(p.g17||0)+yr/30*(0.75+Math.random()*0.5);while(p.g17>=1&&p.ovr<p.pot){p.g17-=1;s17Bump(p,1)}})};
+  s.kids.forEach(p=>{s17Mark(car,p);if(p.ovr>=p.pot)return;p.g17=(p.g17||0)+clamp((S17LIM(car,p.age)-p.ovr)/7,0,1)*yr/30*(0.75+Math.random()*0.5);while(p.g17>=1&&p.ovr<p.pot){p.g17-=1;s17Bump(p,1)}})};
 /* virada do ano: guarda o overall de cada ano */
 {const _y=s17Year;s17Year=function(car){const s=car&&car.s17;try{if(s&&s.y!==car.year)s.kids.forEach(p=>{s17Mark(car,p);(p.h17=p.h17||[]).push([car.year,p.ovr]);p.h17=p.h17.slice(-6)})}catch(e){}return _y.apply(this,arguments)}}
 

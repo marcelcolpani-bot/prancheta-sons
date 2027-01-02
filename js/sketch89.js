@@ -116,7 +116,7 @@ const liveKey=S=>S?[slotOf(S),S.car?S.car.year:0,S.season?S.season.step:(S.round
     (M.log=M.log||[]).unshift({m:M.min,t:"A partida continua do intervalo: "+M.gf+" x "+M.ga+"."});M._htv=v}}catch(e){logE(e)}return M}}
 
 /* ================= 5. Escalar o melhor time (pré-jogo) ================= */
-function bestXI(S){const sc=(p,pos)=>(p.unav>0?-999:0)+ovrAt(p,pos)*(0.72+0.28*(p.sta==null?100:p.sta)/100)+(canPlay(p,pos)?8:0);
+function bestXI(S){const sc=(p,pos)=>(p.unav>0?-999:0)-(typeof LES356!=="undefined"&&LES356.risco(p,S).n===2?5:0)+ovrAt(p,pos)*(0.72+0.28*(p.sta==null?100:p.sta)/100)+(canPlay(p,pos)?8:0);
   const pool=S.slots.map(z=>z.p).concat(S.bench).filter(Boolean),idx=S.slots.map((z,i)=>i).sort((a,b)=>(S.slots[a].pos==="GOL"?0:1)-(S.slots[b].pos==="GOL"?0:1));
   const before=S.slots.map(z=>z.p&&z.p.id).join();
   idx.forEach(i=>{const pos=S.slots[i].pos;let bi=-1,bs=-1e9;pool.forEach((p,k)=>{const v=sc(p,pos);if(v>bs){bs=v;bi=k}});S.slots[i].p=bi>=0?pool.splice(bi,1)[0]:null});

@@ -116,7 +116,7 @@ var M256={};
    if(c.hab&&!habOf(p).length){const L=HABK.filter(h=>HAB[h].ps.includes(p.pos[0]));if(L.length)p.chx=[pick(L)]}return p});
   save();return q.P}
  M256.abre=abre;
- function fica(id,i){return withClub(X=>{const L=packs(X.car),q=L.find(x=>x.id===id),p=q&&q.P&&q.P[i];if(!p)return "";if(squad(X).length>=SQN)return "Elenco cheio ("+SQN+"). Venda ou dispense alguém e volte: o pacote espera.";
+ function fica(id,i){return withClub(X=>{const L=packs(X.car),q=L.find(x=>x.id===id),p=q&&q.P&&q.P[i];if(!p)return "";if(squad(X).length>=25)return "Elenco cheio (25). Venda ou dispense alguém e volte: o pacote espera.";
   if(!winTake(X,p))return "Não deu pra encaixar no elenco.";p.pkY=X.car.year;X.car.pk=L.filter(x=>x!==q);save();return p.name+" é do "+X.car.me+"!"})||""}
  function troca(id){return withClub(X=>{const L=packs(X.car),q=L.find(x=>x.id===id);if(!q)return "";const v=CF.PK[q.k].pt;X.car.pk=L.filter(x=>x!==q);ptBox(X.car).n+=v;save();return "Pacote trocado por "+v+" pontos de treino."})||""}
  M256.fica=fica;M256.troca=troca;
@@ -125,10 +125,10 @@ var M256={};
  V.pk256=function(){return withClub(X=>{const car=X.car,L=packs(car),q=L[0],top=`<div class="top"><h2>Pacotes</h2><button class="back" data-act="pk256b">Voltar</button></div>${PKM?`<p class="small planst fb">${esc(PKM)}</p>`:""}`;
    if(!q)return top+`<div class="card"><p style="margin:0">Nenhum pacote esperando. Eles vêm do ranking da semana, do título, do acesso, das copas e do evento do mês.</p></div>`;
    const c=CF.PK[q.k];if(!q.P||!q.ab)return top+`<div class="card main pk256 k-${q.k}"><small class="muted">${esc(q.why||"Prêmio")}</small><h3>${c.n}</h3><p class="small">${c.d}. Você vê os três e fica com um.</p><button class="btn" data-act="pk256o" data-v="${q.id}">Abrir</button></div>${L.length>1?`<p class="small muted">Mais ${pl(L.length-1,"pacote","pacotes")} na fila.</p>`:""}`;
-   const s=q.P[PKS],full=squad(X).length>=SQN;
+   const s=q.P[PKS],full=squad(X).length>=25;
    return top+`<div class="card main pk256 k-${q.k}"><small class="muted">${esc(q.why||"Prêmio")}</small><h3>${c.n}: escolha um</h3></div>
    <div class="car plist pk256L">${q.P.map((p,i)=>fig(p,{attr:`data-act="pk256s" data-v="${i}" aria-pressed="${PKS===i}"`})).join("")}</div>
-   <div class="card">${s?`<b>${esc(s.name)}, ${s.ovr}</b><p class="small" style="margin:2px 0">${esc(resumo(s))}</p><p class="small muted" style="margin:0 0 8px">${esc(potTxt(car,s)||"")} Salário: ${money(wage(s))} por temporada. Sua média de titulares: ${Math.round(media(X))}. Não pode ser vendido nesta temporada.</p>${full?`<p class="small">Elenco cheio (${SQN}). Venda ou dispense alguém e volte: o pacote espera.</p>`:`<button class="btn" data-act="pk256f" data-v="${q.id}">Ficar com ${esc(s.short||s.name)}</button>`}`:`<p class="small" style="margin:0">Toque num jogador pra ver os detalhes.</p>`}
+   <div class="card">${s?`<b>${esc(s.name)}, ${s.ovr}</b><p class="small" style="margin:2px 0">${esc(resumo(s))}</p><p class="small muted" style="margin:0 0 8px">${esc(potTxt(car,s)||"")} Salário: ${money(wage(s))} por temporada. Sua média de titulares: ${Math.round(media(X))}. Não pode ser vendido nesta temporada.</p>${full?`<p class="small">Elenco cheio (${25}). Venda ou dispense alguém e volte: o pacote espera.</p>`:`<button class="btn" data-act="pk256f" data-v="${q.id}">Ficar com ${esc(s.short||s.name)}</button>`}`:`<p class="small" style="margin:0">Toque num jogador pra ver os detalhes.</p>`}
    <button class="btn alt" data-act="pk256t" data-v="${q.id}" style="margin-top:8px">${PKS==="t"?"Confirmar: trocar":"Não quero nenhum: trocar"} por ${c.pt} pontos de treino</button></div>`})||`<div class="top"><h2>Pacotes</h2><button class="back" data-act="go" data-to="home">Voltar</button></div><div class="card"><p>Funde o Seu Clube no Campeonato online primeiro.</p></div>`};
  function pkH(car){const L=packs(car);if(!L.length)return "";const c=CF.PK[L[0].k];return `<div class="card pkN256 k-${L[0].k}"><div><small class="muted">${esc(L[0].why||"Prêmio")}</small><b>${L.length>1?L.length+" pacotes esperando":c.n+" esperando"}</b></div><button class="chip on" data-act="pk256">Abrir</button></div>`}
  /* quem veio de pacote não vira dinheiro na mesma temporada */

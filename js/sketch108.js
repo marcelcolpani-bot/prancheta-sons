@@ -16,7 +16,7 @@ function fifaDate(S,ev,quiet){const car=S.car,y=car.year||1,k=natKind(y),qual=k!
     out.push({o:o[0],gf:ga,ga:gb});if(qual){const q=qualOf(car);q.j++;q.pts+=w;q.gf+=ga;q.ga+=gb}else{car.natLS=car.natLS&&car.natLS.y===y?car.natLS:{y,j:0,pts:0};car.natLS.j++;car.natLS.pts+=w}}
   /* convocados do seu clube */
   let called=[];try{called=natPick(S).filter(x=>x.mine).map(x=>x.p)}catch(e){}
-  const hurt=[];called.forEach(p=>{p.sta=Math.max(40,(p.sta||100)-12);if(Math.random()<0.05&&!(p.unav>0)){p.unav=R(1,3);p.why="lesão na seleção";hurt.push(p.name)}});
+  const hurt=[];called.forEach(p=>{p.sta=Math.max(40,(p.sta||100)-12);p.dg=Math.min(100,(p.dg||0)+10);if(Math.random()<0.05&&!(p.unav>0)){p.unav=R(1,3);p.why="lesão na seleção";hurt.push(p.name)}});
   /* o clube ganha uma taxa por convocado */
   const fee=called.length?called.length*0.02*(car.cota||cotaOf(car))/10:0;if(fee){car.cash+=fee;car.fin=car.fin||{};car.fin.nat=(car.fin.nat||0)+fee}
   const coach=!!(car.nat&&car.nat.on);
@@ -32,7 +32,7 @@ function fdBuild(S,ev){const car=S.car,y=car.year||1,k=natKind(y),qual=k!=="wm"&
 function fdStart(){const car=S.car,ev=S.season.cal[S.season.step];if(!ev||ev.type!=="fifa")return;car.natRun=fdBuild(S,ev);car.phase="nat";CS=S;S=car.natRun;M=null;save();go("nat")}
 function fdEnd(N){const car=S.car,nt=N.nat,y=nt.fd.y,res=nt.log.map(g=>({o:g.o,gf:g.gf,ga:g.ga}));
   res.forEach(r=>{const w=r.gf>r.ga?3:r.gf===r.ga?1:0;if(nt.fd.qual){const q=qualOf(car);q.j++;q.pts+=w;q.gf+=r.gf;q.ga+=r.ga}else{car.natLS=car.natLS&&car.natLS.y===y?car.natLS:{y,j:0,pts:0};car.natLS.j++;car.natLS.pts+=w}});
-  const by={};natPool(S).forEach(x=>{by[x.p.id]=x.p});const called=[];squad(N).forEach(q=>{const p=by[q.id];if(!p||!q.tc)return;p.nc=(p.nc||0)+q.tc;p.ng=(p.ng||0)+(q.tg||0);if(q.mine){called.push(p.name);p.sta=Math.max(40,(p.sta||100)-12)}});
+  const by={};natPool(S).forEach(x=>{by[x.p.id]=x.p});const called=[];squad(N).forEach(q=>{const p=by[q.id];if(!p||!q.tc)return;p.nc=(p.nc||0)+q.tc;p.ng=(p.ng||0)+(q.tg||0);if(q.mine){called.push(p.name);p.sta=Math.max(40,(p.sta||100)-12);p.dg=Math.min(100,(p.dg||0)+12)}});
   const fee=called.length?called.length*0.02*(car.cota||cotaOf(car))/10:0;if(fee){car.cash+=fee;car.fin=car.fin||{};car.fin.nat=(car.fin.nat||0)+fee}
   car.fifaN={st:S.season.step,y,comp:nt.t,coach:true,res,called,hurt:[],fee,q:nt.fd.qual?Object.assign({},qualOf(car)):null};
   (car.fifaLog=car.fifaLog||[]).push({y,comp:nt.t,res});if(car.fifaLog.length>24)car.fifaLog.shift();

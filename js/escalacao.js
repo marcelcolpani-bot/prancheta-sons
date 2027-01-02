@@ -8,7 +8,7 @@ var ESC355={};
 (function(){
  if(typeof V==="undefined"||!V.hub||typeof nvNeedsH!=="function")return;
  const ok=()=>!!(S&&S.car&&S.mode==="carr"),nome=p=>p.short||p.name,n9=()=>S.car.played||0;
- const nota=(p,pos)=>ovrAt(p,pos)*(.72+.28*(p.sta==null?100:p.sta)/100)-(p.risE||0);
+ const nota=(p,pos)=>ovrAt(p,pos)*(.72+.28*(p.sta==null?100:p.sta)/100)-(typeof LES356!=="undefined"?[0,1.5,6][LES356.risco(p).n]:0);
  const porq=p=>p.unav>0?(/susp/i.test(p.why||"")?"suspenso":"machucado")+", "+pl(p.unav,"jogo","jogos"):"";
  const trava=()=>{try{return typeof isOL==="function"&&isOL(S)&&olcTrava(S)}catch(e){return false}};
  const TRV="Escalação travada: a rodada começa em menos de 10 minutos.";

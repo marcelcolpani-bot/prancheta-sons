@@ -15,8 +15,8 @@ var J343={};
  {const _t=M205.tqMode;M205.tqMode=function(){try{if(M&&M.j3&&!M.done)return 0}catch(e){}return _t.apply(this,arguments)}}
  {const _m=mult;mult=function(T,s){const v=_m.apply(this,arguments);try{if(T===S&&M&&M.j3&&!M.done)return v*(1-CF.SIM)}catch(e){}return v}}
  /* ordens: as do online, guardadas na carreira offline */
- const ORD0=()=>({rules:[{q:"perd",min:60,p:"pressao"},{q:"emp",min:75,p:"pressao"},{q:"ganh",min:75,p:"retranca"}],sn:2,sm:65,yel:1,rest:50,gr:"aux"});
- {const _o=ordOf;ordOf=function(car){if(car&&!car.ol&&S&&S.car===car&&S.mode==="carr")return car.j3o||(car.j3o=ORD0());return _o.apply(this,arguments)}}
+ const ORD0=()=>({rules:[{q:"perd",min:60,p:"pressao"},{q:"emp",min:75,p:"pressao"},{q:"ganh",min:75,p:"retranca"}],sn:2,sm:65,yel:1,rest:70,gr:"aux",v6:1});
+ {const _o=ordOf;ordOf=function(car){if(car&&!car.ol&&S&&S.car===car&&S.mode==="carr"){const o=car.j3o||(car.j3o=ORD0());if(!o.v6){o.v6=1;if(o.rest===50)o.rest=70;/* 356: agora o fôlego cai de verdade entre os jogos */}return o}return _o.apply(this,arguments)}}
  J343.txt=()=>{let t="";try{t=ordTxt(S.car)}catch(e){logE(e)}const o=ordOf(S.car);return t.replace(/\.$/,"")+(o.gr==="eu"?"; se for grave, o jogo te chama.":"; lesão e expulsão o auxiliar resolve.")};
  /* lesão e expulsão: o auxiliar se vira */
  function socorro(){S.slots.forEach((s,i)=>{if(s.p&&s.p.hurt&&!s.out&&s.pos!=="GOL")ordSub(S,M,i,"lesão");if(s.p&&s.p.hurt&&s.pos==="GOL")ordSub(S,M,i,"lesão")});

@@ -205,7 +205,7 @@ function rosterH(){const res=S.res||[],tit=S.slots.map(z=>z.p).filter(Boolean),b
  <p class="small muted" style="margin:10px 0 0">Só os ${RELN} relacionados vão para o jogo. Para trocar, toque em alguém de fora da lista e depois em um relacionado, ou o contrário. Tocar num jogador também abre a ficha dele.</p>
  ${sel?`<p class="small planst">${selOut?(nrel<RELN?`Tem vaga entre os relacionados pra ${esc(sel.short)}.`:`Pra levar ${esc(sel.short)} pro jogo, toque no relacionado que sai.`):`Pra tirar ${esc(sel.short)} dos relacionados, toque em alguém da lista "Fora da lista".`}</p>`:""}${selOut&&nrel<RELN?`<button class="btn alt" data-act="rUp" style="margin-top:10px">Relacionar ${esc(sel.short)} na vaga livre</button>`:""}</div>${sel?`<div id="selF">${fichaH(sel)}</div>`:""}
  <div class="card"><h3>Relacionados, ${nrel} de ${RELN}</h3>${tit.map(p=>row(p,"titular")).join("")}${ban.map(p=>row(p,"banco")).join("")}</div>
- <div class="card"><h3>Fora da lista, ${res.length}</h3>${res.length?res.map(p=>row(p,"fora da lista")).join(""):'<p class="muted small" style="margin:0">Ninguém. O elenco vai até 25: o que passar de 18 fica aqui.</p>'}</div>`}
+ <div class="card"><h3>Fora da lista, ${res.length}</h3>${res.length?res.map(p=>row(p,"fora da lista")).join(""):'<p class="muted small" style="margin:0">Ninguém. O elenco vai até '+SQN+': o que passar de 18 fica aqui.</p>'}</div>`}
 function entrosTit(S){if(!S.base)return entros(S);const by={};squad(S).forEach(p=>{by[p.id]=p});return entros({car:S.car,rules:S.rules,slots:S.base.ids.map(id=>({p:by[id]})).filter(z=>z.p)})}
 function vestH(){return vestCard(S,M,"pos")} // sketch 48: tela nova em js/vestiario.js
 function timeH(){const car=S.car,T=S.season,sq=squad(S),by={};sq.forEach(p=>{by[p.id]=p});

@@ -133,7 +133,7 @@ $.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.d
   else if(a==="pkMode"){PKAUTO=v==="1";render()}
   else if(a==="pkZone"){if(pk.phase!=="aim")return;const r=pensKick(S,pk.P,{z:+v,v:pkVal()});pk.phase="run";pk.cur=Object.assign({ph:"res"},r);render();timer=setTimeout(pkRun,fast?600:1500)}
   else if(a==="pkEnd"){pensEnd(S,M,pk.P);endSave();stab="res";go("sumula")}
-  else if(a==="kick"){sfxWhistle(1);M.manualPens=true;saveBase(S);S.ent=entros(S);S.form0=S.form;M.p0=prof(S);M.o0=prof(M.opp);M.cur=null;go("match");loop()}
+  else if(a==="kick"){if(typeof LES356!=="undefined"&&LES356.segura())return;sfxWhistle(1);M.manualPens=true;saveBase(S);S.ent=entros(S);S.form0=S.form;M.p0=prof(S);M.o0=prof(M.opp);M.cur=null;go("match");loop()}
   else if(a==="subIn"){if(!S.bench[i])return;swp=null;sub=sub===i?null:i;render()}
   else if(a==="subOut"){const s=S.slots[i];
     if(!s.p){if(s.abs||swp===null||!S.slots[swp].p)return;const o=S.slots[swp];s.p=o.p;o.p=null;s.hole=false;o.hole=true;

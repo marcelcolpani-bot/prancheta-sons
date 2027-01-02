@@ -21,7 +21,7 @@ module.exports = Bot => {
   if (!L.draft(b)) return b;
   if (!b.ev("S.car.ia") || b.ev("ljLoad().ia")) b.fail("Início acelerado", "não aplicou na carreira nova ou não foi consumido");
   /* tratamento com kit: arma e confirma */
-  const pid = b.ev("(()=>{const p=squad(S)[0];p.unav=4;p.why='lesão';p.hurt=true;S.car.mon=null;return p.id})()");
+  const pid = b.ev("(()=>{const p=squad(S)[0];p.unav=3;p.why='lesão';p.hurt=true;S.car.mon=null;return p.id})()");
   b.ev("htab='elenco';render()");
   const ex = b.ev(`fichaH(squad(S).find(p=>p.id===${pid}))`);
   if (!/data-act="solArm" data-v="lesBuy"/.test(ex)) b.fail("tratamento", "ficha sem o botão de tratamento com moeda/kit");

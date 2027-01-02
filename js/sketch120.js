@@ -93,12 +93,14 @@ function bibHistH(S){const car=S.car;bibEnsure(car);const N=CMPN(),W=bibWorlds(c
 /* ---------- 3. sub-17 ---------- */
 const S17N=12,S17UP=3;
 function s17Lv(car){let lb=1,co=1,ol=1;try{const st=stOf(car);lb=st.base||1;ol=st.olh||st.olheiro||1}catch(e){}try{co=stf17(car,"base").lv||1}catch(e){}const g=car.grp&&car.grp.est||{};return {lb,co,ol,rede:g.olh||0}}
+/* 356: garoto de 16 não é titular de campeão. Até os 17 o nível tem um limite por idade (a base melhor sobe o limite); o teto dele é que fica alto. O resto ele ganha jogando */
+const S17LIM=(car,a)=>({14:68,15:73,16:78,17:82}[clamp(a||15,14,17)]+.3*(s17Lv(car).lb-1));
 function s17Kid(car,age){const v=s17Lv(car),c=carClub(car),x=bibClub(car,car.me),frm=x&&x.c.pf==="frm"?2:0,r=(c&&c.r||70)+(typeof CARB!=="undefined"?CARB:0);
-  const ps=pick(["GOL","ZAG","ZAG","LAT","LAT","VOL","MEI","MEI","PON","PON","ATA","ATA"]);const p=carP(car,ps,rd(r-R(16,22)+0.6*(v.lb-1)+0.3*(v.ol-1)),age||R(14,15));
-  p.pot=clamp(p.ovr+R(10,24)+rd(0.5*(v.lb-1)+0.6*v.rede)+frm,p.ovr+4,97);if(p.pot>=94&&Math.random()<0.6)p.pot=R(88,93);p.s17=1;p.g17=0;p.log=[[car.year,"chegou ao sub-17"]];return p}
+  const ps=pick(["GOL","ZAG","ZAG","LAT","LAT","VOL","MEI","MEI","PON","PON","ATA","ATA"]);age=age||R(14,15);const al=rd(r-R(16,22)+0.6*(v.lb-1)+0.3*(v.ol-1)),p=carP(car,ps,Math.min(al,rd(S17LIM(car,age)-R(0,5))),age);
+  p.pot=clamp(al+R(10,24)+rd(0.5*(v.lb-1)+0.6*v.rede)+frm,p.ovr+4,v.lb>=11?99:97);if(p.pot>=94&&Math.random()<.5)p.pot=R(88,93);p.s17=1;p.g17=0;p.log=[[car.year,"chegou ao sub-17"]];return p}
 function s17Of(car){if(!car||car.ol)return null;if(!car.s17||car.s17.club!==car.me){car.s17={club:car.me,y:car.year,kids:[]};for(let i=0;i<S17N;i++)car.s17.kids.push(s17Kid(car,R(14,16)))}return car.s17}
 function s17Bump(p,d){const ks=p.pos[0]==="GOL"?["GOL"]:Object.keys(W[p.pos[0]]);ks.forEach(k=>{p.a[k]=clamp(p.a[k]+d,20,99)});p.ovr=rd(ovrAt(p,p.pos[0]))}
-function s17Grow(car){const s=s17Of(car);if(!s)return;const v=s17Lv(car),yr=4+0.35*(v.lb-1)+0.4*(v.co-1)+0.4*v.rede;s.kids.forEach(p=>{if(p.ovr>=p.pot)return;p.g17=(p.g17||0)+yr/30*(0.7+Math.random()*0.6);while(p.g17>=1&&p.ovr<p.pot){p.g17-=1;s17Bump(p,1)}})}
+function s17Grow(car){const s=s17Of(car);if(!s)return;const v=s17Lv(car),yr=4+0.35*(v.lb-1)+0.4*(v.co-1)+0.4*v.rede;s.kids.forEach(p=>{if(p.ovr>=p.pot)return;const lim=S17LIM(car,p.age),fr=clamp((lim-p.ovr)/7,0,1);p.g17=(p.g17||0)+fr*yr/30*(0.7+Math.random()*0.6);while(p.g17>=1&&p.ovr<p.pot){p.g17-=1;s17Bump(p,1)}})}
 function s17Year(car){const s=s17Of(car);if(!s||s.y===car.year)return [];const out=[];s.y=car.year;s.kids.forEach(p=>{p.age=(p.age||15)+1});
   s.kids=s.kids.filter(p=>{if(p.age>=18){out.push(p.name);return false}return true});while(s.kids.length<S17N)s.kids.push(s17Kid(car,R(14,15)));s.out=out;return out}
 {const _cr=carRound;carRound=function(S,T,M,ev){const r=_cr.apply(this,arguments);try{if(ev&&ev.type==="liga")s17Grow(S.car)}catch(e){logE(e)}return r}}
