@@ -1,6 +1,4 @@
-/* 360: o passado de cada clube tem os mesmos números do equivalente real (pedido do Marcel, 02/jan/2027), até dezembro de 2026.
-   Por clube: ligas, copas, continental, mundial, rebaixamentos e, na América do Norte, o continental de lá (fica fora do ranking da Copa Novo Mundo).
-   Aqui só entram números: nenhum nome real. Ordem: 1º os perfis da bíblia (sketch 120), depois o resto da 1ª, 2ª e 3ª divisão por força. */
+/* 360: passado dos clubes e nomes dos campeonatos. Só números; detalhes na documentação interna. */
 var BR360={};
 (function(){
  if(typeof bibApply!=="function"||typeof mkWorld!=="function")return;

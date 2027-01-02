@@ -1,6 +1,4 @@
-/* 361: elencos equivalentes ao mercado de janeiro de 2027 (pedido do Marcel, 02/jan/2027).
-   Só números: formação mais usada e, por jogador, posição, segunda posição, distância da média do time e idade deslocada. Nenhum nome, nacionalidade ou nota de outro jogo.
-   Ordem dos clubes igual à de js/biblia-real.js: perfis da bíblia, resto da 1ª, 2ª divisão e, no fim, os clubes da 1ª sem perfil. Gerador fora do jogo. */
+/* 361: elenco de fábrica dos clubes na primeira temporada. Só números; detalhes na documentação interna. */
 var EQ361={};
 (function(){
  if(typeof mkWorld!=="function"||typeof genSq!=="function"||typeof BIB==="undefined")return;
